@@ -209,3 +209,12 @@ T1 (orthodiagonal feet perpendicularity) verified symbolically: dot product is I
 ## HARMONIC FAMILY — FIRST HYPOTHESIS-SPECIFIC VERIFIED THEOREM
 Generator: closed-form harmonic arc parametrization tan(g)=sin(b/2)sin(S/2)/(sin(a/2)+sin(b/2)cos(S/2)), harmonic condition err 1.5e-6 fp32 batch. Depth-2 scan 8192 configs + GENERIC-CYCLIC CONTROL diff: only 2 harmonic-specific signatures (mirror pair).
 VERIFIED fp64: in harmonic ABCD (cyclic, AB·CD=BC·DA): reflection of D across AC, midpoint of AC, centroid of ABC collinear (err 1.4e-15 harmonic, err 1.0 generic cyclic). RESTATED cleanly since centroid lies on B-median: THE REFLECTION OF D ACROSS DIAGONAL AC LIES ON THE MEDIAN FROM B IN TRIANGLE ABC (and mirror: reflection of B across AC lies on median from D in triangle ACD). Suspected adjacent to symmedian characterization of harmonic quads — triviality analysis pending.
+
+## HARM3 TANGENT-ENRICHED SCAN — RAW SURVIVORS + IMMEDIATE KILLS (2026-12-04)
+Scan: 125 objects (depth2 + tangent lines at vertices + their intersections with base lines), control-diff vs generic cyclic. 9 harmonic-only raw hits. IMMEDIATE TEST-SOLVE KILLS (discipline: solve before reporting):
+- ('B','tgAC','tgxD.BD'): KILLED — trivial. tgAC (tangents at A,C intersection) lies ON line BD by the harmonic characterization itself; tgxD.BD is on BD by construction; B on BD. All three on line BD.
+- ('C','inter(AC,BD)','tgBD'): KILLED — dual triviality. In harmonic quads tangents at B,D meet on AC; inter on AC, C on AC. All on line AC.
+- ('inter(AC,BD)','tgBD','tgxA.AC'): KILLED — same AC-collinearity web (all three on AC).
+- ('proj(D,AC)','tgBD','tgxA.AB') and ('proj(D,AC)','tgBD','tgxC.CD'): tgBD lies on AC so collinearity reduces to proj(D,AC) + tgx* being positioned on line AC — need case analysis; proj(D,AC) on AC trivially, tgBD on AC — so line IS AC and content is "tgxA.AB lies on AC" hmm that means tangent at A meets AB on line AC — hmm tangA ∩ AB is generally A itself... SUSPECT trivial, fp64-check pending.
+SURVIVORS for verification (not yet killed): ('proj(B,CD)','refl(A,CD)','tgxC.AB'), ('centr(ABD)','refl(C,BD)','tgxA.DA'), ('proj(D,AB)','refl(C,AB)','tgxA.CD'), concyc('arcmid+CD','sec(A,incen)','sec(A,ortho)','sec(C,centr)').
+META-LESSON: harmonic master-triviality = tangent intersection points lying on opposite diagonal — same collapse pattern as orthodiagonal orthocenters-on-diagonals. Scans must EXCLUDE hits explainable by the family's characterization theorem.
