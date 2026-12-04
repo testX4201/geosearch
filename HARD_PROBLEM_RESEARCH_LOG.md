@@ -562,3 +562,8 @@ REMAINING UNTRIED FRONTIER: (1) mixed angle+ratio constraint systems; (2) overde
 - Kill chain: constraint system → AA similarity → spiral center → classical spiral-center diagonal-angle fact → triviality.
 - LESSON: constraint systems of the form at-Xab=at-Xcd & at-Xba=at-Xdc are always spiral-center constructions with classical angle content — auto-kill class added.
 - STATUS: orthodiagonal conditional scanning continues for non-similarity systems; one weaker hit class (∠XAC=∠XBD-type) at 70% pending analysis.
+
+## KILL: ORTHODIAGONAL CONSTRAINT HITS — UNIVERSAL IDENTITY COLLAPSE (02:50 AEDT)
+- System ∠XAD=∠XCB & ∠XBC=∠XDA: fp64-exact UNIVERSAL identity in arbitrary quads: ∠AXB+∠CXD = 2×angle(diagonals AC,BD) — verified 121.463=2×60.731 etc across all samples. Orthodiagonal case (sum 180) is the trivial substitution of 90°. DEAD for benchmark; the universal identity itself is at best a lemma (likely angle-chase tier since constraints compose linearly in angles).
+- STRUCTURAL LESSON — the deepest of the session: pure angle-equality constraint systems compose LINEARLY, so their conclusions degenerate to universal angle-chase identities. IMO 2018/6-level difficulty requires METRIC constraint participation (product conditions) — which is why IMO's problem lives in quasi-harmonic and why it is unique there. The entire pure-angle constraint class is now theoretically dead, not just empirically.
+- REMAINING FRONTIER: mixed angle+metric constraint systems (X defined by one angle equality + one ratio/metric condition). Scan design in progress.
