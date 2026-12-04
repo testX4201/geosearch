@@ -495,3 +495,10 @@ The scan blind spot identified and cracked: benchmark-difficulty harmonic-quad t
 - Single-X scan findings: the IMO point carries essentially ONE theorem (the angle sum; AD+BC dual is trivially equivalent via around-X angle sum). No metric/incidence relations at X alone.
 - META-SCAN RUNNING: all 2145 pairs of vertex-angle constraints × all angle-sum conclusions — the complete map of the IMO 2018/6 theorem class in harmonic quads. Results /tmp/metascan2.pkl.
 This is the most promising direction of the session: it can both validate on known hard theorems AND discover unknown ones in the same class.
+
+## CONDITIONAL-POINT SCAN HARVEST (01:00 AEDT)
+CRITICAL BUG FIXED: CPU harmonic generator bisection was inverted (ratio 58 not 1) — GPU torch version was correct all along; early fp64 CPU 'failures' of IMO-validation were the generator bug, not the math.
+- IMO 2018/6 fp64-verified 10/10 exact-180 interior solutions in true harmonic quads. Scan machinery validates perfectly on benchmark theorem.
+- STRUCTURAL DISCOVERY: at the IMO point, ALL FOUR vertex angles are equal: ∠XAB=∠XCD=∠XBC=∠XDA (single cyclic value). The point is equi-angular around the quad — explains why variant constraint systems converge to the same point.
+- NEW CANDIDATE V3: constraints ∠XAB=∠XDA & ∠XAD=∠XBA ⟺ triangles AXB ~ DXA (AA similarity — self-similarity structure!) define a DIFFERENT interior point (dist ~0.3-0.5 from IMO point) which ALSO satisfies angle BXA+DXC=π exactly in harmonic quads (6/6 fp64) and fails in generic cyclic (scan: 0.00). POTENTIAL NEW THEOREM in the IMO 2018/6 class.
+NEXT HIGHEST PRIORITY: (1) verify V3 across 30+ seeds fp64 with strict interiority; (2) test-solve V3 with full discipline — if provable in a page, dead; (3) check whether V3's similarity-triangle structure makes it trivial or classical; (4) scan remaining constraint pairs for more distinct-point variants. Meta-scan still running on GPU.
