@@ -678,3 +678,8 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 ## KILL: XAD-CXB + XBD-CXA SYSTEM (09:58 AEDT)
 - fp64: exact in small QH sample but general-quad counterexample exists (solution exists, conclusion fails at 4.7e-2) — conclusion not constraint-forced. QH exactness was small-sample coincidence. DEAD.
 - Massive-scan complete output analysis: every hit either AA-similarity triviality (third angles), IMO positive control, or branch noise. The massive rerun at 3.6x samples is reconfirming closure, not opening new space.
+
+## MASSIVE RERUN COMPLETE — CLOSURE RECONFIRMED (10:00 AEDT)
+- 2145 constraint pairs at 1400 samples/system (3.6x original resolution): exactly 10 hits, all dead — 4 AA-similarity trivialities, 1 IMO positive control, 5 branch-noise (fp64 counterexamples). The quasi-harmonic angle-constraint space is definitively closed at high resolution.
+- SCAN PROGRAM FINAL STATE: exhaustive closure — 15+ scan classes, 7 families, incidence/conditional/metric/mixed/overdetermined/coupled/depth-2/double-angle/bisector/tangential — everything closed with structural reasons or fp64 counterexamples. Machinery validated throughout (positive controls fire correctly).
+- REMAINING per program: compositional design only. All mechanical scanning complete.
