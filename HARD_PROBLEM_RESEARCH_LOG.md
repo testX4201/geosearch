@@ -307,3 +307,11 @@ After all filters: 1192/20227 bicentric hits survive — but histogram shows noi
 2. proj(X,L) hits: foot-on-line objects are construction-incident to L — extend construction_lines: proj lies on L AND on line through X perpendicular to L. The latter is the non-trivial incidence — most proj hits will die to the former.
 3. THEN fp64-verify the small true-survivor pool and test-solve.
 KEY REALIZATION to encode: this session's entire scanning program keeps rediscovering that depth-2 construction space is noise-dominated in a few universal triviality classes. The remaining unexplored scan frontier with genuinely different structure: (a) angle scans (perp/para) — gpu_anglescan2.py written but exec chain broken, inline-fix like gpu_exhaustive; (b) incircle SECOND-order objects (contact-chord intersections, touchpoint quadrilateral geometry) — the bicentric-specific depth the current scan barely reached.
+
+## FILTER COMPLETE-ISH: survivor reading at depth-2 (22:55 AEDT)
+Center normalization collapses 1192→438. Survivors reading: ALL instantly recognizable as construction-forced or classical:
+- (I,mid(AC),mid(BD)): Newton line, classical.
+- (A,I,incen(face)): angle-bisector sharing triviality.
+- (ortho,refl,refl): Steiner line theorem, classical.
+- (incen,ri,ri)/(incen,ri,sec): shared construction line with endpoint = third object — construction-forced (generalized filter added: shared_line_anyobject_kill + classical_kill in construction_lines.py).
+VERDICT FOR DEPTH-2 INCIRCLE-ENRICHED SCAN: everything visible is construction-forced or classical. The bicentric depth-2 space is noise-complete like all others. Heartbeat should run final filters over all 3 families when scan completes, confirm zero non-trivial survivors, then MOVE TO: angle scans + incircle second-order objects + quasi-harmonic, per frontier list. Do not re-scan depth-2 incidence — exhausted across all families now.

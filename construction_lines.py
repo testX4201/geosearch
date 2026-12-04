@@ -95,3 +95,39 @@ CENTER_ALIAS={'ro':'anticenter','rc':'quad-centroid'}
 def center_collapse(name):
     if re.match(r'^ro\(..\)$',name) or re.match(r'^ro\(..\)$',name):return 'anticenter'
     return None
+
+def shared_line_anyobject_kill(triple):
+    """Kill if two objects share a construction line whose endpoint is the third object (any type).
+    Also: vertex trivially on any line through it; endpoints can match the third object directly."""
+    a,b,c=triple
+    for third,x,y in [(a,b,c),(b,a,c),(c,a,b)]:
+        for l1 in lines_of(x):
+            for l2 in lines_of(y):
+                if l1==l2 and third in l1:
+                    return '%s and %s share construction line through %s'%(x,y,third)
+    return None
+
+NEWTON_STEINER_KNOWN=True
+def classical_kill(sig):
+    names=[x for x in sig if x not in ('CC','PERP','PARA')]
+    ss=set(names)
+    # Newton line: incenter with diagonal midpoints in tangential quads
+    if 'I' in ss and 'mid(AC)' in ss and 'mid(BD)' in ss:
+        return 'Newton line of tangential quad, classical'
+    # angle-bisector sharing: vertex, I, incen of face containing vertex's adjacent vertices
+    for v in 'ABCD':
+        for f in ('incen',):
+            for face in ('ABC','ABD','ACD','BCD'):
+                if v in face and v in ss and 'I' in ss and f+'('+face+')' in ss:
+                    return 'incenter objects share angle bisector at %s — trivial'%v
+    # Steiner: reflections of a circle point over two sides + orthocenter
+    for n in names:
+        m=re.match(r'^refl\((.),(..)\)$',n)
+        if m:
+            v=m.group(1)
+            others=[x for x in names if x!=n]
+            refls=[x for x in others if re.match(r'^refl\('+v+r',..\)$',x)]
+            orthos=[x for x in others if x.startswith('ortho(')]
+            if refls and orthos:
+                return 'Steiner line theorem: reflections of circle point over sides collinear with orthocenter, classical'
+    return None
