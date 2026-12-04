@@ -9,8 +9,34 @@ src2 = open(_os.path.join(_cd, 'gpu_bicentric.py')).read()
 g0 = src2.find('def gen_bicentric'); g1 = src2.find('def main')
 exec(src2[g0:g1])
 src3 = open(_os.path.join(_cd, 'gpu_bicentric2.py')).read()
-h0 = src3.find('def incenter_quad'); h1 = src3.find('def main')
-exec(src3[h0:h1])
+
+
+
+
+
+def incenter_quad(P):
+    A,Bm,C,D=P[:,0],P[:,1],P[:,2],P[:,3]
+    def u(v):return v/v.norm(dim=-1,keepdim=True).clamp_min(1e-9)
+    dA=u(Bm-A)+u(D-A)
+    dB=u(A-Bm)+u(C-Bm)
+    l1=line_pp(A,A+dA)
+    l2=line_pp(Bm,Bm+dB)
+    return inter_ll(l1,l2)
+
+
+def build_bicentric_objects(P,L):
+    P2,names,anc=build_depth2(P,L)
+    objs=[P2[:,i] for i in range(P2.shape[1])]
+    names=list(names);anc=list(anc)
+    def add(t,nm,an):objs.append(t);names.append(nm);anc.append(an)
+    I=incenter_quad(P)
+    add(I,'I',15)
+    ln=['AB','BC','CD','DA','AC','BD']
+    for li in range(4):
+        pr=proj(I,L[:,li])
+        add(pr,'cont'+ln[li],15)
+    P3=torch.stack(objs,dim=1)
+    return P3,names,anc
 
 
 def scan_exhaustive(P2, names, anc, B, thresh=4e-5, minshare=0.92, tag='', quads=True):
