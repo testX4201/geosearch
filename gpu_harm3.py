@@ -25,8 +25,10 @@ def build_harmonic_objects(P,L):
         add(inter_ll(vt[i],vt[j]),'tg'+nm,(1<<i)|(1<<j))
     # intersections of tangent lines with opposite sides/diagonals (depth2.5): tg-vertex tangent line ∩ base lines
     ln=['AB','BC','CD','DA','AC','BD']
+    incident={'A':{'AB','DA','AC'},'B':{'AB','BC','BD'},'C':{'BC','CD','AC'},'D':{'CD','DA','BD'}}
     for vi in range(4):
         for li in range(6):
+            if ln[li] in incident[chr(65+vi)]:continue
             add(inter_ll(vt[vi],L[:,li]),f'tgx{chr(65+vi)}.{ln[li]}',(1<<vi)|anc[0]&0)
     P3=torch.stack(objs,dim=1)
     return P3,names,anc
