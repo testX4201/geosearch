@@ -647,3 +647,6 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 - QH hits identical to GEN universal systems — same sine-rule/AA-similarity kills. Metric-conclusion scan class closed.
 - SCAN PROGRAM TERMINAL STATE: 12+ scan classes across 6 families over ~14 hours, all closed with structural reasons (not just empirical negatives): (1) incidence scans — construction-forced trivialities; (2) angle constraints — linear composition + angle-fixing sine rule; (3) metric constraints — cosine-rule cancellation; (4) mixed — sine-rule cancellation; (5) existence — negative; (6) metric conclusions — angle-fixing triviality. Positive control validated throughout.
 - FOR NEXT HEARTBEATS (user mandates non-stop search): untried micro-classes: angle-SUM constraints (nonlinear compositions), bisector-type constraints at X, 3-constraint overdetermined systems. All theoretically low-promise (linear-in-angle arguments suggest closure) but mechanically scannable.
+
+## BISECTOR SCAN NEGATIVE (07:00 AEDT)
+- X-angle constraint systems (∠AXB=∠BXC-type, 500 systems, GEN+QH): zero metric conclusions. X-angle constraints carry no extractable metric content — class closed cleanly.
