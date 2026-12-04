@@ -466,3 +466,11 @@ Scan: gpu_harm4.py — harmonic quads, second-generation tangent objects: symmed
 - KILL CLASS cc-through-two-points-on-perp-bisector: any circle through A,B has center on perp bisector of AB — universal triviality masquerading as harmonic-specific via noise.
 REMAINING UNTESTED QUEUE (small): cc(v,tgXY) collinearities not reducible to perpendicular bisectors — pessimism high.
 STRATEGIC STATE: bicentric mined (user kill), harmonic v4 artifact-dominated, control-noise methodology flaw identified. Next frontier candidates: (a) fp64-first rescans, (b) quasi-harmonic proper definition + scan, (c) perpendicularity/parallelism predicates in harmonic family (different noise structure, bash-resistance better since perp relations aren't construction-forced as easily).
+
+## v5 PERP/PARA SCAN — MASTER-TRIVIALITY CASCADE CONFIRMED (23:53 AEDT)
+18k raw survivors, all killed by two cascades:
+1. HARMONIC MASTER CASCADE: tgBD lies on line AC (characterization) — every object built from tgBD collapses: line C-tgBD IS line CA so secCtgBD≡A, PARA(A,C;tgBD,X/midAC/pr-anything-on-AC) trivially true. The characterization cascades through the entire second-generation object system.
+2. Universal trivialities (isoceles tangent symmetry perp-bisectors) masquerading as family-specific via fp32 control noise.
+STRUCTURAL CONCLUSION: harmonic family at object-depth 2 is triviality-saturated across BOTH collinearity and perpendicularity predicates. Everything scannable reduces to the master characterization. Hard theorems in this family (IMO 2018/6 tier) live in object classes pointwise scanning cannot reach: ratio/power metric relations, second-order circles through constructed points, or asymmetric constructions breaking the characterization's symmetry.
+SCAN-DESIGN LESSONS (accumulated): fp64-verify before diffing; grammar-exclude tangent-incident secs and construction-forced xi objects; parallel-predicate hits require collinearity-of-shared-line checks.
+NEXT FRONTIER (post-heartbeat): metric-ratio scan — cross-ratios and power-of-point equalities in harmonic quads, the predicate class of IMO 2018/6 itself. Alternatively pivot families entirely.
