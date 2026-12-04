@@ -579,3 +579,10 @@ REMAINING UNTRIED FRONTIER: (1) mixed angle+ratio constraint systems; (2) overde
 - Control: general quads 0 hits (no universal theorem); quasi-harmonic 0 hits — orthodiagonal-specific.
 - KILL TESTS PENDING (next heartbeat priority): (1) sympy axis-coordinate bash — if (A-X).(C-X)-type algebra reduces in lines, dead; (2) synthetic solve attempt — Apollonius-circle structure may have classical angle content; (3) originality vs orthodiagonal literature (anticenter theory!); (4) check whether sum-supplementary reduces to X lying on a rectangular hyperbola through ABCD (orthodiagonal quads have classical rectangular-hyperbola loci — strong triviality suspicion to test).
 - WARNING: orthodiagonal family is algebraically soft — medium-high kill probability. But constraint-defined X has no closed form, unlike all previous ortho hits.
+
+## M-ORTHO ALGEBRAIC STRUCTURE (03:35 AEDT) — bash analysis partial
+Axis coords A=(a,0)B=(0,b)C=(-c,0)D=(0,-d), X=(x,y), constraints XA2·CD2=XC2·AB2, XB2·CD2=XD2·AB2:
+- g1 = (c²+d²-a²-b²)(x²+y²) - 2x(a²c+ac²+ad²+b²c) + (a²d²-b²c²) = 0
+- g2 = (c²+d²-a²-b²)(x²+y²) - 2y(a²d+b²d+bc²+bd²) - (a²d²-b²c²) = 0
+- CRITICAL: g1-g2 is LINEAR in x,y → X lies on a LINE (not through origin generally) → X = line∩circle → CLOSED-FORM constructible → bash threat high.
+- NEXT (post-compaction continuation): substitute the line into angle-sum condition; check if conclusion reduces to short algebra (kill) or resists (survives). Also test rectangular-hyperbola membership of X.
