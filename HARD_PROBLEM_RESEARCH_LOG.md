@@ -238,3 +238,7 @@ Automation fires hourly into this session. OPEN ITEMS in priority order:
 4. Bash test tooling ready: /tmp/h1_sym.py has the tangent half-angle framework; substitution-before-expansion needed (raw determinant too big — itself weak evidence H1 is not a shallow algebraic identity).
 5. Scan extensions queued: deeper tangent structures in harmonic family, bicentric family scan.
 NOTE: T4 GPU on this VM; torch installed; repo scripts use repo-relative paths.
+
+## H1 STRUCTURAL REDUCTION (2026-12-04 21:50 AEDT)
+H1 is EXACTLY equivalent to the ratio statement: line through P (foot of perp from B onto CD) and A' (reflection of A across line CD) meets line AB at point T with TA/TB = -(CA/CB)^2 (signed ratio) — verified numerically to 6 digits on 4 seeds (e.g. 4.805654 both). The tangent characterization then gives collinearity because tangent-at-C∩AB has exactly that ratio (symmedian/tangent-chord lemma).
+PROOF TARGET for next heartbeat: prove the ratio directly — coordinates with CD as x-axis: A=(a1,a2),B=(b1,b2),C=(c1,0),D=(d1,0), then P=(b1,0), A'=(a1,-a2); compute intersection parameter and impose cyclic+harmonic constraints. Key question: WHERE does the harmonic condition enter (the cyclic alone insufficient — control test failed). If the algebra is a few lines it's a kill; if it needs genuine manipulation of the harmonic constraint, the theorem has real difficulty.
