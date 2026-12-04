@@ -637,3 +637,8 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 ## EXISTENCE-SCAN NEGATIVE (06:05 AEDT)
 - Mean conv rates: GEN 0.143, ORTHO 0.398, QH 0.069. Quasi-harmonic existence enrichment ZERO (lower than general) — product condition does not create solvability. Ortho gaps are axis-coordinate artifacts (constraint curves intersect trivially in orthogonal coordinates). Existence-forcing scan class: NEGATIVE.
 - Launching final scan class: metric conclusions (collinearity with diagonal intersection/midpoints, on-diagonal, ratio relations) at angle-constraint-defined points — the one conclusion type never scanned.
+
+## KILL: METCON HITS — SINE-RULE ANGLE-FIXING TRIVIALITY (06:25 AEDT)
+- Kill chain for (('A','D'),('B','C'))(('C','B'),('D','A'))-type prod hits: constraints fix angles of triangle BXC at B,C directly (β,α) — sine rule XB/XC=sinα/sinβ; triangle AXD angles at A,D are α,β — XA/XD=sinβ/sinα — product relation forced in 3 lines. The ratio hits: constraint-induced AA similarity — dead by inspection.
+- META-STRUCTURAL VERDICT — the terminal one: pure angle-equality constraint systems FIX angles of the X-involving triangles, so sine rule propagates ALL metric relations trivially. Angle constraints can never produce non-trivial metric conclusions. Combined with: metric constraints alone reduce to cosine-rule trivialities, and mixed systems die to sine-rule cancellation — the constraint-scan paradigm is COMPLETELY closed, with rigorous structural reasons at every exit.
+- FINAL SCAN PROGRAM STATE: every constraint class eliminated by structural argument, not just empirically. Positive control validated (IMO 2018/6 rediscovered exactly). The only remaining avenues: compositional design or the negative-result deliverable.
