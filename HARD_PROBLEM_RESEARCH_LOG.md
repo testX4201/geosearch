@@ -621,3 +621,9 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 - HOWEVER: universality is a triviality warning — per session pattern, universal angle+metric theorems reduce to sine-rule/law-of-cosines manipulations. CRITICAL KILL TEST (next): sine rule in triangles XAB,XCD with the ratio condition — if conclusion follows in <5 lines, dead.
 - Scan design note: ortho-only appearance in scan was conv-rate artifact — family scans must include universal-theorem controls.
 - OTHER QUEUED HITS: AMHIT-ORTHO ∠XAB=∠XDC+XB/XC=AB/CD (0.9); the diagonal-ratio variants — all pending same analysis.
+
+## KILL: UNIVERSAL AM-THEOREM — 3-LINE SINE RULE (04:55 AEDT)
+- Kill chain: sine rule in triangle ABX gives XA=AB·sinα/sin(angle AXB); in triangle DCX gives XD=CD·sinα/sin(angle CXD) — the SAME α since constraint angles equal. Dividing: XA/XD=(AB/CD)·sin(angle CXD)/sin(angle AXB). Constraint XA/XD=AB/CD forces sin(angle AXB)=sin(angle CXD) — conclusion immediate. 3 lines, DEAD.
+- GENERALIZED AUTO-KILL — the deepest filter yet: ANY system pairing angle-equality at vertices with ratio of opposite-X-distances and matching side-ratio dies to sine-rule cancellation. The sine rule ALWAYS converts XA=side·sin(base angle)/sin(opposite angle); constraints cancel when designed around shared angles. Angle+metric systems are non-trivial ONLY when sine-rule cancellation is structurally blocked (e.g. ratio uses non-corresponding sides, or angles at non-corresponding positions).
+- SCAN GRAMMAR LESSON: the scan keeps rediscovering sine-rule trivialities because sine-rule-amenable constraint pairs dominate the random system space. Non-trivial systems are the sparse residue.
+- Next frontier per log: existence-forcing analysis + compositional design. amscan2 still finishing QH family — output queued.
