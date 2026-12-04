@@ -658,3 +658,7 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 ## DOUBLE-ANGLE SCAN NEGATIVE (08:35 AEDT)
 - ∠Xab=2∠Xcd + ratio constraints: zero hits across GEN/ORTHO/QH (432 systems each). Nonlinear angle composition produces no theorems in scan space — class closed.
 - RUNNING: coupled two-point (X,Y) 4D constraint scan — final structural class.
+
+## TANGENTIAL SCAN DEAD — INCENTER TRIVIALITY (08:55 AEDT)
+- Both hits: constraints ∠XAB=∠XAD & ∠XBA=∠XBC (or C-variant) are literally angle-bisector conditions at vertices — in tangential quads all bisectors concur at incenter I, so X=I trivially; incenter angle-sum facts are textbook. DEAD by inspection. Tangential family closed.
+- FAMILIES NOW ALL SCANNED TO CLOSURE: cyclic, harmonic, quasi-harmonic, orthodiagonal, bicentric, tangential, general. Constraint classes: incidence, angle-equality, metric-ratio, mixed, double-angle, overdetermined, existence, metric-conclusion, bisector, two-point coupled — ALL CLOSED.
