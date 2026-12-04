@@ -633,3 +633,7 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 - ANGLE+METRIC CONSTRAINT SPACE NOW EXHAUSTED: every scannable system shape is sine-rule/cosine-rule trivial. The cancellation is structural: constraints designed on shared-angle/side correspondences always cancel.
 - COMPREHENSIVE SCAN PROGRAM STATUS: cyclic exhaustive, second-order circles, orthodiagonal all-classes, harmonic all-predicates, quasi-harmonic angle+metric, mixed angle+metric — ALL COMPLETE WITH RIGOROUS NEGATIVES. Survivors across ~10 hours of scanning: ZERO benchmark-difficulty theorems. Validated positive control: machinery rediscovered IMO 2018/6 exactly — the scan works; the space is empty.
 - REMAINING (last): existence-forcing analysis; compositional design; or accepting the negative-result report as the deliverable.
+
+## EXISTENCE-SCAN NEGATIVE (06:05 AEDT)
+- Mean conv rates: GEN 0.143, ORTHO 0.398, QH 0.069. Quasi-harmonic existence enrichment ZERO (lower than general) — product condition does not create solvability. Ortho gaps are axis-coordinate artifacts (constraint curves intersect trivially in orthogonal coordinates). Existence-forcing scan class: NEGATIVE.
+- Launching final scan class: metric conclusions (collinearity with diagonal intersection/midpoints, on-diagonal, ratio relations) at angle-constraint-defined points — the one conclusion type never scanned.
