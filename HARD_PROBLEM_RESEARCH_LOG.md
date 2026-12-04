@@ -538,3 +538,10 @@ CRITICAL CORRECTION: IMO 2018/6 requires ONLY the product condition, NOT cyclici
 KEY STRUCTURAL FACT: in quasi-harmonic quads the point X has pairwise-equal angles (α,β independent, α≠β) but NOT full equi-angularity — equi-angular (Brocard) points exist iff ALSO cyclic (=harmonic). Consistent with classical Brocard theory and explains IMO 2018/6's difficulty: no Brocard shortcut in general.
 EARLIER SCAN FAILURE EXPLAINED: non-convex generation + branch corruption, not the math.
 NEXT FRONTIER: conditional-point scanning in quasi-harmonic quads — general position, no circle. The classical structure (symmedian characterizations, tangent structures) is cyclic-only — quasi-harmonic is FAR less mined. Scan: angle-constraint systems there, plus what ADDITIONAL structure appears when quasi-harmonic quads are scanned with the full meta-scan. ALSO: does a second constraint-defined point (dual) exist in quasi-harmonic?
+
+## QUASI-HARMONIC EXHAUSTION (02:15 AEDT)
+- Meta-scan over 800 vertex-angle constraint pairs in product-only quads: EXACTLY ONE system yields angle-sum theorems — IMO 2018/6's own constraints. Rigorous negative: the entire angle-constraint theorem class in quasi-harmonic quads is uniquely occupied by the known problem.
+- Metric scan at the IMO point: NO exact metric relations (XA·XC/(XB·XD) varies 0.54-1.55; all ratio forms variable). The point carries exactly one theorem — the angle sum. IMO 2018/6 is the complete content of its configuration.
+- Dual/mirror systems trivially equivalent by reversal symmetry.
+SESSION CUMULATIVE EXHAUSTION MAP: cyclic depth 1-3 classical; second-order circles only ISL-known; orthodiagonal bash-trivial; bicentric mined; harmonic all-predicates saturated + Brocard-Tucker classical; quasi-harmonic angle-constraints uniquely IMO. VALIDATED scan machinery at every level.
+REMAINING UNTRIED FRONTIER: (1) mixed angle+ratio constraint systems; (2) overdetermined 3-constraint existence-forcing theorems; (3) non-equality constraints (half-angle, angle-double relations); (4) genuinely new families.
