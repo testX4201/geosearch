@@ -654,3 +654,7 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 ## OVERDETERMINED SCAN NEGATIVE (07:50 AEDT)
 - 532 three-angle-constraint systems × GEN/QH/HARM: zero family-specific solvability. Caveat: low conv rates make the negative partial. Class closed.
 - LAUNCHED: double-angle constraint scan — ∠Xab=2∠Xcd-type — sine/cosine cancellation structurally blocked by the doubling (half-angle identities introduce irrationality) — the one remaining class with nonlinear angle composition.
+
+## DOUBLE-ANGLE SCAN NEGATIVE (08:35 AEDT)
+- ∠Xab=2∠Xcd + ratio constraints: zero hits across GEN/ORTHO/QH (432 systems each). Nonlinear angle composition produces no theorems in scan space — class closed.
+- RUNNING: coupled two-point (X,Y) 4D constraint scan — final structural class.
