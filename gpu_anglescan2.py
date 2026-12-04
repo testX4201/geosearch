@@ -1,11 +1,13 @@
-"""Angle-relation scan (perp/parallel between connector lines of object pairs) in harmonic/bicentric families.
-Different noise structure from incidence scans — orthodiagonal session produced the only non-trivial theorems this way."""
+"""Angle scan v2 - standalone."""
 import torch, math, os as _os, time, pickle, itertools
 dev='cuda' if torch.cuda.is_available() else 'cpu'
 _cd=_os.path.dirname(_os.path.abspath(__file__))
 _s=open(_os.path.join(_cd,'gpu_exhaustive.py')).read()
-GUARD=chr(10)+'if '+chr(95)+chr(95)+'name'+chr(95)+chr(95)
-exec(_s.split('def scan_exhaustive')[0].rsplit('def main',1)[0] if 'def scan_exhaustive' in _s else _s.split(GUARD)[0])
+GUARD=chr(10)+'def scan_exhaustive'
+exec(_s.split(GUARD)[0])
+
+
+def main',1)[0] if 'def scan_exhaustive' in _s else _s.split(GUARD)[0])
 # the above loads everything up to scan_exhaustive (objects builders included)
 src2=open(_os.path.join(_cd,'gpu_bicentric.py')).read()
 g0=src2.find('def gen_bicentric');g1=src2.find('def main')

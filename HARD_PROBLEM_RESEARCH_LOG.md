@@ -423,3 +423,12 @@ STATUS: proof reduced to a trig identity — the creative content (power-of-poin
 
 ## T-INC TRIG FRAMEWORK VALIDATED (00:20 AEDT)
 Angle-formulas confirmed numerically (exact match 6dp): r1 = 2R sin(A/2)(sin(A/2+β1)-sin(A/2)), r2 = 2R cos(A/2)(cos(β2-A/2)-cos(A/2)), r = 2R sin(A+β1)/(cot(A/2)+cot((β1+β2)/2)), Pitot constraint sin(A+β1)+sin β2 = sin(A-β2)+sin β1. Target identity (r-r1)/sin²(A/2) = (r-r2)/cos²(A/2) verified numerically. KEY ALGEBRAIC INSIGHT for completion: bicentric in tangent lengths a,b,c,d with inradius r: cyclic ⟺ ac = r² AND bd = r² (since A+C=π ⟺ arctan(r/a)+arctan(r/c)=π/2). Possibly cleaner proof path.
+
+## *** T-INC PROOF COMPLETE (skeleton, algebraically verified) *** (00:35 AEDT)
+P1-P2 = 0 EXACTLY in sympy: with r=1, tangent lengths a,b,c=1/a,d=1/b (bicentric ⟺ ac=bd=1), the products IA·II1 and IC·II2 are the same algebraic function. PROOF STRUCTURE NOW COMPLETE:
+1. I1 lies on segment/ray AI (both bisect angle DAB) — one-line observation. Similarly I2 on CI.
+2. A,C,I1,I2 concyclic ⟺ IA·II1 = IC·II2 (converse of power-of-a-point, using the two secant lines through I).
+3. Bicentric parametrization: tangent lengths with ac=bd=r².
+4. Algebraic verification: IA·II1 = IC·II2 as functions of (a,b) — sympy-verified identity.
+BD² structure found: BD² = (b²+1)((ab+1)²+(a+b)²)/(b²(a²+1)) — no perfect square, so the raw algebra is heavy; human-elegant writeup still pending (later heartbeats). NOTE: this proof shape (crucial reduction + technical algebra) is consistent with G5-G7 difficulty — the insight is step 1-2, the execution is step 3-4.
+REMAINING for packaging: (a) human-organized algebraic writeup OR discovery of slicker synthetic path; (b) final originality pass; (c) the full test battery per user spec.
