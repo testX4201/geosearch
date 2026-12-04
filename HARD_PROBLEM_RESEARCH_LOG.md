@@ -650,3 +650,7 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 
 ## BISECTOR SCAN NEGATIVE (07:00 AEDT)
 - X-angle constraint systems (∠AXB=∠BXC-type, 500 systems, GEN+QH): zero metric conclusions. X-angle constraints carry no extractable metric content — class closed cleanly.
+
+## OVERDETERMINED SCAN NEGATIVE (07:50 AEDT)
+- 532 three-angle-constraint systems × GEN/QH/HARM: zero family-specific solvability. Caveat: low conv rates make the negative partial. Class closed.
+- LAUNCHED: double-angle constraint scan — ∠Xab=2∠Xcd-type — sine/cosine cancellation structurally blocked by the doubling (half-angle identities introduce irrationality) — the one remaining class with nonlinear angle composition.
