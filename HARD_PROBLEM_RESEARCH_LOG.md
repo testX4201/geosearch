@@ -613,3 +613,11 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 1. amscan2 running: SAS-excluded angle+metric systems (v1!=s1[0] or v2!=s2[0]), 3 seeds, 3 families.
 2. UNTRIED IDEA — existence-forcing theorems: mine conv-rate family-differences from scan data. Systems where interior solutions exist in quasi-harmonic/orthodiagonal but NOT general quads are theorem-shaped: "In [family] quadrilateral there EXISTS a point X with [constraints]" — existence itself is the content. IMO 2018/6 has exactly this shape. The scan logs already contain conv-rate data — cheap to mine, no new scan needed.
 3. If amscan2 empty: parameterized scan program is rigorously complete. Remaining: compositional design around verified nonlinear structures.
+
+## UNIVERSAL ANGLE+RATIO THEOREM FOUND (04:50 AEDT) — ANALYSIS PENDING
+**Theorem (fp64-exact, dev ~1e-10)**: In ANY convex quadrilateral ABCD, if X inside satisfies angle XBA = angle XCD AND XA/XD = AB/CD, then angle AXB + angle CXD = 180 exactly.
+- Holds in general quads (3/3 interior solutions) AND orthodiagonal — UNIVERSAL, family-independent.
+- NOT SAS-trivial: ratio involves XA,XD which are not the sides including the constrained angles at B,C.
+- HOWEVER: universality is a triviality warning — per session pattern, universal angle+metric theorems reduce to sine-rule/law-of-cosines manipulations. CRITICAL KILL TEST (next): sine rule in triangles XAB,XCD with the ratio condition — if conclusion follows in <5 lines, dead.
+- Scan design note: ortho-only appearance in scan was conv-rate artifact — family scans must include universal-theorem controls.
+- OTHER QUEUED HITS: AMHIT-ORTHO ∠XAB=∠XDC+XB/XC=AB/CD (0.9); the diagonal-ratio variants — all pending same analysis.
