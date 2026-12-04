@@ -457,3 +457,12 @@ NEXT: filter v3 results with autokill+construction_lines when done; fp64-verify 
 ## KILL: contact-point variant trivial (01:05 AEDT) — incircle touchpoints of ABD,BCD on diagonal BD COINCIDE EXACTLY (1e-16) in bicentric quads, but the proof is one line: tangent lengths equal ⟺ AB-AD=BC-CD ⟺ Pitot. The concyc 'hit' was 3-point degenerate. Scan-design note: check object coincidence before concyclicity.
 
 ## KILL: T-INC known problem (23:32 AEDT) — user identified T-INC (bicentric incenters concyclic with opposite vertices) as well-known. Discarded from all candidate queues. Near-miss fallback status revoked. LEARNING: bicentric incenter configurations are heavily mined literature — Zaslavsky-adjacent results cover this space; future bicentric hits need stronger originality evidence before any reporting.
+
+## v4 HARMONIC SYMEDIAN-OBJECT SCAN + KILL STORM (23:45 AEDT)
+Scan: gpu_harm4.py — harmonic quads, second-generation tangent objects: symmedian cevians (vertex→tangent-intersection second circle intersections), xi (perp-bisector/diagonal intersections), cc(v,tgXY) circumcenters, projections. 1438 raw survivors → 480 after tangent-degeneracy kills → mass-killed by inspection:
+- KILL CLASS sec-tangent-degeneracy: line vertex→tgXY is THE TANGENT when vertex in pair, so sec≡vertex — dominated 1000+ hits. Grammar must exclude.
+- KILL CLASS xi-construction-forced: xi(tgXY.L) defined as intersection with line L — collinearity with points on L tautological.
+- KILL CLASS tgAB,tgAC,tgAD collinear: all on tangent line at A trivially — universal, not harmonic-specific (control 0.00 was fp32 noise — SCAN-DESIGN BUG: fp32 noise creates phantom family-specific diffs; fp64 verification must precede diffing).
+- KILL CLASS cc-through-two-points-on-perp-bisector: any circle through A,B has center on perp bisector of AB — universal triviality masquerading as harmonic-specific via noise.
+REMAINING UNTESTED QUEUE (small): cc(v,tgXY) collinearities not reducible to perpendicular bisectors — pessimism high.
+STRATEGIC STATE: bicentric mined (user kill), harmonic v4 artifact-dominated, control-noise methodology flaw identified. Next frontier candidates: (a) fp64-first rescans, (b) quasi-harmonic proper definition + scan, (c) perpendicularity/parallelism predicates in harmonic family (different noise structure, bash-resistance better since perp relations aren't construction-forced as easily).
