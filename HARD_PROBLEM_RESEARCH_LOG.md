@@ -603,3 +603,8 @@ Axis coords A=(a,0)B=(0,b)C=(-c,0)D=(0,-d), X=(x,y), constraints XA2·CD2=XC2·A
 
 ## ANGLE+METRIC MIXED SCAN — RAW HITS QUEUED (04:00 AEDT)
 amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=∠XCD + XA/XC=AB/CD, conv 0.62, exact sums 1.0 — STRONGEST but check law-of-cosines triviality first: ratio XA/XC=AB/CD with angle equality may collapse like M-ORTHO did; (2) ORTHO ∠XAB=∠XDC + XB/XC=AB/CD conv 0.62 sums 0.9; (3) GEN weak hits conv 0.2 likely noise. QH family still scanning. KEY ANALYSIS TASK: apply law-of-cosines expansion — if XA/XC=AB/CD plus angle equality forces triangles XAB,XCD into SAS similarity trivially, dead instantly.
+
+## KILL: AM-HITS — SAS-SIMILARITY TRIVIALITY (04:05 AEDT)
+- AMHIT-ORTHO-1: constraints ∠XAB=∠XCD + XA/XC=AB/CD — the ratio is EXACTLY the proportionality of sides including the equal angles → triangles XAB~XCD by SAS trivially → ∠AXB=∠CXD → sum 180 ⟺ both 90. INSTANT KILL without numerics.
+- Same shape kills hit 2. NEW AUTO-KILL CLASS generalized: any constraint system where the metric ratio matches the sides including the constrained equal angles is SAS-trivial. Angle+metric systems are only non-trivial when the ratio involves NON-including sides — scan grammar must enforce this.
+- The QH-family portion of amscan still running — its output queued for next heartbeat.
