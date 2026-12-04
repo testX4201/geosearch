@@ -76,3 +76,22 @@ def construction_forced_coll(triple):
             if len(eps)==2 and eps[0]==y and eps[1]==x:
                 return '%s on construction line of %s-%s'%(z,x,y)
     return None
+
+
+def vertex_shared_line_kill(triple):
+    """Kill if two objects are construction-incident to lines through the third (a vertex),
+    both lines being the SAME line — e.g. (A, ri(AB), sec(A,incen)) all on line(A,incen(BCD))."""
+    a,b,c=triple
+    for vtx,x,y in [(a,b,c),(b,a,c),(c,a,b)]:
+        if vtx not in 'ABCD' or len(vtx)!=1:continue
+        lx=lines_of(x);ly=lines_of(y)
+        for l1 in lx:
+            for l2 in ly:
+                if l1==l2 and vtx in l1:
+                    return 'all on construction line through %s'%vtx
+    return None
+
+CENTER_ALIAS={'ro':'anticenter','rc':'quad-centroid'}
+def center_collapse(name):
+    if re.match(r'^ro\(..\)$',name) or re.match(r'^ro\(..\)$',name):return 'anticenter'
+    return None
