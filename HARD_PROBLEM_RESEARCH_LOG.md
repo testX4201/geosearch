@@ -662,3 +662,7 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 ## TANGENTIAL SCAN DEAD — INCENTER TRIVIALITY (08:55 AEDT)
 - Both hits: constraints ∠XAB=∠XAD & ∠XBA=∠XBC (or C-variant) are literally angle-bisector conditions at vertices — in tangential quads all bisectors concur at incenter I, so X=I trivially; incenter angle-sum facts are textbook. DEAD by inspection. Tangential family closed.
 - FAMILIES NOW ALL SCANNED TO CLOSURE: cyclic, harmonic, quasi-harmonic, orthodiagonal, bicentric, tangential, general. Constraint classes: incidence, angle-equality, metric-ratio, mixed, double-angle, overdetermined, existence, metric-conclusion, bisector, two-point coupled — ALL CLOSED.
+
+## QH INCIDENT SCAN NEGATIVE + MASSIVE RERUN (09:30 AEDT)
+- Depth-1 AND depth-2 incidence scanning in quasi-harmonic quads: zero family-specific collinearities across 1330+8436 object triples (validated — trivial collinearities register at 1.0). Non-cyclic incidence space is bare as expected. Class closed.
+- LAUNCHED: massive-scale rerun of the quasi-harmonic angle-constraint meta-scan at 1400 samples/system (3.6x original) over ALL 2145 constraint pairs — hunting theorems hidden below original conv thresholds. Multi-hour job grinding through heartbeats.
