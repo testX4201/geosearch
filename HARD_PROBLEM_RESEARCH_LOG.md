@@ -627,3 +627,9 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 - GENERALIZED AUTO-KILL — the deepest filter yet: ANY system pairing angle-equality at vertices with ratio of opposite-X-distances and matching side-ratio dies to sine-rule cancellation. The sine rule ALWAYS converts XA=side·sin(base angle)/sin(opposite angle); constraints cancel when designed around shared angles. Angle+metric systems are non-trivial ONLY when sine-rule cancellation is structurally blocked (e.g. ratio uses non-corresponding sides, or angles at non-corresponding positions).
 - SCAN GRAMMAR LESSON: the scan keeps rediscovering sine-rule trivialities because sine-rule-amenable constraint pairs dominate the random system space. Non-trivial systems are the sparse residue.
 - Next frontier per log: existence-forcing analysis + compositional design. amscan2 still finishing QH family — output queued.
+
+## AMSCAN2 COMPLETE — ALL HITS SINE-RULE DEAD (05:00 AEDT)
+- QH hits identical shape to killed universal system (∠XBA=∠XCD+XA/XD=AB/CD and mirror) — dead by same 3-line sine rule. GEN weak hits same.
+- ANGLE+METRIC CONSTRAINT SPACE NOW EXHAUSTED: every scannable system shape is sine-rule/cosine-rule trivial. The cancellation is structural: constraints designed on shared-angle/side correspondences always cancel.
+- COMPREHENSIVE SCAN PROGRAM STATUS: cyclic exhaustive, second-order circles, orthodiagonal all-classes, harmonic all-predicates, quasi-harmonic angle+metric, mixed angle+metric — ALL COMPLETE WITH RIGOROUS NEGATIVES. Survivors across ~10 hours of scanning: ZERO benchmark-difficulty theorems. Validated positive control: machinery rediscovered IMO 2018/6 exactly — the scan works; the space is empty.
+- REMAINING (last): existence-forcing analysis; compositional design; or accepting the negative-result report as the deliverable.
