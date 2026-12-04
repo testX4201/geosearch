@@ -269,3 +269,13 @@ Grammar fixed (incident tgx pairs excluded): 113 objects, 5 harmonic-only hits. 
 - ('C','mid(AC)','tgBD'): KILLED — all three on line AC by the dual harmonic characterization (tangents at B,D meet on AC).
 - SURVIVOR: concyc(CC, arcmid+CD, sec(A,incen), sec(A,ortho), sec(C,centr)) — 5-point concyclicity involving second-intersection objects. Weird structure, not obviously trivial, UNVERIFIED (needs sec/ortho/incen grammar verifier — fp64 first). NEXT HEARTBEAT TOP PRIORITY.
 SCAN-DESIGN LESSON 2: harmonic tangent-characterization trivialities are a fractal too — every hit involving tangent-intersection points on diagonals is auto-suspect. Filter: any hit explainable by "equal tangent segments ⟹ perpendicular bisector" or "tangents at B,D on AC / at A,C on BD" is auto-killed going forward. Remaining theorem-space in this family is genuinely thin — consider pivoting scan effort to bicentric/quasi-harmonic per user interest.
+
+## FINAL KILL: concyc survivor is an on-circle artifact (22:30 AEDT)
+'CC' is just the scan's concyc marker, not an object. The 4 objects arcmid+CD, sec(A,incen), sec(A,ortho), sec(C,centr) ALL lie on the main circle by construction (arcmid = normalized vertex sum on circle; sec = second intersection with circle). Four points on the same circle are trivially concyclic — ZERO content. KILLED.
+SCAN-DESIGN LESSON 3: concyc scans must EXCLUDE hits where all objects lie on the base circle — add on-circle triviality filter (vertices, arcmid±, sec(*) objects are all on-circle). This artifact class explains concyc noise across all scans this session.
+STATUS AT HANDOFF: harmonic tangent-enriched scan space EXHAUSTED — zero survivors after discipline. All 5 fixed-grammar hits killed in minutes by (a) tangent-length/perp-bisector triviality, (b) diagonal-characterization triviality, (c) on-circle artifact. The harmonic family at this object depth is mined out exactly like cyclic depth-1/2 was.
+NEXT HEARTBEAT DIRECTIONS (priority order):
+1. Apply all three scan-design filters and rescan once (cheap, confirms quiet).
+2. PIVOT to quasi-harmonic / bicentric families per user's stated interest — quasi-harmonic (only AB·CD=BC·DA-like relaxed or non-cyclic variants) is genuinely unexplored. Bicentric (both incircle+circumcircle) has Fuss-type constraints — rich non-parametrizable structure, escapes bash-barrier better.
+3. Consider genuinely different object classes in harmonic family: isogonal conjugates, mime/Poncelet structures — but note anything parametrizable stays bashable.
+4. META: theorem-space in scannable families keeps proving thin — consider whether the honest endgame is reporting the negative result + best near-miss, per user's fallback instruction.
