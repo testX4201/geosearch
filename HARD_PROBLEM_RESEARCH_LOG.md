@@ -532,3 +532,9 @@ Literature verdict on the conditional-point scan harvest:
 - IMO 2018/6 itself is the modern reincarnation of this edifice
 VERDICT: conditional-point scanning in harmonic quads rigorously exhausts to classical theory. Scan machinery FULLY VALIDATED (rediscovered IMO 2018/6 + complete Brocard structure independently) — but as new-problem source the harmonic family is dead at every level: pointwise, perp/para, concyc, equal-length, conditional-point.
 STRATEGIC STATE: harmonic exhausted completely; bicentric mined (user); orthodiagonal bash-trivial. Remaining untried: (a) conditional-point scanning in GENERAL cyclic quads (constraint-defined points without metric hypothesis), (b) ratio/metric-constraint point definitions, (c) pivot away from cyclic families entirely, (d) quasi-harmonic still undefined/unexplored.
+
+## QUASI-HARMONIC REDUCTION (02:00 AEDT)
+CRITICAL CORRECTION: IMO 2018/6 requires ONLY the product condition, NOT cyclicity — its true home is quasi-harmonic quads (AB·CD=BC·DA without cyclic) — the family the user pointed at from the start. Verified 12/12 exact in product-only convex quads.
+KEY STRUCTURAL FACT: in quasi-harmonic quads the point X has pairwise-equal angles (α,β independent, α≠β) but NOT full equi-angularity — equi-angular (Brocard) points exist iff ALSO cyclic (=harmonic). Consistent with classical Brocard theory and explains IMO 2018/6's difficulty: no Brocard shortcut in general.
+EARLIER SCAN FAILURE EXPLAINED: non-convex generation + branch corruption, not the math.
+NEXT FRONTIER: conditional-point scanning in quasi-harmonic quads — general position, no circle. The classical structure (symmedian characterizations, tangent structures) is cyclic-only — quasi-harmonic is FAR less mined. Scan: angle-constraint systems there, plus what ADDITIONAL structure appears when quasi-harmonic quads are scanned with the full meta-scan. ALSO: does a second constraint-defined point (dual) exist in quasi-harmonic?
