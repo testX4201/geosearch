@@ -608,3 +608,8 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 - AMHIT-ORTHO-1: constraints ∠XAB=∠XCD + XA/XC=AB/CD — the ratio is EXACTLY the proportionality of sides including the equal angles → triangles XAB~XCD by SAS trivially → ∠AXB=∠CXD → sum 180 ⟺ both 90. INSTANT KILL without numerics.
 - Same shape kills hit 2. NEW AUTO-KILL CLASS generalized: any constraint system where the metric ratio matches the sides including the constrained equal angles is SAS-trivial. Angle+metric systems are only non-trivial when the ratio involves NON-including sides — scan grammar must enforce this.
 - The QH-family portion of amscan still running — its output queued for next heartbeat.
+
+## NEXT FRONTIER NOTES (04:10 AEDT)
+1. amscan2 running: SAS-excluded angle+metric systems (v1!=s1[0] or v2!=s2[0]), 3 seeds, 3 families.
+2. UNTRIED IDEA — existence-forcing theorems: mine conv-rate family-differences from scan data. Systems where interior solutions exist in quasi-harmonic/orthodiagonal but NOT general quads are theorem-shaped: "In [family] quadrilateral there EXISTS a point X with [constraints]" — existence itself is the content. IMO 2018/6 has exactly this shape. The scan logs already contain conv-rate data — cheap to mine, no new scan needed.
+3. If amscan2 empty: parameterized scan program is rigorously complete. Remaining: compositional design around verified nonlinear structures.
