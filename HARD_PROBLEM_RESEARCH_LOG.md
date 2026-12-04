@@ -446,3 +446,10 @@ FULL PROOF (verified each step numerically):
 5. Then (1+c²)(1-r2) = ((a²+1)/a²)·(a(BD-b-d))/2· hmm — algebra: 2-a(b+d+2c-BD) = a(BD-b-d) using ac=1 — identity follows in 3 lines.
 DIFFICULTY VERDICT: proof is a half-page computation once the reduction is seen. The reduction (steps 1-2) is a nice but findable observation. Honest estimate: ISL G2-G4 tier, NOT the G5-G8 benchmark. T-INC is a NEAR-MISS: true, plausibly original, elegantly packagable, but below target difficulty. Per user discipline this does not satisfy the benchmark — search continues. It remains the best near-miss fallback.
 KEY LEARNING for scan direction: incenters interact too cleanly with bisectors (they lie on obvious lines) — the proof collapsed BECAUSE the objects sit on construction lines. HARDER problems need objects off obvious lines: excenters failed concyclicity, but deeper second-generation objects (incenters of subtriangles involving contact points, or circumcenters of incenter triangles) are the frontier.
+
+## SCAN v3 LAUNCHED + T-INC PACKAGED AS NEAR-MISS (01:00 AEDT)
+- candidates/T-INC.md: full problem statement + human proof writeup (5 steps) — near-miss fallback ready.
+- gpu_bicentric3.py RUNNING: second-generation objects (circumcenters of vertex+incenter triangles cc(vu,iv), incenter-line/diagonal intersections xi, contact-chord intersection contX) — the off-obvious-line objects per the difficulty learning. Exhaustive triples+quads, results /tmp/v3scan_final.pkl.
+- CONVERSE probe inconclusive-negative: near-concyclic cyclic quads show mean pitot defect 0.49 — converse likely false, forward-only packaging.
+- pkill self-kill trap hit AGAIN (twice) — rule: never pkill patterns matching the shell's own command; use pgrep -f 'pattern[3]' bracket trick.
+NEXT: filter v3 results with autokill+construction_lines when done; fp64-verify survivors; test-solve with full discipline.
