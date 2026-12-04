@@ -545,3 +545,8 @@ NEXT FRONTIER: conditional-point scanning in quasi-harmonic quads — general po
 - Dual/mirror systems trivially equivalent by reversal symmetry.
 SESSION CUMULATIVE EXHAUSTION MAP: cyclic depth 1-3 classical; second-order circles only ISL-known; orthodiagonal bash-trivial; bicentric mined; harmonic all-predicates saturated + Brocard-Tucker classical; quasi-harmonic angle-constraints uniquely IMO. VALIDATED scan machinery at every level.
 REMAINING UNTRIED FRONTIER: (1) mixed angle+ratio constraint systems; (2) overdetermined 3-constraint existence-forcing theorems; (3) non-equality constraints (half-angle, angle-double relations); (4) genuinely new families.
+
+## EQ-HIT TRIVIALITY CLASS + ORTHO-CONDITIONAL PIVOT (02:20 AEDT)
+- New kill class identified: CONSTRAINT-INDUCED SIMILARITY — systems like ∠XAB=∠XCD & ∠XBA=∠XDC force triangles XAB~XCD by AA directly, making angle-equality conclusions tautological. All EQ-type hits in qhscan2 dead by inspection.
+- Quasi-harmonic angle-constraint class now COMPLETELY exhausted: only IMO 2018/6.
+- PIVOT LAUNCHED: conditional-point scanning in ORTHODIAGONAL quads (gpu_orthoscan.py) — the family's bash-triviality applied only to intersection-built objects; implicit angle-constraint points may escape it. Full constraint-pair scan running.
