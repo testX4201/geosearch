@@ -683,3 +683,7 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 - 2145 constraint pairs at 1400 samples/system (3.6x original resolution): exactly 10 hits, all dead — 4 AA-similarity trivialities, 1 IMO positive control, 5 branch-noise (fp64 counterexamples). The quasi-harmonic angle-constraint space is definitively closed at high resolution.
 - SCAN PROGRAM FINAL STATE: exhaustive closure — 15+ scan classes, 7 families, incidence/conditional/metric/mixed/overdetermined/coupled/depth-2/double-angle/bisector/tangential — everything closed with structural reasons or fp64 counterexamples. Machinery validated throughout (positive controls fire correctly).
 - REMAINING per program: compositional design only. All mechanical scanning complete.
+
+## VM RESTART — /tmp WIPED, FULLY RESTORED FROM GIT (10:15 AEDT)
+- Machine restarted; /tmp wiped as documented. All scan state restored from github repo + memory mirror within minutes. gpu_xypair.py was uncommitted — recreated from context. LESSON REINFORCED: commit every script immediately.
+- XY-pair compositional probe relaunched.
