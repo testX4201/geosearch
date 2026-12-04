@@ -392,3 +392,6 @@ bicentric-only 176 raw, harmonic-only 273 raw → after filter stack 25/76 → e
 - harmonic (B,mid(AC),refl(D,AC)) variants: the original median-reflection theorem killed earlier. KILL.
 - harmonic CC hits with mid/proj/refl: nine-point-circle-type classical structures — verify then likely kill.
 ONLY UNRESOLVED SURVIVOR: ('CC','A','C','incen(ABD)','incen(BCD)') — A,C and incenters of triangles ABD,BCD concyclic in bicentric quads. Possibly incenter angle-chase trivial (angle AI1B=90+D/2 style) — heartbeat: fp64 verify + angle-chase kill attempt first. Also ('inter(AC,BD)','ri(AC)','ri(BD)') unresolved.
+
+## *** LIVE SURVIVOR — fp64 VERIFIED *** (23:15 AEDT)
+THEOREM CANDIDATE T-INC: in a BICENTRIC quadrilateral ABCD, the incenters of triangles ABD and BCD, together with vertices A and C, are concyclic. fp64: worst err 4.6e-16 over 100 bicentric configs; generic cyclic control err 0.58 — genuinely hypothesis-forced. NOT YET TEST-SOLVED — the angle chase (incenter angle formula ∠XIY=90+Z/2, Japanese theorem rectangle structure, bisector directions in bicentric) is the first kill attempt the next heartbeat must run. If it survives: it's bicentric-specific, involves only 2 constructed points + clean concyclicity — good packaging shape. Risk: Japanese-theorem literature may contain it (check incenter rectangle papers).
