@@ -453,3 +453,7 @@ KEY LEARNING for scan direction: incenters interact too cleanly with bisectors (
 - CONVERSE probe inconclusive-negative: near-concyclic cyclic quads show mean pitot defect 0.49 — converse likely false, forward-only packaging.
 - pkill self-kill trap hit AGAIN (twice) — rule: never pkill patterns matching the shell's own command; use pgrep -f 'pattern[3]' bracket trick.
 NEXT: filter v3 results with autokill+construction_lines when done; fp64-verify survivors; test-solve with full discipline.
+
+## KILL: contact-point variant trivial (01:05 AEDT) — incircle touchpoints of ABD,BCD on diagonal BD COINCIDE EXACTLY (1e-16) in bicentric quads, but the proof is one line: tangent lengths equal ⟺ AB-AD=BC-CD ⟺ Pitot. The concyc 'hit' was 3-point degenerate. Scan-design note: check object coincidence before concyclicity.
+
+## KILL: T-INC known problem (23:32 AEDT) — user identified T-INC (bicentric incenters concyclic with opposite vertices) as well-known. Discarded from all candidate queues. Near-miss fallback status revoked. LEARNING: bicentric incenter configurations are heavily mined literature — Zaslavsky-adjacent results cover this space; future bicentric hits need stronger originality evidence before any reporting.
