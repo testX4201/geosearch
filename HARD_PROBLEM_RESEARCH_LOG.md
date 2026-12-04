@@ -586,3 +586,11 @@ Axis coords A=(a,0)B=(0,b)C=(-c,0)D=(0,-d), X=(x,y), constraints XA2·CD2=XC2·A
 - g2 = (c²+d²-a²-b²)(x²+y²) - 2y(a²d+b²d+bc²+bd²) - (a²d²-b²c²) = 0
 - CRITICAL: g1-g2 is LINEAR in x,y → X lies on a LINE (not through origin generally) → X = line∩circle → CLOSED-FORM constructible → bash threat high.
 - NEXT (post-compaction continuation): substitute the line into angle-sum condition; check if conclusion reduces to short algebra (kill) or resists (survives). Also test rectangular-hyperbola membership of X.
+
+## M-ORTHO STATUS UPDATE (03:45 AEDT)
+- Expanded scan: 108 systems × 3 families — M-ORTHO is the UNIQUE survivor in the entire ratio-constraint scan space (GEN 0, QH 0). Scan quietness validates signal quality.
+- X NOT on rectangular hyperbola through ABCD (deviation up to 0.17) — classical-locus kill dead.
+- Constraint-line g1-g2 passes through NO notable points (origin/midpoints/centroid) — no easy reduction.
+- Algebra: y rational-linear in x, then quadratic in x with one sqrt — X closed-form constructible. Leading coeff factors as (a²+b²)(c²+d²)(a²+b²-c²-d²)((a+c)²+(b+d)²+...) — structured but not trivial.
+- Honest difficulty assessment: bashable-with-effort (like many G5+ problems); synthetic difficulty OPEN. Orthodiagonal-family bash-barrier concern partially mitigated by implicit-X but not eliminated.
+- NEXT HEARTBEAT PRIORITY: complete synthetic solve attempt on M-ORTHO; if it falls in <1 page of algebra, kill. If resists, originality check vs anticenter/orthodiagonal literature, then user verdict.
