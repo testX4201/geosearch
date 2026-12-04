@@ -484,3 +484,14 @@ NEXT FRONTIER (post-heartbeat): metric-ratio scan — cross-ratios and power-of-
 NEXT: analyze v8 when done; fp64-gate everything before any further analysis; consider vertex-generated object systems (cevians through arc midpoints rather than tangent points).
 
 ## v8 CONCYC SCAN (23:57 AEDT): 68k survivors but noise/artifact-saturated — sec-degenerate objects make 3-point trivially-concyclic artifacts dominate. MASTER-TRIVIALITY SATURATION NOW CONFIRMED ACROSS ALL FOUR PREDICATE CLASSES (collinear, perp, para, concyc). Harmonic tangent-object scanning is structurally exhausted. Post-heartbeat priority: fp64-gate + vertex-generated object systems, or pivot to ratio/power metric predicates that pointwise scanning can't represent. Scan infrastructure validated — the math is the bottleneck.
+
+## KEY STRUCTURAL INSIGHT (00:10 AEDT heartbeat hour)
+IMO 2018/6 IS a harmonic-quadrilateral problem (hypothesis IS AB·CD=BC·DA) whose essential content is a point X DEFINED BY ANGLE CONDITIONS (∠XAB=∠XCD, ∠XBC=∠XDA) — a conditional/isogonal-type point invisible to intersection-based scanning. This is the precise scan blind spot: every scan this session constructs points by line/circle intersections; benchmark-difficulty theorems in this family construct points by angle constraints. NEW SCAN FRONTIER IDENTIFIED: conditional-point scanning — parametrize X by one angle constraint (1-parameter family), measure what other relations hold universally in harmonic vs control. Requires directed angles mod 180 (undirected arccos probes are branch-corrupted — verified numerically).
+Also running: v9 angle-equality scan (angles between connector pairs at object vertices) — first results imminent.
+
+## METHODOLOGY BREAKTHROUGH: CONDITIONAL-POINT SCANNING VALIDATED (00:40 AEDT)
+The scan blind spot identified and cracked: benchmark-difficulty harmonic-quad theorems (IMO 2018/6 IS one) define points by ANGLE CONSTRAINTS, invisible to intersection scanning. Built batched-Newton conditional-point scanner:
+- VALIDATION: scan rediscovers IMO 2018/6 exactly — angle BXA+DXC=π at 100% of harmonic configs vs 0% generic. First scan design all session that finds benchmark-class theorems.
+- Single-X scan findings: the IMO point carries essentially ONE theorem (the angle sum; AD+BC dual is trivially equivalent via around-X angle sum). No metric/incidence relations at X alone.
+- META-SCAN RUNNING: all 2145 pairs of vertex-angle constraints × all angle-sum conclusions — the complete map of the IMO 2018/6 theorem class in harmonic quads. Results /tmp/metascan2.pkl.
+This is the most promising direction of the session: it can both validate on known hard theorems AND discover unknown ones in the same class.
