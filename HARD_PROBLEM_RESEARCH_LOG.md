@@ -571,3 +571,11 @@ REMAINING UNTRIED FRONTIER: (1) mixed angle+ratio constraint systems; (2) overde
 ## MIXED METRIC-CONSTRAINT SCAN LAUNCHED (03:10 AEDT)
 - First quick pass (general quads, truncated grid): zero hits. Now scanning full grid — 15 vertex-pair systems × 9 target-ratio pairs × 3 families (general control / orthodiagonal / quasi-harmonic) — X = intersection of two Apollonius circles (XV1/XV2 = side-ratio1, XV3/XV4 = side-ratio2), testing angle-sum conclusions. gpu_mixedscan2.py, ETA ~30-60min.
 - Rationale: pure angle constraints proven dead (linear composition); metric constraints are the nonlinear residue where IMO-class difficulty must live.
+
+## SURVIVOR CANDIDATE — M-ORTHO (03:30 AEDT) — FIRST NONLINEAR HIT
+**Theorem (fp64-exact, dev 0.00e+00 across all seeds)**: In orthodiagonal quadrilateral ABCD (AC perp BD), let X inside satisfy XA/XC = XB/XD = AB/CD. Then angle AXB + angle CXD = 180 exactly.
+- NOT the diagonal intersection (X at distance 0.07-0.27 from it); interior solutions verified; k=1 case separately trivial (axis-bash: X=((a-c)/2,(b-d)/2) — kill that subcase) but general ratio AB/CD is an IMPLICIT point — escapes construction-bashability.
+- Constraint shape mirrors IMO 2018/6 (two ratio equations + angle-sum conclusion) but purely metric — the first survivor of the nonlinear-constraint class.
+- Control: general quads 0 hits (no universal theorem); quasi-harmonic 0 hits — orthodiagonal-specific.
+- KILL TESTS PENDING (next heartbeat priority): (1) sympy axis-coordinate bash — if (A-X).(C-X)-type algebra reduces in lines, dead; (2) synthetic solve attempt — Apollonius-circle structure may have classical angle content; (3) originality vs orthodiagonal literature (anticenter theory!); (4) check whether sum-supplementary reduces to X lying on a rectangular hyperbola through ABCD (orthodiagonal quads have classical rectangular-hyperbola loci — strong triviality suspicion to test).
+- WARNING: orthodiagonal family is algebraically soft — medium-high kill probability. But constraint-defined X has no closed form, unlike all previous ortho hits.
