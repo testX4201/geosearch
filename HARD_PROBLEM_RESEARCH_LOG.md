@@ -666,3 +666,8 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 ## QH INCIDENT SCAN NEGATIVE + MASSIVE RERUN (09:30 AEDT)
 - Depth-1 AND depth-2 incidence scanning in quasi-harmonic quads: zero family-specific collinearities across 1330+8436 object triples (validated — trivial collinearities register at 1.0). Non-cyclic incidence space is bare as expected. Class closed.
 - LAUNCHED: massive-scale rerun of the quasi-harmonic angle-constraint meta-scan at 1400 samples/system (3.6x original) over ALL 2145 constraint pairs — hunting theorems hidden below original conv thresholds. Multi-hour job grinding through heartbeats.
+
+## MASSIVE-RERUN EARLY HITS ALL DEAD (09:45 AEDT)
+- User asked for overnight status — honest answer given: zero survivors.
+- Massive-scan hits analyzed: (1) ∠XAB=∠XCD & ∠XBA=∠XDC system — AA similarity forces all EQ conclusions trivially (third angles of similar triangles); (2) ∠XAB=∠XCD & ∠XBC=∠XDA — IMO 2018/6 positive control refiring exactly as designed; (3) cross-variant — same AA triviality. All dead by inspection, no test-solve even needed.
+- Scan continues — remaining output will be filtered through these two auto-kill classes before any analysis.
