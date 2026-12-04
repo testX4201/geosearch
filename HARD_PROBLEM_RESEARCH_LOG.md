@@ -382,3 +382,13 @@ bicentric-only: 176
 1.00 ('CC', 'C', 'sec(A,incen)', 'sec(B,incen)', 'sec(C,centr)')
 
 ## EXHAUSTIVE SCAN COMPLETE — raw diff output appended above (23:05 AEDT). Control-diff survivors exist (concyc hits mixing ortho/proj/refl — likely pedal-circle classical but UNCHECKED). Heartbeat: analyze these FIRST with filter stack + fp64, then test-solve.
+
+## EXPERT READ OF CONTROL-DIFF SURVIVORS (23:10 AEDT)
+bicentric-only 176 raw, harmonic-only 273 raw → after filter stack 25/76 → expert kill reading:
+- (B,I,arcmid-AC): CLASSICAL trivial — I on B's angle bisector, which meets circle at arc midpoint of AC. Any tangential+cyclic quad. KILL.
+- (I,ccen,O-inter(AC,BD)): ccen(face)=O — this is the O,I,P collinearity from the Fifteen Collinear Points paper — PUBLISHED classical. KILL.
+- (CC,contAB..contDA): all four contact points on the incircle trivially — artifact. KILL (add incircle-on-circle filter).
+- (I,mid(AC),rc(*)): rc=QCENTR=midpoint of diagonal-midpoints — ON Newton line by definition. KILL via Newton.
+- harmonic (B,mid(AC),refl(D,AC)) variants: the original median-reflection theorem killed earlier. KILL.
+- harmonic CC hits with mid/proj/refl: nine-point-circle-type classical structures — verify then likely kill.
+ONLY UNRESOLVED SURVIVOR: ('CC','A','C','incen(ABD)','incen(BCD)') — A,C and incenters of triangles ABD,BCD concyclic in bicentric quads. Possibly incenter angle-chase trivial (angle AI1B=90+D/2 style) — heartbeat: fp64 verify + angle-chase kill attempt first. Also ('inter(AC,BD)','ri(AC)','ri(BD)') unresolved.
