@@ -550,3 +550,9 @@ REMAINING UNTRIED FRONTIER: (1) mixed angle+ratio constraint systems; (2) overde
 - New kill class identified: CONSTRAINT-INDUCED SIMILARITY — systems like ∠XAB=∠XCD & ∠XBA=∠XDC force triangles XAB~XCD by AA directly, making angle-equality conclusions tautological. All EQ-type hits in qhscan2 dead by inspection.
 - Quasi-harmonic angle-constraint class now COMPLETELY exhausted: only IMO 2018/6.
 - PIVOT LAUNCHED: conditional-point scanning in ORTHODIAGONAL quads (gpu_orthoscan.py) — the family's bash-triviality applied only to intersection-built objects; implicit angle-constraint points may escape it. Full constraint-pair scan running.
+
+## ORTHODIAGONAL CONDITIONAL HIT — ANALYSIS IN PROGRESS (02:30 AEDT)
+- System ∠XAB=∠XCD & ∠XBA=∠XDC in orthodiagonal quads: forces triangles XAB~XCD (spiral center X mapping AB→CD), and numerically ∠AXB=∠CXD=EXACTLY 90° (fp64, all seeds). Angle between side lines NOT 90 (8-35°) — not trivially directional.
+- Control: general quads admit NO interior solution to the system at all — interior solvability itself is orthodiagonal-linked. Standard spiral-similarity triviality tests unmeasurable.
+- Open kill hypotheses: (a) classical spiral-center fact ∠AXB = angle between diagonals (would trivialize since AC⊥BD) — UNTESTED due to no general interior solution, needs algebraic verification; (b) orthodiagonal spiral-center theory is classical mined territory.
+- Verdict pending. Scan continuing for non-similarity-forcing constraint systems.
