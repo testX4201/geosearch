@@ -556,3 +556,9 @@ REMAINING UNTRIED FRONTIER: (1) mixed angle+ratio constraint systems; (2) overde
 - Control: general quads admit NO interior solution to the system at all — interior solvability itself is orthodiagonal-linked. Standard spiral-similarity triviality tests unmeasurable.
 - Open kill hypotheses: (a) classical spiral-center fact ∠AXB = angle between diagonals (would trivialize since AC⊥BD) — UNTESTED due to no general interior solution, needs algebraic verification; (b) orthodiagonal spiral-center theory is classical mined territory.
 - Verdict pending. Scan continuing for non-similarity-forcing constraint systems.
+
+## KILL: ORTHODIAGONAL SPIRAL-CENTER HIT (02:40 AEDT)
+- Classical fact verified numerically in general quads: for spiral center X mapping AB→CD, angle AXB EQUALS the angle between diagonals AC,BD exactly (23.094°=23.094° fp64). Therefore orthodiagonal (diagonals ⊥) trivially forces ∠AXB=90°. Hit collapses to "diagonals are perpendicular" — DEAD.
+- Kill chain: constraint system → AA similarity → spiral center → classical spiral-center diagonal-angle fact → triviality.
+- LESSON: constraint systems of the form at-Xab=at-Xcd & at-Xba=at-Xdc are always spiral-center constructions with classical angle content — auto-kill class added.
+- STATUS: orthodiagonal conditional scanning continues for non-similarity systems; one weaker hit class (∠XAC=∠XBD-type) at 70% pending analysis.
