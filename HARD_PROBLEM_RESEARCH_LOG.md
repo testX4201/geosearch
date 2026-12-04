@@ -218,3 +218,11 @@ Scan: 125 objects (depth2 + tangent lines at vertices + their intersections with
 - ('proj(D,AC)','tgBD','tgxA.AB') and ('proj(D,AC)','tgBD','tgxC.CD'): tgBD lies on AC so collinearity reduces to proj(D,AC) + tgx* being positioned on line AC — need case analysis; proj(D,AC) on AC trivially, tgBD on AC — so line IS AC and content is "tgxA.AB lies on AC" hmm that means tangent at A meets AB on line AC — hmm tangA ∩ AB is generally A itself... SUSPECT trivial, fp64-check pending.
 SURVIVORS for verification (not yet killed): ('proj(B,CD)','refl(A,CD)','tgxC.AB'), ('centr(ABD)','refl(C,BD)','tgxA.DA'), ('proj(D,AB)','refl(C,AB)','tgxA.CD'), concyc('arcmid+CD','sec(A,incen)','sec(A,ortho)','sec(C,centr)').
 META-LESSON: harmonic master-triviality = tangent intersection points lying on opposite diagonal — same collapse pattern as orthodiagonal orthocenters-on-diagonals. Scans must EXCLUDE hits explainable by the family's characterization theorem.
+
+## fp64 VERIFIED SURVIVORS — AWAITING TEST-SOLVE (heartbeat priority #1)
+All err <1.2e-13 on 300 harmonic quads, err ~1.0 on generic cyclic — genuinely hypothesis-forced:
+- H1: foot of perpendicular from B onto CD, reflection of A across line CD, and T=(tangent at C)∩AB are collinear. PARTIAL ANALYSIS: since tangents at A,C meet on BD at point E (harmonic characterization), line tangent-at-C = line CE, so T = CE∩AB. Kill attempt inconclusive — needs real solve work.
+- H2: centroid of ABD, reflection of C across line BD, and (tangent at A)∩DA collinear.
+- H3: foot of perpendicular from D onto AB, reflection of C across AB, and (tangent at A)∩CD collinear.
+NOTE: H1/H3 look like a symmetric pair (proj+refl onto opposite side, tangent intersection). These mix metric (proj/refl) with projective (tangent) structure — plausibly NOT one-step trivial, but untested. NEXT HEARTBEAT: test-solve H1 first; if killed by short argument, apply same kill to H2/H3; if it resists, escalate to candidate packaging.
+The concyc survivor (arcmid+CD, sec(A,incen), sec(A,ortho), sec(C,centr)) unverified — sec objects need gpu_enum2 grammar parser.
