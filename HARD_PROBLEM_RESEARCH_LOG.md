@@ -671,3 +671,6 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 - User asked for overnight status — honest answer given: zero survivors.
 - Massive-scan hits analyzed: (1) ∠XAB=∠XCD & ∠XBA=∠XDC system — AA similarity forces all EQ conclusions trivially (third angles of similar triangles); (2) ∠XAB=∠XCD & ∠XBC=∠XDA — IMO 2018/6 positive control refiring exactly as designed; (3) cross-variant — same AA triviality. All dead by inspection, no test-solve even needed.
 - Scan continues — remaining output will be filtered through these two auto-kill classes before any analysis.
+
+## KILL: QH AXD-CXB SYSTEM — BRANCH NOISE (09:50 AEDT)
+- fp64 multi-start analysis: exactly one interior solution per quad; angle-sum conclusion exact in only 1 of 4 quads. Scan's 0.84 fraction was solver-noise inflation. Not a theorem. DEAD.
