@@ -229,3 +229,12 @@ The concyc survivor (arcmid+CD, sec(A,incen), sec(A,ortho), sec(C,centr)) unveri
 
 ## KEY ALGEBRAIC TOOL — tangent half-angle parametrization makes bash tests feasible
 Unit circle vertex via t_i: ((1-ti²)/(1+ti²), 2ti/(1+ti²)). Chord²(ti,tj) = 4(ti-tj)²/((1+ti²)(1+tj²)). CRITICAL: in chord-length products, denominators cancel in harmonic condition — harmonic reduces to simple polynomial relation in t parameters. Sign-correct form for CCW order: (t2-t1)(t4-t3)=(t3-t2)(t4-t1) expands to 2t2t4-t2t3-t1t4+t1t3-t3t4+t3t1-t2t1=0, LINEAR in t4 — solve and substitute. H1 symbolic bash test in /tmp/h1_sym.py: computes collinearity determinant of (foot of B on CD, reflection of A in CD, tangent-C∩AB) then substitutes harmonic relation — if numerator vanishes identically, theorem is a rational identity and bash difficulty is LOW (kill). If it only vanishes modulo heavy computation, difficulty may be real.
+
+## STATE AT FIRST HEARTBEAT HANDOFF (2026-12-04 21:00 AEDT)
+Automation fires hourly into this session. OPEN ITEMS in priority order:
+1. TEST-SOLVE H1 (and mirror H3, centroid-variant H2): genuinely attempt synthetic proof using harmonic machinery (tangent characterization, symmedian lemma TA/TB=(CA/CB)^2 for tangent-chord intersection, cross-ratio pencil facts). If any falls in <1 page of symmedian/angle-chase reasoning, kill all structurally similar and scan DEEPER tangent structures instead.
+2. If H1 resists: check harmonic-quad literature for originality, then assess packaging difficulty.
+3. The concyc survivor unverified: (arcmid+CD, sec(A,incen), sec(A,ortho), sec(C,centr)) — write verifier for sec/arcmid grammar.
+4. Bash test tooling ready: /tmp/h1_sym.py has the tangent half-angle framework; substitution-before-expansion needed (raw determinant too big — itself weak evidence H1 is not a shallow algebraic identity).
+5. Scan extensions queued: deeper tangent structures in harmonic family, bicentric family scan.
+NOTE: T4 GPU on this VM; torch installed; repo scripts use repo-relative paths.
