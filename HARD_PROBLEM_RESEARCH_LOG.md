@@ -674,3 +674,7 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 
 ## KILL: QH AXD-CXB SYSTEM — BRANCH NOISE (09:50 AEDT)
 - fp64 multi-start analysis: exactly one interior solution per quad; angle-sum conclusion exact in only 1 of 4 quads. Scan's 0.84 fraction was solver-noise inflation. Not a theorem. DEAD.
+
+## KILL: XAD-CXB + XBD-CXA SYSTEM (09:58 AEDT)
+- fp64: exact in small QH sample but general-quad counterexample exists (solution exists, conclusion fails at 4.7e-2) — conclusion not constraint-forced. QH exactness was small-sample coincidence. DEAD.
+- Massive-scan complete output analysis: every hit either AA-similarity triviality (third angles), IMO positive control, or branch noise. The massive rerun at 3.6x samples is reconfirming closure, not opening new space.
