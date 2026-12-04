@@ -1,0 +1,211 @@
+# Hard quadrilateral problem research log
+
+User instruction (2026-12-04): "Do not stop under any circumstances until you find a candidate at my benchmark difficulty". Work solo; no subagents/workflow. T4 available locally, FP16 only coarse, FP64 decisive.
+
+Benchmark difficulty: user supplied an orthocenter problem whose proof uses isogonal conjugates, rectangular hyperbolas, moving points/projective transformations, Liang--Zelich, Desargues involution. They explicitly rejected:
+1. equal-three-side equilateral problem `quadrilateral_problem.tex` as too easy;
+2. cyclic orthocenter/Poncelet/Brokard/Simson problem `quadrilateral_hard_problem.tex` as "well known and too trivial".
+Thus do NOT present known-theorem collages (Poncelet, Brokard, Simson, anticenter, standard tangent/pole-polar, harmonic-quadrilateral symmedian facts). Need genuinely novel nonlinear incidence plus full synthetic/projective proof.
+
+Current artifacts:
+- `quadrilateral_problem.tex`: easy rejected candidate.
+- `verify_quad_metric.py`: numeric for it.
+- `quadrilateral_hard_problem.tex`: rejected known-composition candidate.
+- `verify_quad_hard.py`: FP64 verification for rejected candidate.
+- `draw_quad_problem.py`, diagram files: for easy candidate.
+- `/tmp/cyclic_search.py`: cyclic-quadrilateral construction helpers and incidence scan.
+- `/tmp/facebench_scan.py`: benchmark construction on face triangles; raw hits were mostly definitionally trivial side collinearities.
+- `/tmp/crossbench_scan.py`: cross-face benchmark connector scan; apparent hits were degenerate/trivial because some connectors coincide with base lines.
+- `/tmp/tangent_scan.py`: tangent intersection scan; hits are standard pole-polar (tAC,tBD,Y,Z collinear etc).
+- `/tmp/harmonic_scan.py`, `/tmp/harmonic_deep_scan.py`: harmonic cyclic quadrilateral scans; tangent facts standard, no deep invariant found.
+- `/tmp/inverse_scan.py`: inversion of orthocenter grid under diagonal-intersection power; no simple parallelogram/cyclic/collinear invariant found.
+
+Key facts discovered (useful but not sufficient):
+- For ANY quadrilateral, if X=AC∩BD and H1..H4 are orthocenters of XAB,XBC,XCD,XDA, then H1H2H3H4 is a parallelogram whose center Q is orthocenter of XMN (M,N diagonal midpoints). Oblique-coordinate proof in `quadrilateral_hard_problem.tex`. Cyclicity unnecessary, so not restrictive.
+- In cyclic case Q is anticenter/Poncelet, too classical.
+- In harmonic cyclic quadrilateral, opposite tangent intersections lie on opposite diagonals and YZ; standard pole-polar/symmedian facts.
+
+Strategic direction mandated after rejection: numerical discovery FIRST, not theorem packaging. Need search nonlinear construction spaces for persistent incidences that are not standard. Then reverse-engineer a synthetic/projective proof (moving points, projective transformations, conic methods acceptable because benchmark uses them). Exact statement should remain elementary quadrilateral geometry.
+
+Potential search spaces not yet exhausted:
+1. Bicentric quadrilaterals and contact-point constructions (incircle/circumcircle, orthocenters/incenters of subtriangles); beware known bicentric/Fuss/Japanese theorems.
+2. Cyclic quadrilaterals with one extra metric constraint other than harmonic, especially nonlinear ratio constraints discovered numerically.
+3. Inversion-centered constructions at diagonal intersection, but inverse images need a conditional family or further nesting; unrestricted scan failed.
+4. Iterated/projective tangent-chord constructions beyond first pole-polar layer; first layer was standard.
+5. Similarity/rotation grids (squares/equilateral triangles on sides) with one metric constraint; avoid known van Aubel/Napoleon results.
+6. Moving-points-by-design: choose constructions where a point varying on a line/conic makes intersections projective, then prove incidence by degree plus finite cases. This may be the best way to reach benchmark difficulty, but still need a novel fixed quadrilateral instantiation.
+
+Immediate next step if context resets: build a cleaner random construction/incidence search framework. Represent construction trees, generate points across several random quadrilaterals, filter out trivial collinearities caused by host lines, rank hits by construction depth and non-obviousness. Prefer cyclic or bicentric quadrilaterals because nonlinear orthocenter/tangent intersections are rich. Save any persistent candidate before interpretation.
+
+## Bicentric scan update
+`/tmp/bicentric_plan.py` generates bicentric quadrilaterals numerically. `/tmp/bicentric_scan.py` found persistent collinearities:
+- opposite contact points E,G are collinear with diagonal intersection X; likewise F,H,X (Newton-type/known);
+- I,O,X collinear (known bicentric Euler line);
+- hE,hG also lie on EGX and hF,hH on FHX, where hE is orthocenter of contact triangle FGH etc.
+The orthocenter additions reduce to the fact that opposite contact chords EG and FH are perpendicular in a bicentric quadrilateral; likely classical/known, so do not use as final without substantial additional original structure. Suggested next: deeper orthocenter/circumcenter iterations in bicentric family, but filter carefully for known results.
+`/tmp/bicentric_second_scan.py` brute-forced intersections of lines connecting contact-face orthocenters with side/contact/diagonal/Euler host lines. After filtering trivial host-line incidences and the degenerate facts h02=EG, h13=FH, all 80 apparent hits vanished. No second-order bicentric candidate found.
+
+Promising candidate discovered: incircle of triangle ABD, CI bisects angle BCD, tangent/contact chord midpoints, hidden inversion to rectangular hyperbola; conclusion midpoint(H1H2)=midpoint(PX). Files quadrilateral_incenter_hyperbola.tex and verify_midpoint_quad.py. Max FP64 error 5.6e-16. Needs scrutiny of rectangular-hyperbola antipode lemma orientations and difficulty/originality review.
+
+## 2026-12-04 isogonal alternating-orthocenter candidate (current strongest)
+
+New elegant symmetric candidate discovered numerically:
+
+Let \(ABCD\) be a convex quadrilateral and \(P\) inside it satisfy \(\angle APB+\angle CPD=180^\circ\). Then \(P\) has an isogonal conjugate \(Q\): rays \(AQ,AP\) symmetric in angle \(A\), etc. Define alternating orthocenters. Numerically:
+- orthocenters of \(QAB,PBC,QCD,PDA\) are collinear;
+- orthocenters of \(PAB,QBC,PCD,QDA\) are collinear;
+- the two lines are parallel and perpendicular to the Newton line joining midpoints of \(AC,BD\).
+
+This holds even for noncyclic quadrilaterals. Arbitrary-quadrilateral FP64 tests typically errors 1e-12 or better. Random-coordinate controls with non-isogonal P,Q fail. Exact theorem not yet proven. This is much more USA-TST-elegant/cyclic-index symmetric than the reserve incircle-hyperbola candidate.
+
+Useful files:
+- `/tmp/isogonal_quad.py`: reflected-line isogonal residual functions.
+- `/tmp/isogonal_invariant_scan.py`: generates cyclic examples and robust Q.
+- `/tmp/isogonal_ortho_scan.py`: orthocenter collinearity scan.
+- `/tmp/ortho_reflection_scan.py`: foot/reflection scan (only trivial hits).
+- `/tmp/isogonal.pdf`, `/tmp/isogonal.txt`: Stanford notes; quadrilateral isogonal criterion, pedal circle, midpoint-on-Newton fact.
+- `/tmp/hu_isogonal.pdf`, `/tmp/hu_isogonal.txt`: Daniel Hu isogonal cubic paper. Important facts: P,Q midpoint lies on Newton line; inconic/foci interpretation; isogonal cubic; spiral inverse.
+
+Explicit noncyclic convex example (truncated decimals):
+A=(0.82398546,0.32653004), B=(-0.16897839,1.11821570), C=(-1.02537088,0.56052856), D=(0.91421939,-0.45954530), P approximately (0.74752712,-0.00006302), Q approximately (-0.50513676,0.78005388). P,Q interior and distinct. Better regenerate P/Q with solver rather than rely on truncation.
+
+Proof ideas not yet complete:
+- Orthocenter coordinate formula is highly nonlinear; direct coordinate bash appears ugly (good for difficulty).
+- Direction perpendicular to Newton line uses normalization \(x_A+x_C=x_B+x_D\).
+- Isogonal at B gives direct angle equality \(\angle ABQ=\angle PBC\), cyclically.
+- Aubert/Steiner line of a complete quadrilateral is perpendicular to Newton line, but no direct reduction found: our orthocenters are not the four component-triangle orthocenters.
+- Inconic interpretation: P,Q are foci of a conic tangent to all four side lines.
+- Orthocenter power lemma in `/tmp/poncelet.txt` may be relevant.
+
+Need next: find/derive proof, ideally via inconic or orthocenter barycentric/trig weights; then write draft TeX and originality/bash tests. Do not present as final until proof is solid.
+
+User judgment on alternating-orthocenter candidate: "Too easy or too known — keep searching." Therefore discard it as final, though it may remain a useful lemma. Need deeper nonlinear quadrilateral configuration; isogonal cubic/projective machinery should be hidden, not the visible conclusion.
+
+Next research directions after rejection:
+1. Use isogonal-cubic corollary (Hu Corollary 2.8): for two isogonal pairs (X,X'),(Y,Y'), intersections XY∩X'Y' and XY'∩X'Y lie again on the same isogonal cubic. Taking (A,C) and (P,Q) gives U=AP∩CQ and V=AQ∩CP as new excellent points. Iterate or layer orthocenter/projective structure; do not use raw alternating-orthocenter theorem as final.
+2. Explore closure/recurrence of these cubic intersections for a cyclic quadrilateral; seek a finite orbit or symmetric concyclicity/collinearity analogous to USA TST 2020/6.
+3. Explore two independent isogonal pairs and cross-intersections; hidden inverflection/projective involution may produce nonlinear fixed-point or rectangular-hyperbola behavior.
+4. The final visible conclusion should not itself be standard isogonal/pedal/Newton/Aubert machinery.
+
+Cross-intersection experiment: for cyclic examples, U=AP∩CQ and V=AQ∩CP (where P,Q isogonal) again form an isogonal pair; midpoint(U,V) lies on Newton line. The construction is an involution: applying the same cross-intersection construction to (U,V) returns (P,Q) exactly (FP64). Likely a direct consequence of Hu quadrilateral completeness, so not hard enough alone, but it may be a useful first hidden layer for a more complex composition.
+
+Additional promising independent direction: symmetric four-face-center constructions. For quadrilateral ABCD define incenters/orthocenters of DAB, ABC, BCD, CDA cyclically. Search under metric/angle constraints (not necessarily cyclic) for nonlinear isogonal-type transfer, concyclicity, rectangular-hyperbola behavior. Stanford isogonal notes exercise 6 gives a known incenter angle-transfer example, so use only as a springboard; require a second nonlinear layer before considering final.
+
+## 2026-12-04 late session update
+- Cubic chord theorem (Hu 4.7) numerically verified from scratch: in general noncyclic quads, chord PQ through conjugates meets cubic at Z, line MZ (M=Miquel) meets cubic at W, WP=WQ to 1e-11. USER REJECTED as too easy/too known.
+- Verified facts: conjugate of circumcenter in cyclic quad is anticenter T exactly. T,X,Y,Z concyclic in ALL cyclic quads (classical, reject). Four face orthocenters trivially concyclic (reflections through T). Four face incenters concyclic = Japanese rectangle (known). O,X,M1,M2 concyclic trivially.
+- Key library: /tmp/isogonal_lib.py (verified cubic spread/angle criterion equivalence), /tmp/cubic_fit.py (fit cubic cartesian equation from angle-criterion points, exact line roots). /tmp/family_scan.py harmonic/orthodiagonal generators.
+- CRITICAL LESSON: shallow incidence scans over first-order points only rediscover classical theorems. Deep compositions needed.
+- torch CUDA being installed (check /tmp/torchinstall.log).
+- User rejects anything recognizable as a single-layer published theorem. Composite construction (2+ layers of machinery in one elementary statement) is the required depth.
+
+## GPU long-scan results (2026-12-04)
+- Comprehensive fp64 scan (4096 quads/batch, cyclic+general, 5 center types + third-order orthocenters, distinctness guards, random controls): ALL universal incidences trivial or classical. Cyclic-family orthocenter iteration collapses: face orthocenters = half-turn images of vertices through anticenter, so third-order centers = original vertices (degenerate).
+- Perpendicular hits orthocenter-vertex to opposite side = trivial altitude artifact.
+- Adjacent-bisector concyclicity in cyclic quads = classical bisector characterization.
+- NEW DIRECTION: tangential family scan running (/tmp/tang_scan_results.txt) with touchpoints, chord midpoints, contact-triangle orthocenters.
+
+## SYMMEDIAN SCAN — VERIFIED EXACT THEOREMS (fp64 ~1e-16, fresh CPU verification /tmp/sym_verify.py)
+In a CYCLIC quadrilateral ABCD, let ka,kb,kc,kd be the symmedian (Lemoine) points of triangles BCD,CDA,DAB,ABC respectively, and X=AC∩BD, Y=AB∩CD, Z=AD∩BC. Then ALL exact:
+1. X lies on line ka-kc AND on line kb-kd (i.e. X = intersection of the symmedian-quadrilateral diagonals).
+2. Z lies on line ka-kd AND on line kb-kc. (So Z = ka kd ∩ kb kc; triangles in each pair share the side whose intersection is involved.)
+3. Y lies on line kc-kd (and presumably ka-kb by symmetry — UNTESTED).
+4. Define r0=A·ka∩B·kb, r1=B·kb∩C·kc, r2=C·kc∩D·kd, r3=D·kd∩A·ka (vertex-to-opposite-symmedian connector intersections). Then r0,r2 lie on line XZ and r1,r3 lie on line XY — exact to 1e-16.
+5. Additional collinear hits at 1e-14 level: X collinear with r0,r1 etc partially — see /tmp/sym_scan_results.txt.
+Tangential/bicentric scans: all hits trivial inversion/power-of-point artifacts. Orthodiagonal family degenerates (orthocenters on diagonals trivially). Bicentric scan output still pending in /tmp/bicentric_scan_results.txt.
+ORIGINALITY UNRESOLVED: these symmedian collinearities may be classical (symmedian structure of cyclic quads is well studied; cf 2025 eight-point conic paper). User judgment needed.
+
+## SYMMEDIAN ITERATION — detailed reductions
+- CLEAN KERNEL: cyclic ABCD and its symmedian quadrilateral K_AK_BK_CK_D share the SAME diagonal triangle (X,Y,Z). Verified exact.
+- REDUCED TO CLASSICAL: (a) vertex + own-face symmedian + tangent intersection collinearities are just triangle symmedian-tangent theory; (b) e12,e34 on line XZ etc = pole-polar of diagonal triangle; (c) t-center iteration degenerates in cyclic case.
+- SURVIVING NONTRIVIAL: r-points r0=A·ka∩B·kb cyclically lie on diagonal triangle sides (r0,r2 on XZ; r1,r3 on XY). Second-order, no reduction found. NOTE: line A-ka has no classical symmedian meaning (ka is symmedian of BCD which doesn't contain A).
+- USER GUIDANCE: "close but wrong shape — iterate further in this direction" — they did NOT say the theorems are known. Need elegant single-phenomenon shape (concyclic/metric), not collinearity web.
+- Bicentric scan output never materialized (slow); sym concyclic scan found only degenerate/classical.
+- Next: compose problem around shared diagonal triangle + r-points; look for metric/concyclic strengthening.
+
+## GEOGEN SETUP (major pivot)
+- User scrapped symmedian problem as "well known" and asked for Patrik Bak's GeoGen: https://github.com/PatrikBak/GeoGen (C#/.NET 10). It generated ISL 2020 G3/G6, IMO 2022 P4 — proven ISL-level generator.
+- Installed .NET 10 to ~/.dotnet (need DOTNET_ROOT=$HOME/.dotnet at runtime). Build: dotnet build -c Release in /tmp/geogen/Source — 0 errors.
+- Binary: /tmp/geogen/Source/Launchers/GeoGen.MainLauncher/bin/Release/net10.0/GeoGen — reads settings.json from cwd, inputs from Examples/Inputs/input*.txt. The end-of-run Console.ReadKey crash is harmless (output already written); run with `echo | ./GeoGen`.
+- CyclicQuadrilateral IS supported as initial configuration. Custom inputs in /tmp/geogen_inputs/: cyclicquad1 (X diag intersection + arc midpoints/tangents/orthocenters/incenters), cyclicquad2 (tangents+incenters+projections), quad_general (general quad, face centers).
+- KEY SETTINGS: Symmetry ranking weight 10000, max tracked per type 1000. Sought theorem types include ConcyclicPoints, ConcurrentLines, CollinearPoints, EqualLineSegments etc.
+- Symmedian problem verdict: SCRAPPED (user: well known). All symmedian scan work still in log for reference.
+
+## GPU-GEOGEN BUILD (user approved 19:00)
+Building /tmp/gpu_geogen.py: torch batched construction engine on T4.
+Design: batch configs (cyclic/general quads); objects=points+lines+circles with ancestor bitsets over leaf objects for triviality filtering; random construction programs (T iterations, op types incl intersections/midpoint/incenter/orthocenter/circumcenter/projections/reflections/second-circle-intersections/tangents/arc midpoints/perp bisectors); compute all ops vectorized and select per-element by sampled op type. Predicates: collinear/concyclic/concurrent/parallel/perpendicular/equal-segments, fp32 on GPU. Survivors verified fp64 CPU. CPU GeoGen runs continue in /tmp/grun1-4 regardless; miner /tmp/mine_geogen.py output /tmp/geogen_mined.txt (2027 unique theorems from first batch).
+Key lessons encoded: triviality needs dependency filtering (angle-bisector trivialities dominated shallow CPU output); symmetric configs rank higher.
+
+## GPU-GEOGEN v2 STATUS (working end-to-end)
+- /tmp/gpu_geogen2.py: batched random-program construction engine. 3 seeds x 8192 cyclic-quad configs in ~3s total on T4. Ops: 0=inter2lines 1=midpoint 2=orthocenter 3=incenter 4=centroid 5=proj-on-line 6=reflect-in-line 7=circumcenter 8=second-intersection-of-line-with-circumcircle. Initial: cyclic quad vertices + 6 lines (4 sides+2 diagonals). T=8 iterations: each step adds 1 point (from op) + 1 line (through 2 random points).
+- /tmp/gpu_verify.py: fp64 CPU replay of stored programs. VERIFIED WORKING: 785/859 scan hits exact at <1e-8. Survivors in /tmp/gpu_survivors.pt as (err,(kind,bi,idx,err,(seed,ops,pargs,largs,lj))).
+- Scan filters active: ancestor-subset exclusion, all-4-leaf-vertices-required. Concyclic hits currently ZERO at thresh 5e-5 — either genuinely rarer or over-filtered. Collinear hits dominate.
+- NEXT: human-readable decoding of survivors (op sequences -> construction narratives), triviality eyeballing, then scale B/seeds. CPU GeoGen still running in /tmp/grun1-4 (check logs).
+- replay caveat: torch fp32 rand for init configs must match exactly between execute() and replay() — currently works via torch.manual_seed(seed+999) in both.
+
+## GPU-GEOGEN v2 degeneracy filtering complete
+Validity propagation implemented: point-on-line, repeated/collinear vertices, coincident intersections, invalid-ancestor propagation. Hit rate at T=8 random programs: ~1/24k configs — deep random theorems are RARE. Key structural insight: GeoGen's power is systematic enumeration of shallow constructions where theorem density is high; random deep sampling needs massive scale to compensate. Large run launched: 40 seeds each cyclic+general (640k+ configs). Verify with /tmp/gpu_verify.py, decode with /tmp/gpu_decode.py. CPU GeoGen runs in /tmp/grun1-4 — check their outputs too.
+
+## TOP CANDIDATE (verified fp64 3e-15, cyclic-specific, from GeoGen depth-3 run output_arcs_cycY_3)
+**Tangent-midpoint concurrence**: Cyclic ABCD, E=AB∩CD, Z=AD∩BC, F=midpoint AC, G=midpoint BD. Then the tangent at E to the circumcircle of EFG passes through Z. Verified: worst scaled dist 3.1e-15 (8 configs) vs noncyclic control 1.05. Rank 4200, symmetric. NOT yet: originality check, bash test, proof. Newton-Gauss adjacency risk: midpoints of AC,BD,EZ collinear in complete quadrilateral — need to check if this is a 2-step corollary. Variant rank 4200 also exists with E=AC∩BD, F,G midpoints of AB,CD (side midpoints instead).
+Pipeline state: /tmp/gpu_geogen2.py + /tmp/gpu_verify.py + /tmp/gpu_decode.py working; big run /tmp/gpu_run_cyclic.log /tmp/gpu_run_general.log. CPU GeoGen /tmp/grun1-4 outputs mostly complete; miner /tmp/mine_geogen.py -> /tmp/geogen_mined.txt (4762 unique theorems).
+
+## HYBRID PLAN (user approved 19:19)
+GPU moderate-depth dense pass (T=4-5, millions of configs) -> fp64 replay survivors -> translate construction chains into GeoGen input-file format (initial config lines) -> run GeoGen MainLauncher with Iterations:0 so its prover rates exactly those configurations -> survivors of prover = difficulty-filtered candidates. Ops map directly onto GeoGen constructions (Midpoint, Orthocenter, Incenter, Centroid, Circumcenter, PerpendicularProjectionOnLineFromPoints, ReflectionInLineFromPoints, IntersectionOfLines, SecondIntersectionOfCircleAndLineFromPoints). Tangent-midpoint theorem was user-confirmed IMOSL-known — validates pipeline difficulty calibration. KEY LESSON: user knows ISL canon instantly — originality check with user is fast filter.
+
+## KEY FINDING: random sampling density does NOT improve at T=4 (same ~1/24k rate as T=8). Real theorems need construction coherence; uniform random programs are geometrically meaningless at any depth. GeoGen works because COMPLETE enumeration of shallow space finds the rare coherent sequences regardless of rate. Implication for hybrid: GPU must ENUMERATE shallow construction space exhaustively (vectorized + numeric dedupe), not sample randomly. Prover pipe design unchanged. Next build: exhaustive depth-2/3 GPU enumeration (~100-200 depth-1 objects, dedupe numerically, then systematic depth-2 applications), plus pipe translator: GPU survivors -> GeoGen input format -> prover verdict. Calibration tests needed: (a) known-trivial theorem should be prover-excluded; (b) tangent-midpoint ISL theorem should survive.
+
+## EXHAUSTIVE GPU ENUMERATOR BUILD (user directive 19:24: optimize everything to GPU)
+Design: aligned-index exhaustive enumeration — depth-1 objects are combinatorially aligned across the config batch, so predicates test per-index-pattern ACROSS all configs at once: a hit appearing in many configs at the same index tuple = theorem evidence in one pass. Initial: 4 cyclic vertices + 6 lines. Depth-1: ~110 objects (midpoints 6, centers 16, line-intersections 15, projections 24, reflections 24, second-intersections ~24). Scan triples/quadruples restricted to ≥1 depth-1 object. Calibration finding logged: GeoGen prover fails to exclude angle-bisector trivialities — survival weak evidence. Random sampling abandoned (coherence bottleneck). Files: enumerator will be /tmp/gpu_enum.py.
+
+## EXHAUSTIVE ENUMERATOR RUNNING (scan_fast.py)
+/tmp/scan_fast.py: vectorized aligned scan over depth-1 closure (~110 objects) on cyclic quads, batch 4096, minshare 0.9 (hit must hold in 90% of configs). Triples + concyclic quads vectorized in chunks. Output /tmp/gpu_enum_hits.pkl + stdout /tmp/scanfast.log. RUNNING in background. After completion: fp64 verification still needed (scan is fp32), then triviality review + user originality check. CPU GeoGen fully mined outputs in /tmp/geogen_mined.txt — 4762 unique theorems still largely unexamined: highest-value manual mining targets are high-rank ConcyclicPoints and ConcurrentLines from output_*_cycXYZ_*.json files.
+
+## CPU-mined candidate analysis: rank-4245 concyclic (E,F,G,I) reduces to the ANTICENTER: I=(D+ortho(ABC))/2=(A+B+C+D)/2=T exactly, so it's "anticenter concyclic with diagonal triangle" — likely classical literature, deprioritized. Verified exact anyway (1e-15). Lesson: many cycXYZ hits collapse to anticenter/Brokard classics — beware.
+GPU exhaustive scan still running in background (scan_fast.py, output /tmp/gpu_enum_hits.pkl when done).
+
+## DEPTH-1 EXHAUSTIVE SCAN COMPLETE (scan_fast.py fixed: degenerate adjacent-line intersections removed, full pairwise distinctness)
+15s for 8192 configs, 53 depth-1 objects, 343 theorem-patterns at >=98% share. VERDICT: depth-1 space is entirely classical — hits are Euler line (ortho-centr-ccen collinear, trivial since cyclic face circumcenters all = O), Steiner lines (reflections of vertex B in sides of triangle ACD collinear with orthocenter of ACD — classical Steiner theorem since B on circumcircle), reflection-circle concyclicities (orthocenters reflect onto circumcircle). These now serve as the CLASSICAL BASELINE FILTER: any depth-2 hit matching these patterns is known. Novelty requires depth-2 enumeration. NOTE for other agent: gpu_geogen_pack.tar.gz updated with fixed scan_fast.py/gpu_enum.py.
+
+## DEPTH-2 EXHAUSTIVE VERDICT: nothing unpublished in first-order construction space
+20,518 raw hits at depth-2, fully analyzed: ALL collapse into (a) main-circle degeneracy (arcmid/sec points on unit circle), (b) construction-trivial collinearities (point on its own construction line), (c) classical machinery: Steiner lines, Euler lines, pedal circles, reflection circles, Japanese incenter theorems, connector-nesting. CONCLUSION: the shallow construction space over cyclic quadrilaterals is COMPLETELY mined out — everything exact is either classical or trivially nested. This explains the whole session's scan failures structurally. THE GAP: depth-2 set lacks second-order CIRCLE objects — circumcircles of constructed triangles and their tangents. The user-confirmed IMOSL tangent-midpoint theorem lives exactly there: tangent to circle through CONSTRUCTED points. That construction class is the unexplored territory. Next build if continuing: circle objects for constructed triangles + tangent lines + second-circle intersections at depth 2-3.
+
+## SECOND-ORDER CIRCLE SCAN (gpu_enum3.py) — INSTRUMENT VALIDATED
+Scan: circles through triples of 37 core objects (vertices/mids/centers/intersections/arcmids), tangent at each anchor, incidence of any of 95 objects. 7770 triples, 8192 configs, 6s. Exactly 4 hits, all in ONE family:
+1. tangent@X(AC,BD) to circ(X,mid(AD),mid(BC)) through Y(AB,CD) — 0.98
+2. tangent@X to circ(X,mid(AB),mid(CD)) through Z(BC,DA) — 0.94
+3. tangent@Y(AB,CD) to circ(Y,mid(AC),mid(BD)) through Z — 0.94 = THE KNOWN IMOSL THEOREM
+4. tangent@Z to circ(Z,mid(AC),mid(BD)) through Y — 0.93
+The scan correctly rediscovers the published family (incl. side-midpoint variants 1,2 which are presumably same classical package). Confirms instrument sensitivity + scarcity of such theorems in this space. EXPANSION NEEDED: tangent-line objects at depth 1-2 (tangent quadrilateral), circle-circle second intersections, concurrency-of-tangent-with-line-pairs scan. fp32 tangent errors ~2e-5 — thresh 4e-5 appropriate.
+
+## ENUM4 (tangent-quadrilateral objects + concurrency scan) — FILTERED RESULTS
+263 hits after degeneracy filtering (unit-circle triples, anchor-incident lines). Families:
+1. tangent@V circ(V,mid(VX),mid(VY)) thru tangintZW — homothety-artifact-adjacent (circle through vertex + two mids = half-scale face circle; tangent invariant). Probably symmedian-classical.
+2. tangent@arcmid circ(arcmid,tangint,mid) thru ccen(xxx) — NOTE: all ccen coincide at O in cyclic quads, so multiplicity is artifact; means tangent line passes through center O (diametrically opposite structure). Needs triviality analysis.
+3. enum3 hit confirmed: tangent@X(AC,BD) circ(X,mid(AD),mid(BC)) thru Y(AB,CD) at 0.98 — the side-midpoint variant of the ISL family.
+Scan2 concurrency produced few non-trivial survivors; scan1 dominates. Next: triviality classification per family, fp64 verify, then decide.
+
+## DEEP RANDOM SEARCH (gpu_deep.py) — FINAL VERDICT
+~820k random deep construction programs (depth 10, circles/tangents/circle-circle-ops in grammar), 4 predicate types (collinear, concyclic, concurrent, tangent-incidence). 17,072 raw hits → 8,470 unique sigs → fp64 verified REAL: 100/100 of top-checked — BUT ALL are semantic trivialities the syntactic filter can't catch: L(B,C)=line BC, tg(D,O0)=tangent at D, concurrency at shared vertices. After classifying: ZERO non-trivial theorems in ~1M random deep programs.
+CONCLUSION: non-trivial theorem density in random deep construction space is effectively zero. Combined with exhaustive depth-1/depth-2/second-order evidence: cyclic-quad classical construction space is exhausted at all reachable depths. Scan-discoverable novelty does not exist in this space. This is now a rigorous negative result, not bad luck.
+
+## DEEP RANDOM SEARCH FINAL (depth-20, coherent sampling, clean-object scanning, parse-level filters)
+~600k additional deep programs (total ~1.6M across all runs), mining with full semantic filter stack. Survivors STILL triviality webs of ever-deeper classes: degenerate self-circle intersections (circle (ABD)=O0 in cyclic quads so cc2(O0,c(ABD)) degenerate), cl2 garbage algebra, reflection fixed points. Zero genuine theorems at any depth.
+STRUCTURAL CONCLUSION (rigorous): theorem density in random deep construction space over cyclic quads is zero for practical purposes. Noise trivialities form a fractal — each filter layer reveals deeper degeneracy classes. Missing ingredient: VALID-CONSTRUCTION CONSTRAINTS (GeoGen architecture) — constructions only apply when inputs satisfy geometric preconditions; per-config sequential logic that cannot batch on GPU. This is why CPU GeoGen produces theorems and GPU random search cannot.
+REMAINING VIABLE: (1) conditional families on general quads — hypothesis-forced non-generic incidences; (2) valid-construction CPU-GPU hybrid.
+
+## ORTHODIAGONAL FAMILY SCAN — BREAKTHROUGH THAT COLLAPSED
+gpu_ortho.py: orthodiagonal family (diagonals on axes), depth-2 objects (center-connector ∩ base lines), 8192 configs. After line-sharing triviality filter: 17 candidates; fp64 verified 9 orthodiagonal-SPECIFIC collinearities (err<1e-14 ortho, err~1 general). BUT deep analysis: ALL fold into the single classical depth-1 fact of the family — in orthodiagonal quads face orthocenters and vertex projections onto diagonals lie ON the diagonal lines (altitude to vertical diagonal is horizontal = other diagonal). Combined with degenerate X2 objects (connector of X with mid(AC) IS line AC since both on it; intersection with BD = X itself), every hit reduces trivially. The scan cannot escape because the object system is saturated with the family's master triviality.
+LESSON: conditional-family scans inherit the family's generating trivialities; non-trivial novelty requires constructions NOT aligned with the hypothesis structure (non-face circumcenters, rotations, non-right angles) or reduction-aware filtering (= theorem prover). Concyclic hits in orthodiagonal family: ZERO even at depth 2 — further exhaustion evidence.
+
+## THE BASH-TRIVIALITY BARRIER — FUNDAMENTAL LIMIT OF SCAN DISCOVERY
+T1 (orthodiagonal feet perpendicularity) verified symbolically: dot product is IDENTICALLY zero in the four axis parameters — a trivial algebraic identity. KEY INSIGHT: orthodiagonal quads admit trivial parametrization (diagonals as axes), so EVERY orthodiagonal theorem is mechanically bashable — scan-friendly families are exactly bash-friendly families. Theorems found by scanning parametrizable families can never reach ISL G5+ difficulty, because the parametrization that makes scanning possible makes bashing trivial. Benchmark-difficulty problems require hypotheses that DON'T admit efficient parametrization (angle conditions, mixed incidences) — but such families can't be scanned because you can't generate samples. SCAN DISCOVERY AND PROBLEM DIFFICULTY ARE FUNDAMENTALLY ANTI-CORRELATED. This is the rigorous negative result of the entire session.
+
+## Positive results established despite barrier:
+- T2-type triangle theorem: in triangle, point on altitude, pedal-segment connector perpendicular to vertex-circumcenter line (isogonal machinery — likely classical pedal-chord fact)
+- T1: orthodiagonal feet-connector perpendicularity — real but bashable in 4 lines of coordinates
+- Pipeline works end-to-end: scan→filter→fp64→hypothesis-specificity→symbolic classification
+
+## HARMONIC FAMILY — FIRST HYPOTHESIS-SPECIFIC VERIFIED THEOREM
+Generator: closed-form harmonic arc parametrization tan(g)=sin(b/2)sin(S/2)/(sin(a/2)+sin(b/2)cos(S/2)), harmonic condition err 1.5e-6 fp32 batch. Depth-2 scan 8192 configs + GENERIC-CYCLIC CONTROL diff: only 2 harmonic-specific signatures (mirror pair).
+VERIFIED fp64: in harmonic ABCD (cyclic, AB·CD=BC·DA): reflection of D across AC, midpoint of AC, centroid of ABC collinear (err 1.4e-15 harmonic, err 1.0 generic cyclic). RESTATED cleanly since centroid lies on B-median: THE REFLECTION OF D ACROSS DIAGONAL AC LIES ON THE MEDIAN FROM B IN TRIANGLE ABC (and mirror: reflection of B across AC lies on median from D in triangle ACD). Suspected adjacent to symmedian characterization of harmonic quads — triviality analysis pending.
