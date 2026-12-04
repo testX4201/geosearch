@@ -279,3 +279,9 @@ NEXT HEARTBEAT DIRECTIONS (priority order):
 2. PIVOT to quasi-harmonic / bicentric families per user's stated interest — quasi-harmonic (only AB·CD=BC·DA-like relaxed or non-cyclic variants) is genuinely unexplored. Bicentric (both incircle+circumcircle) has Fuss-type constraints — rich non-parametrizable structure, escapes bash-barrier better.
 3. Consider genuinely different object classes in harmonic family: isogonal conjugates, mime/Poncelet structures — but note anything parametrizable stays bashable.
 4. META: theorem-space in scannable families keeps proving thin — consider whether the honest endgame is reporting the negative result + best near-miss, per user's fallback instruction.
+
+## BICENTRIC SCAN ROUND 1 + NEWTON KILL (22:25 AEDT)
+- ('contAB','contCD','inter(AC,BD)') collinear in bicentric: KILLED — this is Newton's theorem (classical, published): in any tangential quadrilateral lines AC, BD, and the contact chords of opposite sides are concurrent. Not even bicentric-specific content beyond tangential.
+- ('CC',...sec objects) — on-circle artifact again, dead.
+LITERATURE INTELLIGENCE: bicentric quads are HEAVILY mined classically — cf "Fifteen collinear points in bicentric quadrilaterals" (Int'l J Geometry 2023): O,I,P collinear; contact-quad diagonals concur at P; A'C',B'D' diameters where A'=AI∩circumcircle etc. Expect most bicentric scan hits to be rediscoveries of that paper's lattice. Bicentric is NOT unexplored territory — adjust value estimate downward; originality burden higher.
+EXHAUSTIVE SCAN LAUNCHED: gpu_exhaustive.py — ALL triples+quads (not sampled) over 100-object incircle-enriched system, 8192 configs each, bicentric+harmonic+control, hour-scale, results /tmp/exhaustive_final.pkl. Running now.
