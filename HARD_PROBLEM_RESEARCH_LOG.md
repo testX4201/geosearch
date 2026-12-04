@@ -502,3 +502,33 @@ CRITICAL BUG FIXED: CPU harmonic generator bisection was inverted (ratio 58 not 
 - STRUCTURAL DISCOVERY: at the IMO point, ALL FOUR vertex angles are equal: ∠XAB=∠XCD=∠XBC=∠XDA (single cyclic value). The point is equi-angular around the quad — explains why variant constraint systems converge to the same point.
 - NEW CANDIDATE V3: constraints ∠XAB=∠XDA & ∠XAD=∠XBA ⟺ triangles AXB ~ DXA (AA similarity — self-similarity structure!) define a DIFFERENT interior point (dist ~0.3-0.5 from IMO point) which ALSO satisfies angle BXA+DXC=π exactly in harmonic quads (6/6 fp64) and fails in generic cyclic (scan: 0.00). POTENTIAL NEW THEOREM in the IMO 2018/6 class.
 NEXT HIGHEST PRIORITY: (1) verify V3 across 30+ seeds fp64 with strict interiority; (2) test-solve V3 with full discipline — if provable in a page, dead; (3) check whether V3's similarity-triangle structure makes it trivial or classical; (4) scan remaining constraint pairs for more distinct-point variants. Meta-scan still running on GPU.
+
+## V3 DEEP STRUCTURE (01:05 AEDT) — LIVE CANDIDATE
+Theorem candidate V3: ABCD harmonic cyclic. X inside with ∠XAB=∠XDA, ∠XAD=∠XBA (⟺ triangles AXB~DAX ⟺ X is spiral center mapping D→A→B — depends ONLY on triangle ABD). Then:
+- XA=XC exactly (fp64 worst 9.9e-13 over 25 seeds) — X lies on perpendicular bisector of AC
+- angle BXA+DXC=180° exactly (30/30) — likely corollary of XA=XC structure
+- generic cyclic: fails up to 80° — harmonic-forced
+- X is NOT a Brocard point (verified numerically)
+- structural chain: XA/XD=XB/XA (GP, AX²=XB·XD exact), rotation angles DXA=AXB exact, XC/XB reciprocal ratio
+DIFFICULTY EVIDENCE FOR BASH-RESISTANCE: X defined by angle conditions — no simple coordinates — tangent half-angle bash can't parametrize X cheaply. This is the IMO 2018/6 difficulty shape.
+PACKAGING SHAPE: mirrors IMO 2018/6 form but different constraints + XA=XC conclusion is distinctive. ORIGINALITY RISK: same family as IMO 2018/6 — must check literature hard.
+NOW: test-solve attempt (angle chase on XA=XC), then originality probe.
+
+## V3 COLLAPSE ANALYSIS (01:20 AEDT) — difficulty verdict forming
+Numerical angle probe reveals X LIES ON LINE AC (angle XAC=0.000, AXC=180.000) — combined with XA=XC: **X is the MIDPOINT of diagonal AC**. The entire theorem collapses to: "in harmonic ABCD, midpoint M of AC satisfies triangles AMB~DAM."
+THREE-LINE VERIFICATION CHAIN FOUND:
+1. In triangle ACD, M midpoint of AC → DM is median.
+2. Harmonic ⟺ tangents at A,C meet on BD ⟺ DB is the D-symmedian of triangle ACD ⟺ DB isogonal to median DM ⟺ ∠ADM = ∠BDC.
+3. ∠BDC = ∠BAC (chord BC) = ∠MAB → constraint 1 verified. Constraint 2 symmetric.
+So the solver's task reduces to GUESSING X=midpoint; verification is a short classical chain. Difficulty estimate G3-G5 — below benchmark. Also tangent-chord reformulation found: constraints ⟺ AB tangent to circle (AXD) at A and AD tangent to circle (AXB) — the configuration is heavily classical.
+STATUS: V3 leaning kill unless the guessing difficulty carries it — harmonic diagonal midpoints are mined classical objects. HOWEVER: the meta-scan methodology is now fully validated and OTHER constraint systems may define non-collapsing points. Next: harvest all distinct-point systems from metascan2 results, analyze each for collapse.
+
+## KILL: ENTIRE CONDITIONAL-POINT LANDSCAPE IS CLASSICAL BROCARD-TUCKER THEORY (01:50 AEDT)
+Literature verdict on the conditional-point scan harvest:
+- The "IMO point" and its dual ARE the two classical Brocard points of the harmonic quadrilateral — forward/backward equi-angularity IS the Brocard definition (∠ΩAB=∠ΩBC=∠ΩCD=∠ΩDA etc.)
+- Harmonic ⟺ cyclic with Brocard points — rediscovered by Geoff Millin 2004, confirmed Grinberg; but the theory is 19th century (Brocard/Lemoine/Neuberg)
+- Equal Brocard angles (fwd-mag=bwd-mag): known — Grinberg 2004 discussion
+- X1X2 reflection symmetry in line OK: CLASSICAL — Frederick G.W. 1917 "The Brocard and Tucker Circles of a Cyclic Quadrilateral" (Edinburgh Math Soc): the Brocard circle passes through BOTH Brocard points, circumcenter O, diagonal intersection K, both diagonal midpoints — ten points — OK-related symmetry is 108-year-old mathematics
+- IMO 2018/6 itself is the modern reincarnation of this edifice
+VERDICT: conditional-point scanning in harmonic quads rigorously exhausts to classical theory. Scan machinery FULLY VALIDATED (rediscovered IMO 2018/6 + complete Brocard structure independently) — but as new-problem source the harmonic family is dead at every level: pointwise, perp/para, concyc, equal-length, conditional-point.
+STRATEGIC STATE: harmonic exhausted completely; bicentric mined (user); orthodiagonal bash-trivial. Remaining untried: (a) conditional-point scanning in GENERAL cyclic quads (constraint-defined points without metric hypothesis), (b) ratio/metric-constraint point definitions, (c) pivot away from cyclic families entirely, (d) quasi-harmonic still undefined/unexplored.
