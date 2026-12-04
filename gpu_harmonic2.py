@@ -1,7 +1,9 @@
 """Harmonic quadrilateral scan: cyclic + AB·CD=BC·DA, closed-form arc parametrization."""
 import torch,itertools,time,sys,pickle
 dev='cuda'
-exec(open('/tmp/gpu_enum2.py').read().split("if __name__")[0])
+import os as _os
+_cd=_os.path.dirname(_os.path.abspath(__file__))
+exec(open(_os.path.join(_cd,'gpu_enum2.py')).read().split("if __name__")[0])
 
 def gen_harmonic(B,seed=0,ratio=1.0):
     """harmonic: sin(a/2)sin(g/2)=ratio*sin(b/2)sin(d/2). ratio=1 classical harmonic."""

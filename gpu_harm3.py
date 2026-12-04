@@ -1,12 +1,13 @@
 """Harmonic scan v2: tangent objects included (IMO2018/6 objects), deeper scan, control-diff builtin."""
 import torch,itertools,time,sys,pickle,random
 dev='cuda'
-exec(open('/tmp/gpu_enum2.py').read().split("if __name__")[0])
-exec(open('/tmp/gpu_harmonic.py').read().split("if __name__")[0].split('def gen_harmonic')[1].replace('"""harmonic: sin(a/2)sin(g/2)=ratio*sin(b/2)sin(d/2). ratio=1 classical harmonic."""','',1).join(['def gen_harmonic(B,seed=0,ratio=1.0):','\n']) if False else '')
+import os as _os
+_cd=_os.path.dirname(_os.path.abspath(__file__))
+exec(open(_os.path.join(_cd,'gpu_enum2.py')).read().split("if __name__")[0])
 # simpler: import gen_harmonic from gpu_harmonic by exec of its function
-src=open('/tmp/gpu_harmonic.py').read()
+src=open(_os.path.join(_cd,'gpu_harmonic.py')).read()
 gstart=src.find('def gen_harmonic')
-gend=src.find("if __name__")
+gend=src.rfind("if __name__")
 exec(src[gstart:gend])
 
 def build_harmonic_objects(P,L):
