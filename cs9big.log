@@ -17,3 +17,4 @@ cond diagAngEqA n 0 degen 0 HITS {} ctrls {}
 cond eqRatio n 6869 degen 480 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
 cond g5par n 5876 degen 1407 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g5': 1.0, 'ctrl_g3': 1.0}
 cond harm n 6892 degen 441 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond miqAC n 1873 degen 101 HITS {'colO_E_N1': 1.0, 'colO_F_N1': 1.0, 'colO_Tab_N1': 1.0, 'colO_Tcd_N1': 1.0, 'colO_Tad_N1': 1.0, 'colO_Tbc_N1': 1.0, 'colO_B1f_N1': 1.0, 'colO_D1f_N1': 1.0, 'colO_MIQ_N1': 1.0, 'colO_midEF_N1': 1.0, 'colO_midEF_N2': 1.0, 'colB1D1O': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
