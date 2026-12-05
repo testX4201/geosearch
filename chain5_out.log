@@ -117,3 +117,166 @@ CHAINHIT coll (12, 13, 14) chain [('mid', 1, 4), ('mid', 3, 4), ('mid', 6, 1)]
 progress 50999 tested 44161 hits 14 time 357
 CHAINHIT coll (12, 13, 14) chain [('foot', 0, 6, 1), ('lx', 8, 2, 4, 1), ('mid', 1, 6), ('foot', 4, 0, 14)]
 progress 51499 tested 44592 hits 15 time 360
+progress 51999 tested 45020 hits 15 time 364
+progress 52499 tested 45462 hits 15 time 367
+progress 52999 tested 45886 hits 15 time 371
+progress 53499 tested 46309 hits 15 time 374
+CHAINHIT coll (12, 13, 14) chain [('mid', 0, 4), ('mid', 7, 0), ('mid', 2, 4)]
+progress 53999 tested 46752 hits 16 time 378
+CHAINHIT coll (12, 14, 15) chain [('foot', 10, 4, 3), ('mid', 11, 5), ('lx', 9, 7, 4, 3), ('mid', 4, 6)]
+progress 54499 tested 47185 hits 17 time 381
+progress 54999 tested 47629 hits 17 time 385
+CHAINHIT coll (12, 13, 14) chain [('foot', 7, 3, 1), ('lx', 11, 10, 6, 3), ('lx', 5, 8, 3, 1)]
+progress 55499 tested 48068 hits 18 time 388
+progress 55999 tested 48502 hits 18 time 392
+progress 56499 tested 48927 hits 18 time 395
+progress 56999 tested 49363 hits 18 time 399
+progress 57499 tested 49786 hits 18 time 402
+CHAINHIT coll (13, 14, 15) chain [('secX', 7, 3), ('mid', 6, 1), ('lx', 0, 11, 1, 4), ('lx', 10, 9, 6, 1)]
+progress 57999 tested 50225 hits 19 time 406
+progress 58499 tested 50648 hits 19 time 409
+progress 58999 tested 51093 hits 19 time 413
+progress 59499 tested 51524 hits 19 time 416
+progress 59999 tested 51953 hits 19 time 419
+progress 60499 tested 52374 hits 19 time 423
+progress 60999 tested 52808 hits 19 time 426
+progress 61499 tested 53231 hits 19 time 430
+progress 61999 tested 53671 hits 19 time 433
+progress 62499 tested 54112 hits 19 time 437
+progress 62999 tested 54561 hits 19 time 440
+progress 63499 tested 54999 hits 19 time 444
+progress 63999 tested 55436 hits 19 time 447
+progress 64499 tested 55870 hits 19 time 451
+CHAINHIT coll (12, 13, 14) chain [('mid', 7, 4), ('lx', 2, 4, 6, 9), ('lx', 4, 7, 10, 11)]
+progress 64999 tested 56295 hits 20 time 454
+progress 65499 tested 56737 hits 20 time 458
+progress 65999 tested 57169 hits 20 time 461
+progress 66499 tested 57609 hits 20 time 465
+progress 66999 tested 58026 hits 20 time 468
+progress 67499 tested 58444 hits 20 time 471
+progress 67999 tested 58884 hits 20 time 475
+progress 68499 tested 59323 hits 20 time 478
+progress 68999 tested 59742 hits 20 time 482
+progress 69499 tested 60180 hits 20 time 485
+progress 69999 tested 60610 hits 20 time 489
+progress 70499 tested 61040 hits 20 time 492
+progress 70999 tested 61459 hits 20 time 495
+progress 71499 tested 61892 hits 20 time 499
+progress 71999 tested 62323 hits 20 time 502
+CHAINHIT coll (12, 13, 14) chain [('foot', 1, 7, 0), ('lx', 2, 0, 3, 9), ('mid', 0, 4)]
+progress 72499 tested 62768 hits 21 time 506
+progress 72999 tested 63204 hits 21 time 509
+progress 73499 tested 63644 hits 21 time 513
+progress 73999 tested 64065 hits 21 time 516
+progress 74499 tested 64483 hits 21 time 519
+progress 74999 tested 64915 hits 21 time 523
+progress 75499 tested 65343 hits 21 time 526
+progress 75999 tested 65781 hits 21 time 529
+progress 76499 tested 66214 hits 21 time 533
+progress 76999 tested 66650 hits 21 time 536
+progress 77499 tested 67078 hits 21 time 540
+progress 77999 tested 67507 hits 21 time 543
+progress 78499 tested 67949 hits 21 time 547
+progress 78999 tested 68383 hits 21 time 550
+progress 79499 tested 68812 hits 21 time 554
+CHAINHIT coll (13, 14, 15) chain [('foot', 6, 1, 4), ('mid', 6, 3), ('lx', 10, 8, 3, 4), ('foot', 12, 7, 5)]
+progress 79999 tested 69248 hits 22 time 557
+CHAINHIT coll (12, 13, 14) chain [('lx', 5, 3, 0, 4), ('lx', 7, 0, 8, 11), ('mid', 7, 4)]
+progress 80499 tested 69690 hits 23 time 561
+progress 80999 tested 70132 hits 23 time 564
+CHAINHIT coll (13, 14, 15) chain [('foot', 4, 9, 3), ('lx', 6, 1, 11, 10), ('foot', 1, 5, 7), ('foot', 0, 3, 1)]
+progress 81499 tested 70565 hits 24 time 568
+progress 81999 tested 70982 hits 24 time 571
+progress 82499 tested 71418 hits 24 time 575
+progress 82999 tested 71852 hits 24 time 578
+progress 83499 tested 72291 hits 24 time 582
+progress 83999 tested 72714 hits 24 time 585
+progress 84499 tested 73154 hits 24 time 589
+progress 84999 tested 73595 hits 24 time 592
+progress 85499 tested 74036 hits 24 time 596
+progress 85999 tested 74465 hits 24 time 599
+CHAINHIT coll (12, 13, 14) chain [('lx', 9, 8, 11, 6), ('mid', 8, 9), ('lx', 8, 9, 7, 6)]
+progress 86499 tested 74890 hits 25 time 602
+progress 86999 tested 75323 hits 25 time 606
+progress 87499 tested 75756 hits 25 time 609
+progress 87999 tested 76196 hits 25 time 613
+progress 88499 tested 76635 hits 25 time 616
+progress 88999 tested 77064 hits 25 time 620
+progress 89499 tested 77503 hits 25 time 623
+progress 89999 tested 77938 hits 25 time 627
+CHAINHIT coll (12, 13, 15) chain [('mid', 1, 6), ('lx', 10, 7, 6, 3), ('foot', 5, 7, 12), ('foot', 2, 3, 4)]
+progress 90499 tested 78352 hits 26 time 630
+progress 90999 tested 78778 hits 26 time 633
+progress 91499 tested 79212 hits 26 time 637
+CHAINHIT coll (12, 13, 14) chain [('mid', 1, 6), ('lx', 3, 1, 7, 10), ('foot', 8, 1, 4)]
+progress 91999 tested 79653 hits 27 time 640
+progress 92499 tested 80092 hits 27 time 644
+progress 92999 tested 80521 hits 27 time 647
+progress 93499 tested 80946 hits 27 time 650
+progress 93999 tested 81392 hits 27 time 654
+CHAINHIT coll (12, 14, 15) chain [('foot', 11, 3, 1), ('lx', 12, 2, 0, 8), ('foot', 7, 1, 6), ('lx', 7, 8, 1, 4)]
+CHAINHIT coll (12, 13, 14) chain [('lx', 0, 5, 1, 4), ('mid', 3, 6), ('foot', 8, 3, 4)]
+CHAINHIT coll (12, 13, 14) chain [('mid', 0, 1), ('mid', 0, 8), ('foot', 8, 1, 5), ('foot', 4, 14, 6)]
+progress 94499 tested 81826 hits 30 time 658
+CHAINHIT coll (13, 14, 15) chain [('foot', 5, 3, 8), ('mid', 4, 6), ('mid', 6, 7), ('mid', 6, 2)]
+progress 94999 tested 82263 hits 31 time 661
+progress 95499 tested 82695 hits 31 time 664
+progress 95999 tested 83132 hits 31 time 668
+CHAINHIT coll (12, 13, 14) chain [('mid', 0, 7), ('foot', 8, 0, 7), ('foot', 11, 0, 4)]
+progress 96499 tested 83562 hits 32 time 671
+progress 96999 tested 84002 hits 32 time 675
+progress 97499 tested 84434 hits 32 time 678
+progress 97999 tested 84873 hits 32 time 682
+progress 98499 tested 85313 hits 32 time 686
+progress 98999 tested 85762 hits 32 time 689
+progress 99499 tested 86186 hits 32 time 693
+progress 99999 tested 86617 hits 32 time 696
+CHAINHIT coll (12, 13, 14) chain [('mid', 4, 7), ('lx', 7, 0, 8, 1), ('lx', 1, 11, 7, 0)]
+CHAINHIT coll (12, 13, 15) chain [('foot', 9, 3, 1), ('foot', 10, 3, 1), ('lx', 9, 4, 10, 5), ('mid', 1, 4)]
+progress 100499 tested 87057 hits 34 time 700
+CHAINHIT coll (12, 13, 14) chain [('mid', 4, 6), ('lx', 11, 5, 4, 6), ('lx', 8, 9, 1, 6), ('mid', 10, 6)]
+progress 100999 tested 87480 hits 35 time 703
+progress 101499 tested 87921 hits 35 time 707
+progress 101999 tested 88348 hits 35 time 710
+progress 102499 tested 88789 hits 35 time 714
+progress 102999 tested 89221 hits 35 time 717
+progress 103499 tested 89665 hits 35 time 721
+progress 103999 tested 90093 hits 35 time 724
+progress 104499 tested 90532 hits 35 time 728
+progress 104999 tested 90959 hits 35 time 731
+progress 105499 tested 91413 hits 35 time 735
+progress 105999 tested 91846 hits 35 time 738
+CHAINHIT coll (12, 13, 15) chain [('foot', 11, 1, 4), ('lx', 0, 10, 3, 6), ('lx', 5, 1, 3, 10), ('mid', 6, 4)]
+progress 106499 tested 92289 hits 36 time 742
+CHAINHIT coll (12, 13, 15) chain [('foot', 11, 4, 7), ('lx', 7, 4, 5, 10), ('lx', 12, 7, 8, 11), ('mid', 0, 7)]
+CHAINHIT coll (13, 14, 15) chain [('foot', 11, 4, 7), ('lx', 7, 4, 5, 10), ('lx', 12, 7, 8, 11), ('mid', 0, 7)]
+progress 106999 tested 92724 hits 38 time 745
+progress 107499 tested 93171 hits 38 time 749
+progress 107999 tested 93597 hits 38 time 752
+progress 108499 tested 94027 hits 38 time 755
+progress 108999 tested 94468 hits 38 time 759
+progress 109499 tested 94892 hits 38 time 762
+CHAINHIT coll (12, 13, 15) chain [('lx', 6, 4, 5, 2), ('mid', 4, 1), ('foot', 7, 3, 0), ('mid', 6, 3)]
+progress 109999 tested 95329 hits 39 time 766
+progress 110499 tested 95765 hits 39 time 769
+progress 110999 tested 96196 hits 39 time 773
+progress 111499 tested 96627 hits 39 time 776
+progress 111999 tested 97063 hits 39 time 779
+progress 112499 tested 97486 hits 39 time 783
+progress 112999 tested 97914 hits 39 time 786
+progress 113499 tested 98345 hits 39 time 790
+progress 113999 tested 98780 hits 39 time 793
+progress 114499 tested 99212 hits 39 time 797
+progress 114999 tested 99649 hits 39 time 800
+progress 115499 tested 100077 hits 39 time 804
+progress 115999 tested 100504 hits 39 time 807
+progress 116499 tested 100949 hits 39 time 811
+progress 116999 tested 101378 hits 39 time 814
+CHAINHIT coll (13, 14, 15) chain [('foot', 10, 5, 0), ('lx', 12, 10, 2, 0), ('mid', 2, 0), ('mid', 0, 7)]
+progress 117499 tested 101828 hits 40 time 818
+progress 117999 tested 102266 hits 40 time 821
+progress 118499 tested 102692 hits 40 time 825
+progress 118999 tested 103124 hits 40 time 828
+progress 119499 tested 103562 hits 40 time 832
+progress 119999 tested 104005 hits 40 time 835
+DONE tested 104005 hits 40 time 835
