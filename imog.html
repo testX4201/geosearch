@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifying your browser</title>
+</head>
+<body>
+<h1>Checking the Browser ...</h1>
+ <p>Redirecting ...</p>
+<script>
+  const PUZZLE = {
+  S: "fjcajdbdcfcggefccjab",
+  h: "17f920b2491eefb3c95dde750bd62b5bb6ced832ea5097d1f9e070645cca2e85",
+  m: 4,
+  alphabet: "abcdefghij"
+};
+
+const enc = new TextEncoder();
+const toHex = buf =>
+  [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");
+
+function indexToQ(i, m, alphabet) {
+  let s = "";
+  for (let k = 0; k < m; k++) { s = alphabet[i % alphabet.length] + s; i = Math.floor(i / alphabet.length); }
+  return s;
+}
+
+async function solve({h, S, m, alphabet}) {
+  const total = alphabet.length ** m;
+  for (let i = 0; i < total; i++) {
+    const Q = indexToQ(i, m, alphabet);
+    const digest = await crypto.subtle.digest("SHA-256", enc.encode(Q + S));
+    if (toHex(digest) === h) return Q;
+  }
+  return null;
+}
+
+window.addEventListener("load", async () => {
+  const Q = await solve(PUZZLE);
+  if (Q === null) {
+    document.body.innerHTML = "<h1>Verification failed</h1><p>Please reload the page.</p>";
+    return;
+  }
+  const REDIRECT_BASE = "index.cgi?page=mainTextFirstPage&vPWorkS=fjcajdbdcfcggefccjab&vPWorkE=gv001hgg146hg184hg151hg166hg148hg124hg208hg231hg228hg31hg34hg104hg131hg160hg182hg79hg-11hhg2dbe0e2305929c237b1b5650899e64558ae1865ea6f167bc4f5bb6977b16e084h&vPWorkQPrime=";
+  window.location.href = REDIRECT_BASE + encodeURIComponent(Q);
+});
+</script>
+</body></HTML>
+
+
