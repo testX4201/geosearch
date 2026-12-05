@@ -1,0 +1,11 @@
+dev cuda
+cond EFeqAC n 831 HITS {}
+cond EFeqBD n 872 HITS {}
+cond EGeqAC n 1397 HITS {}
+cond EGeqFG n 1547 HITS {'cycMIQEG': 1.0}
+cond EGeqGD n 1140 HITS {}
+cond GmidEF n 0 HITS {}
+cond MIQeqGN1 n 1548 HITS {}
+cond N1N2eqAC n 1242 HITS {}
+cond OmidMN n 0 HITS {}
+cond TabTeq n 1456 HITS {}
