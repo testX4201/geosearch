@@ -1517,3 +1517,6 @@ PX1·PY1·EC·ED = PC·PD·EA·EB signed — med 6.9e-16 max 5e-13 over 23 confi
 - parABCD: colK1K2U1 frac 1.0 is TRIVIAL under degenerate Ω→line U1U2 (E at infinity). The parallel-chord corner is Reim's-theorem classical territory — not new difficulty.
 - eqrad/ortho2c: on-circle hits are restatements of the unconditional theorem in special families — no new content.
 - CONCLUSION: the unconditional 2CIRC-1 theorem is the family's center of mass; conditioned variants add nothing. Everything now hinges on difficulty+originality of the base theorem — user test-solve decisive.
+
+## originality-risk upgrade (12:23 AEDT): Johnson 1929 neighborhood
+Search surfaced the classical complete-quadrilateral circle-chain literature (Johnson 1929 'Modern Geometry', Steiner/Mention 1862): chains of circles through grid points of a complete quadrilateral, common-chord intersection theorems — EXACTLY the structural neighborhood of 2CIRC-1. The specific theorem not found verbatim in searchable sources, but the family was heavily mined in the 1862-1929 literature. Honest assessment now: originality doubtful-to-unlikely for the unconditional form. If user confirms triviality or recognition, fallback directions: (a) conditioned/amplified variants within the grid, (b) accept and pivot back to composition.
