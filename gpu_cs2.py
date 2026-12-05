@@ -101,6 +101,19 @@ def conds_t(pts,d):
     # tangent intersections collinear with diagonal midpoint
     out['colTabTcdN1']=coldev_t(d['Tab'],d['Tcd'],d['N1'])
     out['colTadTbcN2']=coldev_t(d['Tad'],d['Tbc'],d['N2'])
+    # metric constructed-object conditions
+    rOB=torch.norm(d['OBc']-d['D1f'],dim=-1)
+    rOD=torch.norm(d['ODc']-d['B1f'],dim=-1)
+    out['g5eqR']=rOB-rOD
+    out['g5centO']=torch.norm(d['OBc'],dim=-1)-torch.norm(d['ODc'],dim=-1)
+    out['b1fmid']=torch.norm(d['B1f']-d['N1'],dim=-1)
+    out['d1fmid']=torch.norm(d['D1f']-d['N1'],dim=-1)
+    out['miqeqEF']=torch.norm(MIQ-E,dim=-1)-torch.norm(MIQ-F,dim=-1)
+    out['midefAC']=coldev_t(d['midEF'],A,C)
+    out['midefBD']=coldev_t(d['midEF'],B,D)
+    # G equidistant vertices (diagonal intersection metric)
+    out['geqAC']=torch.norm(G-A,dim=-1)-torch.norm(G-C,dim=-1)
+    out['geqBD']=torch.norm(G-B,dim=-1)-torch.norm(G-D,dim=-1)
     return out
 
 def concls_t(pts,d):
