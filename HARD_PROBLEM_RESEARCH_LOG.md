@@ -1506,3 +1506,6 @@ STATE: user brief in TWO_CIRC_BRIEF.md (needs update with this decode); verifica
 
 ## 2CIRC-1 power-chase proof route (12:05 AEDT)
 Clean attack formulation: P := X1Y1∩CD lies on Ω ⟺ [coaxal pencil ratio criterion] pow_ω1(P)/pow_ω2(P) = pow_ω1(E)/pow_ω2(E). Since P on CD: pow_ω2(P)=PC·PD; pow_ω1(P)=PX1·PY1. And E: pow_ω1(E)=EA·EB, pow_ω2(E)=EC·ED. TARGET IDENTITY: PX1·PY1·EC·ED = PC·PD·EA·EB (signed). Coupling relations available: pow_ω1(D)=DA·DX1, pow_ω1(C)=CB·CY1, and D,C on ω2 give cross relations through the pencil. Similar triangles in the grid from A,X1,B,Y1 concyclic. The proof is now visibly a multi-step power-chase — solid olympiad argument, NOT a collapse. honest difficulty guess: G3-G5 once the connector-concurrence decomposition is seen, possibly harder without it. The concurrence lemma itself (X1Y1∋E2) is the real content.
+
+## power identity VALIDATED machine-floor (12:10 AEDT)
+PX1·PY1·EC·ED = PC·PD·EA·EB signed — med 6.9e-16 max 5e-13 over 23 configs — the power-chase proof route is CORRECT. Proof skeleton for user is sound: (1) coaxal pencil ratio criterion reduces P-on-Ω to the power identity; (2) identity must be assembled from pow_ω1(C)=CB·CY1, pow_ω1(D)=DA·DX1 + grid similar triangles/inscribed relations. The remaining assembly work is the difficulty content.
