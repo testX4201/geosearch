@@ -1446,3 +1446,11 @@ RELAUNCH.sh written — if VM restarts kill fleet, run it to resume all scan lan
 
 ## crossed-quadrilateral family closed (09:35 AEDT)
 Conditioned crossed-quad scan (vertices circular order ABCD connected A-C-B-D-A): ortho n=218, parEFAC n=43, parEFBD n=16, bisB n=912 — zero non-classical hits everywhere. Random-algebraic-condition scan completed 60 conditions × ~1000 converged systems each — zero hits. Both tiers closed. Running fleet: cs9big (16/28 conds), mmh5×4, iff4.
+
+## 09:15-10:15 AEDT consolidation hour
+- gpu_rand COMPLETED: 60 random algebraic conditions × ~1000 converged systems each — zero non-classical hits. The "speed and luck" tier closed at volume.
+- Crossed-quadrilateral family closed (zero hits all conditions incl. bisB n=912).
+- G22-GEN full writeup completed (G22GEN_WRITEUP.md): rigorous 5-step proof, all steps machine-floor verified INCLUDING the Menelaus ratio step (worst dev 6.6e-15), the two-pivot structure, and the ∠EUS=∠TUF tangency identity. Ready for immediate use if user picks option (c).
+- Hand-synthesis probes all dead in minutes: diagonal ratio-transfer (no concyclicity, med 0.3-0.6), ratio-t inscribed quads (dead — Varignon classicals), two-ratio-line tangencies (med 0.08-0.3).
+- mmh5 run4 finished: 6.7M more systems, zero hits. Fleet relaunched in the slot (seed 6000). Total volume across lanes now 15M+ systems zero hits; GPU at 100% with 9 lanes.
+NEXT: cs9big conditions 17-28 completion; otherwise volume insurance. FINAL_REPORT.md is the user-facing document; decision gates everything.
