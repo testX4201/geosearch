@@ -199,7 +199,7 @@ def compute_devs(q):
     devs['harm-alt']=(AB*DA-BC*CD).abs()/(AB*DA+1e-9)
     return devs
 
-def scan(seed=0,total=200000,timebox=3000):
+def scan(seed=0,total=4000000,timebox=3400):
     t0=time.time()
     alldev={}
     n=0

@@ -1,0 +1,4 @@
+/home/ubuntu/repos/geosearch/gpu_iffnc.py:215: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  if np.cross(b-a,c-b)<0.08: ok=False;break
+scanned 200704 quads
+pairwise implication scan (smallness correlation):
