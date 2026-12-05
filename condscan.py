@@ -11,16 +11,37 @@ def mkquad(ts):
 def objs(pts):
     A,B,C,D=pts
     d={}
-    d['E']=lineX(A,B,C,D)   # AB∩CD
-    d['F']=lineX(A,D,B,C)   # AD∩BC
-    d['G']=lineX(A,C,B,D)   # AC∩BD
-    d['MA']=(B+C)/2  # midpoints of sides
+    d['E']=lineX(A,B,C,D)
+    d['F']=lineX(A,D,B,C)
+    d['G']=lineX(A,C,B,D)
+    d['MA']=(B+C)/2
     d['MB']=(C+D)/2
     d['MC']=(D+A)/2
     d['MD']=(A+B)/2
-    d['N1']=(A+C)/2  # diagonal midpoints
+    d['N1']=(A+C)/2
     d['N2']=(B+D)/2
     d['O']=np.zeros(2)
+    # bisector feet on opposite diagonal lines
+    for nm,vI in [('B1f',1),('D1f',3)]:
+        V=pts[vI]
+        nb={'1':[0,2],'3':[2,0]}[str(vI)]
+        P1,P2=pts[nb[0]],pts[nb[1]]
+        u1=(P1-V)/np.linalg.norm(P1-V);u2=(P2-V)/np.linalg.norm(P2-V)
+        ft=lineX(V,V+u1+u2,pts[0],pts[2])
+        d[nm]=ft
+    # tangent lines at vertices: perpendicular to radius through vertex
+    for i,nm in enumerate(['tA','tB','tC','tD']):
+        V=pts[i]
+        tdir=np.array([-V[1],V[0]])
+        d[nm]=(V,V+tdir)  # line rep
+    # tangent intersections
+    for nm,la,lb in [('Tab','tA','tB'),('Tcd','tC','tD'),('Tad','tA','tD'),('Tbc','tB','tC')]:
+        pa,da=d[la];pb,db=d[lb]
+        d[nm]=lineX(pa,da,pb,db)
+    # circumcenters of corner triangles
+    for nm,tr in [('oABC',(0,1,2)),('oABD',(0,1,3)),('oACD',(0,2,3)),('oBCD',(1,2,3))]:
+        try: d[nm]=circumcenter(pts[tr[0]],pts[tr[1]],pts[tr[2]])
+        except Exception: d[nm]=None
     return d
 
 def ang(p1,v,p2):
@@ -48,21 +69,60 @@ def conditions(pts,d):
         out['m:OG=0']=np.linalg.norm(G)  # concurrent diagonals at center — degenerate sense
     return out
 
+def concdev(P1,P2,P3,P4):
+    try:
+        c=circumcenter(P1,P2,P3)
+        return abs(np.linalg.norm(P4-c)-np.linalg.norm(P1-c))
+    except Exception:
+        return 9.0
+
 def conclusions(pts,d):
+    out={}
     A,B,C,D=pts
     E,F,G=d['E'],d['F'],d['G']
-    out={}
-    if E is not None and F is not None and G is not None:
-        # Newton-Gauss: midpoints of EF,EG... collinearity of diagonal midpoints with stuff
-        out['col:N1N2-midEF']=coldev(d['N1'],d['N2'],(E+F)/2)
-    if E is not None:
-        out['col:O,E,N1']=coldev(np.zeros(2),E,d['N1'])
-        out['col:O,E,N2']=coldev(np.zeros(2),E,d['N2'])
-    if F is not None:
-        out['col:O,F,N1']=coldev(np.zeros(2),F,d['N1'])
+    O=np.zeros(2)
+    pts_d={k:v for k,v in d.items() if v is not None and isinstance(v,np.ndarray)}
+    # classicals as controls
     if E is not None and F is not None:
-        # perpendicularity EF perp OG
-        out['perp:EF_OG']=np.dot(F-E,G-np.zeros(2))/(np.linalg.norm(F-E)*max(np.linalg.norm(G),1e-9))
+        out['ctrl:newton']=coldev(d['N1'],d['N2'],(E+F)/2)
+    # collinearities triples among interesting points
+    keys=[k for k in pts_d if k not in ('O',)]
+    import itertools
+    inter=[]
+    for a,b in itertools.combinations(keys,2):
+        if a.startswith('o') or b.startswith('o'): continue
+        if abs(coldev(pts_d[a],pts_d[b],O))<1e9:
+            pass
+    # selected meaningful collinearities with O
+    for k in keys:
+        if k in ('N1','N2','MA','MB','MC','MD'): continue
+        for k2 in ['N1','N2']:
+            v=pts_d[k]
+            if np.linalg.norm(v-O)<30 and np.linalg.norm(d[k2]-O)<30:
+                out['colO:%s%s'%(k,k2)]=coldev(O,v,d[k2])
+    # concyc of tangent-intersection points with vertices
+    for nm,vs in [('Tab',(0,1)),('Tcd',(2,3)),('Tad',(0,3)),('Tbc',(1,2))]:
+        T=d[nm]
+        if T is not None and np.linalg.norm(T)<30:
+            # T, and the two vertices + G concyclic?
+            if G is not None:
+                out['cyc:%s%s'%(nm,'G')]=concdev(T,pts[vs[0]],pts[vs[1]],G)
+    # circumcenter collinearities: oABC etc on lines
+    if E is not None and d['oABC'] is not None and d['oACD'] is not None:
+        pass
+    # parallel/perp relations between tangent lines and diagonals
+    for nm in ['tA','tC']:
+        pa,da=d[nm]
+        td=da-pa
+        out['parT:%sAC'%nm]=np.cross(td,C-A)/(np.linalg.norm(td)*np.linalg.norm(C-A))
+        out['parT:%sBD'%nm]=np.cross(td,D-B)/(np.linalg.norm(td)*np.linalg.norm(D-B))
+    # bisector foot coincidences / collinearities
+    if d['B1f'] is not None and d['D1f'] is not None:
+        if G is not None:
+            out['col:B1fD1fG']=coldev(d['B1f'],d['D1f'],G)
+        out['col:B1fD1fO']=coldev(d['B1f'],d['D1f'],O)
+    if G is not None:
+        out['m:G=O']=np.linalg.norm(G)
     return out
 
 def solve_cond(ts0,cfun,tol=1e-12,maxit=90):
