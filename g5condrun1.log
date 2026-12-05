@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/repos/geosearch/g5condscan.py", line 3, in <module>
+    exec(open('g5mutscan.py').read().split("if __name__")[0].replace("exec(open('gpu_cs2.py').read().split(\"if __name__\")[0])",""))
+  File "<string>", line 2
+    exec(open('gpu_cs2.py').read().split("
+                                         ^
+SyntaxError: unterminated string literal (detected at line 2)
