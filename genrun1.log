@@ -1,0 +1,18 @@
+dev cuda
+UNCOND fracs (n=1024):
+   ANTIeqG 0.000 med 2.4e+00
+   colAntiN1N2 0.000 med 3.0e-01
+   colAntiN1midEF 0.000 med 2.9e+00
+   colftGABCD 0.000 med 3.1e-02
+   ctrl_midcyc 0.000 med 5.2e-01
+   ctrl_newton 1.000 med 1.3e-16
+   cycftG 0.000 med 5.9e-01
+   midcentEqAnti 0.000 med 2.4e+00
+   perpEF_N1N2 0.000 med 8.4e-01
+cond ortho n 1536 HITS {'cycftG': 1.0} ctrls {'ctrl_midcyc': 1.0, 'ctrl_newton': 1.0}
+cond tang n 1536 HITS {} ctrls {'ctrl_newton': 1.0}
+cond eqdiag n 1536 HITS {} ctrls {'ctrl_newton': 1.0}
+cond sumsq n 1536 HITS {'cycftG': 1.0} ctrls {'ctrl_midcyc': 1.0, 'ctrl_newton': 1.0}
+cond angAC90 n 1523 HITS {} ctrls {'ctrl_newton': 1.0}
+cond parEFAB n 0 HITS {} ctrls {}
+cond newton_perp n 1536 HITS {} ctrls {'ctrl_newton': 1.0}

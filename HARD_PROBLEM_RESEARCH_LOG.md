@@ -1418,3 +1418,6 @@ Exact 2022G3 machine (from isl2022.txt): cyclic ABCD; Q,A,B,P collinear in this 
 
 ## cross-machine scan closed — trapezoid-collapse artifact (08:30 AEDT)
 PQparCD hits dead: condition forces AB∥CD exactly (2.9e-16) — solutions trapezoids with E at infinity, hits vacuous. Side-note theoremlet: in 2022G3 machine PQ∥CD ⟺ AB∥CD (isosceles-trapezoid collapse, trivial). Positive controls performed flawlessly though: ctrl_g3 under all conditions, ctrl_g5 ONLY under g5par — machine discrimination proven selective. META-STATE: composition tier closing same as all others. Remaining plan: build cs9 mega-battery cross-product scanner (all conditions × all conclusions from cs2/4/5/6/8 merged), run at volume overnight — volume is the last lever. Also gpu_mmh5 at 773k systems/run zero, iff-scan classicals only.
+
+## general-quad scanner live + classical #8/9 (08:40 AEDT)
+gpu_gen1.py: non-cyclic quadrilateral scanner (A=(0,0),B=(1,0) pinned, 4 dof). Orthodiagonal lane instantly reproduces the eight-point circle classical: feet from G concyclic + side midpoints concyclic (both = 8pt circle content) — positive controls pass, machine validated in new family. Expectation low (general quads more flexible ⟹ shallower), but scan cheap. cs9 mega-battery cyclic scanner running concurrently.

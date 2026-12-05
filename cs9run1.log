@@ -1,0 +1,13 @@
+dev cuda
+scanning 27 conditions: ['EFeqAC', 'EFeqBD', 'EGeqAC', 'MNparPQ', 'QPeqCD', 'bisA', 'bisB', 'bisC', 'colTabTcdN1', 'colTadTbcN2', 'compRatio', 'dG_ABeqCD', 'dGsum', 'diagAngEqA', 'eqRatio', 'g5par', 'harm', 'miqAC', 'miqEF', 'ortho', 'parEFAC', 'parEFBD', 'parN1N2AB', 'ratGsum', 'ratSides1', 'ratSides2', 'tang']
+cond EFeqAC n 646 degen 10 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond EFeqBD n 654 degen 8 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond EGeqAC n 1066 degen 48 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond MNparPQ n 0 degen 824 HITS {} ctrls {}
+cond QPeqCD n 896 degen 20 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond bisA n 1112 degen 97 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond bisB n 1107 degen 86 HITS {'colO_D1f_N1': 0.99} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond bisC n 1041 degen 59 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond colTabTcdN1 n 971 degen 35 HITS {'colO_MIQ_N1': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond colTadTbcN2 n 1036 degen 51 HITS {'colO_MIQ_N2': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond compRatio n 1158 degen 85 HITS {'colO_MIQ_N1': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
