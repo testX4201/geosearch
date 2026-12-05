@@ -866,3 +866,7 @@ LESSON LOGGED: three triviality classes now cover every kill: arc-degeneracy (cy
 
 ## SCAN STATE HANDOFF (17:40 AEDT pre-compaction)
 g2scan3 launched in background: 90 angle-pairs x 12 ratio-pairs x 10 seeds, SAS-aligned combos auto-skipped (ratio endpoints = angle-vertex pairs excluded). Output /tmp/g2scan3.log, pickle /tmp/g2scan3.pkl hmm — note pickle path collision: script writes /tmp/g2scan.pkl overwrite — fine. NEXT HEARTBEAT: triage hits with triviality filters FIRST (SAS done in-scan; check AA/Apollonius alignment second), fp64-gate survivors, log kills. If scan3 empty: implement G4 construction-scan (documented in spec above) — the last unexplored grammar before reconsidering fundamentals.
+
+## NEW UNVERIFIED HIT: DIAGONAL-ANGLE SYSTEM (18:00 AEDT)
+g2scan3 seed1+seed2 replicated: angle(XAC)=angle(XBD) + XB/XD=side-ratio-target — supplementary pairs s1/s2 at 0.66-0.69 fp32. NOTE angles are between X and the DIAGONALS (AC, BD) — a structurally different shape from all killed systems: involves the diagonals directly, so orthodiagonality plausibly enters nontrivially. SAS-alignment: ratio endpoints B,D vs angle-adjacent segments (XA,AC) and (XB,BD) — XB adjacent yes, XD no — PARTIAL alignment only — not obviously SAS-dead. fp64 VERIFICATION TOP PRIORITY next heartbeat (test all 4 target couplings; also check diagonal-intersection degeneracy — the constraint angles reference the diagonals so E-degeneracy is a real risk: at E, angle EAC=0 hmm — angle EAC undefined/zero — check carefully).
+Scan3 still running seeds 3-9.
