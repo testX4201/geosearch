@@ -7,3 +7,5 @@ cond parEFAC n 567 ANGLE-HITS {'angN1_AB_CD': 1.0}
 cond g5par n 972 ANGLE-HITS {}
 err compRatio 'compRatio'
 err ratSides1 'ratSides1'
+cond miqEF n 1008 ANGLE-HITS {}
+cond colTabTcdN1 n 947 ANGLE-HITS {'angN1_AB_CD': 1.0}

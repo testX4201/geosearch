@@ -1,0 +1,3 @@
+dev cuda
+scanning 27 conditions: ['EFeqAC', 'EFeqBD', 'EGeqAC', 'MNparPQ', 'QPeqCD', 'bisA', 'bisB', 'bisC', 'colTabTcdN1', 'colTadTbcN2', 'compRatio', 'dG_ABeqCD', 'dGsum', 'diagAngEqA', 'eqRatio', 'g5par', 'harm', 'miqAC', 'miqEF', 'ortho', 'parEFAC', 'parEFBD', 'parN1N2AB', 'ratGsum', 'ratSides1', 'ratSides2', 'tang']
+cond EFeqAC n 3813 degen 73 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}

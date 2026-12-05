@@ -1,0 +1,9 @@
+dev cuda
+cond par n 1195 hits(>0.5) {'ctrl_g5': 1.0, 'centG': 1.0, 'centMIQ': 1.0}
+cond perp n 684 hits(>0.5) {}
+cond XonAC n 328 hits(>0.5) {}
+cond XonBD n 571 hits(>0.5) {}
+cond eqlen n 902 hits(>0.5) {}
+cond parAB n 0 hits(>0.5) {}
+cond parCD n 1156 hits(>0.5) {}
+cond angsym n 1204 hits(>0.5) {'ctrl_g5': 1.0, 'centG': 1.0, 'centMIQ': 1.0}
