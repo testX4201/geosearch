@@ -9,7 +9,7 @@ Line \(EF\) meets \(AD\) at \(S\) and \(BC\) at \(T\). Prove that the circumcirc
 
 ## Synthetic solution
 
-**Step 1 — the Miquel point.** Let \(U\) be the Miquel point of the complete quadrilateral formed by lines \(AB, BC, CD, DA\) — the common point of circles \((PBC)\), \((PAD)\) wait [EDITORIAL NOTE: precise circles: \((ABQ)\)-type]. Standard fact: since \(ABCD\) is cyclic, \(U\) lies on line \(PQ\), and \(U\) is the inverse of \(G = AC \cap BD\) in the circumcircle of \(ABCD\). (Both machine-verified; classical — Brokard/Miquel cluster.)
+**Step 1 — the Miquel point.** Let \(U\) be the Miquel point of the complete quadrilateral formed by lines \(AB, BC, CD, DA\) — — the common point of the circumcircles of the four triangles \(BCP\), \(ABQ\), \(ADP\), \(CDQ\) formed by taking the four lines three at a time.. Standard fact: since \(ABCD\) is cyclic, \(U\) lies on line \(PQ\), and \(U\) is the inverse of \(G = AC \cap BD\) in the circumcircle of \(ABCD\). (Both machine-verified; classical — Brokard/Miquel cluster.)
 
 **Step 2 — the spiral pivot.** \(U\) is the center of the spiral similarity \(\sigma\) carrying segment \(AB\) to segment \(DC\) (standard: the Miquel point of a complete quadrilateral is the pivot sending either pair of opposite sides to each other). Because \(AE/AB = DF/DC\), the ratio-preserving pivot sends \(E \mapsto F\). Hence \(\triangle UAE \sim \triangle UDF\) (spiral similarity triangles), giving \(\angle UEA = \angle UFD\).
 
