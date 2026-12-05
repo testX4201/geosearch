@@ -42,7 +42,7 @@ def resid(pts,X,sys):
 
 def solve(pts,sys):
     best=None;bestn=9
-    for trial in range(12):
+    for trial in range(5):
         X=np.array([np.cos(trial),np.sin(trial)])*0.3+np.mean(pts,0)*0.5
         for it in range(60):
             r=resid(pts,X,sys)
@@ -90,7 +90,7 @@ def coldev(A,B,C):
     return abs(np.cross(v,C-A))/n
 
 random.seed(7)
-hq=gen(10,5,True);gq=gen(10,77,False)
+hq=gen(5,5,True);gq=gen(5,77,False)
 print('instances',len(hq),len(gq),flush=True)
 
 def transitive(sys):
