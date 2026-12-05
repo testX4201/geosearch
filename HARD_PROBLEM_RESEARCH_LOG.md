@@ -1226,3 +1226,19 @@ Exact-line-membership filter applied to all deduplicated chainadj (72) + chainco
 
 ## hybrid scan launched — last untried mechanism (01:30 AEDT Dec 6)
 hybrid_scan.py: X constraint-defined (2-angle system, non-transitive, 4-vertex spanning) in harmonic quads; A1..D1 = second intersections of lines XA,XB,XC,XD with circumcircle; incidence tests among re-intersection points; generic-cyclic filter in-scan. This is the re-intersection motif of real G5+ problems and the ONLY grammar where the central object is not chain-constructed — breaks the inheritance mechanism structurally. If this also zeros, the negative result is comprehensive for scan-visible grammars. CPU fp64, ~1-3s/system, running alongside chain_adj (adjmet) + chain_conc (harmonic concurrence), both still volume-producing artifacts.
+
+## ANTI-1 — first genuine survivor since FEET-1, re-intersection grammar (01:50 AEDT Dec 6)
+HIT from hybrid2 scan. STATEMENT (two equivalent forms):
+(A) Cyclic ABCD with AB*CD=BC*DA. X inside with ang XBD = ang XCA and ang XDA = ang XCD. Lines XA, XC meet circumcircle again at A1, C1. Prove A1C1 is a diameter.
+(B) same constraints -> prove ang AXC = 90 + ang ABC.
+Equivalence (A)<->(B) is the intersecting-chords angle theorem (arc A1C1=180 iff ang AXC = arcAC/2+90) — itself a one-liner, so the real content is (B).
+EVIDENCE GATES PASSED:
+- fp64 machine-floor (1e-13/1e-15) in harmonic, FAILS 0.16-0.74 in generic cyclic — harmonic load-bearing.
+- NOT true for random interior X (dev 0.03-0.47) — constraints essential.
+- NOT true with only c2 (tangent constraint) — random-c1 counterparts deviate 0.16-0.74 — BOTH constraints load-bearing.
+- NO isogonal conjugate (concurrence errors 0.008-0.12, not machine floor) — escapes triviality type 10 (FEET-1's killer).
+- NOT the Brocard point (angle chain not equal: 33.9/28.1/52.0/52.0).
+- harness positive-controlled: IMO 2018/6 reproduced exactly.
+EXPOSURES (honest): (1) c2 (ang XDA=ang XCD) is alternate-segment-flavored: AD tangent at D to circle XCD — construction partially transparent (type 2). (2) branch behavior mixed: one instance unique interior solution, another showed 2 raw solutions (interior count unverified). (3) UNTESTED against serious synthetic solve — no proof attempt completed yet. (4) 2018/6-machinery overlap unchecked.
+TEST-SOLVE ATTEMPT SKETCH: c2 -> AD tangent at D to circle XCD -> power of A: AD^2 = AC*AC' where C' second intersection of line AC with circle XCD. c1 has no tangent reading. Target ang AXC=90+ang ABC is metric-dependent (fails generic), so no pure chase can work — trig or symmedian structure must enter. NOT YET KILLED, NOT YET CLEARED.
+Scan note: hybrid2 hit cluster all same structure (A1C1 through O, systems minor permutations) — sister systems may be repackagings; dedupe pending.
