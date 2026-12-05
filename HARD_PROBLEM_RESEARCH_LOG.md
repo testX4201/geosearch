@@ -1332,3 +1332,6 @@ NEXT HEARTBEAT: implement metric-mixed constraint grammar (atX angle + one lengt
 
 ## GPU era (05:35 AEDT)
 gpu_mmh2/gpu_mmh3 running: torch fp64 batched Newton on T4, ~350-700 systems/sec (200x CPU). Grammar: angle constraint atX=fixed + metric constraint (prod or ratio form) in HARMONIC cyclic quads, conclusions arcmid collinearities + concyc widened. CPU scans all finished timeboxes: mixed strict 17824 systems 0 hits; relaxed angle scan hits all G3-variants/tangent-repackaged (dead); mm CPU lanes 25k systems 0 hits; gate-pass rate 23% confirms pipeline non-vacuous. Positive-control caveat: no known mm-shaped theorem exists to validate the mm scan — absense of hits is evidence, not proof.
+
+## artifact family #12: metric index cancellation (05:50 AEDT)
+gpu_mmh4 produced 500+ perpendicularity hits/hour — ALL artifact: prod/rr metric constraints with overlapping vertex indices cancel algebraically (XA·XC=XB·XC forces XA=XB), dropping X onto a perpendicular bisector; conclusion then inherited. Fixed: all four indices distinct (permutation sampling) + same-side perpendicularity conclusions excluded. Corrected scan: 10336 systems, ZERO hits. Artifact tally now includes: index-cancellation. GPU scan gpu_mmh5 running full volume (harmonic quads, mixed metric+angle constraints, wide conclusions).
