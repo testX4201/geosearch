@@ -1,0 +1,48 @@
+dev cuda
+UNCOND (frac near-zero / median):
+   colB1D1O 0.000 4.7e-01
+   colMIQGO 0.986 1.3e-11
+   colMidEFGN1 0.000 1.0e+00
+   colMidEFGO 0.000 1.2e+00
+   colO_B1f_N1 0.000 1.7e-01
+   colO_B1f_N2 0.000 2.4e-01
+   colO_D1f_N1 0.000 1.5e-01
+   colO_D1f_N2 0.000 2.5e-01
+   colO_E_N1 0.000 2.6e-01
+   colO_E_N2 0.000 2.4e-01
+   colO_F_N1 0.000 2.9e-01
+   colO_F_N2 0.000 2.7e-01
+   colO_MIQ_N1 0.000 2.1e-01
+   colO_MIQ_N2 0.000 2.1e-01
+   colO_Tab_N1 0.000 1.8e-01
+   colO_Tab_N2 0.000 2.8e-01
+   colO_Tad_N1 0.000 1.8e-01
+   colO_Tad_N2 0.000 2.1e-01
+   colO_Tbc_N1 0.000 2.2e-01
+   colO_Tbc_N2 0.000 1.9e-01
+   colO_Tcd_N1 0.000 2.9e-01
+   colO_Tcd_N2 0.000 1.8e-01
+   colO_midEF_N1 0.000 1.8e-01
+   colO_midEF_N2 0.000 1.7e-01
+   colTabTcdG 1.000 8.7e-17
+   colTabTcdO 0.000 5.2e-01
+   colTadTbcG 1.000 9.7e-17
+   colTadTbcO 0.000 5.3e-01
+   ctrl_g5 0.000 4.2e-01
+   ctrl_newton 1.000 1.1e-16
+   cycMIQEG 0.000 8.7e-01
+   cycTabG 0.000 1.9e+00
+   cycTadG 0.000 2.5e+00
+   cycTbcG 0.000 8.2e-01
+   cycTcdG 0.000 1.2e+00
+   perpEFOG 1.000 1.5e-16
+cond harm n 3287 kitefrac 0.00 HITS {} ctrls-hit {'ctrl_newton': 1.0}
+cond tang n 3131 kitefrac 0.00 HITS {} ctrls-hit {'ctrl_newton': 1.0}
+cond bisA n 3171 kitefrac 0.00 HITS {} ctrls-hit {'ctrl_newton': 1.0}
+cond ortho n 2681 kitefrac 0.00 HITS {} ctrls-hit {'ctrl_newton': 1.0}
+cond parEFAC n 1580 kitefrac 0.00 HITS {'colO_MIQ_N1': 1.0} ctrls-hit {'ctrl_newton': 1.0}
+cond g5par n 3260 kitefrac 0.00 HITS {} ctrls-hit {'ctrl_g5': 1.0, 'ctrl_newton': 1.0}
+cond colTabTcdN1 n 2659 kitefrac 0.00 HITS {'colO_MIQ_N1': 1.0} ctrls-hit {'ctrl_newton': 1.0}
+cond miqG n 0 kitefrac 0.00 HITS {} ctrls-hit {}
+cond miqEF n 2913 kitefrac 0.00 HITS {} ctrls-hit {'ctrl_newton': 1.0}
+cond colTadTbcN2 n 2919 kitefrac 0.00 HITS {'colO_MIQ_N2': 1.0} ctrls-hit {'ctrl_newton': 1.0}

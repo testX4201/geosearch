@@ -22,9 +22,10 @@ def circum_t(P1,P2,P3):
     M=torch.stack([torch.stack([2*(P2[...,0]-P1[...,0]),2*(P2[...,1]-P1[...,1])],dim=-1),
                    torch.stack([2*(P3[...,0]-P1[...,0]),2*(P3[...,1]-P1[...,1])],dim=-1)],dim=-2)
     rhs=torch.stack([(P2*P2).sum(-1)-(P1*P1).sum(-1),(P3*P3).sum(-1)-(P1*P1).sum(-1)],dim=-1)
-    sol=torch.linalg.lstsq(M,rhs.unsqueeze(-1)).solution.squeeze(-1)
-    bad=torch.isnan(sol).any(-1)|torch.isinf(sol).any(-1)
-    sol=torch.where(bad.unsqueeze(-1),torch.full_like(sol,1e6),sol)
+    eps=1e-11*torch.eye(2,device=M.device).expand(M.shape[:-2]+(2,2)) if M.dim()>2 else 1e-11*torch.eye(2,device=M.device)
+    sol=torch.linalg.solve(M+eps,rhs.unsqueeze(-1)).squeeze(-1)
+    bad=torch.isnan(sol).any(-1)|torch.isinf(sol).any(-1)|(torch.norm(sol,dim=-1)>1e8)
+    sol=torch.where(bad.unsqueeze(-1),torch.full_like(sol,1e7),sol)
     return sol
 
 def objs_t(pts):
