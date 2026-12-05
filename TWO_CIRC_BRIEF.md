@@ -16,6 +16,13 @@ Enriched (same circle, nothing extra): the mirror construction with lines AC,BD 
 - X1 = (0.9702, 0.2422), Y1 = (0.6129, 0.7902), X2 = (1.6675, 0.4395), Y2 = (0.7580, 1.0990)
 - I1 = (0.1006, 1.5757) — on circle U1U2E exactly
 
+## STRUCTURAL DECODE (found after the first report — the proof skeleton)
+Let Ω = circle (U1,U2,E), and let E2 = second intersection of line CD with Ω, F2 = second intersection of line AB with Ω. Then, all machine-floor:
+- **X1Y1 passes through E2** — and so does Z1W1 (both ω1-connectors concur at E2!)
+- **X2Y2 passes through F2** — and so does Z2W2 (both ω2-connectors concur at F2)
+- I1 = X1Y1∩X2Y2 on Ω is then the remaining content; K1=E2, K2=F2.
+So the core lemma is a CONCURRENCE: the ω1-chords joining second-intersection points of the transversal grid concur at the second intersection of the opposite line with Ω. Since X1,Y1,Z1,W1,U1,U2 all lie on ω1, this is inscribed-hexagon projective territory (Pascal-type machinery) — consistent with real difficulty.
+
 ## What I ruled out (kill-routes exhausted)
 - NOT the double-circle pivot lemma (X1,X2,U2 not collinear)
 - X2 is not the spiral image of X1 at U1 or U2; line X2Y2 is not the spiral image-line of X1Y1
