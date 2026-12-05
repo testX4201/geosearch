@@ -1,0 +1,9 @@
+dev cuda
+cond compRatio n 1579 HITS {'colO_MIQ_N1': 1.0} ctrls {'ctrl_newton': 1.0}
+cond eqRatio n 1579 HITS {} ctrls {'ctrl_newton': 1.0}
+cond ratG1 n 1067 HITS {'colTabTcdO': 1.0} ctrls {}
+cond ratG2 n 1087 HITS {} ctrls {'ctrl_newton': 1.0}
+cond ratSides1 n 1579 HITS {'colO_MIQ_N1': 0.99} ctrls {'ctrl_newton': 0.99}
+cond ratSides2 n 1574 HITS {'colO_MIQ_N1': 0.99} ctrls {'ctrl_newton': 0.99}
+cond ratSides3 n 1578 HITS {} ctrls {'ctrl_newton': 1.0}
+cond ratGsum n 1486 HITS {} ctrls {'ctrl_newton': 1.0}
