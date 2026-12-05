@@ -1512,3 +1512,8 @@ PX1·PY1·EC·ED = PC·PD·EA·EB signed — med 6.9e-16 max 5e-13 over 23 confi
 
 ## HEARTBEAT-END STATE (12:15 AEDT)
 2CIRC-1 is the search's best survivor: verified 7-point-circle theorem, complete structural decode (connector concurrence at E2/F2), validated power-chase proof route (identity machine-floor), no trivial collapse across 12+ kill-routes. Difficulty genuinely uncertain but proof is visibly multi-step. E2F2 line has no extra structure (scan sharp). USER INPUT NEEDED: test-solve + originality recognition. Overnight: scan2c lanes + fleet continue as insurance. IF user judges base theorem too easy or known: scan amplified variants — the two-circle machinery is built and fast. All files: TWO_CIRC_BRIEF.md, gpu_2cscan.py, log, FINAL_REPORT.md in repo+memory.
+
+## scan2c final reads (12:17 AEDT) — conditioned corners all classical/degenerate
+- parABCD: colK1K2U1 frac 1.0 is TRIVIAL under degenerate Ω→line U1U2 (E at infinity). The parallel-chord corner is Reim's-theorem classical territory — not new difficulty.
+- eqrad/ortho2c: on-circle hits are restatements of the unconditional theorem in special families — no new content.
+- CONCLUSION: the unconditional 2CIRC-1 theorem is the family's center of mass; conditioned variants add nothing. Everything now hinges on difficulty+originality of the base theorem — user test-solve decisive.
