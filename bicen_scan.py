@@ -141,13 +141,13 @@ while time.time()-t0<2100:
         k=list(keys)[0]
         mh=max(h[0][0] for h in H)
         mgvals=[g[0][0] for g in G if g is not None and g[0][1]==k]
-        mg=max(mgvals) if mgvals else 1.0
+        mg=max(mgvals) if len(mgvals)>=2 else -1
         if mh<1e-8 and mg>1e-3:
             nh+=1;f.write(f'BICEN {sys} {k}\n');f.flush()
             print('HIT',sys,k,flush=True)
     mhc=max(h[1] for h in H)
     mgc=max(g[1] for g in G if g is not None) if any(g is not None for g in G) else 9
-    if mhc<1e-8 and mgc>1e-3:
+    if False:
         nh+=1;f.write(f'BICENccyc {sys}\n');f.flush()
         print('HITccyc',sys,flush=True)
     if nt%100==0: print('progress',nt,nh,'%.0fs'%(time.time()-t0),flush=True)

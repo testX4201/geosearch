@@ -1251,3 +1251,7 @@ STATE: anti-correlation thesis empirically total (zero clean chain hits anywhere
 
 ## branch-aware scan note (02:00 AEDT)
 hybrid3 (interior-uniqueness gate + re-intersection conclusions): gate passes ~1/3 of random systems; ~500+ gate-passing systems scanned in first 6 min, zero hits. The one phenomenon that existed here (ANTI-1) is unpackagable. Scan continues to timebox.
+
+## KILL: bicentric ccyc hits — same-circle artifact + vacuous generic pass (02:20 AEDT)
+BICENccyc hits dead on inspection: A1..D1 are second intersections with the circumcircle — they lie ON the unit circle, so concyclicity is definitional (same-circle artifact). The generic comparison passed vacuously (no unique-interior solutions in generic → mg default). Also: mutate_scan DONE — all 17 edit-distance-1 mutations of ANTI-1 system under DA-1 gate: ZERO hits. ANTI-1 neighborhood closed.
+LESSON folded into scan design: ccyc tests among re-intersection points of the same circle are meaningless by construction — the re-intersection grammar may ONLY use passthrough/collinearity/angle conclusions. bicen_scan fixed accordingly.
