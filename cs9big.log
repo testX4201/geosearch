@@ -21,3 +21,9 @@ cond miqAC n 1873 degen 101 HITS {'colO_E_N1': 1.0, 'colO_F_N1': 1.0, 'colO_Tab_
 cond miqEF n 6255 degen 246 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
 cond ortho n 5581 degen 378 HITS {'cycftG': 0.88} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
 cond parEFAC n 3473 degen 42 HITS {'colO_MIQ_N1': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond parEFBD n 3550 degen 58 HITS {'colO_MIQ_N2': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond parN1N2AB n 0 degen 3533 HITS {} ctrls {}
+cond ratGsum n 4474 degen 2322 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond ratSides1 n 6755 degen 589 HITS {'colO_MIQ_N1': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond ratSides2 n 6744 degen 581 HITS {'colO_MIQ_N1': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond tang n 6514 degen 469 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}

@@ -2,6 +2,14 @@
 exec(open("gpu_cs7.py").read().split("if "+"__name"+"__")[0])
 import torch,numpy as np,sys
 
+def lineX_t(p1,p2,p3,p4):
+    d=p2-p1;e=p4-p3
+    det=d[...,0]*(-e[...,1])-(-e[...,0])*d[...,1]
+    det=torch.where(det.abs()<1e-12,torch.full_like(det,1e-12),det)
+    rhs=p3-p1
+    s=(rhs[...,0]*(-e[...,1])-(-e[...,0])*rhs[...,1])/det
+    return p1+s.unsqueeze(-1)*d
+
 def circle3_t(p1,p2,p3):
     # returns center (B,2) and radius (B,)
     c=circum_t(p1,p2,p3)
@@ -18,15 +26,30 @@ def tang_battery(pts,d):
     # build circle inventory from object points
     A,B,C,D=pts[:,0],pts[:,1],pts[:,2],pts[:,3]
     O=torch.zeros_like(A)
+    Mab=(A+B)/2;Mbc=(B+C)/2;Mcd=(C+D)/2;Mda=(D+A)/2
+    # connector-line intersection objects (G22 shape): line through opposite side midpoints meets the other pair of sides
+    ADl=D-A;BCl=C-B
+    S1=lineX_t(Mab,Mcd,A,D);T1=lineX_t(Mab,Mcd,B,C)
+    S2=lineX_t(Mbc,Mda,A,B);T2=lineX_t(Mbc,Mda,C,D)
     objs={'E':d['E'],'F':d['F'],'G':d['G'],'N1':d['N1'],'N2':d['N2'],'MIQ':d['MIQ'],
           'B1f':d['B1f'],'D1f':d['D1f'],'Tab':d['Tab'],'Tcd':d['Tcd'],'Tad':d['Tad'],'Tbc':d['Tbc'],
-          'midEF':d['midEF'],'O':O,'A':A,'B':B,'C':C,'D':D}
+          'midEF':d['midEF'],'O':O,'A':A,'B':B,'C':C,'D':D,
+          'Mab':Mab,'Mbc':Mbc,'Mcd':Mcd,'Mda':Mda,'S1':S1,'T1':T1,'S2':S2,'T2':T2}
     # circles through meaningful triples (no vertices-only — those are trivial)
     triples=[('wE','E','N1','G'),('wF','F','N2','G'),('wMIQ','MIQ','E','F'),
              ('wD1','D1f','E','G'),('wB1','B1f','F','G'),('wTab','Tab','Tcd','G'),
              ('wTad','Tad','Tbc','G'),('wEN','E','N1','N2'),('wFN','F','N1','N2'),
              ('wMN','MIQ','N1','N2'),('wME','MIQ','E','G'),('wMF','MIQ','F','G'),
-             ('wEF','E','F','G'),('w12','N1','N2','G')]
+             ('wEF','E','F','G'),('w12','N1','N2','G'),
+             ('wG22a','E','Mab','Mcd'),('wG22b','F','Mbc','Mda'),
+             ('wG22c','E','Mab','Mda'),('wG22d','F','Mbc','Mcd'),
+             ('wG22e','E','Mbc','Mcd'),('wG22f','F','Mab','Mda'),
+             ('wM1','Mab','Mcd','G'),('wM2','Mbc','Mda','G'),
+             ('wM3','Mab','Mcd','MIQ'),('wM4','Mbc','Mda','MIQ'),
+             ('wM5','Mab','Mbc','E'),('wM6','Mcd','Mda','E'),
+             ('wM7','Mab','Mda','F'),('wM8','Mbc','Mcd','F'),
+             ('wS1T1','F','S1','T1'),('wS2T2','E','S2','T2'),
+             ('wS1T1b','E','S1','T1'),('wS2T2b','F','S2','T2')]
     circs={}
     psets={}
     for nm,x,y,z in triples:
