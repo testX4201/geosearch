@@ -41,6 +41,33 @@ def objs_t(pts):
         ti=torch.stack([-Vi[...,1],Vi[...,0]],dim=-1)
         tj=torch.stack([-Vj[...,1],Vj[...,0]],dim=-1)
         d[nm]=lineX_t(Vi,Vi+ti,Vj,Vj+tj)
+    # Miquel point: second intersection of circles EAD and EBC
+    E,F,G=d['E'],d['F'],d['G']
+    d['midEF']=(E+F)/2
+    d['midGE']=(G+E)/2
+    d['midFG']=(F+G)/2
+    def circum_t(P1,P2,P3):
+        M=torch.stack([torch.stack([2*(P2[...,0]-P1[...,0]),2*(P2[...,1]-P1[...,1])],dim=-1),
+                       torch.stack([2*(P3[...,0]-P1[...,0]),2*(P3[...,1]-P1[...,1])],dim=-1)],dim=-2)
+        rhs=torch.stack([(P2*P2).sum(-1)-(P1*P1).sum(-1),(P3*P3).sum(-1)-(P1*P1).sum(-1)],dim=-1)
+        sol=torch.linalg.solve(M,rhs.unsqueeze(-1)).squeeze(-1)
+        return sol
+    c1=circum_t(E,A,D); r1=torch.norm(E-c1,dim=-1,keepdim=True)
+    c2=circum_t(E,B,C); r2=torch.norm(E-c2,dim=-1,keepdim=True)
+    dd=c2-c1
+    dist=torch.norm(dd,dim=-1,keepdim=True)
+    aa=(r1*r1-r2*r2+dist*dist)/(2*dist+1e-300)
+    hh=torch.sqrt(torch.clamp(r1*r1-aa*aa,min=0.0))
+    xm=c1+aa*dd/(dist+1e-300)
+    perp=torch.stack([-dd[...,1],dd[...,0]],dim=-1)/(dist+1e-300)
+    cand1=xm+hh*perp
+    cand2=xm-hh*perp
+    # pick the one farther from E (E is the known intersection)
+    pick=(torch.norm(cand1-E,dim=-1)>torch.norm(cand2-E,dim=-1))
+    d['MIQ']=torch.where(pick.unsqueeze(-1),cand1,cand2)
+    d['midEF']=(E+F)/2
+    d['midFG']=(F+G)/2
+    d['midGE']=(G+E)/2
     return d
 
 def conds_t(pts,d):
@@ -67,6 +94,12 @@ def conds_t(pts,d):
     G=d['G']
     for nm in ['Tab','Tcd','Tad','Tbc']:
         out['colT%sG'%nm]=coldev_t(d[nm],G,torch.zeros_like(G))
+    # Miquel-point conditions
+    MIQ=d['MIQ']
+    out['miqG']=torch.norm(MIQ-G,dim=-1)
+    out['miqAC']=coldev_t(MIQ,A,C)
+    out['miqBD']=coldev_t(MIQ,B,D)
+    out['miqEF']=coldev_t(MIQ,E,F)
     return out
 
 def concls_t(pts,d):
@@ -80,7 +113,6 @@ def concls_t(pts,d):
         for k2 in ['N1','N2']:
             out['colO_%s_%s'%(k,k2)]=coldev_t(O,d[k],d[k2])
     # E,G,F pairwise collinear-with
-    out['colB1D1G']=coldev_t(d['B1f'],d['D1f'],G)
     out['colB1D1O']=coldev_t(d['B1f'],d['D1f'],O)
     # tangent parallel diagonal
     for nm,i in [('tA',0),('tC',2)]:
@@ -101,8 +133,23 @@ def concls_t(pts,d):
     for nm,i,j in [('Tab',2,3),('Tcd',0,1),('Tad',1,2),('Tbc',0,2)]:
         T=d[nm]
         cc=circum_t(pts[...,i,:],pts[...,j,:],G)
-        dev_cyc=torch.abs(torch.norm(T-cc,dim=-1)-torch.norm(pts[...,i,:]-cc,dim=-1))
+        rad=torch.norm(pts[...,i,:]-cc,dim=-1)
+        dev_cyc=torch.abs(torch.norm(T-cc,dim=-1)-rad)/(rad+1e-9)
         out['cyc%sG'%nm]=dev_cyc
+    MIQ=d['MIQ']
+    # Miquel collinearities/relations
+    for k2 in ['G','N1','N2']:
+        out['colMIQ%s'%k2]=coldev_t(MIQ,O,d[k2])
+    out['miqEqFG']=coldev_t(MIQ,d['midFG'],O)
+    # midsegment collinearities
+    out['colMidEFGO']=coldev_t(d['midEF'],d['midGE'],O)
+    out['colMidEFGN1']=coldev_t(d['midEF'],d['midGE'],d['N1'])
+    # perpendicularity EF perp OG normalized
+    lenEF=torch.norm(F-E,dim=-1)+1e-300
+    lenOG=torch.norm(G-O,dim=-1)+1e-300
+    out['perpEFOG']=((F-E)*(G-O)).sum(-1)/(lenEF*lenOG)
+    # MIQ lies on circumcircle trivially — dev check as control
+    out['ctrl_miqoncirc']=torch.abs(torch.norm(MIQ-O,dim=-1)-1.0)
     # control: newton-gauss (should hit unconditionally)
     out['ctrl_newton']=coldev_t(d['N1'],d['N2'],(E+F)/2)
     return out
@@ -182,6 +229,6 @@ if __name__=='__main__':
     print('UNCOND frac near-zero per conclusion:')
     for cn,v in sorted(cc.items()):
         print('  ',cn,'%.2f'%(v.abs()<1e-8).float().mean().item())
-    for cname in ['harm','bisA','ortho','parEFAC','colTTabG']:
+    for cname in ['harm','tang','bisA','bisB','ortho','parEFAC','parEFBD','colTTabG','miqG','miqAC','miqEF']:
         hits,tot=scan_gpu(cname)
         print('cond',cname,'ntested',tot,'cond-hits:',{k:'%.2f'%np.mean(v) for k,v in hits.items()})
