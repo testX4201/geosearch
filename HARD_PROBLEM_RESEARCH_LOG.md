@@ -1520,3 +1520,6 @@ PX1·PY1·EC·ED = PC·PD·EA·EB signed — med 6.9e-16 max 5e-13 over 23 confi
 
 ## originality-risk upgrade (12:23 AEDT): Johnson 1929 neighborhood
 Search surfaced the classical complete-quadrilateral circle-chain literature (Johnson 1929 'Modern Geometry', Steiner/Mention 1862): chains of circles through grid points of a complete quadrilateral, common-chord intersection theorems — EXACTLY the structural neighborhood of 2CIRC-1. The specific theorem not found verbatim in searchable sources, but the family was heavily mined in the 1862-1929 literature. Honest assessment now: originality doubtful-to-unlikely for the unconditional form. If user confirms triviality or recognition, fallback directions: (a) conditioned/amplified variants within the grid, (b) accept and pivot back to composition.
+
+## pairing selectivity probe (12:25 AEDT) — negative, structure sharp
+Cross-pairing connectors (X1Z1∩X2Z2, X1W1∩X2W2) do NOT land on Ω (med dev 0.2, 0.08). Only the pairing-consistent connectors (AD/BC scheme vs AC/BD scheme) give on-circle intersections. The theorem's structure is selective and sharp — another sign of real content rather than generic closure.
