@@ -1,7 +1,7 @@
 # G8-port scan: cyclic quad, P on perp bisector of BD inside, Q on perp bisector of AC inside,
 # angle-sum coupling, iterated intersections, circumcenter/power structure scan
 import numpy as np
-exec(open('inversion.py').read().split("if __name__")[0])
+exec(open("inversion.py").read().split("if False")[0])
 
 def deg(r): return r*180/np.pi
 
