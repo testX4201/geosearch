@@ -1,0 +1,12 @@
+dev cuda two-circle conditioned scan
+Traceback (most recent call last):
+  File "/home/ubuntu/repos/geosearch/gpu_2cscan.py", line 126, in <module>
+    scan2c(c)
+  File "/home/ubuntu/repos/geosearch/gpu_2cscan.py", line 92, in scan2c
+    th=torch.rand(B,6,generator=g)
+TypeError: rand() received an invalid combination of arguments - got (Tensor, int, generator=torch._C.Generator), but expected one of:
+ * (tuple of ints size, *, torch.Generator generator, tuple of names names, torch.dtype dtype = None, torch.layout layout = None, torch.device device = None, bool pin_memory = False, bool requires_grad = False)
+ * (tuple of ints size, *, torch.Generator generator, Tensor out = None, torch.dtype dtype = None, torch.layout layout = None, torch.device device = None, bool pin_memory = False, bool requires_grad = False)
+ * (tuple of ints size, *, Tensor out = None, torch.dtype dtype = None, torch.layout layout = None, torch.device device = None, bool pin_memory = False, bool requires_grad = False)
+ * (tuple of ints size, *, tuple of names names, torch.dtype dtype = None, torch.layout layout = None, torch.device device = None, bool pin_memory = False, bool requires_grad = False)
+
