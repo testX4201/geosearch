@@ -1,2 +1,7 @@
 dev cuda
 UNCOND: {'colftE_ABCD': '1.00/0.0e+00', 'colftE_BCDA': '0.00/7.5e-01', 'colftF_ABCD': '0.00/5.1e-01', 'colftF_BCDA': '1.00/0.0e+00', 'colftGO': '0.00/6.2e-01', 'colftG_ABCD': '0.00/7.1e-02', 'colftG_BCDA': '0.00/6.6e-02', 'colftMIQ_ABCD': '0.00/1.7e-01', 'colftMIQ_BCDA': '0.00/1.7e-01', 'cyc_ftE': '0.00/3.1e-01', 'cyc_ftF': '1.00/2.5e-12', 'cyc_ftG': '0.00/4.1e-01', 'cyc_ftMIQ': '0.22/4.3e-08'}
+cond ftG_ABCD n 0 HITS {}
+cond ftG_midAB n 201 HITS {'colftG_ABCD': 0.99, 'colftF_ABCD': 0.97, 'colftGO': 0.99}
+cond dG_ABeqCD n 802 HITS {'colftG_BCDA': 1.0, 'colftE_BCDA': 1.0, 'colftMIQ_BCDA': 1.0}
+cond dG_sum n 1613 HITS {}
+cond ftG_midCD n 522 HITS {'colftG_ABCD': 0.96, 'colftF_ABCD': 0.96, 'colftGO': 0.96}
