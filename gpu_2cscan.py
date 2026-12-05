@@ -83,13 +83,33 @@ def concl2(A,B,C,D,o):
     # miquel-ish: circle through U1,U2 and points
     out['cycEU1U2G']=cycdev_t(E,U1,U2,G)
     out['cycI1I2U1U2']=cycdev_t(I1,I2,U1,U2)
+    # expanded battery v2
+    K1=lineX_t(X1,Y1,Z1,W1);K2=lineX_t(X2,Y2,Z2,W2)
+    cI=circum_t(U1,U2,E)
+    rI=torch.norm(U1-cI,dim=-1).clamp(min=1e-9)
+    for nm,P in [('I1',I1),('I2',I2),('K1',K1),('K2',K2),('F',F),('G',G)]:
+        out['onc'+nm]=(torch.norm(P-cI,dim=-1)-rI).abs()/rI
+    out['colK1K2E']=coldev_t(K1,K2,E)
+    out['colK1K2G']=coldev_t(K1,K2,G)
+    out['colI1I2K1']=coldev_t(I1,I2,K1)
+    out['colI1EF']=coldev_t(I1,E,F)
+    out['colK1K2U1']=coldev_t(K1,K2,U1)
+    out['cycX1Y1K2U1']=cycdev_t(X1,Y1,K2,U1)
+    out['cycX1Y1Z1W2']=cycdev_t(X1,Y1,Z1,W2)
+    out['cycX1Z1Y2W2']=cycdev_t(X1,Z1,Y2,W2)
+    # intersections of cross-connectors
+    J1=lineX_t(X1,Z1,X2,Z2)
+    J2=lineX_t(Y1,W1,Y2,W2)
+    out['oncJ1']=(torch.norm(J1-cI,dim=-1)-rI).abs()/rI
+    out['oncJ2']=(torch.norm(J2-cI,dim=-1)-rI).abs()/rI
+    out['colJ1J2E']=coldev_t(J1,J2,E)
     return out
 
-def scan2c(cname,B=256,nbatch=3,seed0=0):
+def scan2c(cname,bSZ=256,nbatch=3,seed0=0):
     hits={};tot=0
     for nb in range(nbatch):
         g=torch.Generator(device='cpu').manual_seed(seed0*13+nb)
-        th=torch.rand(B,6,generator=g)
+        th=torch.rand(bSZ,6,generator=g)
         th[:,0]=th[:,0]*3.5+0.4
         th[:,1:3]=th[:,1:3]*1.4-0.7
         th[:,3]=th[:,3]*1.0-0.7

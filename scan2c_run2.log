@@ -1,0 +1,9 @@
+dev cuda two-circle conditioned scan
+2C parABCD n 760 HITS {'parX1Y1X2Y2': 1.0, 'parZ1W1Z2W2': 1.0, 'cycI1I2U1U2': 1.0}
+2C reim n 730 HITS {'cycI1I2U1U2': 0.73}
+2C ortho2c n 766 HITS {'cycI1I2U1U2': 1.0}
+2C tangentcirc n 572 HITS {'cycI1I2U1U2': 1.0}
+2C eqrad n 756 HITS {'cycI1I2U1U2': 1.0}
+2C reim2 n 0 HITS {}
+2C concentric n 0 HITS {}
+2cscan done
