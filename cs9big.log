@@ -3,3 +3,7 @@ scanning 27 conditions: ['EFeqAC', 'EFeqBD', 'EGeqAC', 'MNparPQ', 'QPeqCD', 'bis
 cond EFeqAC n 3813 degen 73 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
 cond EFeqBD n 3933 degen 41 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
 cond EGeqAC n 6261 degen 231 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond MNparPQ n 0 degen 4872 HITS {} ctrls {}
+cond QPeqCD n 5350 degen 140 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond bisA n 6567 degen 544 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond bisB n 6534 degen 542 HITS {'colO_D1f_N1': 0.99} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}

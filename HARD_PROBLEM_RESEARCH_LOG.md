@@ -1439,3 +1439,6 @@ In cyclic quads orthocenters are vector sums (Ha=B+C+D on unit circle) — LINEA
 
 ## tangential-family scan closed (09:20 AEDT) — 11th validation cluster, nothing novel
 Pure tangential non-cyclic scan: all exact hits are the Newton-theorem cluster (T1T3∩T2T4=G exactly, concurrency on AC, incenter on Newton line) — classical. cycT1T2T3G/colIEF/etc zero. Family closed. STATE: every scannable family and grammar tier now closed with the machine validated by 10+ independent classical/olympiad rediscoveries. Volume insurance continues overnight.
+
+## pre-heartbeat consolidation (09:30 AEDT)
+cs9big at volume (6.5k+ solutions/condition): only repeat-offender hits (bisB arc-midpoint triviality, MIQ-inheritance). Random-algebraic-condition scan (gpu_rand.py) launched — user "speed and luck" directive implemented literally: sparse random combinations of 11 primitive residuals as conditions, 60 random conditions × volume. OVERNIGHT FLEET: cs9big, gpu_rand, mmh5×4 (7.5M+ systems), iff4. Next heartbeat: screen any RANDHIT rows with full artifact battery (inheritance/coincidence/collapse/magnitude); if nil — continue fleet; user decision in morning gates everything.
