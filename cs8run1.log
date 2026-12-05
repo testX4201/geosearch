@@ -1,2 +1,8 @@
 dev cuda
 uncond fracs nonzero: {'perpEFOG': 1.0, 'colTabTcdG': 1.0, 'colTadTbcG': 1.0, 'colMIQGO': 0.99, 'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond QonBD n 0 HITS {} ctrls {}
+cond PonAC n 0 HITS {} ctrls {}
+cond PQparCD n 1492 HITS {'colTabTcdO': 0.92, 'g3X_on_OG': 0.92, 'cycQPMN': 0.92} ctrls {'ctrl_g3': 1.0}
+cond MNparPQ n 1058 HITS {'colTabTcdO': 0.99, 'g3X_on_OG': 0.99, 'cycQPMN': 0.99} ctrls {'ctrl_g3': 1.0}
+cond QPeqCD n 1184 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond g5par n 1601 HITS {} ctrls {'ctrl_g5': 1.0, 'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
