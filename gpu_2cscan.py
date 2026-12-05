@@ -85,6 +85,30 @@ def concl2(A,B,C,D,o):
     out['cycI1I2U1U2']=cycdev_t(I1,I2,U1,U2)
     # expanded battery v2
     K1=lineX_t(X1,Y1,Z1,W1);K2=lineX_t(X2,Y2,Z2,W2)
+    # E2/F2 objects: second iscts of lines CD/AB with circle Omega=(U1,U2,E)
+    cO=circum_t(U1,U2,E)
+    rO=torch.norm(U1-cO,dim=-1).clamp(min=1e-9)
+    def lcs(p1,p2,through):
+        dirv=p2-p1
+        dd=(dirv*dirv).sum(-1).clamp(min=1e-24)
+        w=through-cO
+        return through+(-2*(w*dirv).sum(-1)/dd).unsqueeze(-1)*dirv
+    E2=lcs(C,D,E);F2=lcs(A,B,E)
+    # lines AD,BC,AC,BD meet Omega again at?
+    G_ad=lcs(A,D,lineX_t(A,D,A,D)*0+A)  # need through-point on Omega — none known; skip
+    out['colE2F2U1']=coldev_t(E2,F2,U1)
+    out['colE2F2U2']=coldev_t(E2,F2,U2)
+    out['colE2F2E']=coldev_t(E2,F2,E)
+    out['colE2F2G']=coldev_t(E2,F2,G)
+    out['colE2F2O']=coldev_t(E2,F2,torch.zeros_like(A))
+    # E2/F2 vs original circle intersections: circle E2F2U1U2 trivially Omega. test E2F2 line vs radical axis parallel
+    dr=U2-U1;dE=F2-E2
+    out['parE2F2U1U2']=(cr2(dE,dr).abs()/(torch.norm(dE,dim=-1)*torch.norm(dr,dim=-1)).clamp(min=1e-12))
+    # does line E2F2 pass through center of Omega — i.e. E2F2 diameter?
+    out['diamE2F2']=coldev_t(E2,F2,cO)
+    # circle through E2,F2 tangent? or E2F2 = EF-related: collinear with F point of quad
+    out['colE2F2F']=coldev_t(E2,F2,F)
+    out['colE2F2I1']=coldev_t(E2,F2,I1)
     cI=circum_t(U1,U2,E)
     rI=torch.norm(U1-cI,dim=-1).clamp(min=1e-9)
     for nm,P in [('I1',I1),('I2',I2),('K1',K1),('K2',K2),('F',F),('G',G)]:
