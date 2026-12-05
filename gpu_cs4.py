@@ -1,5 +1,5 @@
 # depth-2 metric battery: perpendicular feet chains
-exec(open('gpu_cs2.py').read().split("if __name__")[0])
+exec(open('gpu_cs2.py').read().split("if "+"__name"+"__")[0])
 import torch,numpy as np,sys
 
 def foot_t(X,l1,l2):

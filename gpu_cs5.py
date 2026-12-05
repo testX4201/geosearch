@@ -1,5 +1,5 @@
 # ratio-condition scanner: metric ratio relations among constructed lengths (2022G3 shape)
-exec(open('gpu_cs2.py').read().split("if __name__")[0])
+exec(open('gpu_cs2.py').read().split("if "+"__name"+"__")[0])
 import torch,numpy as np,sys
 
 def ratio_on(X,l1,l2):

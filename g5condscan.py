@@ -1,4 +1,4 @@
-exec(open("gpu_cs2.py").read().split("if __name__")[0])
+exec(open("gpu_cs2.py").read().split("if "+"__name"+"__")[0])
 def objs2_t(pts):
     d=objs_t(pts)
     A,B,C,D=d['A'],d['B'],d['C'],d['D']

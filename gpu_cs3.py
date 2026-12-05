@@ -1,5 +1,5 @@
 # conjunction scanner: pairs of conditions solved jointly
-exec(open('gpu_cs2.py').read().split("if __name__")[0])
+exec(open('gpu_cs2.py').read().split("if "+"__name"+"__")[0])
 import torch, numpy as np
 
 def solve2_batch(ts,c1,c2,niter=90):

@@ -1,5 +1,5 @@
 # constructed-object metric conditions scanner
-exec(open("gpu_cs2.py").read().split("if __name__")[0])
+exec(open("gpu_cs2.py").read().split("if "+"__name"+"__")[0])
 import torch,numpy as np,sys
 
 def conds6_t(pts,d):
