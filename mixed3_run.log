@@ -13,3 +13,4 @@ progress 2100 3 914s
 progress 2200 3 957s
 HIT ('atX', 3, 0, (0, 1, 2)) ('vXv', (3, 2), (0, 1)) ('DA', 'ABCD')
 progress 3100 4 1359s
+HIT ('atX', 1, 2, (1, 3, 0)) ('vXv', (1, 3), (2, 0)) ('BC', 'ABCD')
