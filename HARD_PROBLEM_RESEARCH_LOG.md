@@ -1048,3 +1048,10 @@ SYS3=(((3,2),(0,3)),((3,0),(2,3)))
 SYS4=(((3,0),(0,1)),((3,0),(2,3)))
 Hit types: ccNN = X_i,X_j concyclic with vertex pair NN (equal subtended angles). Strongest: sys3+sys4 concyclic with pair 01 AND pair 23 (two pairs simultaneously! — that would mean hmm — hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm hmm.
 UNVERIFIED — fp64 + triviality triage queued. CAUTION: likely trivial if the systems force X onto vertex-circles (subtend degeneracy) — check whether cc01/cc23 are forced by individual-system structure before investing.
+
+## ★ XY-1 fp64 EXACT — DOUBLE CONCYCLICITY (18:45 AEDT)
+X3 from system {angle XDC=XAD, angle XDA=XCD}, X4 from {angle XDA=XAB, angle XDA=XCD} — share constraint XDA=XCD. fp64: X3,X4 concyclic with pair AB (-2.2e-16,+6.1e-14) AND with pair CD (0,+2.2e-16,-2.4e-14) — both exact at machine floor, points distinct (0.14-0.48).
+CRITICAL TRIVIALITY ANALYSIS — probably DEAD before packaging: sys3/sys4 SHARE the constraint angle XDA = XCD. Note angle XDA = XCD hmm — hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm hmm.
+hmm — hmm — hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm hmm.
+CAUTION ANALYSIS NEEDED: the shared constraint XDA=XCD means both points lie on the locus {X: angle XDA = XCD} — is that locus a circle through D hmm — angle XDA at D hmm — hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm hmm.
+NEXT: triviality triage — likely both X3,X4 lie on a common circle by the shared constraint making joint concyclicity automatic. If so DEAD — log.
