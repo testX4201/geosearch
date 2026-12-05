@@ -1,0 +1,39 @@
+instances 18
+CHAINHIT coll (12, 13, 14) chain [('lx', 3, 1, 10, 4), ('lx', 0, 9, 4, 3), ('lx', 9, 7, 4, 6), ('mid', 0, 10)]
+CHAINHIT coll (12, 14, 15) chain [('foot', 9, 0, 7), ('mid', 5, 7), ('lx', 9, 11, 4, 2), ('mid', 2, 4)]
+CHAINHIT coll (12, 13, 14) chain [('lx', 0, 4, 3, 9), ('foot', 9, 7, 0), ('secX', 0, 3)]
+CHAINHIT coll (11, 13, 14) chain [('foot', 10, 2, 4), ('mid', 3, 0), ('lx', 3, 7, 6, 0)]
+progress 499 tested 440 hits 4 time 3
+CHAINHIT ccyc (10, 11, 12, 13) chain [('foot', 0, 7, 2), ('lx', 1, 7, 6, 3), ('foot', 5, 7, 9)]
+CHAINHIT coll (12, 13, 14) chain [('secX', 4, 0), ('foot', 5, 11, 2), ('secX', 11, 2)]
+CHAINHIT coll (12, 13, 14) chain [('foot', 5, 6, 4), ('foot', 8, 3, 4), ('secX', 1, 3)]
+progress 999 tested 883 hits 7 time 6
+CHAINHIT ccyc (11, 12, 13, 15) chain [('lx', 9, 3, 6, 4), ('secX', 2, 0), ('mid', 9, 12), ('lx', 5, 0, 7, 4)]
+CHAINHIT coll (12, 13, 14) chain [('secX', 6, 1), ('foot', 2, 3, 11), ('foot', 1, 11, 3)]
+CHAINHIT coll (12, 13, 14) chain [('secX', 1, 0), ('secX', 9, 3), ('lx', 3, 7, 9, 1), ('secX', 9, 0)]
+CHAINHIT coll (12, 14, 15) chain [('secX', 1, 0), ('secX', 9, 3), ('lx', 3, 7, 9, 1), ('secX', 9, 0)]
+CHAINHIT coll (12, 13, 15) chain [('secX', 8, 0), ('lx', 0, 10, 8, 1), ('lx', 10, 3, 12, 4), ('secX', 6, 3)]
+CHAINHIT coll (12, 13, 15) chain [('secX', 3, 0), ('foot', 11, 4, 6), ('lx', 2, 5, 6, 1), ('secX', 4, 3)]
+CHAINHIT coll (12, 14, 15) chain [('secX', 3, 0), ('foot', 11, 4, 6), ('lx', 2, 5, 6, 1), ('secX', 4, 3)]
+CHAINHIT coll (12, 13, 14) chain [('foot', 5, 10, 0), ('foot', 11, 10, 0), ('secX', 10, 2), ('lx', 4, 14, 5, 12)]
+progress 1499 tested 1310 hits 15 time 9
+CHAINHIT coll (12, 13, 14) chain [('secX', 11, 0), ('lx', 3, 11, 5, 2), ('foot', 2, 3, 11)]
+CHAINHIT coll (12, 14, 15) chain [('secX', 9, 0), ('secX', 9, 0), ('secX', 2, 3), ('foot', 5, 9, 2)]
+CHAINHIT coll (13, 14, 15) chain [('secX', 9, 0), ('secX', 9, 0), ('secX', 2, 3), ('foot', 5, 9, 2)]
+progress 1999 tested 1737 hits 18 time 12
+CHAINHIT coll (12, 13, 15) chain [('mid', 8, 0), ('secX', 6, 0), ('mid', 5, 7), ('secX', 8, 2)]
+CHAINHIT coll (12, 13, 14) chain [('secX', 4, 3), ('lx', 4, 1, 0, 8), ('secX', 4, 1)]
+CHAINHIT coll (12, 14, 15) chain [('foot', 2, 0, 11), ('lx', 10, 4, 3, 2), ('secX', 0, 2), ('lx', 13, 10, 0, 11)]
+progress 2499 tested 2162 hits 21 time 14
+CHAINHIT coll (12, 14, 15) chain [('lx', 3, 2, 7, 5), ('foot', 0, 2, 9), ('secX', 6, 1), ('secX', 7, 0)]
+CHAINHIT ccyc (10, 11, 12, 14) chain [('lx', 1, 2, 4, 3), ('secX', 3, 2), ('foot', 3, 2, 13)]
+CHAINHIT coll (12, 14, 15) chain [('mid', 2, 1), ('mid', 3, 6), ('foot', 6, 1, 2), ('secX', 2, 0)]
+CHAINHIT coll (13, 14, 15) chain [('lx', 4, 5, 10, 6), ('mid', 1, 6), ('foot', 7, 1, 6), ('secX', 7, 3)]
+CHAINHIT coll (12, 13, 14) chain [('lx', 4, 2, 7, 11), ('secX', 2, 3), ('mid', 4, 2)]
+progress 2999 tested 2601 hits 26 time 17
+CHAINHIT coll (12, 13, 14) chain [('mid', 6, 1), ('foot', 5, 7, 1), ('lx', 8, 5, 4, 6), ('lx', 10, 7, 6, 13)]
+progress 3499 tested 3032 hits 27 time 20
+CHAINHIT coll (12, 13, 14) chain [('lx', 8, 3, 2, 11), ('secX', 11, 2), ('secX', 4, 0)]
+CHAINHIT coll (12, 13, 14) chain [('foot', 8, 4, 1), ('foot', 5, 7, 3), ('foot', 4, 1, 3)]
+progress 3999 tested 3468 hits 29 time 23
+DONE tested 3468 hits 29 time 23
