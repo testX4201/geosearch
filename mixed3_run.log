@@ -1,2 +1,10 @@
 mixed scan: extending grammar with atX angles
 ready
+progress 200 0 87s
+progress 300 0 132s
+HIT ('atX', 0, 3, (3, 1, 2)) ('vXv', (0, 2), (3, 1)) ('DA', 'ABCD')
+progress 500 1 218s
+progress 1000 1 436s
+progress 1100 1 479s
+progress 1200 1 520s
+HIT ('atX', 2, 3, (2, 0, 1)) ('vXv', (2, 1), (3, 0)) ('CD', 'ADBC')

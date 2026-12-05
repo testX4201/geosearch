@@ -1317,3 +1317,7 @@ VERDICT ON G22-GEN (honest, pre-empting user test-solve): theorem is true and pr
 
 ## scan state (05:15 AEDT)
 positive control: G3-2023 exact system reproduces concurrency (dev 3e-16) BUT point exists in only 2/6 random quads — strict gates were blind to G3-shape problems entirely. mixed_scan3 launched with relaxed gate ngood>=2 + vXv constraint form (angV=angV at two vertices, G3's exact second-constraint shape) added to grammar, 50/50 mix. scan2 continues. 2024G4 read: ratio mutation breaks uniqueness structure (PC=PX essential), low-value axis. 2021G4 read: TD=TK essential to proof chain, low-value axis.
+
+## MIXED-hit-1 KILLED (05:35 AEDT) — G3-wiring-variant
+Hit: cyclic ABCD, X inside with angle AXD = angle BDC and angle XAC = angle XDB; then X, arcmid(DA), Q=ABxCD collinear (verified machine floor, 15/28 existence — conditional shape). KILL CHAIN: numerically triangles XDA ~ MBC exactly similar in all instances — that similarity IS the key object of the official ISL 2023 G3 Solution 2 (same angle-bookkeeping linear system method). Problem is a vertex-wiring variant of ISL 2023 G3 with proof-identical machinery, G3-medium not benchmark. DEAD.
+SCAN DESIGN COROLLARY: every hit in atX+arcmid grammar is suspect of being a G3-wiring-variant. Auto-kill test for future hits: check triangle similarity Xpair ~ Mpair numerically before any investment.
