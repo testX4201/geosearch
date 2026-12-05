@@ -687,3 +687,10 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 ## VM RESTART — /tmp WIPED, FULLY RESTORED FROM GIT (10:15 AEDT)
 - Machine restarted; /tmp wiped as documented. All scan state restored from github repo + memory mirror within minutes. gpu_xypair.py was uncommitted — recreated from context. LESSON REINFORCED: commit every script immediately.
 - XY-pair compositional probe relaunched.
+
+## SURVIVOR QUEUED: BI-1 — BICENTRIC ANGLE-EQUALITY IMPLICATION (10:45 AEDT)
+**Theorem candidate**: bicentric ABCD (cyclic + incircle), X inside with angle(XAB)=angle(XDC) and angle(XAD)=angle(XBC). Prove angle(AXB)=angle(CXD).
+- fp64: 9/11 exact at machine floor (2 borderline are same-branch solver noise), 0 nearmiss. General quads: counterexamples exist — NOT universal, bicentric-dependent. Conv ~0.7 in bicentric.
+- Triviality scan: constraints do not form AA-similarity (only one angle match per triangle pair); not bisector-form (no incenter collapse). Requires bicentric — hence not universal angle chase.
+- UNTESTED: synthetic solve attempt NOT yet done — per discipline this is queued, not a candidate. Next actions: (1) test whether cyclicity alone suffices (harmonic/non-tangential cyclic test) — determines minimal hypothesis; (2) sine-rule manipulation attempt; (3) originality check — bicentric angle literature is heavily mined.
+- NOTE: mirror/paired hit (at-AXB=at-DXC & at-BXA=at-CXD variant) same family — likely same theorem relabeled.
