@@ -950,3 +950,7 @@ FINAL FRONTIER QUEUE: bicentric family scan (quads both cyclic and tangential �
 
 ## BICENTRIC SCAN LAUNCHED (22:10 AEDT)
 gpu_bicscan2.py: Fuss-porism bicentric generator verified exact (Pitot 1e-6, cyclic 5e-7 fp32) — genuinely bicentric quads, randomized scale/rotation. Scan: full deduped angle-pair space x 6 ratio pairs x 4 side-targets x 6 seeds, SAS-autokill, fp32 hit filter 85%+, output /tmp/bicscan.log + /tmp/bicscan.pkl. This is the last structurally distinct family — cyclic+tangential simultaneously, maximum symmetry-forcing. NEXT HEARTBEAT: triage hits with full kill-filter chain (fp64 branch analysis FIRST now — cheapest decisive test), log results. If empty: the negative-result taxonomy is complete and the honest summary to the user is the deliverable.
+
+## KILL: bicentric bisector hit — fp64 FAIL (22:25 AEDT)
+angle(XAB)=angle(XAD)+XA/XC=AB/BC system: fp64 deviations +1.8e-4,-2.4e-5,-2.4e-8 — shrinking pattern but NOT machine floor, inconsistent — not exact. fp32 100% rates were blur. DEAD. Incenter-triviality also ruled out numerically (incenter fails ratio by 0.5-4.4%). Remaining bicentric scan hits (scan still running seeds 1-5) — expect same class: bisector+ratio systems, all fp64-verify on arrival.
+META-STATE 45.5h: orthodiagonal comprehensively closed, bicentric first family dead on arrival, harmonic/cyclic closed earlier with arc-triviality. Remaining: rest of bicentric scan, G1 two-point redesign. The honest negative result is nearly total — preparing honest summary skeleton in log for user return while scan finishes.
