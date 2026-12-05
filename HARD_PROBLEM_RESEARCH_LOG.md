@@ -746,3 +746,11 @@ CANDIDATE THEOREM (HIT-3): In cyclic quadrilateral ABCD, point X inside satisfie
 - STRUCTURAL WARNING (same as all cyclic-family facts): must now test-solve — if it falls to arc arithmetic/inscribed-angle short argument it's dead. The constraints have a "rotated" pairing (XAB=XBC links vertices A,B,B,C — a chain along the quad) unlike IMO 2018/6's cross pairing (XAB=XCD). IMO 2018/6 itself required the harmonic metric condition; here cyclicity alone suffices — different theorem shape.
 - ORIGINALITY UNCHECKED. TEST-SOLVE UNATTEMPTED. Both are next-heartbeat priority 1 and 2.
 - NOTE the earlier scan hit EQAB-CD EQAC-BD etc systems with same-constraint-shape variants also exist in the hit list — examine family coherence.
+
+## HIT-3 TEST-SOLVE IN PROGRESS — TANGENT-CHORD REFORMULATION (13:10 AEDT)
+KEY REFRAMING (alternate segment theorem): constraint angle(XAB)=angle(XBC) ⟺ line BC is TANGENT at B to circumcircle of triangle ABX (tangent-chord angle equals inscribed angle in alternate segment). Similarly angle(XCD)=angle(XDA) ⟺ line DA tangent at D to circumcircle of triangle DCX.
+Restated problem: ABCD cyclic; X inside such that BC tangent to (ABX) at B and DA tangent to (DCX) at D; prove angle(AXB)+angle(CXD)=180.
+- This is a GOOD SIGN for depth: tangent-chord reformulations with power-of-a-point structure are classic ISL-level problem shapes, not one-line trivialities. The inscribed-angle kill that destroyed BI-1 does NOT apply here (constraints are not same-arc equalities at any standard point).
+- Power relations available: pow(C,(ABX))=CB² (tangent), pow(A,(DCX))=AD². Secant relations through X pending — attack continues.
+- Conclusion angle(AXB)+angle(CXD)=180 ⟺ (since angle AXB is inscribed in (ABX) subtending chord AB hmm — relates to arcs) — investigating whether it reduces to arcsin/arc relations on the original circumcircle.
+NOT DEAD YET. Continuing proof attempt + biscan4 scan completing in parallel.
