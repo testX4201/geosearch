@@ -1442,3 +1442,4 @@ Pure tangential non-cyclic scan: all exact hits are the Newton-theorem cluster (
 
 ## pre-heartbeat consolidation (09:30 AEDT)
 cs9big at volume (6.5k+ solutions/condition): only repeat-offender hits (bisB arc-midpoint triviality, MIQ-inheritance). Random-algebraic-condition scan (gpu_rand.py) launched — user "speed and luck" directive implemented literally: sparse random combinations of 11 primitive residuals as conditions, 60 random conditions × volume. OVERNIGHT FLEET: cs9big, gpu_rand, mmh5×4 (7.5M+ systems), iff4. Next heartbeat: screen any RANDHIT rows with full artifact battery (inheritance/coincidence/collapse/magnitude); if nil — continue fleet; user decision in morning gates everything.
+RELAUNCH.sh written — if VM restarts kill fleet, run it to resume all scan lanes.
