@@ -1034,3 +1034,7 @@ UNTRIED REMAINING (in priority order):
 3. Non-cyclic non-metric families: e.g. quads with one pair of parallel sides + one metric condition (trapezoid-plus) — family never scanned at all.
 4. Excentral/contact families: contact quadrilateral of tangential quad hmm — hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm hmm.
 USER ENGAGED — answered questions live. User's kill insight on DA-1 validates the test-solve discipline direction: from now on the first test for any harmonic-quad candidate is "does the proof route through IMO 2018/6 machinery" — if yes, dead regardless of novelty.
+
+## KILL: zscan trapezoid hit — inscribed-angle degeneracy (18:15 AEDT)
+Only trapezoid hit: constraint angle XCB = XAB — but equal angles subtending segment XB from A and C force X onto circle ABC (inscribed angle converse) — then everything arc-chases trivially. DEAD. Trapezoid scan otherwise empty (convergence sparse — metric families rarely admit exact systems, consistent with orthodiagonal/bicentric closures).
+GRAMMAR NOTE for future scans: constraints pairing angles subtending the SAME segment from different vertices are auto-degenerate — should be excluded at scan-design time. Adding to scan-design rules.

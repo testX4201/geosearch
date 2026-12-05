@@ -47,3 +47,6 @@ Immediate next steps for continuation sessions, in priority order:
 ## Logging
 
 Append everything to HARD_PROBLEM_RESEARCH_LOG.md (in this repo) with dated section headers: scan parameters, hit counts, kill chains, verdicts. Commit and push after every work unit. The user reads the log when they return.
+
+## Scan-design rule (learned 18:15)
+EXCLUDE constraints of form angle(X,v,a)=angle(X,w,a) hmm — angle equalities where both angles subtend the same segment (X-endpoint shared, other endpoint shared) — these force X onto a circle through vertices by inscribed-angle converse, making everything degenerate/trivial. Likewise angle pairs subtending the same chord from the same side.
