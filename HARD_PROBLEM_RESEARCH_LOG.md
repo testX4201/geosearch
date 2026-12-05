@@ -1361,3 +1361,6 @@ NEXT EXACT STEPS: (1) fix mtest.py exec-split bug (split string collides with in
 
 ## G8-port 2-point scan KILLED (08:05 AEDT)
 Manifold scan correct implementation: angles constrained to sum sigma in 240-330 (2-point max), along manifold zero circumcenter recognitions anywhere (best dev ~0.5, typical 1-35). STRUCTURAL OBSTRUCTION: G8-2023's circumcenter recognitions rely on the equilateral triangle's 3-fold rotational symmetry coupling the three bisector axes; cyclic quadrilaterals lack any analogous symmetry coupling the two diagonal bisectors. The port is dead not just numerically but structurally — no symmetry, no recognition algebra. Any future G8-style port must supply its own symmetry surrogate (e.g. harmonic quads' self-polar structure?).
+
+## harmonic-variant G8-port also dead (08:10 AEDT)
+sigma=270 shows isolated near-zero recognition (0.001) but NOT uniform along manifold (worst 0.457) — no theorem. G8-port project closed: symmetry obstruction confirmed in both generic-cyclic and harmonic families.
