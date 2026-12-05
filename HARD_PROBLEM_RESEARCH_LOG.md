@@ -1299,3 +1299,7 @@ NEXT: (1) mixed_scan results; (2) encode 2024G1/G4 templates (metric-constraint 
 
 ## relaxed-gate scan launched (04:55 AEDT)
 G3-family constraint systems fail strict DA-1 gate because conditional-existence is intrinsic ("suppose there IS a point P inside") — the point doesn't exist in every quad. mixed_scan2.py: relaxed gate (unique interior in >=4/6 instances, conclusion verified on those). Original scan's all-instance gate was blind to exactly the conditional-existence shape real problems have.
+
+## g20-mutation kills (05:15 AEDT)
+All 5 mutation hits of g20's projline axes DEAD: feet of perpendiculars from M onto all FOUR sides are collinear (dev 1e-16) — this is the classical Simson/Steiner line of the complete quadrilateral's Miquel point (in Rong handout as standard curriculum). Scan-visible instances of closure theorem, not new content. Diagonal feet NOT on line (0.04) — consistent. Kill chain: projline mutations = inherited membership in classical Miquel-Simson closure.
+INVERSION AXIS STATUS: g22 ratios → G22-GEN (alive, user verdict pending); g20 projlines → dead classical; remaining: g16/g17 unencoded, 2024G1/G3/G4 unencoded, G3 constraint mutations (relaxed-gate scan running).
