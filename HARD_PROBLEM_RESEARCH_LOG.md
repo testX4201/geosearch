@@ -1408,3 +1408,4 @@ Both HITs (parBX_EF cond → O-on-line for X_MI/X_TB pairs) dead: the parallelis
 
 ## ratio scan round (08:04 AEDT) — preliminary, UNSCREENED
 ratG1 killed analytically in minutes: GA/GC=GB/GD combined with intersecting-chords GA·GC=GB·GD forces GA=GB,GC=GD — reflection-symmetric collapse — hits trivial. PENDING SCREEN next heartbeat: compRatio/ratSides1/ratSides2 → colO_MIQ_N1 hits — inheritance test (does condition force N1∈OG? then trivial). ratXEF ctrl_newton 0.53 odd noise. Queue exact: (1) inheritance-test compRatio hits; (2) if survives, CPU fp64 verify then user; (3) else continue tier-2 metric battery per log.
+INHERITANCE CONFIRMED (08:05): compRatio forces N1∈OG exactly (7e-16) — MIQ hits dead. Note: "condition ⟹ N1∈OG" is itself the only real content in these families but likely polar-classical; compRatio/bisector-foot conditions too contrived for olympiad statements anyway. All ratio-scan hits dead or degenerate. cs5 closed.
