@@ -1,0 +1,127 @@
+# conditioned two-circle quadrilateral scanner — the single-conic-escape tier
+exec(open("gpu_2circ.py").read().split("if "+"__name"+"__")[0])
+import torch,numpy as np,sys
+
+def params2quad(th):
+    # th: (n,6): a2, cx, cy, logr, c1, c2   (a1 fixed 0)
+    a2,cx,cy,lr,c1,c2=th[:,0],th[:,1],th[:,2],th[:,3],th[:,4],th[:,5]
+    rr=torch.exp(lr)
+    A=torch.stack([torch.ones_like(a2),torch.zeros_like(a2)],dim=-1)
+    B=torch.stack([torch.cos(a2),torch.sin(a2)],dim=-1)
+    cen=torch.stack([cx,cy],dim=-1)
+    C=cen+rr.unsqueeze(-1)*torch.stack([torch.cos(c1),torch.sin(c1)],dim=-1)
+    D=cen+rr.unsqueeze(-1)*torch.stack([torch.cos(c2),torch.sin(c2)],dim=-1)
+    return A,B,C,D,cen,rr
+
+def conds2(cname,A,B,C,D,cen,rr):
+    o=objs2_t(A,B,C,D,cen,rr)
+    E,F,G=o['E'],o['F'],o['G']
+    if cname=='parABCD':  # chord AB parallel chord CD
+        return cr2(B-A,D-C)/(torch.norm(B-A,dim=-1)*torch.norm(D-C,dim=-1)).clamp(min=1e-12)
+    if cname=='reim':  # A,U1,C collinear (chord through intersection point)
+        return coldev_t(A,o['U1'],C)
+    if cname=='reim2':  # both chords through U1: A,U1,C and B,U1,D — combine in scan as single? use product-sum
+        return coldev_t(A,o['U1'],C).abs()+coldev_t(B,o['U1'],D).abs()
+    if cname=='ortho2c':
+        return dt2(C-A,D-B)
+    if cname=='tangentcirc':
+        dd=torch.norm(cen,dim=-1)
+        return (dd-(1+rr)).abs().minimum((dd-(1-rr).abs()).abs())
+    if cname=='concentric':
+        return torch.norm(cen,dim=-1)
+    if cname=='eqrad':
+        return rr-1.0
+    raise KeyError(cname)
+
+def solve2(th0,cname,niter=90):
+    th=th0.clone()
+    for it in range(niter):
+        A,B,C,D,cen,rr=params2quad(th)
+        v=conds2(cname,A,B,C,D,cen,rr)
+        if (v.abs()<1e-13).all(): break
+        h=1e-6
+        J=[]
+        for i in range(6):
+            t2=th.clone();t2[:,i]+=h
+            A2,B2,C2,D2,cen2,rr2=params2quad(t2)
+            v2=conds2(cname,A2,B2,C2,D2,cen2,rr2)
+            J.append((v2-v)/h)
+        J=torch.stack(J,dim=1)
+        JJ=(J*J).sum(1)
+        act=(JJ>1e-24)&(v.abs()>=1e-13)
+        scale=torch.where(act,-v/(JJ+1e-300),torch.zeros_like(v))
+        dth=torch.clamp(J*scale.unsqueeze(1),-0.4,0.4)
+        for k in range(6):
+            th[:,k]=th[:,k]+torch.where(act,dth[:,k],torch.zeros_like(v))
+    A,B,C,D,cen,rr=params2quad(th)
+    final=conds2(cname,A,B,C,D,cen,rr).abs()
+    return th,final<1e-9
+
+def concl2(A,B,C,D,o):
+    # non-vacuous incidence battery
+    X1,Y1,Z1,W1=o['Adc1'],o['Bcc1'],o['Acc1'],o['Bdc1']
+    X2,Y2,Z2,W2=o['Adc2'],o['Bcc2'],o['Acc2'],o['Bdc2']
+    E,F,G,U1,U2=o['E'],o['F'],o['G'],o['U1'],o['U2']
+    out={}
+    out['cycX1Y1Y2X2']=cycdev_t(X1,Y1,Y2,X2)
+    out['cycZ1W1W2Z2']=cycdev_t(Z1,W1,W2,Z2)
+    out['cycX1Z1Z2X2']=cycdev_t(X1,Z1,Z2,X2)
+    out['cycY1W1W2Y2']=cycdev_t(Y1,W1,W2,Y2)
+    I1=lineX_t(X1,Y1,X2,Y2)
+    I2=lineX_t(Z1,W1,Z2,W2)
+    out['colI1U1U2']=coldev_t(I1,U1,U2)
+    out['colI2U1U2']=coldev_t(I2,U1,U2)
+    out['colEU1U2']=coldev_t(E,U1,U2)
+    out['colGU1U2']=coldev_t(G,U1,U2)
+    out['colI1I2U1']=coldev_t(I1,I2,U1)
+    out['colI1I2G']=coldev_t(I1,I2,G)
+    out['colI1I2E']=coldev_t(I1,I2,E)
+    par1=cr2(Y1-X1,Y2-X2).abs()/(torch.norm(Y1-X1,dim=-1)*torch.norm(Y2-X2,dim=-1)).clamp(min=1e-12)
+    out['parX1Y1X2Y2']=par1
+    par2=cr2(W1-Z1,W2-Z2).abs()/(torch.norm(W1-Z1,dim=-1)*torch.norm(W2-Z2,dim=-1)).clamp(min=1e-12)
+    out['parZ1W1Z2W2']=par2
+    # miquel-ish: circle through U1,U2 and points
+    out['cycEU1U2G']=cycdev_t(E,U1,U2,G)
+    out['cycI1I2U1U2']=cycdev_t(I1,I2,U1,U2)
+    return out
+
+def scan2c(cname,B=256,nbatch=3,seed0=0):
+    hits={};tot=0
+    for nb in range(nbatch):
+        g=torch.Generator(device='cpu').manual_seed(seed0*13+nb)
+        th=torch.rand(B,6,generator=g)
+        th[:,0]=th[:,0]*3.5+0.4
+        th[:,1:3]=th[:,1:3]*1.4-0.7
+        th[:,3]=th[:,3]*1.0-0.7
+        th[:,4]=th[:,4]*2*np.pi
+        th[:,5]=th[:,4]+th[:,5]*3.0+0.4
+        th=th.to(dev)
+        th2,conv=solve2(th,cname)
+        A,B,C,D,cen,rr=params2quad(th2)
+        good=conv
+        A,B,C,D,cen,rr=A[good],B[good],C[good],D[good],cen[good],rr[good]
+        if len(A)<10: continue
+        o=objs2_t(A,B,C,D,cen,rr)
+        # validity: finite E,F moderate
+        magn=torch.stack([torch.norm(o['F'],dim=-1),torch.norm(o['G'],dim=-1)],dim=1).max(1).values
+        fin=torch.isfinite(magn)&(magn<80)
+        for key in ['A','B']: pass
+        idx=torch.arange(len(A),device=dev)[fin]
+        if len(idx)<10: continue
+        A,B,C,D,cen,rr=A[fin],B[fin],C[fin],D[fin],cen[fin],rr[fin]
+        o=objs2_t(A,B,C,D,cen,rr)
+        cc=concl2(A,B,C,D,o)
+        tot+=len(A)
+        for cn,v in cc.items():
+            vv=torch.nan_to_num(v.abs(),nan=9.0)
+            hits.setdefault(cn,[]).append((vv<1e-8).float().mean().item())
+    real={k:round(float(np.mean(v)),2) for k,v in hits.items() if np.mean(v)>0.6}
+    print('2C',cname,'n',tot,'HITS',real if real else '{}',flush=True)
+    return real
+
+if __name__=='__main__':
+    print('dev',dev,'two-circle conditioned scan',flush=True)
+    conds=sys.argv[1:] or ['parABCD','reim','ortho2c','tangentcirc','eqrad']
+    for c in conds:
+        scan2c(c)
+    print('2cscan done',flush=True)
