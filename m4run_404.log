@@ -1,2 +1,13 @@
 mixed scan: extending grammar with atX angles
 ready
+progress 200 0 95s
+progress 400 0 201s
+progress 500 0 250s
+progress 600 0 297s
+G3VARIANT-killed ('atX', 3, 2, (3, 0, 1)) ('vXv', (2, 0), (3, 1)) ('CD', 'ADBC')
+progress 800 0 396s
+G3VARIANT-killed ('atX', 3, 0, (0, 1, 2)) ('vXv', (0, 2), (3, 1)) ('DA', 'ABCD')
+progress 1000 0 487s
+progress 1200 0 583s
+G3VARIANT-killed ('atX', 2, 1, (2, 3, 0)) ('vXv', (1, 0), (2, 3)) ('BC', 'ABCD')
+progress 1400 0 684s
