@@ -8,3 +8,12 @@ cond QPeqCD n 5350 degen 140 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
 cond bisA n 6567 degen 544 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
 cond bisB n 6534 degen 542 HITS {'colO_D1f_N1': 0.99} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
 cond bisC n 6076 degen 372 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond colTabTcdN1 n 5779 degen 240 HITS {'colO_MIQ_N1': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond colTadTbcN2 n 6231 degen 290 HITS {'colO_MIQ_N2': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond compRatio n 6847 degen 502 HITS {'colO_MIQ_N1': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond dG_ABeqCD n 0 degen 3865 HITS {} ctrls {}
+cond dGsum n 6872 degen 477 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond diagAngEqA n 0 degen 0 HITS {} ctrls {}
+cond eqRatio n 6869 degen 480 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond g5par n 5876 degen 1407 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g5': 1.0, 'ctrl_g3': 1.0}
+cond harm n 6892 degen 441 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}

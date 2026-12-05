@@ -1443,3 +1443,6 @@ Pure tangential non-cyclic scan: all exact hits are the Newton-theorem cluster (
 ## pre-heartbeat consolidation (09:30 AEDT)
 cs9big at volume (6.5k+ solutions/condition): only repeat-offender hits (bisB arc-midpoint triviality, MIQ-inheritance). Random-algebraic-condition scan (gpu_rand.py) launched — user "speed and luck" directive implemented literally: sparse random combinations of 11 primitive residuals as conditions, 60 random conditions × volume. OVERNIGHT FLEET: cs9big, gpu_rand, mmh5×4 (7.5M+ systems), iff4. Next heartbeat: screen any RANDHIT rows with full artifact battery (inheritance/coincidence/collapse/magnitude); if nil — continue fleet; user decision in morning gates everything.
 RELAUNCH.sh written — if VM restarts kill fleet, run it to resume all scan lanes.
+
+## crossed-quadrilateral family closed (09:35 AEDT)
+Conditioned crossed-quad scan (vertices circular order ABCD connected A-C-B-D-A): ortho n=218, parEFAC n=43, parEFBD n=16, bisB n=912 — zero non-classical hits everywhere. Random-algebraic-condition scan completed 60 conditions × ~1000 converged systems each — zero hits. Both tiers closed. Running fleet: cs9big (16/28 conds), mmh5×4, iff4.
