@@ -1,2 +1,12 @@
 dev cuda tangency scanner
 TANG harm n 1431 HITS {'tangwG22awS1T1': 1.0, 'tangwG22bwS2T2': 1.0, 'tangwM3wS1T1': 1.0, 'tangwM4wS2T2': 1.0}
+TANG ortho n 1072 HITS {'tangwG22awS1T1': 1.0, 'tangwG22bwS2T2': 1.0, 'tangwM3wS1T1': 1.0, 'tangwM4wS2T2': 1.0}
+TANG parEFAC n 714 HITS {'tangwG22awS1T1': 1.0, 'tangwG22bwS2T2': 1.0, 'tangwM3wS1T1': 1.0, 'tangwM4wS2T2': 1.0}
+TANG bisB n 1374 HITS {'tangwG22awS1T1': 1.0, 'tangwG22bwS2T2': 1.0, 'tangwM3wS1T1': 1.0, 'tangwM4wS2T2': 1.0}
+Traceback (most recent call last):
+  File "/home/ubuntu/repos/geosearch/gpu_tangscan.py", line 115, in <module>
+    scan_tang(c)
+  File "/home/ubuntu/repos/geosearch/gpu_tangscan.py", line 88, in scan_tang
+    ts2,conv=solve_batch(ts0,cname)
+  File "<string>", line 161, in solve_batch
+KeyError: 'EFeqAC'
