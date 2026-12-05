@@ -7,3 +7,4 @@ cond ratSides1 n 1579 HITS {'colO_MIQ_N1': 0.99} ctrls {'ctrl_newton': 0.99}
 cond ratSides2 n 1574 HITS {'colO_MIQ_N1': 0.99} ctrls {'ctrl_newton': 0.99}
 cond ratSides3 n 1578 HITS {} ctrls {'ctrl_newton': 1.0}
 cond ratGsum n 1486 HITS {} ctrls {'ctrl_newton': 1.0}
+cond ratXEF n 1273 HITS {} ctrls {'ctrl_newton': 0.53}
