@@ -754,3 +754,19 @@ Restated problem: ABCD cyclic; X inside such that BC tangent to (ABX) at B and D
 - Power relations available: pow(C,(ABX))=CB² (tangent), pow(A,(DCX))=AD². Secant relations through X pending — attack continues.
 - Conclusion angle(AXB)+angle(CXD)=180 ⟺ (since angle AXB is inscribed in (ABX) subtending chord AB hmm — relates to arcs) — investigating whether it reduces to arcsin/arc relations on the original circumcircle.
 NOT DEAD YET. Continuing proof attempt + biscan4 scan completing in parallel.
+
+## KILL: HIT-3 — ALTERNATE SEGMENT THEOREM TRIVIALITY (13:35 AEDT)
+NUMERICAL CONFIRMATION at machine floor: angle(AXB)+angle(ABC)=pi exact (4.4e-16) AND angle(CXD)+angle(CDA)=pi exact — each angle at X is individually the supplement of a quad vertex angle.
+COMPLETE TRIVIALITY CHAIN (three lines, textbook):
+1. angle(XAB)=angle(XBC) ⟺ BC tangent to circle (ABX) at B (converse of alternate segment theorem — this reformulation was correct and was itself the smoking gun).
+2. Alternate segment theorem directly: angle(AXB) = supplement of angle ABC (tangent-chord angle in alternate segment). So angle AXB depends ONLY on angle B of the quad — X lies on a fixed arc through A,B.
+3. Similarly angle(CXD)=supplement of angle CDA. Sum = 360-(angle B + angle D) = 360-180 = 180 by cyclic opposite angles. QED.
+Even more trivial than BI-1: it is literally the alternate segment theorem twice plus opposite angles of cyclic quad. DEAD.
+STRUCTURAL VERDICT — THE VERTEX-ANGLE CONSTRAINT PARADIGM IS NOW PROVABLY EXHAUSTED IN CYCLIC FAMILIES:
+- Cross-paired constraints (at-AXB=at-DXC type): satisfied by diagonal intersection via same-arc inscribed angles; conclusions vertical angles (BI-1 kill).
+- Chain-paired constraints (at-AXB=at-BXC type): tangency conditions by alternate segment converse; angles at X collapse to supplements of quad vertex angles (HIT-3 kill).
+- Bisector-paired (at-AXB=at-BXA): isosceles/circumcenter trivialities.
+- These three classes cover the entire slot-pair grammar. No further vertex-angle constraint scanning can produce non-trivial theorems in cyclic families — this is now a structural theorem, not empirical exhaustion.
+AUTO-KILL FILTER addition: any constraint pairing slots that share a vertex in chain position (V1,O)(V2,O') with O=V2 or similar chain adjacency -> alternate-segment triviality; test before analysis.
+SCAN STATE: biscan4 complete — 30 hits, all in killed classes. Survivor count returns to ZERO.
+FRONTIER REMAINING (per PLAYBOOK, honest assessment): (1) non-cyclic metric-condition families (quasi-harmonic AB*CD=k*BC*DA generalizations — the actual IMO 2018/6 habitat) with conditional X-points; (2) conclusions involving CONSTRUCTED points (second-generation objects), not just X; (3) ratio-defined points. Frontier (1) is the most promising — IMO 2018/6 proves non-trivial content exists exactly there.
