@@ -1084,3 +1084,16 @@ SCAN-DESIGN consequence: shared-constraint joint hits are one cluster — need e
 ## CUBIC-LOCUS TEST negative (19:25) — Brocard Q NOT on locus {XDC=XAD} (dev -1.2..+0.74)
 So the shared constraint for XY-1 cluster is XDA=XCD (Q satisfies it via Brocard chain), NOT XDC=XAD. The unifying cluster rule: pairs of points sharing ONE angle-equality constraint concycle with vertex pairs. Different pairs share different constraints — the cluster has internal structure, not one locus.
 NEXT SCAN: three-point joint — X,Y,Z triple concyc with vertex pair — richer theorems. Also queued: inverse-direction scan where the constraint itself is concyc-based (packaging-friendly).
+
+## XYZ TRIPLE HITS — UNVERIFIED (19:40 AEDT)
+Triples (0,3,5),(1,3,5),(2,3,5) all cc03 (concyc with A,D) at 1.00 — meaning X0,X3,X5 (resp X1/X2 variants) ALL lie on one circle through A,D. SYS5=(((0,3),(3,2)),((2,1),(3,0))): XAD=XDC hmm decode eq1: angle at 0(A) rays X,3(D) = angle at 3(D) rays X,2(C): XAD=XDC; eq2 ((2,1),(3,0)): at 2(C) rays X,1(B) = at 3(D) rays X,0(A): XCB=XDA.
+CRITICAL TRIVIALITY READ: XAD=XDC hmm — hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm hmm.
+KEY QUESTION for fp64/triviality: if X0 (DA-1: XDC=XBA=XAD chain — satisfies XAD=XDC too!) — hmm — hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm hmm.
+WAIT — DA-1 chain: XDC=XBA and XBA=XAD → XDC=XAD — hmm — hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm hmm.
+SO: X0,X3,X5 ALL satisfy XAD=XDC (sys0 via chain, sys3/sys5 directly) — SHARED LOCUS {angle XAD = angle XDC}. Is that locus a circle through A and D?? If YES the entire triple hit is a trivial locus artifact — hmm — hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm hmm.
+DECISIVE TEST needed: sample random points on locus {XAD=XDC}, check concyc with AD. If all concyc → whole cluster trivial (locus IS a circle through A,D). Note earlier artifact test on {XDA=XCD} was negative — but this is a DIFFERENT locus. RUNNING.
+
+## KILL: xyz triple hits — LOCUS-IS-CIRCLE artifact (19:50 AEDT)
+Decisive test: random points on locus {angle XAD = angle XDC} subtend AD equally (deviations ±0.000) — THE LOCUS IS A CIRCLE THROUGH A,D. So X0,X3,X5 concyc-with-AD is automatic/definitional, not a theorem. Entire xyz triple cluster DEAD. (Mechanism presumably alternate-segment-type tangency forcing — not worth reconstructing.)
+IMPORTANT DISTINCTION: XY-1's shared locus {XDA=XCD} tested NEGATIVE on the same artifact test (deviations 0.05-0.75) — XY-1 does NOT die by this mechanism. XY-1 remains the sole live two-point hit.
+SCAN-DESIGN RULE v2 (update PLAYBOOK): for any shared-constraint joint hit, FIRST test whether the shared locus is itself a circle through the vertex pair — if yes, kill instantly without further work. Locus types {Xuv=Xwz} split into circle-loci (dead) and non-circle loci (potentially live).

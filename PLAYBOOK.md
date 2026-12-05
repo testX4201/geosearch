@@ -50,3 +50,6 @@ Append everything to HARD_PROBLEM_RESEARCH_LOG.md (in this repo) with dated sect
 
 ## Scan-design rule (learned 18:15)
 EXCLUDE constraints of form angle(X,v,a)=angle(X,w,a) hmm — angle equalities where both angles subtend the same segment (X-endpoint shared, other endpoint shared) — these force X onto a circle through vertices by inscribed-angle converse, making everything degenerate/trivial. Likewise angle pairs subtending the same chord from the same side.
+
+## Scan-design rule v2 (19:50)
+For shared-constraint two-point hits: test whether locus {shared constraint} is a circle through vertex pair — if yes the concyc hit is definitional (dead). Quick numeric test: sample 3+ random locus points, check equal subtended angles.
