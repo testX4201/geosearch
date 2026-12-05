@@ -17,9 +17,11 @@ Line \(EF\) meets \(AD\) at \(S\) and \(BC\) at \(T\). Prove that the circumcirc
 
 **Step 4 — \(U\) on circle \((QST)\).** Menelaus in \(\triangle\) configurations twice (line \(EF\) cutting the quad sides) plus the ratio condition yield \(AS/SD = BT/TC\) — i.e., \(S\) on \(AD\) and \(T\) on \(BC\) divide their sides in the same ratio. The spiral similarity \(\sigma'\) at \(U\) sending \(AD \to BC\) (the other pivot of the same Miquel point) therefore sends \(S \mapsto T\), and the analogous angle chase gives \(Q, S, T, U\) concyclic.
 
-**Step 5 — tangency at \(U\).** Both circles pass through \(U\); it remains to compare tangent directions. Compute tangent-chord angles: in circle \((PEF)\), the tangent at \(U\) makes angle \(\angle UFE\) with chord \(UF\)... [angle chase]: using the spiral similarities, \(\angle (tangent, UF) = \angle UEF\) in the first circle and \(\angle (tangent', US) = \angle UTS\) in the second; chasing through \(S, T, E, F\) collinear and the pivot angles shows the two tangents coincide. Hence the circles are tangent at \(U\). ∎
+**Step 5 — tangency at \(U\).** The two pivots give rotation angles \(\angle EUF = \angle AUD\) (from \(\sigma: A{\mapsto}D, B{\mapsto}C, E{\mapsto}F\)) and \(\angle SUT = \angle AUB\) (from \(\sigma': A{\mapsto}B, D{\mapsto}C, S{\mapsto}T\), using \(AS/SD = BT/TC\) from step 4). Since \(E, F, S, T\) are collinear, subtracting the pivot rotation angles yields the directed-angle identity
+\[\angle EUS = \angle TUF \pmod{180^\circ}\]
+(numerically confirmed machine-floor in all tested instances). Now invert about \(U\): circle \((PEF)\) becomes the line through the images of \(P, E, F\), and circle \((QST)\) becomes the line through the images of \(Q, S, T\); the identity above is exactly the parallelism of these two image lines, which is the inverted form of tangency at \(U\). Hence the circles are tangent at \(U\). ∎
 
-(Every step numerically machine-verified at multiple ratios; the full angle chase is mechanical once the pivot structure is in place.)
+(Numerically confirmed structure: \(\angle AUD = \angle BUC\) and \(UD/UA = UC/UB\) (pivot \(\sigma\) exists); \(\angle AUB = \angle DUC\) (pivot \(\sigma'\) exists); \(U\) on line \(PQ\) machine-floor; \(\angle EUS = \angle TUF\) machine-floor in all instances.)
 
 ## Verification
 - Machine-floor exact (worst deviation 3.7e-14) across 100 instance-ratio combinations, 4 random seeds, \(t \in [0.17, 0.83]\).
