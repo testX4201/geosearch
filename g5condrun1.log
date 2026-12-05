@@ -1,7 +1,21 @@
-Traceback (most recent call last):
-  File "/home/ubuntu/repos/geosearch/g5condscan.py", line 3, in <module>
-    exec(open('g5mutscan.py').read().split("if __name__")[0].replace("exec(open('gpu_cs2.py').read().split(\"if __name__\")[0])",""))
-  File "<string>", line 2
-    exec(open('gpu_cs2.py').read().split("
-                                         ^
-SyntaxError: unterminated string literal (detected at line 2)
+scanning 20 combos
+nil cond parBX_EF_DX_EF pair X_EFX_EF 0.00 n 570
+nil cond parBX_MI_DX_MI pair X_EFX_EF 0.00 n 1590
+err parBfB_DfD X_EFX_EF 'parBfB_DfD'
+nil cond parBX_TB_DX_TB pair X_EFX_EF 0.00 n 1590
+nil cond parBD1f_DB1f pair X_EFX_EF 0.00 n 1579
+HIT cond parBX_EF_DX_EF pair X_MIX_MI frac 1.00 n 570
+nil cond parBX_MI_DX_MI pair X_MIX_MI 0.00 n 1590
+err parBfB_DfD X_MIX_MI 'parBfB_DfD'
+nil cond parBX_TB_DX_TB pair X_MIX_MI 0.00 n 1590
+nil cond parBD1f_DB1f pair X_MIX_MI 0.00 n 1579
+nil cond parBX_EF_DX_EF pair fBfD 0.00 n 570
+nil cond parBX_MI_DX_MI pair fBfD 0.00 n 1590
+err parBfB_DfD fBfD 'parBfB_DfD'
+nil cond parBX_TB_DX_TB pair fBfD 0.00 n 1590
+nil cond parBD1f_DB1f pair fBfD 0.00 n 1579
+HIT cond parBX_EF_DX_EF pair X_TBX_TB frac 1.00 n 570
+nil cond parBX_MI_DX_MI pair X_TBX_TB 0.00 n 1590
+err parBfB_DfD X_TBX_TB 'parBfB_DfD'
+nil cond parBX_TB_DX_TB pair X_TBX_TB 0.00 n 1590
+nil cond parBD1f_DB1f pair X_TBX_TB 0.00 n 1579
