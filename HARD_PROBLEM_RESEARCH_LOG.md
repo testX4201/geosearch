@@ -694,3 +694,8 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 - Triviality scan: constraints do not form AA-similarity (only one angle match per triangle pair); not bisector-form (no incenter collapse). Requires bicentric — hence not universal angle chase.
 - UNTESTED: synthetic solve attempt NOT yet done — per discipline this is queued, not a candidate. Next actions: (1) test whether cyclicity alone suffices (harmonic/non-tangential cyclic test) — determines minimal hypothesis; (2) sine-rule manipulation attempt; (3) originality check — bicentric angle literature is heavily mined.
 - NOTE: mirror/paired hit (at-AXB=at-DXC & at-BXA=at-CXD variant) same family — likely same theorem relabeled.
+
+## BI-1 SHARPENED: CYCLICITY ALONE SUFFICES (11:05 AEDT)
+- Non-tangential cyclic quads: 7 exact, 0 nearmiss. The incircle hypothesis is unnecessary — BI-1 is a CYCLIC theorem: "In cyclic ABCD, X inside with angle(XAB)=angle(XDC), angle(XAD)=angle(XBC), prove angle(AXB)=angle(CXD)."
+- WARNING SIGN: cyclic-family angle facts are angle-chase territory — triviality risk high. The fact fails in general quads, so cyclicity is needed somewhere in any proof, but the proof may still be short.
+- TEST-SOLVE ATTEMPT (this heartbeat, priority 1 per queue): directed angles. Let angle(XAB)=angle(XDC)=alpha, angle(XAD)=angle(XBC)=beta. In triangle AXD: angle at A = beta. Consider spiral similarity / the Miquel structure. If X exists satisfying both, locus of angle(XAB)=const is an arc of circle through A; the two constraints intersect. Standard technique: angle(AXB)=angle(CXD) iff triangles hmm — try: in cyclic quad, angle(ADB)=angle(ACB) etc. UNRESOLVED — attempting more.
