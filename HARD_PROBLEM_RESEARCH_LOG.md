@@ -1064,3 +1064,6 @@ PACKAGING PROBLEM: X and Y definitions overlap (shared constraint) — statement
 ## XY3 RAW HITS — UNVERIFIED (18:55 AEDT)
 Extended 7-system two-point scan harmonic. Systems: SYS0-4 as before plus SYS5=(((0,3),(3,2)),((2,1),(3,0))) and SYS6=(((1,2),(2,3)),((0,1),(1,2))). NEW double-concyc hits beyond sys3+sys4: sys3+sys6 cc01+cc23 BOTH (second independent pair!), sys2+sys5 cc03, sys3+sys5 cc03. No perpendicularity or colE hits — concyc is the only joint relation type appearing. xy2 disjoint-constraint scan: ZERO hits (shared constraint load-bearing). tangential-family two-point scan: ZERO hits. INTERPRETATION: exact joint structure lives only in harmonic family and requires shared-constraint coupling — narrowing the design space significantly. fp64 verification of sys3+sys6 pending — same harness as XY-1.
 USER test-solving XY-1 by hand (18:41 msg) — outcome pending — if killed on IMO-overlap, entire cluster likely dies since all hits share the XDA=XCD-type constraint motif.
+
+## XY-2 (sys3+sys6) fp64 EXACT too (19:05 AEDT)
+SYS6 chain XAB=XBC=XCD. X3,X6 double-concyc cc01+cc23 exact at machine floor across 3 instances. SUSPICIOUS: distance pattern X3-X6 identical to X3-X4 (0.431/0.144/0.484) — X4 and X6 may be the SAME point (systems perhaps equivalent). Checking identity — if same, cluster collapses to one structure.
