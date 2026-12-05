@@ -699,3 +699,10 @@ amscan hits pending kill analysis (post-compaction priority): (1) ORTHO ∠XAB=�
 - Non-tangential cyclic quads: 7 exact, 0 nearmiss. The incircle hypothesis is unnecessary — BI-1 is a CYCLIC theorem: "In cyclic ABCD, X inside with angle(XAB)=angle(XDC), angle(XAD)=angle(XBC), prove angle(AXB)=angle(CXD)."
 - WARNING SIGN: cyclic-family angle facts are angle-chase territory — triviality risk high. The fact fails in general quads, so cyclicity is needed somewhere in any proof, but the proof may still be short.
 - TEST-SOLVE ATTEMPT (this heartbeat, priority 1 per queue): directed angles. Let angle(XAB)=angle(XDC)=alpha, angle(XAD)=angle(XBC)=beta. In triangle AXD: angle at A = beta. Consider spiral similarity / the Miquel structure. If X exists satisfying both, locus of angle(XAB)=const is an arc of circle through A; the two constraints intersect. Standard technique: angle(AXB)=angle(CXD) iff triangles hmm — try: in cyclic quad, angle(ADB)=angle(ACB) etc. UNRESOLVED — attempting more.
+
+## BI-1 TEST-SOLVE ANALYSIS — RESISTING SO FAR (11:15 AEDT)
+- Reformulation: conclusion angle(AXB)=angle(CXD) is equivalent to angle(XBA)=angle(XCD) (third angles of triangles AXB, DXC which share angle alpha). So theorem is really: the system forces a THIRD angle equality — cyclic-symmetric structure.
+- Pure angle chase PROVEN INSUFFICIENT: the two cyclic opposite-angle equations give 2 equations in 4 unknowns (gamma,delta,epsilon,zeta) — underdetermined — no pure angle-chase proof exists. Metric content of cyclicity is forced into any proof.
+- Trig consistency identity (universal, sine rule product around X): sin(gamma)sin(epsilon)=sin(delta)sin(zeta) where gamma=XBA, delta=XCD, epsilon=XCB, zeta=XDA. Constraints alpha,beta cancel out of this identity entirely.
+- Key question for kill-or-survive: does cyclicity's additional sine structure (inscribed angle / extended sine rule with circumradius) force gamma=delta through this identity? ATTEMPTING.
+- 22 hits total in bicentric scan — all others bisector/incenter trivialities or AA — BI-1 family is the unique substantive shape.
