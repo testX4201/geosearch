@@ -1,0 +1,53 @@
+dev cuda
+UNCOND (frac near-zero / median):
+   colB1D1O 0.000 4.7e-01
+   colMIQGO 1.000 6.0e-16
+   colMidEFGN1 0.000 1.0e+00
+   colMidEFGO 0.000 1.2e+00
+   colO_B1f_N1 0.000 1.7e-01
+   colO_B1f_N2 0.000 2.4e-01
+   colO_D1f_N1 0.000 1.5e-01
+   colO_D1f_N2 0.000 2.5e-01
+   colO_E_N1 0.000 2.6e-01
+   colO_E_N2 0.000 2.4e-01
+   colO_F_N1 0.000 2.9e-01
+   colO_F_N2 0.000 2.7e-01
+   colO_MIQ_N1 0.000 2.1e-01
+   colO_MIQ_N2 0.000 2.1e-01
+   colO_Tab_N1 0.000 1.8e-01
+   colO_Tab_N2 0.000 2.8e-01
+   colO_Tad_N1 0.000 1.8e-01
+   colO_Tad_N2 0.000 2.1e-01
+   colO_Tbc_N1 0.000 2.2e-01
+   colO_Tbc_N2 0.000 1.9e-01
+   colO_Tcd_N1 0.000 2.9e-01
+   colO_Tcd_N2 0.000 1.8e-01
+   colO_midEF_N1 0.000 1.8e-01
+   colO_midEF_N2 0.000 1.7e-01
+   colTabTcdG 1.000 8.7e-17
+   colTabTcdO 0.000 5.2e-01
+   colTadTbcG 1.000 9.7e-17
+   colTadTbcO 0.000 5.3e-01
+   ctrl_g5 0.000 4.2e-01
+   ctrl_newton 1.000 1.1e-16
+   cycMIQEG 0.000 8.7e-01
+   cycTabG 0.000 1.9e+00
+   cycTadG 0.000 2.5e+00
+   cycTbcG 0.000 8.2e-01
+   cycTcdG 0.000 1.2e+00
+   perpEFOG 1.000 1.5e-16
+cond harm n 3287 kitefrac 0.00 HITS {} ctrls-hit {'ctrl_newton': 1.0}
+cond tang n 3131 kitefrac 0.00 HITS {} ctrls-hit {'ctrl_newton': 1.0}
+cond bisA n 3171 kitefrac 0.00 HITS {} ctrls-hit {'ctrl_newton': 1.0}
+Traceback (most recent call last):
+  File "/home/ubuntu/repos/geosearch/gpu_cs2.py", line 216, in <module>
+    hits,tot,kite=scan_gpu(cname)
+  File "/home/ubuntu/repos/geosearch/gpu_cs2.py", line 189, in scan_gpu
+    ts,conv=solve_batch(ts,cname)
+  File "/home/ubuntu/repos/geosearch/gpu_cs2.py", line 143, in solve_batch
+    d=objs_t(pts)
+  File "/home/ubuntu/repos/geosearch/gpu_cs2.py", line 48, in objs_t
+    c1=circum_t(E,A,D); r1=torch.norm(E-c1,dim=-1,keepdim=True)
+  File "/home/ubuntu/repos/geosearch/gpu_cs2.py", line 25, in circum_t
+    return torch.linalg.solve(M,rhs.unsqueeze(-1)).squeeze(-1)
+torch._C._LinAlgError: torch.linalg.solve: (Batch element 242): The solver failed because the input matrix is singular.
