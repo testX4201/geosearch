@@ -1436,3 +1436,6 @@ Validation failed (med 0.94) but encoding is wrong-family: problem is about GENE
 
 ## orthocenter-system probe closed instantly (09:15 AEDT) — algebraically trivial by construction
 In cyclic quads orthocenters are vector sums (Ha=B+C+D on unit circle) — LINEAR objects, so everything in the system collapses trivially: confirmed the anticenter classical (midpoints of AHa coincide at (A+B+C+D)/2 exact) and nothing else. The system's linearity makes it the shallowest object family scanned — difficulty in the user's orthocenter benchmark comes from triangle cubic theory, not orthocenter incidences. ALSO: 2024G4 properly validated in general parametrization (med 2.9e-11, 1500 trapezoids) — 10th positive control. Circle-circle second intersections in 2022G3 machine: no structure. SCAN PROGRAM EXHAUSTIVE. All volume insurance continues.
+
+## tangential-family scan closed (09:20 AEDT) — 11th validation cluster, nothing novel
+Pure tangential non-cyclic scan: all exact hits are the Newton-theorem cluster (T1T3∩T2T4=G exactly, concurrency on AC, incenter on Newton line) — classical. cycT1T2T3G/colIEF/etc zero. Family closed. STATE: every scannable family and grammar tier now closed with the machine validated by 10+ independent classical/olympiad rediscoveries. Volume insurance continues overnight.
