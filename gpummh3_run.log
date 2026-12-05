@@ -1,0 +1,27 @@
+quads 6
+gpu progress 1024 0 1s
+gpu progress 2048 0 1s
+gpu progress 3072 0 1s
+gpu progress 4096 0 2s
+gpu progress 5120 0 2s
+gpu progress 6144 0 3s
+gpu progress 7168 0 3s
+gpu progress 8192 0 3s
+gpu progress 9216 0 4s
+gpu progress 10240 0 4s
+gpu progress 11264 0 5s
+gpu progress 12288 0 5s
+gpu progress 13312 0 6s
+gpu progress 14336 0 6s
+gpu progress 15360 0 6s
+gpu progress 16384 0 7s
+gpu progress 17408 0 7s
+gpu progress 18432 0 7s
+gpu progress 19456 0 8s
+gpu progress 20480 0 8s
+gpu progress 21504 0 9s
+gpu progress 22528 0 9s
+gpu progress 23552 0 9s
+gpu progress 24576 0 10s
+gpu progress 25600 0 10s
+gpu progress 26624 0 11s

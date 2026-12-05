@@ -12,3 +12,12 @@ progress 1200 0 583s
 G3VARIANT-killed ('atX', 2, 1, (2, 3, 0)) ('vXv', (1, 0), (2, 3)) ('BC', 'ABCD')
 progress 1400 0 684s
 progress 1500 0 733s
+G3VARIANT-killed ('atX', 3, 2, (3, 1, 0)) ('vXv', (3, 0), (2, 1)) ('CD', 'ADBC')
+progress 2000 0 1032s
+progress 2200 0 1143s
+progress 2300 0 1193s
+progress 2400 0 1250s
+progress 2500 0 1308s
+progress 3000 0 1586s
+progress 3200 0 1696s
+DONE3 3209 0

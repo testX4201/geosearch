@@ -7,3 +7,13 @@ progress 900 0 398s
 progress 1100 0 491s
 progress 1200 0 538s
 progress 1500 0 670s
+G3VARIANT-killed ('atX', 3, 0, (0, 2, 1)) ('vXv', (3, 1), (0, 2)) ('DA', 'ABCD')
+progress 1900 0 878s
+progress 2000 0 938s
+G3VARIANT-killed ('atX', 3, 0, (3, 1, 2)) ('vXv', (3, 2), (0, 1)) ('DA', 'ABCD')
+progress 2400 0 1155s
+progress 2500 0 1207s
+G3VARIANT-killed ('atX', 2, 1, (1, 0, 3)) ('vXv', (2, 0), (1, 3)) ('BC', 'ABCD')
+progress 3200 0 1559s
+progress 3300 0 1610s
+DONE3 3482 0

@@ -11,3 +11,13 @@ G3VARIANT-killed ('atX', 2, 1, (2, 3, 0)) ('vXv', (1, 3), (2, 0)) ('BC', 'ABCD')
 progress 1300 3 585s
 HIT ('atX', 2, 3, (0, 3, 1)) ('vXv', (3, 1), (2, 1)) ('BC', 'V3')
 G3VARIANT-killed ('atX', 3, 2, (2, 1, 0)) ('vXv', (2, 1), (3, 0)) ('CD', 'ADBC')
+HIT ('atX', 0, 3, (2, 3, 1)) ('vXv', (3, 1), (0, 1)) ('AB', 'V3')
+G3VARIANT-killed ('atX', 1, 2, (2, 3, 0)) ('vXv', (2, 0), (1, 3)) ('BC', 'ABCD')
+progress 1700 5 781s
+G3VARIANT-killed ('atX', 2, 1, (1, 3, 0)) ('vXv', (1, 0), (2, 3)) ('BC', 'ABCD')
+HIT ('atX', 2, 3, (1, 0, 2)) ('vXv', (3, 0), (2, 0)) ('DA', 'V2')
+progress 2600 6 1254s
+G3VARIANT-killed ('atX', 3, 0, (0, 1, 2)) ('vXv', (0, 2), (3, 1)) ('DA', 'ABCD')
+progress 3300 6 1610s
+G3VARIANT-killed ('atX', 0, 2, (2, 3, 1)) ('vXv', (2, 0), (0, 3)) ('BC', 'V0')
+DONE3 3482 6
