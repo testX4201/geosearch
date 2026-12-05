@@ -2,3 +2,18 @@
   if np.cross(b-a,c-b)<0.08: ok=False;break
 scanned 200704 quads
 pairwise implication scan (smallness correlation):
+0.007  bicentric-ish small => bisect-conc small
+0.013  harmonic small => bisect-conc small
+0.017  perpdiag small => bisect-conc small
+0.017  midPQ-on-BD small => RA=RC small
+0.018  midPQ-on-AC small => RB=RD small
+0.024  bisect-conc small => bicentric-ish small
+0.035  midPQ-on-BD small => bisect-conc small
+0.046  ACbisectC small => bisect-conc small
+0.050  ACbisectA small => bisect-conc small
+0.052  bicentric-ish small => harmonic small
+0.074  midPQ-on-AC small => midPQ-on-BD small
+0.078  bisect-conc small => harmonic small
+0.079  midPQ-on-AC small => gauss-thru-midPQ small
+0.079  midPQ-on-BD small => midPQ-on-AC small
+0.087  midPQ-on-BD small => gauss-thru-midPQ small

@@ -1,0 +1,17 @@
+scanned 4001792 quads
+pairwise implication scan (smallness correlation):
+0.009  harmonic small => TacB-R small
+0.012  harmonic small => tangAC-on-BD small
+0.016  bicentric-ish small => bisect-conc small
+0.029  eqdiag small => isotrap small
+0.029  eqdiag small => ACbisectAC small
+0.030  eqdiag small => arcmidAC-thru-R small
+0.033  eqdiag small => arcmidCD-REab small
+0.035  harmonic small => tangBD-on-AC small
+0.045  bicentric-ish small => tangAC-on-BD small
+0.046  harmonic small => bisect-conc small
+0.051  perpdiag small => bisect-conc small
+0.078  perpdiag small => tangAC-on-BD small
+0.087  bicentric-ish small => tangBD-on-AC small
+0.110  B=2A-ish small => tangBD-on-AC small
+0.135  eqdiag small => tangAC-on-BD small
