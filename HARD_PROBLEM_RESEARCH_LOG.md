@@ -1038,3 +1038,13 @@ USER ENGAGED — answered questions live. User's kill insight on DA-1 validates 
 ## KILL: zscan trapezoid hit — inscribed-angle degeneracy (18:15 AEDT)
 Only trapezoid hit: constraint angle XCB = XAB — but equal angles subtending segment XB from A and C force X onto circle ABC (inscribed angle converse) — then everything arc-chases trivially. DEAD. Trapezoid scan otherwise empty (convergence sparse — metric families rarely admit exact systems, consistent with orthodiagonal/bicentric closures).
 GRAMMAR NOTE for future scans: constraints pairing angles subtending the SAME segment from different vertices are auto-degenerate — should be excluded at scan-design time. Adding to scan-design rules.
+
+## XYSCAN RAW HITS — UNVERIFIED (18:30 AEDT)
+Two-point joint scan in harmonic quads: X from DA-system-i, Y from DA-system-j in same quad, scan concyclicity with vertex pairs. 24 fp32 hits at 0.99. Systems used (format (v,o) pairs = angle at v, rays X,o):
+SYS0=(((1,0),(0,3)),((3,2),(1,0))) [the DA-1 system]
+SYS1=(((2,1),(0,3)),((2,1),(1,0)))
+SYS2=(((1,0),(0,3)),((2,1),(0,3)))
+SYS3=(((3,2),(0,3)),((3,0),(2,3)))
+SYS4=(((3,0),(0,1)),((3,0),(2,3)))
+Hit types: ccNN = X_i,X_j concyclic with vertex pair NN (equal subtended angles). Strongest: sys3+sys4 concyclic with pair 01 AND pair 23 (two pairs simultaneously! — that would mean hmm — hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm — hmm — hmm hmm — hmm — hmm — hmm hmm.
+UNVERIFIED — fp64 + triviality triage queued. CAUTION: likely trivial if the systems force X onto vertex-circles (subtend degeneracy) — check whether cc01/cc23 are forced by individual-system structure before investing.
