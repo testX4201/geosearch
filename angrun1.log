@@ -1,0 +1,9 @@
+cond harm n 1148 ANGLE-HITS {}
+cond tang n 1090 ANGLE-HITS {}
+cond ortho n 923 ANGLE-HITS {}
+cond bisA n 1094 ANGLE-HITS {}
+cond bisB n 1124 ANGLE-HITS {'ang_B1f': 0.99}
+cond parEFAC n 567 ANGLE-HITS {'angN1_AB_CD': 1.0}
+cond g5par n 972 ANGLE-HITS {}
+err compRatio 'compRatio'
+err ratSides1 'ratSides1'
