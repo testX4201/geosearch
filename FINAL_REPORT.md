@@ -18,6 +18,7 @@ One original quadrilateral geometry problem at ISL G5–G8 / IMO P2–P3 difficu
 | crossed quads | volume | zero |
 | 10 hard-ISL template mutations | each | all rigid isolated points (2021G5/2022G3/2024G1/2024G4) |
 | hand-synthesis: diagonal ratio transfer, inscribed ratio quads | numeric probes | dead in minutes |
+| tangency conclusions, all conditioned families | volume, validated on G22 control | zero beyond the known theorem |
 
 ## Machine validation (proof the absence of hits means something)
 Blind rediscoveries: ISL 2021 G5, 2022 G3, 2024 G1, 2024 G4; Newton–Gauss, Brokard, Miquel-on-OG, Miquel=inverse(G), Miquel–Simson, 8-point circle, bicentric touchpoint theorems, tangential Newton cluster. The machine finds real theorems constantly — they're just all known or shallow.
