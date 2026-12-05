@@ -1141,3 +1141,8 @@ NEXT FRONTIERS, untried: (1) METRIC constraints — distance-ratio conditions de
 ## KILL: XY-1 final — user test-solve verdict "still trivial" (22:06 AEDT)
 User solved/discarded XY-1 entirely (both halves). With the CDXY half already definitional via alternate segment and the ABXY half now user-killed, the last live candidate of the one-level scan era is dead. Verdict across ~15 scan classes: one-level-construction grammars (angle-system points + single incidences) produce only algebraically rigid trivialities. CONFIRMED DEAD END as a paradigm.
 PIVOT: two-level constructions — X defined by constraints, further points constructed FROM X (cevian-style intersections, reflections, midpoints), incidences among second-level points. This is how real G5+ problems hide content. Also considering extremal/metric-conclusion grammars.
+
+## FEET-1 — first harmonic-specific survivor, test-solve in progress (22:55 AEDT)
+HIT from gpu_pedal_mass.py: harmonic ABCD, X inside with ang XBA = ang XAD and ang XDA = ang XAB (implies triangle XAB ~ XDA, XA^2 = XB*XD). CONCLUSION: four pedal feet of X on the sides are concyclic.
+GATES PASSED: fp64 machine-floor 10/10 harmonic; random X deviates 0.01-0.55 rad (not free); GENERIC cyclic deviates 0.03-0.8 rad — HARMONIC LOAD-BEARING (first ever); X not a trivial center. The rotation-algebra triviality (type 9) does not reach pedal positions.
+TEST-SOLVE STATE: pedal angle machinery — F1,F4 on circle diameter XA etc — concyc reduces to relations among angles DAX, XBC, ADX, XCB. Does not collapse to angle chase because harmonic condition is metric. NOT yet solved, NOT yet cleared against literature (generalized Simson / pedal-circle-of-cyclic-quad territory — originality risk real).
