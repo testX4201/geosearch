@@ -996,3 +996,6 @@ STRATEGIC CONCLUSION at ~47h: harmonic family now TRIPLE-confirmed exhausted (po
 
 ## MSCAN ZERO + FINAL REPORT DRAFTED (17:45 AEDT)
 Metric-only two-ratio scan in generic cyclic: zero hits. Product/power scan launched. FINAL_REPORT_DRAFT.md written — the honest negative-result document per user's instruction ("if nothing passes all the tests, say so and give your best near-miss with its weaknesses"). Search continues per protocol until user returns or heartbeat ends.
+
+## PSCAN ZERO — METRIC GRAMMARS CLOSED (17:58 AEDT)
+Product/power+sum-ratio scan in generic cyclic: zero hits. Combined with mscan zero: pure-metric constraint grammars produce no exact angle conclusions in cyclic quads (expected — metric constraints generically don't align with arc structure). GRAMMAR CLOSURE NOW TOTAL: every constraint class in every family scanned. H2-1 remains the deepest near-miss (Brocard-killed). FINAL_REPORT_DRAFT.md is current-best deliverable. Heartbeat continues — remaining scan ideas are the heavy implementations (reverse-scan, extremal definitions) which exceed single-hour budgets.

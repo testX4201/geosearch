@@ -6,9 +6,9 @@ def residp(P,X,ppair,rpair,sp):
     dd=dists(P,X)
     ss=sides(P)
     # constraint1: XA*XC hmm — product ppair = product of sides sp01*sp23 hmm — dimensional mismatch but scan anyway scaled hmm — use ratio of products: (dd_a*dd_c)/(dd_b*dd_d) vs side ratio — mixed product-ratio constraint
-    r1=dd[:,ppair[0]]*dd[:,ppair[1]]/(dd[:,rpair[0]]*dd[:,rpair[1]]+1e-12)-ss[sp[0]]*ss[sp[1]]/(ss[sp[2]]*ss[sp[3]]+1e-12)
+    r1=dd[:,ppair[0]]*dd[:,ppair[1]]/(dd[:,rpair[0]]*dd[:,rpair[1]]+1e-12)-ss[(sp[0],sp[1])]*ss[(sp[2],sp[3])]/(ss[(sp[1],sp[2])]*ss[(sp[3],sp[0])]+1e-12)
     # constraint2: sum of squares ratio hmm — (XA^2+XC^2)/(XB^2+XD^2) hmm — no — use angle equality as second constraint — hybrid: keep one angle equality hmm — NO — pure metric: XA+XC vs XB+XD ratio hmm
-    r2=(dd[:,ppair[0]]+dd[:,ppair[1]])/(dd[:,rpair[0]]+dd[:,rpair[1]]+1e-12)-(ss[sp[0]]+ss[sp[1]])/(ss[sp[2]]+ss[sp[3]]+1e-12)
+    r2=(dd[:,ppair[0]]+dd[:,ppair[1]])/(dd[:,rpair[0]]+dd[:,rpair[1]]+1e-12)-(ss[(sp[0],sp[1])]+ss[(sp[2],sp[3])])/(ss[(sp[1],sp[2])]+ss[(sp[3],sp[0])]+1e-12)
     return torch.stack([r1,r2],1)
 def solvep(P,sys,iters=90):
     X=P.mean(1).clone()
