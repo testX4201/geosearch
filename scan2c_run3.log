@@ -1,0 +1,6 @@
+dev cuda two-circle conditioned scan
+2C ortho2c n 766 HITS {'cycI1I2U1U2': 1.0, 'oncI1': 0.82, 'oncI2': 0.82, 'oncK1': 0.82, 'oncK2': 0.82}
+2C tangentcirc n 572 HITS {'cycI1I2U1U2': 1.0}
+2C eqrad n 756 HITS {'cycI1I2U1U2': 1.0, 'oncI1': 1.0, 'oncI2': 1.0, 'oncK1': 1.0, 'oncK2': 1.0}
+2C reim2 n 0 HITS {}
+2cscan done
