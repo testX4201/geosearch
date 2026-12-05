@@ -1,0 +1,2 @@
+dev cuda
+uncond fracs nonzero: {'perpEFOG': 1.0, 'colTabTcdG': 1.0, 'colTadTbcG': 1.0, 'colMIQGO': 0.99, 'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
