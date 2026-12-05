@@ -89,7 +89,7 @@ def evalhit(P,X,tag):
     return None
 seen=set()
 out=open('/tmp/mega_verified.log','a',buffering=1)
-for line in open('/tmp/mega_hits.log'):
+for line in open('mega_hits.log'):
     try:
         parts=line.split()
         tag=parts[1]

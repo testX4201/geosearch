@@ -1,4 +1,4 @@
-# MEGA overnight scan: volume + auto-triviality filters. Logs hits incrementally to /tmp/mega_hits.log
+# MEGA overnight scan: volume + auto-triviality filters. Logs hits incrementally to mega_hits.log
 import torch, pickle, time, itertools, random, sys as sysmod, os
 dev='cuda'
 torch.set_grad_enabled(False)
@@ -54,7 +54,7 @@ def vertcount(sys):
     for c in sys:
         vs.add(c[0][0]);vs.add(c[0][1]);vs.add(c[1][0]);vs.add(c[1][1])
     return len(vs)
-OUT=open('/tmp/mega_hits.log','w',buffering=1)
+OUT=open('mega_hits.log','w',buffering=1)
 print('mega scan start',flush=True)
 random.seed(int(time.time())%100000)
 CONS=[]
