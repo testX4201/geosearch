@@ -1,0 +1,10 @@
+dev cuda
+bicen+ ortho n 805 HITS {'colIGN1': 1.0, 'OIline': 1.0, 'colO_B1f_N1': 1.0, 'colO_B1f_N2': 1.0, 'colO_D1f_N1': 1.0, 'colO_D1f_N2': 1.0, 'colO_MIQ_N1': 1.0, 'colO_MIQ_N2': 1.0, 'colO_midEF_N1': 1.0, 'colO_midEF_N2': 1.0, 'cycMIQEG': 1.0}
+bicen+ harm n 1045 HITS {'colIGN1': 1.0, 'OIline': 1.0, 'colO_B1f_N1': 1.0, 'colO_B1f_N2': 1.0, 'colO_D1f_N1': 1.0, 'colO_D1f_N2': 1.0, 'colO_MIQ_N1': 1.0, 'colO_MIQ_N2': 1.0, 'colO_midEF_N1': 1.0, 'colO_midEF_N2': 1.0, 'cycMIQEG': 1.0}
+bicen+ bisA n 865 HITS {'colIGN1': 1.0, 'OIline': 1.0, 'IeqBD': 1.0, 'colO_E_N1': 1.0, 'colO_F_N1': 1.0, 'colO_Tab_N1': 1.0, 'colO_Tcd_N1': 1.0, 'colO_Tad_N1': 1.0, 'colO_Tbc_N1': 1.0, 'colO_B1f_N1': 1.0, 'colO_B1f_N2': 1.0, 'colO_D1f_N1': 1.0, 'colO_D1f_N2': 1.0, 'colO_MIQ_N1': 1.0, 'colO_MIQ_N2': 1.0, 'colO_midEF_N1': 1.0, 'colO_midEF_N2': 1.0, 'cycMIQEG': 1.0}
+bicen+ parEFAC n 485 HITS {'colIGN1': 1.0, 'OIline': 1.0, 'IeqAC': 1.0, 'colO_E_N2': 1.0, 'colO_F_N2': 1.0, 'colO_Tab_N2': 1.0, 'colO_Tcd_N2': 1.0, 'colO_Tad_N2': 1.0, 'colO_Tbc_N2': 1.0, 'colO_B1f_N1': 1.0, 'colO_B1f_N2': 1.0, 'colO_D1f_N1': 1.0, 'colO_D1f_N2': 1.0, 'colO_MIQ_N1': 1.0, 'colO_MIQ_N2': 1.0, 'colO_midEF_N1': 1.0, 'colO_midEF_N2': 1.0, 'cycMIQEG': 1.0}
+bicen+ g5par n 1106 HITS {'colIGN1': 1.0, 'OIline': 1.0, 'IeqAC': 1.0, 'colO_E_N2': 1.0, 'colO_F_N2': 1.0, 'colO_Tab_N2': 1.0, 'colO_Tcd_N2': 1.0, 'colO_Tad_N2': 1.0, 'colO_Tbc_N2': 1.0, 'colO_B1f_N1': 1.0, 'colO_B1f_N2': 1.0, 'colO_D1f_N1': 1.0, 'colO_D1f_N2': 1.0, 'colO_MIQ_N1': 1.0, 'colO_MIQ_N2': 1.0, 'colO_midEF_N1': 1.0, 'colO_midEF_N2': 1.0, 'cycMIQEG': 1.0}
+bicen+ IonMN n 0 HITS {}
+bicen+ teq n 867 HITS {'T13midEqG': 1.0, 'colTadTbcO': 1.0}
+bicen+ ratSides n 1106 HITS {'colIGN1': 1.0, 'OIline': 1.0, 'IeqAC': 1.0, 'colO_E_N2': 1.0, 'colO_F_N2': 1.0, 'colO_Tab_N2': 1.0, 'colO_Tcd_N2': 1.0, 'colO_Tad_N2': 1.0, 'colO_Tbc_N2': 1.0, 'colO_B1f_N1': 1.0, 'colO_B1f_N2': 1.0, 'colO_D1f_N1': 1.0, 'colO_D1f_N2': 1.0, 'colO_MIQ_N1': 1.0, 'colO_MIQ_N2': 1.0, 'colO_midEF_N1': 1.0, 'colO_midEF_N2': 1.0, 'cycMIQEG': 1.0}
+bicen+ diagAng n 310 HITS {}

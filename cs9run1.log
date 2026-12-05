@@ -11,3 +11,19 @@ cond bisC n 1041 degen 59 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
 cond colTabTcdN1 n 971 degen 35 HITS {'colO_MIQ_N1': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
 cond colTadTbcN2 n 1036 degen 51 HITS {'colO_MIQ_N2': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
 cond compRatio n 1158 degen 85 HITS {'colO_MIQ_N1': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond dG_ABeqCD n 0 degen 665 HITS {} ctrls {}
+cond dGsum n 1165 degen 78 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond diagAngEqA n 0 degen 0 HITS {} ctrls {}
+cond eqRatio n 1170 degen 73 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond g5par n 962 degen 274 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g5': 1.0, 'ctrl_g3': 1.0}
+cond harm n 1172 degen 68 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond miqAC n 310 degen 20 HITS {'colO_E_N1': 0.99, 'colO_F_N1': 0.99, 'colO_Tab_N1': 0.99, 'colO_Tcd_N1': 0.99, 'colO_Tad_N1': 0.99, 'colO_Tbc_N1': 0.99, 'colO_B1f_N1': 0.99, 'colO_D1f_N1': 0.99, 'colO_MIQ_N1': 0.99, 'colO_midEF_N1': 0.99, 'colO_midEF_N2': 0.99, 'colB1D1O': 0.99} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond miqEF n 1057 degen 40 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond ortho n 950 degen 63 HITS {'cycftG': 0.89} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond parEFAC n 573 degen 5 HITS {'colO_MIQ_N1': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond parEFBD n 608 degen 11 HITS {'colO_MIQ_N2': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond parN1N2AB n 0 degen 590 HITS {} ctrls {}
+cond ratGsum n 745 degen 403 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond ratSides1 n 1140 degen 102 HITS {'colO_MIQ_N1': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond ratSides2 n 1135 degen 105 HITS {'colO_MIQ_N1': 1.0} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
+cond tang n 1105 degen 80 HITS {} ctrls {'ctrl_newton': 1.0, 'ctrl_g3': 1.0}
