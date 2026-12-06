@@ -1641,3 +1641,8 @@ PATTERN: GeoGen's cyclic-quad output is dominated by the diagonal-triangle/antic
 
 ## FULL VOLUME MINED + wave 2 launched (01:15 AEDT)
 Wave-1 instances all completed in 4-6 min each (GeoGen per-input generation is FAST — the volume bottleneck is input diversity, not runtime). 5634 theorem entries → only 223 unique incidence theorems (massive internal duplication). Batch-verified 209 exact (TRIAGE_FULL.md). KEY LESSON: per-input runs are minutes — iterate input diversity aggressively. WAVE 2 launched: grun6 (orthocenters-of-faces prebuilt), grun7 (arc midpoints prebuilt), grun8 (deep X it3 maxpts3). Test-solve triage of the 209 is the main queue. Early structural reads: dominated by anticenter/Brokard/pole-polar classical web so far.
+
+## KILL CHAINS — GeoGen batch 1 (22:20 AEDT)
+- 1857 B,E,G,I concyclic: KILLED by pure angle chase. I=orthocenter(EGH) ⟹ ∠EIG=180°−∠EHG; H on circle AEG ⟹ ∠EHG=∠EAG; concyclic reduces to ∠EBG=∠EAG. But ray BE=BD (E on BD), ray BG=BC (G on BC), ray AE=AC, ray AG=AD — both angles are inscribed angles subtending arc CD of the same circumcircle. TAUTOLOGY. General lesson: orthocenter-concyclic conclusions reverse to same-arc angle equalities — whole family dead.
+- Structural decode complete for the batch: Orthocenter(E,F,G) hits are circumcenter-O in disguise (Brokard) — classical gravity well. Pure-intersection hits are projective complete-quadrilateral classicals.
+SURVIVOR CANDIDATES still untested: 4235 collinear E,G,I (I = 2nd intersection of line HF with circle HCD, H=midpoint AB), 4082 B,C,H,I, 2018 family, projections-only signature. Wave-2 output (orthocenter/arc-midpoint prebuilt) arriving.
