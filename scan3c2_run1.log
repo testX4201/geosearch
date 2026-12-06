@@ -1,0 +1,8 @@
+b 0 rate 511.4
+b 10 rate 933.6
+b 20 rate 972.6
+scan done, analyzing
+HIT ('A1', 'B1', 'A', 'B') 15359 / 15359
+HIT ('B2', 'C1', 'B', 'C') 15359 / 15359
+HIT ('C2', 'A2', 'A', 'C') 15359 / 15359
+DONE3C2 15360
