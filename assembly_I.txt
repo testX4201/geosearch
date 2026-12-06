@@ -1,0 +1,1 @@
+Matrix([[A*p*(-A*p*v + A*q*u + D*p**2*v + D*q**2*v - q*u**2 - q*v**2)/(A*D*q - A*v + D*p*v - D*q*u)], [0]])

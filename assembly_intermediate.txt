@@ -1,0 +1,8 @@
+x1 = D*(-A*p*v + A*q*u + D*p**2*v + D*q**2*v - q*u**2 - q*v**2)/(A*D*q - A*v + D*p*v - D*q*u)
+
+x2 = A*(-A*p*v + A*q*u + D*p**2*v + D*q**2*v - q*u**2 - q*v**2)/(A*D*q - A*v + D*p*v - D*q*u)
+
+y1 = C*(-B*p*v + B*q*u + C*p**2*v + C*q**2*v - q*u**2 - q*v**2)/(B*C*q - B*v + C*p*v - C*q*u)
+
+y2 = B*(-B*p*v + B*q*u + C*p**2*v + C*q**2*v - q*u**2 - q*v**2)/(B*C*q - B*v + C*p*v - C*q*u)
+
