@@ -1631,3 +1631,10 @@ Salvage-miner (balanced-brace) extracted 419 unique theorems from partial output
 
 ## KILL: GeoGen concyclic-4245 (01:05 AEDT) — pole-polar 4-step composition
 Theorem: cyclic ABCD, diagonal triangle EFG (E=AC∩BD,F=AB∩CD,G=AD∩BC), M=midpoint AB, P=EG∩AB; then P,C,D,M concyclic (machine-verified 3.2e-16 independent). KILL CHAIN (complete, classical): (1) Brokard self-polar diagonal triangle: EG = polar of F wrt circumcircle; (2) pole-polar harmonic property: line AB through F meets circle at A,B and polar at P ⟹ (A,B;F,P)=-1 (verified -1 exact); (3) harmonic conjugate algebra: FA·FB = FM·FP as signed products (verified exact — both equal f²-1 form); (4) power of F: FC·FD=FA·FB; so FM·FP=FC·FD ⟹ concyclic by converse power-of-point. Four standard facts chained — well within "trivial application" territory at user benchmark. DEAD. NOTE: this kill machinery (Brokard+harmonic+power) is generic for the whole diagonal-triangle incidence family — expect most GeoGen diagonal-triangle hits to die the same death. Mining continues.
+
+## Triage batch started (01:10 AEDT) — 208 verified, anticenter rediscovery
+Batch verifier built (triage.py): 208/215 incidence theorems machine-verify exact, 0 false positives — GeoGen prover output is sound. TRIAGE_LIST.md has all with configs. Structural decodes so far:
+- rank4245 E,F,G,I: I = midpoint(D, orthocenter(ABC)) — for circle-inscribed triangle orthocenter is vertex vector sum, so I = (A+B+C+D)/2 = THE ANTICENTER — this is the SAME theorem the old log deprioritized as anticenter-classical. DEAD (rediscovery).
+- rank4122 A,B,H,I: H = orthocenter(EFG) = O circumcenter (Brokard); I = foot of F on EG(=polar of F) — power/harmonic kill expected.
+- Killed earlier: rank4245 C,D,H,I (pole-polar 4-step).
+PATTERN: GeoGen's cyclic-quad output is dominated by the diagonal-triangle/anticenter/Brokard classical web — same classical gravity well as everything else. The interesting hope: the GENERAL-quad instance (grun4) where cyclic-specific classicals don't apply, and deeper iterations. 215 is early volume — instances still generating (was 20k+ configs each at 01:00).
