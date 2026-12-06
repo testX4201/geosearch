@@ -1646,3 +1646,9 @@ Wave-1 instances all completed in 4-6 min each (GeoGen per-input generation is F
 - 1857 B,E,G,I concyclic: KILLED by pure angle chase. I=orthocenter(EGH) ⟹ ∠EIG=180°−∠EHG; H on circle AEG ⟹ ∠EHG=∠EAG; concyclic reduces to ∠EBG=∠EAG. But ray BE=BD (E on BD), ray BG=BC (G on BC), ray AE=AC, ray AG=AD — both angles are inscribed angles subtending arc CD of the same circumcircle. TAUTOLOGY. General lesson: orthocenter-concyclic conclusions reverse to same-arc angle equalities — whole family dead.
 - Structural decode complete for the batch: Orthocenter(E,F,G) hits are circumcenter-O in disguise (Brokard) — classical gravity well. Pure-intersection hits are projective complete-quadrilateral classicals.
 SURVIVOR CANDIDATES still untested: 4235 collinear E,G,I (I = 2nd intersection of line HF with circle HCD, H=midpoint AB), 4082 B,C,H,I, 2018 family, projections-only signature. Wave-2 output (orthocenter/arc-midpoint prebuilt) arriving.
+
+## KILL: 4235 collinear + 2018 family — construction degeneracies (22:30 AEDT)
+- 4235 E,G,I collinear: TAUTOLOGY. F is on line AB, H=midpoint AB is on line AB, so line HF IS line AB. I = 2nd intersection of line AB with circle HCD = exactly the point P=EG∩AB of the first (killed) theorem. The content is identical to the pole-polar 4-step kill. DEAD.
+- 2018 A,B,E,I: I is on circle EAB by construction — tautology. DEAD.
+- KILL PATTERN confirmed: midpoint-of-side + secant constructions in this configuration collapse because side-midpoints are collinear with the diagonal points on the same side lines. The midpoint/secinter family is artifact-saturated.
+REMAINING distinct untested: projections-only signature (1x), reflection family (29x), opposite-point (7x), incenter-general-quad hits, wave-2 output. Given the artifact density, next triage pass applies construction-degeneracy prefiltering (line-collapse detection) before solving.
