@@ -24,3 +24,12 @@ before scanning anything. The last sections of HARD_PROBLEM_RESEARCH_LOG.md are 
 ## Direction decision pending from user (options in MORNING_REPORT.md)
 (a) accept negative result (b) inversion approach (INVERSION_CORPUS.md prepped)
 (c) human-machine split (d) stop heartbeat.
+
+
+## PRIMARY PIPELINE (updated 2026-12-06 00:55 AEDT) — CPU GeoGen fleet
+All scan/enumeration/invention-scan methodologies closed negative (see FINAL_REPORT.md + log). The active pipeline is now CPU GeoGen volume generation:
+- 4 instances in /tmp/grun1-4 (inputs: cyclic quads with prebuilt diagonal intersections X/Y/Z at iterations 2-3, plus general quads with angle bisectors). They write Examples/Output/JsonOutput/*.json when each input completes (possibly hours).
+- Miner: mine_geogen.py (repo + ~/geogen_dist/mine.py) — extracts unique theorems ranked, filtered to ConcyclicPoints/ConcurrentLines/CollinearPoints.
+- TRIAGE PROTOCOL when output arrives: (1) mine all instances; (2) discard anything matching classical patterns catalogued in log (anticenter/Brokard/Steiner/Euler/pedal-circle/redo of tangent-midpoint IMOSL family); (3) test-solve survivors with absolute discipline — anything provable in a page is dead, log kill chain; (4) only report theorems that resist.
+- Restart protection: ~/geogen_dist/RELAUNCH.sh rebuilds fleet after VM restart. Outputs must be copied to repo before session sleeps: cp -r /tmp/grun*/Examples/Output geogen_out/.
+- Calibration: tangent-midpoint concurrence (rank ~4200) is IMOSL-known = difficulty ceiling for "low level". Rank alone is weak evidence — pedal-circle trivialities also hit 4100+.
