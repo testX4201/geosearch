@@ -1538,3 +1538,6 @@ Benchmark problems route through isogonal cubics + rectangular hyperbolas. Scan 
 
 ## gpu_hyp.py status (11:35 AEDT) — rectangular-hyperbola scan LIVE
 Scanner: row-normalized 5x5 det test for co-rectangular-hyperbolic 5-point sets in non-cyclic quad object space (E,F,G,4 circumcenters,4 orthocenters,4 centroids,7 midpoints = 22 objects, 792 5-subsets). Rate ~730 quads/s. POSITIVE CONTROLS expected: orthocentric systems (A,B,C,hABC etc) — classical theorem all conics through orthocentric 4-set are rectangular. NEXT ANALYSIS STEP: per-combo hit FRACTION across many batches; exact-hit combos beyond orthocentric/midpoint classicals are the signal; exclude near-collinear noise. Raw noise floor high (20929 hits/batch) — must compare frac-exact patterns. Then: hit combos get the standard kill-chain treatment. ALSO QUEUED: three-circle non-coaxal grid scan unwritten; fleet insurance lanes running.
+
+## ARTIFACTS #16/#17 — hyperbola scan vacuities (12:05 AEDT)
+#16: orthocentric saturation — all conics through orthocentric 4-set rectangular, one passes through any 5th point → vacuous hits. #17: 3-collinear line-pair degeneracy. First-scan hits 100% artifacts. Exclusions patched (hyp_run3 running). ncoll: no exact collinearities beyond noise in non-cyclic quad object space.

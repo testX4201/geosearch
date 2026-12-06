@@ -47,7 +47,7 @@ def objects_ncq(A,B,C,D):
     O['mAB']=(A+B)/2;O['mCD']=(C+D)/2;O['mAC']=(A+C)/2;O['mBD']=(B+D)/2;O['mAD']=(A+D)/2;O['mBC']=(B+C)/2
     O['mE']=(O['mAC']+O['mBD'])/2  # newton-ish
     return O
-def scan_hyp(nbatch=4096,nb=200,seed0=0):
+def scan_hyp(nbatch=2048,nb=100,seed0=0):
     from itertools import combinations
     torch.manual_seed(seed0)
     hits={}
@@ -59,7 +59,18 @@ def scan_hyp(nbatch=4096,nb=200,seed0=0):
         names=sorted(O.keys())
         P=torch.stack([O[k] for k in names],1)  # (n, K, 2)
         K=len(names)
-        combos=list(combinations(range(K),5))
+        combos0=list(combinations(range(K),5))
+        COLL=[{'A','B','E'},{'C','D','E'},{'A','D','F'},{'B','C','F'},{'A','C','G'},{'B','D','G'},
+              {'A','B','mAB'},{'C','D','mCD'},{'A','C','mAC'},{'B','D','mBD'},{'A','D','mAD'},{'B','C','mBC'}]
+        ORTH=[{'A','B','C','hABC'},{'A','B','D','hABD'},{'A','C','D','hACD'},{'B','C','D','hBCD'}]
+        def okcomb(comb):
+            ns={names[i] for i in comb}
+            for cl in COLL:
+                if len(ns&cl)>=3: return False
+            for o_ in ORTH:
+                if len(ns&o_)>=4: return False
+            return True
+        combos=[c for c in combos0 if okcomb(c)]
         # vectorized determinant form: 5 pts co-rect-hyperbolic iff det of 5x5 [x²-y²,xy,x,y,1] vanishes
         nc=len(combos)
         arr=torch.zeros(nbatch,nc,device=dev)
@@ -74,12 +85,17 @@ def scan_hyp(nbatch=4096,nb=200,seed0=0):
             detv=torch.linalg.det(Mn)
             arr[:,c0:c0+64]=detv.abs()
             del sel,M,detv
-        m=arr.min(0).values  # min over batch per combo
-        for ci in torch.nonzero(m<1e-9).flatten().tolist():
-            comb=tuple(names[i] for i in combos[ci])
-            hits[comb]=hits.get(comb,0)+ (m[ci]<1e-9).item() if False else hits.get(comb,0)+1
-        if b%50==0:
-            print('b',b,'hits',len(hits),'rate',nbatch/(time.time()-t0+1e-9),flush=True)
-    print('HYPDONE',hits)
+        ex=(arr<1e-7).float().mean(0)  # exact-hit fraction per combo over this batch
+        for ci in range(len(combos)):
+            hits[ci]=hits.get(ci,0.0)+ex[ci].item()
+        if b%20==0:
+            print('b',b,'rate',nbatch/(time.time()-t0+1e-9),flush=True)
+            rk=sorted(hits.items(),key=lambda kv:-kv[1])[:12]
+            for ci,sc in rk: print('  partial frac',round(sc/(b+1),2),tuple(names[i] for i in combos[ci]),flush=True)
+    print('HYPDONE')
+    nb2=nb
+    ranked=sorted(hits.items(),key=lambda kv:-kv[1])
+    for ci,sc in ranked[:40]:
+        print(f'frac {sc/nb2:.2f}', tuple(names[i] for i in combos[ci]))
 if __name__=='__main__':
     scan_hyp()

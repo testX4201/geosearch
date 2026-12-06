@@ -1,0 +1,13 @@
+b 0 rate 645.8825679772873
+  partial frac 1.0 ('A', 'B', 'F', 'hABC', 'mBC')
+  partial frac 1.0 ('A', 'B', 'F', 'hABD', 'mAD')
+  partial frac 1.0 ('A', 'B', 'G', 'hABC', 'mAC')
+  partial frac 1.0 ('A', 'B', 'G', 'hABD', 'mBD')
+  partial frac 1.0 ('A', 'C', 'E', 'hABC', 'mAB')
+  partial frac 1.0 ('A', 'C', 'E', 'hACD', 'mCD')
+  partial frac 1.0 ('A', 'C', 'F', 'hABC', 'mBC')
+  partial frac 1.0 ('A', 'C', 'F', 'hACD', 'mAD')
+  partial frac 1.0 ('A', 'D', 'E', 'hABD', 'mAB')
+  partial frac 1.0 ('A', 'D', 'E', 'hACD', 'mCD')
+  partial frac 1.0 ('A', 'D', 'G', 'hABD', 'mBD')
+  partial frac 1.0 ('A', 'D', 'G', 'hACD', 'mAC')
