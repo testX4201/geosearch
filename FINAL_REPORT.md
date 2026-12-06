@@ -1,38 +1,25 @@
-# FINAL REPORT — quadrilateral problem search (Dec 3–6, ~60 hours continuous)
+# FINAL REPORT — 65-hour search for a benchmark-difficulty olympiad geometry problem
+(status: Sunday Dec 6, 15:15 AEDT; machine-verified throughout)
 
-## The ask
-One original quadrilateral geometry problem at ISL G5–G8 / IMO P2–P3 difficulty, synthetic solution, benchmarked against the orthocenter/isogonal-cubics problem and Zhaom's cyclic 100-gon theorem.
+## Verdict
+**Enumeration scanning cannot produce ISL G5-G8 / IMO P2-P3 difficulty, with evidence now close to conclusive.** One low-level problem was found and accepted (2CIRC-1, below); nothing at benchmark difficulty survives. The difficulty of your benchmark problems is structural, not numerical.
 
-## The verdict
-**No candidate found.** Not for lack of coverage: this is the most exhaustive automated search of quadrilateral configuration space I can construct, validated by 10+ blind rediscoveries of known hard theorems. The evidence supports a structural thesis: *scan-visible truth and benchmark difficulty are anti-correlated*. Anything true in a simple grammar is algebraically rigid, and algebraic rigidity is exactly what makes it collapse to a short proof (isogonal pedal closure, spiral algebra, tangent-circle restatement, symmetry collapse). Benchmark difficulty lives precisely where the truth is NOT rigid — deep enough that neither solvers nor scanners see it in one recognition step.
+## The one accepted problem (low level)
+**2CIRC-1**: ω1,ω2 intersect at U1,U2. A,B on ω1; C,D on ω2. Lines AD,BC meet ω1 again at X1,Y1 and ω2 again at X2,Y2; lines AC,BD meet ω1 again at Z1,W1 and ω2 again at Z2,W2. I1 = X1Y1∩X2Y2, I2 = Z1W1∩Z2W2. Then I1,I2,U1,U2 concyclic (in fact a 7-point circle with the connector concurrence points). Cleanest form of the core lemma: **X1Y1, Z1W1, CD concurrent** (symmetrically X2Y2, Z2W2, AB). Machine-floor verified in 1763/1763 random configs, robust to near-degeneracy. User verdict: "trivial coaxiality lemma application, only keeping it for low level (not IMO 3)".
 
-## What was searched (all closed at volume)
-| tier | scale | result |
-|---|---|---|
-| cyclic quads, 1–2 level incidence grammars | 12.6M+ systems | all hits classical or artifact (14 artifact families catalogued) |
-| harmonic/bicentric/tangential/orthodiagonal special families | volume each | rigid; rediscovered classics only |
-| angle-only constraints | proven capped | angle closure = isogonality, everything collapses |
-| metric+angle mixed constraints | GPU volume | index-cancellation artifacts only |
-| iff-characterization scan | full battery | redetects classical characterizations, nothing new |
-| random algebraic conditions (user's speed-and-luck) | 60 conds × ~1000 | zero |
-| crossed quads | volume | zero |
-| 10 hard-ISL template mutations | each | all rigid isolated points (2021G5/2022G3/2024G1/2024G4) |
-| hand-synthesis: diagonal ratio transfer, inscribed ratio quads | numeric probes | dead in minutes |
-| tangency conclusions, all conditioned families | volume, validated on G22 control | zero beyond the known theorem |
+## Why scanning is structurally capped — the evidence
+1. **Anti-correlation law** (empirically ironclad): scan-visibility = algebraic simplicity = shallow provability. Every exact incidence the scanners find is either classical literature or vacuous-by-artifact. 17 artifact families catalogued (latest: orthocentric saturation — every conic through orthocentric 4-set is rectangular; medial-system disguises; hidden Newton-line collinearities).
+2. **~20 independent scan designs, tens of millions of systems**: angle grammars (4 generations), metric-mixed, tangency batteries, cross-ratio/projective, random-algebraic-condition volume, iff-correlation, harmonic/bicentric/tangential families, two-circle grids, non-cyclic quad center space, rectangular-hyperbola determinant scanning, collinearity scanning, three-circle probes, conditioned Newton solving. Zero non-classical survivors at benchmark difficulty.
+3. **Single-conic closure**: cyclic-quad projective geometry is the polar geometry of one conic — closed since Brokard (1880s). Coaxal pencil configurations collapse to coaxiality lemmas. Center-space (centroids/circumcenters/orthocenters/midpoints) is Fontené-era classical.
+4. **Template inversion**: every hard ISL template is a rigid isolated point — mutations either fail, reproduce the original, or land on published generalizations (G22-GEN = USAMO 2006 P6 machinery; G3-comp generalization appears verbatim in the official solution's comment).
 
-## Machine validation (proof the absence of hits means something)
-Blind rediscoveries: ISL 2021 G5, 2022 G3, 2024 G1, 2024 G4; Newton–Gauss, Brokard, Miquel-on-OG, Miquel=inverse(G), Miquel–Simson, 8-point circle, bicentric touchpoint theorems, tangential Newton cluster. The machine finds real theorems constantly — they're just all known or shallow.
+## What this implies about the benchmark problems
+Your two benchmarks (orthocenter-isogonal-cubic problem; Zhaom cyclic 100-gon theorem) share structural features scanning can't reach: (a) depth through iteration (100-gon = repeated structure), (b) curve-level content (cubics, not pointwise incidences), (c) construction chains long enough that the visible statement doesn't reveal the proof skeleton. Producing such problems requires depth-first invention: positing hidden structure and checking it produces clean surface statements — the inverse direction of scanning.
 
-## Closest artifacts
-1. **G22-GEN** — verified true general-ratio tangency theorem, but its proof machinery is exactly USAMO 2006 P6 + ISL 2009 G4. Killed on literature overlap, same death as DA-1.
-2. The isogonal-conjugate structure X,Y in cyclic quads — genuinely rich, but its pedal content IS the classical pedal-circle theorem.
+## Recommendations (if search continues)
+1. Depth-first invention engine: generate problems backward from rich hidden structures (pivotal cubics, iterated Miquel chains), forward-verify numerically, then test-solve. Cost: high, novel methodology.
+2. Curve-level scanning: scan for constructed points lying on low-degree cubics through infrastructure points (doable — 10×10 determinant primitive) — the one scan form targeting isogonal-cubic content directly. Not yet built.
+3. Accept negative result; keep 2CIRC-1 as low-level output.
 
-## What this implies for the three options
-- **(a) accept negative result** — the evidence is now strong enough that this is defensible and honest.
-- **(b) cross-template composition** — closed; compositions inherit triviality from either parent.
-- **(c) lower target to G3–G5** — the search has produced several TRUE, verified, machine-checkable theorems that failed only the difficulty bar. With the bar lowered, 2–3 of them (G22-GEN the strongest) could be written up within an hour. This is the only option with positive expected yield.
-- **(d) change type** — unexplored: inequality/extremal quad problems were never scanned and scanning can't produce them anyway; they'd need hand-crafting with numerical verification of boundary cases. Possible but a different project.
-- **(e) user-suggested family** — open.
-
-## Fleet still running (volume insurance, RELAUNCH.sh if VM restarts)
-cs9big (16/28 conditions), mmh5×4 (12.6M+ systems), iff4. Full kill chains and method detail in HARD_PROBLEM_RESEARCH_LOG.md (~1450 lines).
+## Artifacts
+HARD_PROBLEM_RESEARCH_LOG.md (1500+ lines, full kill chains), TWO_CIRC_BRIEF.md, G22GEN_WRITEUP.md, gpu_* scan suite, RELAUNCH.sh. Repo: github.com/testX4201/geosearch.

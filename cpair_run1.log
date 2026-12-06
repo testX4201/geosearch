@@ -1,0 +1,10 @@
+matrix torch.Size([200704, 36]) time 2.672966718673706
+baseline small fracs:
+  colTabTcdG: 1.0000
+  colTadTbcG: 1.0000
+  ctrl_newton: 1.0000
+  perpEFOG: 1.0000
+  colMIQGO: 0.9683
+  colO_Tad_N1: 0.0000
+conditional implication candidates (P(j|i) > 0.8 with P(j) baseline much lower, support>=3):
+CPAIRDONE 0
