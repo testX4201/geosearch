@@ -1,0 +1,68 @@
+seed round 0
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
+cond baseline samples: {'harmABCD': 0.0, 'perpACBD': 0.0, 'eqABCD': 0.0, 'eqABB C': 0.0, 'co_iA_iB': 0.0, 'co_iA_iC': 0.0}
+ISOGCPAIRDONE 0
+seed round 1
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
+cond baseline samples: {'harmABCD': 0.0, 'perpACBD': 0.0, 'eqABCD': 0.0, 'eqABB C': 0.0, 'co_iA_iB': 0.0, 'co_iA_iC': 0.0}
+ISOGCPAIRDONE 0
+seed round 2
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
+cond baseline samples: {'harmABCD': 0.0, 'perpACBD': 0.0, 'eqABCD': 0.0, 'eqABB C': 0.0, 'co_iA_iB': 0.0, 'co_iA_iC': 0.0}
+ISOGCPAIRDONE 0
+seed round 3
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
+cond baseline samples: {'harmABCD': 0.0, 'perpACBD': 0.0, 'eqABCD': 0.0, 'eqABB C': 0.0, 'co_iA_iB': 0.0, 'co_iA_iC': 0.0}
+ISOGCPAIRDONE 0
+seed round 4
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
+cond baseline samples: {'harmABCD': 0.0, 'perpACBD': 0.0, 'eqABCD': 0.0, 'eqABB C': 0.0, 'co_iA_iB': 0.0, 'co_iA_iC': 0.0}
+ISOGCPAIRDONE 0
+seed round 5
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
+cond baseline samples: {'harmABCD': 0.0, 'perpACBD': 0.0, 'eqABCD': 0.0, 'eqABB C': 0.0, 'co_iA_iB': 0.0, 'co_iA_iC': 0.0}
+ISOGCPAIRDONE 0
+seed round 6
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
+cond baseline samples: {'harmABCD': 0.0, 'perpACBD': 0.0, 'eqABCD': 0.0, 'eqABB C': 0.0, 'co_iA_iB': 0.0, 'co_iA_iC': 0.0}
+ISOGCPAIRDONE 0
+seed round 7
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
+cond baseline samples: {'harmABCD': 0.0, 'perpACBD': 0.0, 'eqABCD': 0.0, 'eqABB C': 0.0, 'co_iA_iB': 0.0, 'co_iA_iC': 0.0}
+ISOGCPAIRDONE 0
+seed round 8
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
+cond baseline samples: {'harmABCD': 0.0, 'perpACBD': 0.0, 'eqABCD': 0.0, 'eqABB C': 0.0, 'co_iA_iB': 0.0, 'co_iA_iC': 0.0}
+ISOGCPAIRDONE 0
+seed round 9
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
+cond baseline samples: {'harmABCD': 0.0, 'perpACBD': 0.0, 'eqABCD': 0.0, 'eqABB C': 0.0, 'co_iA_iB': 0.0, 'co_iA_iC': 0.0}
+ISOGCPAIRDONE 0
+seed round 10
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
+cond baseline samples: {'harmABCD': 0.0, 'perpACBD': 0.0, 'eqABCD': 0.0, 'eqABB C': 0.0, 'co_iA_iB': 0.0, 'co_iA_iC': 0.0}
+ISOGCPAIRDONE 0
+seed round 11
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
+cond baseline samples: {'harmABCD': 0.0, 'perpACBD': 0.0, 'eqABCD': 0.0, 'eqABB C': 0.0, 'co_iA_iB': 0.0, 'co_iA_iC': 0.0}
+ISOGCPAIRDONE 0
+seed round 12
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
+cond baseline samples: {'harmABCD': 0.0, 'perpACBD': 0.0, 'eqABCD': 0.0, 'eqABB C': 0.0, 'co_iA_iB': 0.0, 'co_iA_iC': 0.0}
+ISOGCPAIRDONE 0
+seed round 13
+measured torch.Size([4096, 39])
+implications (P(j|i)>0.9, base_j<0.3, support>=5):
