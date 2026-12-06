@@ -1,5 +1,5 @@
 # FINAL REPORT — 65-hour search for a benchmark-difficulty olympiad geometry problem
-(status: Sunday Dec 6, 15:15 AEDT; machine-verified throughout)
+(status: Sunday Dec 6, 22:50 AEDT; machine-verified throughout)
 
 ## Verdict
 **Enumeration scanning cannot produce ISL G5-G8 / IMO P2-P3 difficulty, with evidence now close to conclusive.** One low-level problem was found and accepted (2CIRC-1, below); nothing at benchmark difficulty survives. The difficulty of your benchmark problems is structural, not numerical.
@@ -17,9 +17,9 @@
 Your two benchmarks (orthocenter-isogonal-cubic problem; Zhaom cyclic 100-gon theorem) share structural features scanning can't reach: (a) depth through iteration (100-gon = repeated structure), (b) curve-level content (cubics, not pointwise incidences), (c) construction chains long enough that the visible statement doesn't reveal the proof skeleton. Producing such problems requires depth-first invention: positing hidden structure and checking it produces clean surface statements — the inverse direction of scanning.
 
 ## Recommendations (if search continues)
-1. Depth-first invention engine: generate problems backward from rich hidden structures (pivotal cubics, iterated Miquel chains), forward-verify numerically, then test-solve. Cost: high, novel methodology.
-2. Curve-level scanning: scan for constructed points lying on low-degree cubics through infrastructure points (doable — 10×10 determinant primitive) — the one scan form targeting isogonal-cubic content directly. Not yet built.
-3. Accept negative result; keep 2CIRC-1 as low-level output.
+1. Depth-first invention engine: generate problems backward from rich hidden structures (pivotal cubics, iterated Miquel chains), forward-verify numerically, then test-solve. Cost: high, novel methodology. Design doc: DEPTH_FIRST_DESIGN.md. Iteration-depth prototype closed as Poncelet-porism-classical; only the cubic-backed construction-idea-driven version remains untried — it requires genuine construction ideas, not scanning.
+2. Curve-level scanning: BUILT AND CLOSED (Dec 6 evening) — cocubicity determinant scanning implemented with rank-guard; all hits vacuous via artifact #18 (orthocenter-saturated 9-point sets are cubically dependent — degenerate conic×line cubics); cubic-through-diagonal-triangle probes show deep cubics carry no additional classical points. Cubic-level enumeration joins the closed list.
+3. Accept negative result; keep 2CIRC-1 as low-level output. NOTE: 2CIRC-1's proof chain is now fully validated (TWO_CIRC_PROOF.md): inversion-at-U1 reduction with closed-form second intersections, collinearity machine-floor verified at exact-rational parameters.
 
 ## Artifacts
 HARD_PROBLEM_RESEARCH_LOG.md (1500+ lines, full kill chains), TWO_CIRC_BRIEF.md, G22GEN_WRITEUP.md, gpu_* scan suite, RELAUNCH.sh. Repo: github.com/testX4201/geosearch.
