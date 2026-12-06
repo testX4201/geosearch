@@ -1550,3 +1550,6 @@ Miquel/Clifford-territory probe (3 circles through common point, transversal gri
 
 ## HEARTBEAT WRAP 15:04 AEDT
 scan2c_run5: only restatements of accepted 2CIRC-1 in conditioned corners, nothing new. Fleet running (mmh5_s8000, grandrun5, scan2c done). STATE UNCHANGED: scan frontier exhausted across all families; awaiting user steer. Next heartbeat: continue insurance scans, consider composing definitive final meta-report if no user direction.
+
+## conditional-pair scan launched (15:10 AEDT) — last untried methodology
+gpu_cpair.py: a-posteriori implication mining — battery matrix over 200k random cyclic quads, detect incidence X ⇒ incidence Y conditional theorems. Positive controls validate (colTabTcdG/colTadTbcG/ctrl_newton baseline 1.0 = classical pole-polar + Newton). NOTE colMIQGO 0.97 suspicious artifact watch. This is the final scan methodology in the inventory — after this, enumeration scanning is formally closed in every form I can design.
