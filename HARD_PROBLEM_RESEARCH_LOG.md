@@ -1529,3 +1529,6 @@ STATE FOR NEXT HEARTBEAT: 2CIRC-1 is the sole live survivor — 7-point-circle t
 
 ## *** MILESTONE — 2CIRC-1 ACCEPTED BY USER (11:10 AEDT) ***
 User: "okay good problem, i accepted it. keep searching now". First accepted candidate in 60+ hours. FINAL PACKAGING NOTE: core lemma restates cleanly as pure concurrence — X1Y1,Z1W1,CD concurrent (med 8.1e-16, n=65) and X2Y2,Z2W2,AB concurrent (1.1e-15) — no E2/F2 needed in the telling. Stress-verified exact even at near-degenerate configs (dev 2e-15 at gap 1e-3). OWED DELIVERABLE: complete synthetic proof writeup (power-chase route validated; assembly pending). SEARCH CONTINUES for additional problems.
+
+## CALIBRATION — 2CIRC-1 is LOW-LEVEL ONLY (user verdict 11:16 AEDT)
+"even after accepting its a trivial coaxilaity lemma applicationm, only keeping it for low level (not IMO 3)". STRUCTURAL LAW added: coaxial-pencil configurations are inherently shallow at benchmark level — everything reduces to coaxiality lemmas. The entire two-circle-through-two-points family is capped low. Mixed concyclicity scan also zero (all 4-subsets of 8 second-intersection points, nothing). DEPRIORITIZE coaxal. Benchmark-difficulty neighborhoods per user benchmarks: isogonal/pivotal cubics, non-coaxal multi-circle, deep projective n-gon structures. PIVOT: three-circle general position, Miquel chains, cubic-scan numerics.
