@@ -40,11 +40,13 @@ def scan_cubic(nbatch=1024,nb=60,seed0=0):
             x=sel[...,0];y=sel[...,1]
             Mm=torch.stack([x**3,x*x*y,x*y*y,y**3,x*x,x*y,y*y,x,y,torch.ones_like(x)],-1)
             rn=torch.norm(Mm,dim=-1,keepdim=True).clamp(min=1e-12)
-            detv=torch.linalg.det(Mm/rn).abs()  # (n,16)
-            z=(detv<1e-9).float()
+            Mn=Mm/rn
+            sv=torch.linalg.svdvals(Mn)  # (n,16,10) descending
+            s9=sv[...,-2];s10=sv[...,-1]
+            # genuine hit: s10 tiny AND s9 not tiny (rank exactly 9, unique cubic)
+            z=((s10<1e-9)&(s9>1e-4)).float()
             cntz[c0:c0+16]+=z.sum(0)
-            best[c0:c0+16]=torch.maximum(best[c0:c0+16],(detv<1e-9).float().mean(0)*0+0)  # placeholder
-            del sel,Mm,detv
+            del sel,Mm,Mn,sv
         for ci in range(nc):
             if cntz[ci]>nbatch*0.9:
                 hits[tuple(names[i] for i in list(vidx)+list(combos[ci]))]=hits.get(tuple(names[i] for i in list(vidx)+list(combos[ci])),0)+1
