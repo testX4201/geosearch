@@ -199,7 +199,7 @@ if __name__=='__main__':
     kind=sys.argv[2] if len(sys.argv)>2 else 'cyclic'
     allhits=[];progs=[]
     for seed in range(nseed):
-        B=8192;T=4
+        B=8192;T=6
         ops,pargs,largs,lj=gen_programs(B,T,seed)
         P,Pan,par,L,Lan,Pv=execute(ops,pargs,largs,lj,kind,seed,dev,torch.float32)
         hits=scan(P,Pan,par,Pv)

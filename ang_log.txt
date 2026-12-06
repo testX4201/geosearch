@@ -1,0 +1,6 @@
+quads: 6
+linepair combos: 7140
+2000
+4000
+6000
+constant-angle hits: 9

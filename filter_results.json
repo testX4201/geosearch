@@ -1,0 +1,3581 @@
+[
+ {
+  "rank": 6400.555555555556,
+  "ty": "EqualLineSegments",
+  "stmt": "F, H, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Circumcenter(E, F, G);I = MidpointOfArc(F, E, G)",
+  "verify": 2.5282518396396396e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 6400.555555555556,
+  "ty": "EqualLineSegments",
+  "stmt": "F, I, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = MidpointOfArc(F, E, G);I = Circumcenter(E, F, G)",
+  "verify": 2.5282518396396396e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 4245.333333333333,
+  "ty": "ConcyclicPoints",
+  "stmt": "C, D, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(A, B);I = IntersectionOfLinesFromPoints(E, G, F, ",
+  "verify": 1.6961147024336708e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4245.333333333333,
+  "ty": "ConcyclicPoints",
+  "stmt": "E, F, G, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(A, B, C);I = Midpoint(D, H)",
+  "verify": 2.916231534768739e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4192.948717948718,
+  "ty": "EqualLineSegments",
+  "stmt": "A, H, B, H",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G)",
+  "verify": 1.1990408665951637e-14,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 4192.948717948718,
+  "ty": "EqualLineSegments",
+  "stmt": "A, H, C, H",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G)",
+  "verify": 1.6209256159527213e-14,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 4192.948717948718,
+  "ty": "EqualLineSegments",
+  "stmt": "A, H, D, H",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G)",
+  "verify": 9.103828801926241e-15,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 4192.948717948718,
+  "ty": "EqualLineSegments",
+  "stmt": "B, H, C, H",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G)",
+  "verify": 8.992806499463732e-15,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 4192.948717948718,
+  "ty": "EqualLineSegments",
+  "stmt": "B, H, D, H",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G)",
+  "verify": 9.658940314238816e-15,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 4192.948717948718,
+  "ty": "EqualLineSegments",
+  "stmt": "C, H, D, H",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G)",
+  "verify": 9.547918011776367e-15,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 4192.333333333333,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [B, F], l",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);l = PerpendicularBisector(E, H)",
+  "verify": 1.3701329762848193e-16,
+  "noncyclic": false,
+  "coincide": [
+   "mCD+"
+  ]
+ },
+ {
+  "rank": 4180.745098039215,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, E], [D, H], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(A, B, G);J = Circumcenter(A, B, F)",
+  "verify": 2.0904660129399828e-16,
+  "noncyclic": false,
+  "coincide": [
+   "mAB+"
+  ]
+ },
+ {
+  "rank": 4180.745098039215,
+  "ty": "PerpendicularLines",
+  "stmt": "[F, G], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, B, G);J = IntersectionOfLinesFromPoints(C, H, D, E)",
+  "verify": 7.843619618536481e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4180.745098039215,
+  "ty": "PerpendicularLines",
+  "stmt": "[E, H], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, B, G);J = IntersectionOfLinesFromPoints(C, H, D, E)",
+  "verify": 1.4423503290045658e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4178.333333333333,
+  "ty": "EqualLineSegments",
+  "stmt": "E, H, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Circumcenter(E, F, G);I = MidpointOfArc(F, E, G)",
+  "verify": 2.5282518396396396e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 4178.333333333333,
+  "ty": "EqualLineSegments",
+  "stmt": "G, H, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Circumcenter(E, F, G);I = MidpointOfArc(F, E, G)",
+  "verify": 4.374347302153107e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 4178.333333333333,
+  "ty": "EqualLineSegments",
+  "stmt": "E, I, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = MidpointOfArc(F, E, G);I = Circumcenter(E, F, G)",
+  "verify": 2.5282518396396396e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 4178.333333333333,
+  "ty": "EqualLineSegments",
+  "stmt": "G, I, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = MidpointOfArc(F, E, G);I = Circumcenter(E, F, G)",
+  "verify": 4.374347302153107e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 4171.745098039215,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [C, G], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(A, E, F);J = Circumcenter(D, E, F)",
+  "verify": 1.2157976066593084e-15,
+  "noncyclic": false,
+  "coincide": [
+   "mDA+"
+  ]
+ },
+ {
+  "rank": 4167.745098039215,
+  "ty": "ConcyclicPoints",
+  "stmt": "E, H, I, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = Incenter(E, F, H)",
+  "verify": 3.997825746176417e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4167.745098039215,
+  "ty": "ConcyclicPoints",
+  "stmt": "F, G, I, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = Incenter(E, F, H)",
+  "verify": 8.508639861894811e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4162.745098039215,
+  "ty": "ConcyclicPoints",
+  "stmt": "E, F, I, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(D, F, G, H)",
+  "verify": 2.975173802191203e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4159.948717948718,
+  "ty": "ConcyclicPoints",
+  "stmt": "D, E, F, G",
+  "cfg": "D = PerpendicularProjectionOnLineFromPoints(A, B, C);E = PerpendicularProjectionOnLineFromPoints(B, A, C);F = PerpendicularProjectionOnLineFromPoints(C, A, B);G = Circumcenter(A, E, F)",
+  "verify": 9.992007221626405e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 4157.745098039215,
+  "ty": "EqualLineSegments",
+  "stmt": "F, J, G, I",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = Incenter(E, F, H)",
+  "verify": 3.133818157319476e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4157.745098039215,
+  "ty": "EqualLineSegments",
+  "stmt": "F, I, G, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = Incenter(E, F, H)",
+  "verify": 4.369826019087466e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4157.745098039215,
+  "ty": "ParallelLines",
+  "stmt": "[F, G], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = Incenter(E, F, H)",
+  "verify": 2.657154058759844e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4157.745098039215,
+  "ty": "ParallelLines",
+  "stmt": "[E, H], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = Incenter(E, F, H)",
+  "verify": 3.1714419411004588e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4153.745098039215,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, C], [B, D], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = IntersectionOfLinesFromPoints(C, G, D, F)",
+  "verify": 5.374289426904394e-16,
+  "noncyclic": true,
+  "coincide": [
+   "P",
+   "I=iPAB",
+   "J=iPCD"
+  ]
+ },
+ {
+  "rank": 4152.745098039215,
+  "ty": "EqualLineSegments",
+  "stmt": "E, J, F, I",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(D, F, G, H)",
+  "verify": 2.2756548778891833e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4152.745098039215,
+  "ty": "EqualLineSegments",
+  "stmt": "E, I, F, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(D, F, G, H)",
+  "verify": 8.075396888848911e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4128.948717948718,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, D, F, G",
+  "cfg": "D = PerpendicularProjectionOnLineFromPoints(A, B, C);E = PerpendicularProjectionOnLineFromPoints(B, A, C);F = PerpendicularProjectionOnLineFromPoints(C, A, B);G = Incenter(D, E, F)",
+  "verify": 8.81467996930225e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 4122.333333333333,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, B, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G);I = PerpendicularProjectionOnLineFrom",
+  "verify": 3.200210719935454e-15,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 4121.745098039215,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [B, F], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Midpoint(E, H);J = Midpoint(F, G)",
+  "verify": 1.2471337976779615e-16,
+  "noncyclic": false,
+  "coincide": [
+   "mCD+"
+  ]
+ },
+ {
+  "rank": 4120.921568627451,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, H], [D, E], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, B, G);J = Orthocenter(E, H, I)",
+  "verify": 9.151765817275175e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 4118.948717948718,
+  "ty": "CollinearPoints",
+  "stmt": "B, E, G",
+  "cfg": "D = PerpendicularProjectionOnLineFromPoints(A, B, C);E = PerpendicularProjectionOnLineFromPoints(B, A, C);F = PerpendicularProjectionOnLineFromPoints(C, A, B);G = Incenter(D, E, F)",
+  "verify": 1.134591680505919e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 4118.948717948718,
+  "ty": "PerpendicularLines",
+  "stmt": "[A, C], [E, G]",
+  "cfg": "D = PerpendicularProjectionOnLineFromPoints(A, B, C);E = PerpendicularProjectionOnLineFromPoints(B, A, C);F = PerpendicularProjectionOnLineFromPoints(C, A, B);G = Incenter(D, E, F)",
+  "verify": 4.899069330590327e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 4092.333333333333,
+  "ty": "ConcyclicPoints",
+  "stmt": "F, G, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Incenter(E, F, G);I = ReflectionInLineFromPoints(F, E, H)",
+  "verify": 4.961331662703463e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 4078.333333333333,
+  "ty": "EqualLineSegments",
+  "stmt": "F, I, G, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = MidpointOfArc(F, E, G);I = Circumcenter(E, F, H)",
+  "verify": 1.4581157673843693e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 4078.333333333333,
+  "ty": "EqualLineSegments",
+  "stmt": "E, I, F, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = MidpointOfArc(F, E, G);I = Circumcenter(E, G, H)",
+  "verify": 1.6039273441228041e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 4043.333333333333,
+  "ty": "PerpendicularLines",
+  "stmt": "[F, H], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Incen",
+  "verify": 4.1590351894528717e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 4022.333333333333,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, D, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G);I = IntersectionOfLinesFromPoints(E, ",
+  "verify": 5.551876940068693e-16,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 3929.333333333333,
+  "ty": "PerpendicularLines",
+  "stmt": "[C, G], [D, H]",
+  "cfg": "D = Incenter(A, B, C);E = PerpendicularProjectionOnLineFromPoints(D, B, C);F = PerpendicularProjectionOnLineFromPoints(D, A, C);G = PerpendicularProjectionOnLineFromPoints(D, A, B);H = IntersectionOfL",
+  "verify": 2.498949213785056e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 2086.1111111111113,
+  "ty": "PerpendicularLines",
+  "stmt": "[E, H], [F, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Circumcenter(A, B, C)",
+  "verify": 4.4403362733773085e-16,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 2086.1111111111113,
+  "ty": "PerpendicularLines",
+  "stmt": "[E, G], [F, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Circumcenter(A, B, C)",
+  "verify": 1.554363054191179e-16,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 2086.1111111111113,
+  "ty": "PerpendicularLines",
+  "stmt": "[E, F], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Circumcenter(A, B, C)",
+  "verify": 3.515639947075113e-16,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 2017.1111111111113,
+  "ty": "ConcyclicPoints",
+  "stmt": "D, G, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(A, B, C);I = IntersectionOfLinesFromPoints(A, ",
+  "verify": 6.909853899981211e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 2010.1111111111113,
+  "ty": "ConcurrentLines",
+  "stmt": "[D, I], [E, F], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Circumcenter(A, B, C);I = ReflectionInLineFromPoints(A, E,",
+  "verify": 1.3265816634896463e-13,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 2010.1111111111113,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [E, F], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Circumcenter(A, B, C);I = ReflectionInLineFromPoints(D, E,",
+  "verify": 5.192492731390472e-13,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 2010.1111111111113,
+  "ty": "ConcurrentLines",
+  "stmt": "[D, H], [E, F], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(A, E, F);I = Circumcenter(A, B,",
+  "verify": 1.3265816634896463e-13,
+  "noncyclic": false,
+  "coincide": [
+   "I=O"
+  ]
+ },
+ {
+  "rank": 1992.8169934640523,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [D, F], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, B, C, D);J = IntersectionOfLinesFromPoints(A, E, C, G)",
+  "verify": 8.989707220329572e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1974.1111111111113,
+  "ty": "EqualLineSegments",
+  "stmt": "A, H, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G);I = MidpointOfArc(A, B, C)",
+  "verify": 7.549516567450975e-15,
+  "noncyclic": false,
+  "coincide": [
+   "H=O",
+   "I=mBC-"
+  ]
+ },
+ {
+  "rank": 1974.1111111111113,
+  "ty": "EqualLineSegments",
+  "stmt": "D, H, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G);I = MidpointOfArc(A, B, C)",
+  "verify": 1.4210854715201833e-14,
+  "noncyclic": false,
+  "coincide": [
+   "H=O",
+   "I=mBC-"
+  ]
+ },
+ {
+  "rank": 1966.111111111111,
+  "ty": "PerpendicularLines",
+  "stmt": "[F, G], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(E, F);I = Circumcenter(A, D, F)",
+  "verify": 6.521084754773917e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1963.1111111111113,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, I], [E, G], [F, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Circumcenter(A, B, C);I = ReflectionInLineFromPoints(D, F,",
+  "verify": 1.5345032489952656e-13,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 1961.111111111111,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, C], [E, F], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 2.899151122121955e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1961.111111111111,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, D], [B, I], [C, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.342679235637651e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1961.111111111111,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [C, H], [D, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 2.2610567272706548e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1961.111111111111,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [B, I], [C, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.3426792356376514e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1961.111111111111,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [C, H], [E, F]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 2.2108719548616997e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1961.111111111111,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [C, H], [F, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 7.735174666707094e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1961.111111111111,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [D, H], [F, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 8.752993855018628e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1961.111111111111,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, C], [F, G], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 1.0031916946169876e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1961.111111111111,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [B, D], [C, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 3.6420791671166466e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1961.111111111111,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [C, H], [D, E]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 5.3402807433466855e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1961.111111111111,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [B, E], [C, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 7.89117152875274e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1958.5228758169935,
+  "ty": "ParallelLines",
+  "stmt": "[E, F], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, B, G);J = IntersectionOfLinesFromPoints(C, H, D, E)",
+  "verify": 9.15095366435536e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1958.5228758169935,
+  "ty": "ParallelLines",
+  "stmt": "[G, H], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, B, G);J = IntersectionOfLinesFromPoints(C, H, D, E)",
+  "verify": 8.157826910084231e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1957.5228758169935,
+  "ty": "EqualLineSegments",
+  "stmt": "G, I, G, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(E, A, H);J = ReflectionInLineFromPoints(E, C, F)",
+  "verify": 1.3847415155432096e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1956.5228758169935,
+  "ty": "EqualLineSegments",
+  "stmt": "E, J, G, I",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(E, A, H);J = ReflectionInLineFromPoints(G, C, F)",
+  "verify": 1.3847415155432096e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1954.111111111111,
+  "ty": "CollinearPoints",
+  "stmt": "G, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(A, C, F);I = Orthocenter(A, B, E)",
+  "verify": 1.958352298709291e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1947.5228758169935,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, E], [D, F], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(A, E, F);J = Circumcenter(E, G, H)",
+  "verify": 5.142026179357642e-16,
+  "noncyclic": false,
+  "coincide": [
+   "mBC+"
+  ]
+ },
+ {
+  "rank": 1944.5228758169935,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, C], [E, F], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, B, E, H);J = IntersectionOfLinesFromPoints(C, D, F, G)",
+  "verify": 1.2745689348693698e-14,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1944.5228758169935,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, D], [G, H], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, B, E, H);J = IntersectionOfLinesFromPoints(C, D, F, G)",
+  "verify": 1.2708138412164099e-14,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1944.5228758169935,
+  "ty": "ParallelLines",
+  "stmt": "[D, F], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = ReflectionInLineFromPoints(A, G, H)",
+  "verify": 1.4695960100724928e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1944.5228758169935,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, J], [B, I], [C, D]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, E, F);J = ReflectionInLineFromPoints(B, G, H)",
+  "verify": 2.5361854375568504e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1942.5228758169935,
+  "ty": "ConcyclicPoints",
+  "stmt": "G, H, I, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, F, H);J = IntersectionOfLinesFromPoints(D, F, E, G)",
+  "verify": 1.6210414629852023e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1941.7264957264956,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, D, E, H",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G)",
+  "verify": 5.291513208431798e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1941.7264957264956,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, C, E, H",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G)",
+  "verify": 6.897960882938532e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1941.7264957264956,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, C, G, H",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G)",
+  "verify": 8.664771168548785e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1941.7264957264956,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, D, G, H",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G)",
+  "verify": 6.541041539438121e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1935.5228758169935,
+  "ty": "EqualLineSegments",
+  "stmt": "E, J, H, I",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = Incenter(E, F, H)",
+  "verify": 1.4149249155155948e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1935.5228758169935,
+  "ty": "EqualLineSegments",
+  "stmt": "E, I, H, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = Incenter(E, F, H)",
+  "verify": 8.982858127452013e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1935.5228758169935,
+  "ty": "PerpendicularLines",
+  "stmt": "[E, J], [H, I]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = Incenter(E, F, H)",
+  "verify": 4.1179202294347853e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1932.5228758169935,
+  "ty": "EqualLineSegments",
+  "stmt": "G, J, H, I",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, F, H);J = IntersectionOfLinesFromPoints(D, F, E, G)",
+  "verify": 2.1793108547011197e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1932.5228758169935,
+  "ty": "EqualLineSegments",
+  "stmt": "G, I, H, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, F, H);J = IntersectionOfLinesFromPoints(D, F, E, G)",
+  "verify": 4.620651452992834e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1930.5228758169935,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, J], [D, I], [E, H]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = PerpendicularProjectionOnLineFromPoints(A, E, F);J = PerpendicularProjectionOnLineFromPoints(B, G, H)",
+  "verify": 7.91140826978743e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1924.5228758169935,
+  "ty": "ParallelLines",
+  "stmt": "[B, F], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, E, H);J = ReflectionInLineFromPoints(G, E, H)",
+  "verify": 2.3970866453135433e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1908.111111111111,
+  "ty": "CollinearPoints",
+  "stmt": "B, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Refle",
+  "verify": 5.044229669374053e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1897.6993464052289,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, G], [D, F], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = Orthocenter(F, G, I)",
+  "verify": 3.944720842264491e-14,
+  "noncyclic": false,
+  "coincide": [
+   "iPCD",
+   "I=iPAB"
+  ]
+ },
+ {
+  "rank": 1892.6993464052289,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, J], [C, E], [D, H]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, B, F, G);J = Circumcenter(A, G, I)",
+  "verify": 6.899369177193167e-16,
+  "noncyclic": false,
+  "coincide": [
+   "mAB+"
+  ]
+ },
+ {
+  "rank": 1890.6993464052289,
+  "ty": "ParallelLines",
+  "stmt": "[D, F], [E, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = ReflectionInLineFromPoints(I, E, F)",
+  "verify": 9.683356106078066e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1889.6993464052289,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [C, D], [F, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = ReflectionInLineFromPoints(I, F, G)",
+  "verify": 3.2741563989625574e-13,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1889.6993464052289,
+  "ty": "ParallelLines",
+  "stmt": "[A, J], [B, F]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Orthocenter(A, E, H);J = ReflectionInLineFromPoints(G, A, I)",
+  "verify": 2.1346526019299948e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1882.6993464052289,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, C], [D, F], [E, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(E, G, H);J = ReflectionInLineFromPoints(D, E, I)",
+  "verify": 1.2811520956119406e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1882.6993464052289,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, C], [D, J], [E, F]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(E, G, H);J = ReflectionInLineFromPoints(A, E, I)",
+  "verify": 1.980688334799371e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1858.6993464052289,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, C, E, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = ReflectionInLineFromPoints(F, E, I)",
+  "verify": 8.891856310776883e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1858.6993464052289,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, C, F, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = ReflectionInLineFromPoints(F, E, I)",
+  "verify": 1.2003023833152692e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1854.6993464052289,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, B, C, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(A, I, D, F)",
+  "verify": 2.2204460492503136e-16,
+  "noncyclic": false,
+  "coincide": [
+   "J=mBC+"
+  ]
+ },
+ {
+  "rank": 1854.6993464052289,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, C, D, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(A, I, D, F)",
+  "verify": 2.220446049250313e-16,
+  "noncyclic": false,
+  "coincide": [
+   "J=mBC+"
+  ]
+ },
+ {
+  "rank": 1844.6993464052289,
+  "ty": "EqualLineSegments",
+  "stmt": "B, J, C, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(A, I, D, F)",
+  "verify": 2.2291329975854966e-15,
+  "noncyclic": false,
+  "coincide": [
+   "J=mBC+"
+  ]
+ },
+ {
+  "rank": 1844.6993464052289,
+  "ty": "EqualLineSegments",
+  "stmt": "E, J, F, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(A, I, D, F)",
+  "verify": 1.2003023833152678e-15,
+  "noncyclic": false,
+  "coincide": [
+   "J=mBC+"
+  ]
+ },
+ {
+  "rank": 1844.6993464052289,
+  "ty": "EqualLineSegments",
+  "stmt": "G, J, H, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(A, I, D, F)",
+  "verify": 6.180702262927798e-16,
+  "noncyclic": false,
+  "coincide": [
+   "J=mBC+"
+  ]
+ },
+ {
+  "rank": 1833.111111111111,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, C, D, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(F, E, G);I = ReflectionInLineFr",
+  "verify": 9.325873406851315e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1833.111111111111,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, C, D, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(F, E, G);I = ReflectionInLineFr",
+  "verify": 9.325873406851315e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1830.111111111111,
+  "ty": "ConcyclicPoints",
+  "stmt": "C, D, E, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(E, F);I = PerpendicularProjectionOnLineFromPoints",
+  "verify": 2.1687320354773666e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1830.111111111111,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, C, F, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(E, F);I = PerpendicularProjectionOnLineFromPoints",
+  "verify": 2.11026209442457e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1830.111111111111,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, D, F, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(E, F);I = PerpendicularProjectionOnLineFromPoints",
+  "verify": 2.3543928513018594e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1827.111111111111,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, D, E, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(F, E, G);I = IntersectionOfLine",
+  "verify": 4.1623974126174445e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1827.111111111111,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, C, E, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(F, E, G);I = IntersectionOfLine",
+  "verify": 5.173470662203899e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1827.111111111111,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, C, G, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(F, E, G);I = IntersectionOfLine",
+  "verify": 4.3323855842743924e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1823.111111111111,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [E, G], [F, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(F, E, G);I = ReflectionInLineFr",
+  "verify": 2.4657588541487247e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1818.111111111111,
+  "ty": "PerpendicularLines",
+  "stmt": "[B, D], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Circu",
+  "verify": 1.5504679949991195e-14,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 1813.111111111111,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, F, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G);I = ReflectionInLineFromPoints(A, F, ",
+  "verify": 2.0659026231469472e-14,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 1808.111111111111,
+  "ty": "ParallelLines",
+  "stmt": "[A, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(A, E, F);I = IntersectionOfLine",
+  "verify": 9.59953628573278e-17,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 1800.111111111111,
+  "ty": "ConcyclicPoints",
+  "stmt": "C, D, G, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G);I = PerpendicularProjectionOnLineFrom",
+  "verify": 7.429188553544512e-14,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 1800.111111111111,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, C, F, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G);I = PerpendicularProjectionOnLineFrom",
+  "verify": 1.2109000891673295e-15,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 1800.111111111111,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, B, G, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G);I = PerpendicularProjectionOnLineFrom",
+  "verify": 1.3420966334851212e-13,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 915.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [C, D], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(A, B);I = IntersectionOfLinesFromPoints(C, H, E, ",
+  "verify": 2.6817517208540886e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 915.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [D, F], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(A, B);I = IntersectionOfLinesFromPoints(C, H, E, ",
+  "verify": 2.6817517208540886e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 915.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [C, F], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(A, B);I = IntersectionOfLinesFromPoints(C, H, E, ",
+  "verify": 2.6817517208540886e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 910.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, D], [B, I], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, B, C);I = Inter",
+  "verify": 4.1940525864236955e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 910.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [D, G], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, B, C);I = Inter",
+  "verify": 5.032863103708439e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 910.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [B, I], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, B, C);I = Inter",
+  "verify": 7.269691149801078e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 903.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, B], [E, G], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, B, C);I = Refle",
+  "verify": 3.1534785837421065e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 903.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [E, G], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, B, C);I = Refle",
+  "verify": 3.0069816487731287e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 903.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, F], [E, G], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, B, C);I = Refle",
+  "verify": 3.1534785837421065e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 899.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, I], [E, H], [F, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Circumcenter(A, B, C);I = ReflectionInLineFromPoints(A, F,",
+  "verify": 4.751612318127352e-13,
+  "noncyclic": false,
+  "coincide": [
+   "H=O"
+  ]
+ },
+ {
+  "rank": 898.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, D], [C, I], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, B, C);I = Inter",
+  "verify": 2.6543740596311826e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 898.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, I], [D, G], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, B, C);I = Inter",
+  "verify": 1.0244952510857195e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 898.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [C, I], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, B, C);I = Inter",
+  "verify": 1.8161506723792303e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 891.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, C], [D, H], [E, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(A, B, C);I = ReflectionInLineFr",
+  "verify": 9.238470244315565e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 891.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, G], [D, H], [E, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(A, B, C);I = ReflectionInLineFr",
+  "verify": 6.158980162877043e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 891.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, G], [D, H], [E, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(A, B, C);I = ReflectionInLineFr",
+  "verify": 9.238470244315565e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 874.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, H], [C, I], [F, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = MidpointOfArc(A, B, C);I = ReflectionInLineFromPoints(B, E",
+  "verify": 2.137058954278719e-14,
+  "noncyclic": false,
+  "coincide": [
+   "H=mBC-"
+  ]
+ },
+ {
+  "rank": 863.0,
+  "ty": "EqualLineSegments",
+  "stmt": "C, H, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(E, F, G);I = MidpointOfArc(A, B, C)",
+  "verify": 2.3758772726978066e-14,
+  "noncyclic": false,
+  "coincide": [
+   "H=O",
+   "I=mBC-"
+  ]
+ },
+ {
+  "rank": 850.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, G], [E, F], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 2.899151122121955e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 850.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, G], [E, F], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 2.899151122121955e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 850.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, E], [F, G], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 1.2268785259561085e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 850.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, E], [F, G], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 1.2268785259561097e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 849.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [G, H], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, B, C, E);J = IntersectionOfLinesFromPoints(A, F, E, G)",
+  "verify": 1.3956922055480036e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 847.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [E, J], [G, I]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = Circumcenter(C, E, H)",
+  "verify": 2.274344817571852e-15,
+  "noncyclic": false,
+  "coincide": [
+   "I=iPAB"
+  ]
+ },
+ {
+  "rank": 847.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, E], [F, G], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, F, H);J = Circumcenter(A, E, F)",
+  "verify": 2.3613130402105327e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 846.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, J], [D, H], [F, I]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = Orthocenter(A, G, H)",
+  "verify": 7.660717692232079e-16,
+  "noncyclic": false,
+  "coincide": [
+   "I=iPAB"
+  ]
+ },
+ {
+  "rank": 845.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [F, G], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, F);J = Circumcenter(D, E, F)",
+  "verify": 3.3906700786433625e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 844.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [D, F], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Orthocenter(A, E, H);J = PerpendicularProjectionOnLineFromPoints(G, C, F)",
+  "verify": 5.154445449624995e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 844.4117647058824,
+  "ty": "PerpendicularLines",
+  "stmt": "[F, J], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Orthocenter(A, E, H);J = PerpendicularProjectionOnLineFromPoints(G, A, C)",
+  "verify": 1.1886640714377265e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 843.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, F], [E, I], l",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = PerpendicularProjectionOnLineFromPoints(E, A, H);l = PerpendicularBisector(G, H)",
+  "verify": 9.806918651227424e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 842.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [G, I], l",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, B, C, E);l = PerpendicularBisector(F, G)",
+  "verify": 6.577838412037715e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 841.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [E, F], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, B, C, E);J = ReflectionInLineFromPoints(C, F, G)",
+  "verify": 9.32495624975236e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 841.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, D], [E, F], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Refle",
+  "verify": 3.050030321673879e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 841.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[D, G], [E, F], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Refle",
+  "verify": 2.440024257339103e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 841.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [E, F], [H, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Refle",
+  "verify": 3.1049591058178473e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 840.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, D], [C, E], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = ReflectionInLineFromPoints(C, F, G)",
+  "verify": 6.809074142185479e-16,
+  "noncyclic": false,
+  "coincide": [
+   "I=iPAB"
+  ]
+ },
+ {
+  "rank": 840.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [C, J], [E, I]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Orthocenter(A, E, H);J = Orthocenter(C, F, G)",
+  "verify": 6.190050824571642e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 839.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[E, G], [F, H], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, F);J = PerpendicularProjectionOnLineFromPoints(A, F, G)",
+  "verify": 1.2725856034146176e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 839.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [C, E], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = PerpendicularProjectionOnLineFromPoints(C, F, G)",
+  "verify": 3.5949378378421123e-16,
+  "noncyclic": false,
+  "coincide": [
+   "iPBC",
+   "I=iPAB"
+  ]
+ },
+ {
+  "rank": 839.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [E, G], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, F, H);J = PerpendicularProjectionOnLineFromPoints(A, G, H)",
+  "verify": 7.848628942978002e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 839.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[D, H], [E, G], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, F, H);J = PerpendicularProjectionOnLineFromPoints(D, F, G)",
+  "verify": 1.6946214858844708e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 835.0,
+  "ty": "ParallelLines",
+  "stmt": "[D, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Orthocenter(A, E, F);I = Orthocenter(B, D, F)",
+  "verify": 3.71111168614868e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 834.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, D], [G, H], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, B, E, H);J = IntersectionOfLinesFromPoints(A, C, E, F)",
+  "verify": 3.6782152876518294e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 833.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [D, F], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(E, G, H);J = PerpendicularProjectionOnLineFromPoints(A, E, F)",
+  "verify": 1.0439454702583566e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 833.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [B, H], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(E, G, H);J = PerpendicularProjectionOnLineFromPoints(B, F, G)",
+  "verify": 5.405130800815326e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 833.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [D, J], [E, I]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, E, H);J = ReflectionInLineFromPoints(B, E, F)",
+  "verify": 8.93900716908968e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 831.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [C, D], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(A, C, F);I = ReflectionInLineFr",
+  "verify": 6.742638789491871e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 831.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [D, F], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(A, C, F);I = ReflectionInLineFr",
+  "verify": 9.739367140377151e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 831.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [C, F], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(A, C, F);I = ReflectionInLineFr",
+  "verify": 6.742638789491871e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 831.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [C, D], [E, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(A, C, F);I = ReflectionInLineFr",
+  "verify": 5.244274614049235e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 831.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [D, F], [E, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(A, C, F);I = ReflectionInLineFr",
+  "verify": 5.244274614049232e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 831.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [C, F], [E, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(A, C, F);I = ReflectionInLineFr",
+  "verify": 5.244274614049235e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 824.4117647058824,
+  "ty": "PerpendicularLines",
+  "stmt": "[E, F], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = Incenter(E, F, H)",
+  "verify": 1.961868500278568e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 824.4117647058824,
+  "ty": "PerpendicularLines",
+  "stmt": "[G, H], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = Incenter(E, F, H)",
+  "verify": 1.961868500278568e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 818.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [D, H], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = PerpendicularProjectionOnLineFromPoints(A, E, H);J = PerpendicularProjectionOnLineFromPoints(C, E, F)",
+  "verify": 2.5297658485464256e-15,
+  "noncyclic": false,
+  "coincide": [
+   "iPDA"
+  ]
+ },
+ {
+  "rank": 811.0,
+  "ty": "PerpendicularLines",
+  "stmt": "[C, I], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Circumcenter(A, E, F);I = PerpendicularProjectionOnLineFro",
+  "verify": 2.3885697137440523e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 811.0,
+  "ty": "PerpendicularLines",
+  "stmt": "[C, H], [E, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Circu",
+  "verify": 3.280254000647285e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 811.0,
+  "ty": "PerpendicularLines",
+  "stmt": "[D, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Circu",
+  "verify": 3.138558032595237e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 807.0,
+  "ty": "EqualLineSegments",
+  "stmt": "D, I, H, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Circu",
+  "verify": 5.291513208431798e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 804.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [F, I], [H, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = PerpendicularProjectionOnLineFromPoints(A, E, H);J = PerpendicularProjectionOnLineFromPoints(A, E, F)",
+  "verify": 9.191673626520062e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 797.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [C, J], [G, I]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = IntersectionOfLinesFromPoints(A, E, D, F)",
+  "verify": 5.829379994952965e-16,
+  "noncyclic": false,
+  "coincide": [
+   "I=iPAB",
+   "J=mBC+"
+  ]
+ },
+ {
+  "rank": 797.4117647058824,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [D, J], [F, I]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = Circumcenter(A, D, G)",
+  "verify": 9.044642131302112e-17,
+  "noncyclic": false,
+  "coincide": [
+   "I=iPAB",
+   "J=mDA+"
+  ]
+ },
+ {
+  "rank": 791.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, D], [B, J], [F, G]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = IntersectionOfLinesFromPoints(A, C, G, I)",
+  "verify": 1.2836892417709066e-15,
+  "noncyclic": false,
+  "coincide": [
+   "I=iPAB"
+  ]
+ },
+ {
+  "rank": 791.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[E, G], [E, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = ReflectionInLineFromPoints(F, E, I)",
+  "verify": 1.7266411673312835e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 789.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, D], [B, H], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, F);J = IntersectionOfLinesFromPoints(B, I, C, D)",
+  "verify": 5.522087855018127e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 789.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [C, D], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = IntersectionOfLinesFromPoints(A, D, H, I)",
+  "verify": 3.426261749686893e-16,
+  "noncyclic": false,
+  "coincide": [
+   "I=iPAB"
+  ]
+ },
+ {
+  "rank": 789.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [C, G], [D, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = IntersectionOfLinesFromPoints(A, G, F, I)",
+  "verify": 6.099660444762608e-16,
+  "noncyclic": false,
+  "coincide": [
+   "mDA+",
+   "I=iPAB"
+  ]
+ },
+ {
+  "rank": 789.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, G], [D, J], [H, I]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = IntersectionOfLinesFromPoints(A, G, F, I)",
+  "verify": 1.7534923253121953e-16,
+  "noncyclic": false,
+  "coincide": [
+   "mDA+",
+   "I=iPAB"
+  ]
+ },
+ {
+  "rank": 789.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [C, G], [D, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = IntersectionOfLinesFromPoints(A, G, F, I)",
+  "verify": 4.122400933980417e-16,
+  "noncyclic": false,
+  "coincide": [
+   "mDA+",
+   "I=iPAB"
+  ]
+ },
+ {
+  "rank": 789.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "C, D, E, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, F, H);J = IntersectionOfLinesFromPoints(A, I, D, G)",
+  "verify": 6.948942838689781e-13,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 788.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[D, F], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(A, E, F);J = IntersectionOfLinesFromPoints(D, H, F, I)",
+  "verify": 7.071762118921079e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 787.5882352941177,
+  "ty": "ParallelLines",
+  "stmt": "[E, J], [F, H]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, B, E, G);J = ReflectionInLineFromPoints(I, E, F)",
+  "verify": 1.780610674183294e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 787.5882352941177,
+  "ty": "ParallelLines",
+  "stmt": "[F, H], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, B, E, G);J = ReflectionInLineFromPoints(I, F, G)",
+  "verify": 1.3696582851316964e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 787.5882352941177,
+  "ty": "ParallelLines",
+  "stmt": "[E, G], [H, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, F, H);J = ReflectionInLineFromPoints(I, G, H)",
+  "verify": 1.165580155429753e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 787.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [C, E], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(A, E, F);J = IntersectionOfLinesFromPoints(B, H, E, I)",
+  "verify": 9.872915172942198e-16,
+  "noncyclic": false,
+  "coincide": [
+   "iPBC"
+  ]
+ },
+ {
+  "rank": 786.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, J], [B, H], [F, G]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, B, C, E);J = IntersectionOfLinesFromPoints(E, G, H, I)",
+  "verify": 4.651100928554638e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 786.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[D, F], [E, G], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, F, H);J = ReflectionInLineFromPoints(I, F, G)",
+  "verify": 1.3555998314511465e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 786.5882352941177,
+  "ty": "ParallelLines",
+  "stmt": "[E, G], [F, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, F, H);J = ReflectionInLineFromPoints(I, E, F)",
+  "verify": 4.2032353590258876e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 786.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, J], [C, F], [E, H]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Orthocenter(A, E, H);J = ReflectionInLineFromPoints(A, G, I)",
+  "verify": 6.396427781636078e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 786.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[D, F], [E, H], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Orthocenter(A, E, H);J = ReflectionInLineFromPoints(I, A, G)",
+  "verify": 3.123483346906019e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 786.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "E, H, E, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = IntersectionOfLinesFromPoints(E, F, H, I)",
+  "verify": 5.721354511863991e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 786.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "E, J, F, G",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Incenter(E, G, H);J = IntersectionOfLinesFromPoints(E, F, H, I)",
+  "verify": 6.359388627002197e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 786.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, F], [E, H], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = PerpendicularProjectionOnLineFromPoints(E, A, H);J = Circumcenter(G, H, I)",
+  "verify": 8.057015933076517e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 785.6153846153845,
+  "ty": "PerpendicularLines",
+  "stmt": "[C, E], [E, G]",
+  "cfg": "D = PerpendicularProjectionOnLineFromPoints(A, B, C);E = PerpendicularProjectionOnLineFromPoints(B, A, C);F = PerpendicularProjectionOnLineFromPoints(C, A, B);G = Incenter(D, E, F)",
+  "verify": 4.167221712395514e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 785.6153846153845,
+  "ty": "PerpendicularLines",
+  "stmt": "[A, E], [E, G]",
+  "cfg": "D = PerpendicularProjectionOnLineFromPoints(A, B, C);E = PerpendicularProjectionOnLineFromPoints(B, A, C);F = PerpendicularProjectionOnLineFromPoints(C, A, B);G = Incenter(D, E, F)",
+  "verify": 6.896203236472949e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 785.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[C, F], [H, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = PerpendicularProjectionOnLineFromPoints(E, A, H);J = ReflectionInLineFromPoints(I, G, H)",
+  "verify": 4.182181536153513e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 784.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[C, F], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(E, A, H);J = Circumcenter(E, F, I)",
+  "verify": 7.504595700382209e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 784.4117647058824,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, C, I, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, F);J = IntersectionOfLinesFromPoints(B, F, G, H)",
+  "verify": 7.587655875652012e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 783.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, D], [C, G], [H, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, B, F, G);J = IntersectionOfLinesFromPoints(A, I, C, E)",
+  "verify": 3.322366971996102e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 783.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [D, J], [E, H]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, E, H);J = IntersectionOfLinesFromPoints(A, G, F, I)",
+  "verify": 3.7691177687410525e-14,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 783.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, J], [D, G], [E, F]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, E, H);J = IntersectionOfLinesFromPoints(C, D, F, I)",
+  "verify": 2.8881754313725363e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 783.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[C, F], [E, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(E, A, H);J = ReflectionInLineFromPoints(I, G, H)",
+  "verify": 2.092756884906746e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 782.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, C], [E, F], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Orthocenter(A, B, E);J = IntersectionOfLinesFromPoints(A, I, E, H)",
+  "verify": 2.149918524190425e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 782.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, G], [E, H], [I, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, E, H);J = Orthocenter(B, F, I)",
+  "verify": 3.2982087414592775e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 782.5882352941177,
+  "ty": "ParallelLines",
+  "stmt": "[B, F], [H, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, E, H);J = Midpoint(G, I)",
+  "verify": 6.399613288346965e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 781.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "G, I, I, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(A, E, F);J = IntersectionOfLinesFromPoints(E, H, G, I)",
+  "verify": 2.7034335859572716e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 781.5882352941177,
+  "ty": "ParallelLines",
+  "stmt": "[F, I], [H, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Midpoint(E, H);J = Midpoint(G, I)",
+  "verify": 2.2486010345866016e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 781.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "H, I, I, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(A, E, F);J = IntersectionOfLinesFromPoints(E, H, G, I)",
+  "verify": 2.2765756513324393e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 781.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [D, J], [G, H]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, E, F);J = Orthocenter(D, E, I)",
+  "verify": 1.661951637102608e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 781.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [C, F], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, E, H);J = Orthocenter(E, G, I)",
+  "verify": 4.997141564415042e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 779.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, B], [D, H], [F, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = Midpoint(E, I)",
+  "verify": 2.3433006271885987e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 779.5882352941177,
+  "ty": "ParallelLines",
+  "stmt": "[D, F], [H, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = Midpoint(E, I)",
+  "verify": 2.306264965722413e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 778.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, E], [B, C], [F, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = ReflectionInLineFromPoints(I, F, G)",
+  "verify": 6.168973029597721e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 775.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[B, E], [C, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, B, E, H);J = IntersectionOfLinesFromPoints(E, F, G, I)",
+  "verify": 1.172855286593374e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 775.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, C], [B, J], [F, G]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = ReflectionInLineFromPoints(D, H, I)",
+  "verify": 3.2530354996168733e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 775.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, D], [C, J], [G, H]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = ReflectionInLineFromPoints(A, E, I)",
+  "verify": 1.3627416310686642e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 775.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, D], [C, J], [G, H]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = ReflectionInLineFromPoints(B, E, I)",
+  "verify": 1.2310368125977253e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 775.5882352941177,
+  "ty": "ParallelLines",
+  "stmt": "[C, G], [H, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = ReflectionInLineFromPoints(B, E, I)",
+  "verify": 1.5909638623539491e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 775.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[D, G], [E, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = ReflectionInLineFromPoints(B, E, I)",
+  "verify": 1.8360363200684684e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 775.4117647058824,
+  "ty": "ConcyclicPoints",
+  "stmt": "C, E, I, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(B, F, G, H)",
+  "verify": 6.511846936368431e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 774.5882352941177,
+  "ty": "ParallelLines",
+  "stmt": "[B, F], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = ReflectionInLineFromPoints(A, H, I)",
+  "verify": 1.828460939527704e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 774.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, F, H, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(C, F, H, I)",
+  "verify": 6.360232234726787e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 774.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, J], [C, D], [F, G]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = ReflectionInLineFromPoints(A, H, I)",
+  "verify": 1.8607613898897322e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 774.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "C, E, G, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = IntersectionOfLinesFromPoints(D, G, E, I)",
+  "verify": 2.251118046109066e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 772.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[B, F], [H, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = PerpendicularProjectionOnLineFromPoints(I, B, E)",
+  "verify": 1.054906873294965e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 771.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, C, G, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, E, H);J = IntersectionOfLinesFromPoints(A, I, C, F)",
+  "verify": 4.954175845778063e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 771.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, D], [B, H], [E, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(E, G, H);J = IntersectionOfLinesFromPoints(B, I, F, G)",
+  "verify": 8.64283564145229e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 771.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, C], [D, J], [E, F]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(E, G, H);J = ReflectionInLineFromPoints(B, E, I)",
+  "verify": 2.2024180527179366e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 770.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "E, F, H, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Midpoint(E, H);J = PerpendicularProjectionOnLineFromPoints(G, F, I)",
+  "verify": 3.8337201161004907e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 770.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "G, H, H, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Midpoint(E, H);J = PerpendicularProjectionOnLineFromPoints(G, F, I)",
+  "verify": 2.1353839437165396e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 770.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [E, H], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, B, E);J = IntersectionOfLinesFromPoints(B, I, E, F)",
+  "verify": 8.738009547134499e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 769.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, E], [D, I], [F, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(E, G, H);J = Circumcenter(B, E, I)",
+  "verify": 1.323808314770871e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 768.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "E, F, E, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Midpoint(E, H);J = IntersectionOfLinesFromPoints(E, F, G, I)",
+  "verify": 2.348922338088188e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 768.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "E, J, G, H",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Midpoint(E, H);J = IntersectionOfLinesFromPoints(E, F, G, I)",
+  "verify": 2.5624607324598416e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 768.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "E, G, H, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Midpoint(E, H);J = IntersectionOfLinesFromPoints(E, F, G, I)",
+  "verify": 2.500246751898377e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 768.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "F, H, H, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Midpoint(E, H);J = IntersectionOfLinesFromPoints(E, F, G, I)",
+  "verify": 2.2918928559068454e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 768.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "F, I, I, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Midpoint(E, H);J = IntersectionOfLinesFromPoints(E, F, G, I)",
+  "verify": 2.3342667127602466e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 768.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, I], [E, F], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, B, E);J = IntersectionOfLinesFromPoints(A, I, E, H)",
+  "verify": 1.4404454112075018e-14,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 768.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [E, F], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, B, E);J = IntersectionOfLinesFromPoints(A, I, E, H)",
+  "verify": 5.912275941523692e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 764.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, J], [D, F], [E, H]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = PerpendicularProjectionOnLineFromPoints(A, E, H);J = IntersectionOfLinesFromPoints(E, F, G, I)",
+  "verify": 1.0156504672786107e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 764.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[C, F], [C, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = PerpendicularProjectionOnLineFromPoints(A, E, H);J = IntersectionOfLinesFromPoints(E, F, G, I)",
+  "verify": 9.61295750998565e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 764.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, J], [D, F], [H, I]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = PerpendicularProjectionOnLineFromPoints(A, E, H);J = IntersectionOfLinesFromPoints(E, F, G, I)",
+  "verify": 4.84236070333239e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 764.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, J], [D, F], [E, I]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = PerpendicularProjectionOnLineFromPoints(A, E, H);J = IntersectionOfLinesFromPoints(E, F, G, I)",
+  "verify": 1.450623251803381e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 761.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[E, I], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(A, E, H);J = IntersectionOfLinesFromPoints(A, I, C, F)",
+  "verify": 3.4527915822148472e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 756.0,
+  "ty": "ParallelLines",
+  "stmt": "[C, I], [F, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(E, F);I = IntersectionOfLinesFromPoints(A, H, F, ",
+  "verify": 2.5515138700963934e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 756.0,
+  "ty": "ParallelLines",
+  "stmt": "[C, I], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(E, F);I = IntersectionOfLinesFromPoints(A, H, F, ",
+  "verify": 3.402018493461856e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 755.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [C, D], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(A, F);I = IntersectionOfLinesFromPoints(D, H, E, ",
+  "verify": 2.374698539038664e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 755.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [D, F], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(A, F);I = IntersectionOfLinesFromPoints(D, H, E, ",
+  "verify": 1.8266911838758944e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 755.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [C, F], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(A, F);I = IntersectionOfLinesFromPoints(D, H, E, ",
+  "verify": 1.8266911838758944e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 755.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, H], [C, D], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(E, F);I = IntersectionOfLinesFromPoints(A, F, D, ",
+  "verify": 2.239028372399623e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 755.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, H], [D, F], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(E, F);I = IntersectionOfLinesFromPoints(A, F, D, ",
+  "verify": 1.4467567944736036e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 755.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, H], [C, F], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(E, F);I = IntersectionOfLinesFromPoints(A, F, D, ",
+  "verify": 1.4467567944736036e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 755.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, C], [D, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(E, F);I = IntersectionOfLinesFromPoints(A, H, B, ",
+  "verify": 1.5187575356289407e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 755.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, E], [D, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(E, F);I = IntersectionOfLinesFromPoints(A, H, B, ",
+  "verify": 1.476904871232462e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 755.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, E], [D, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = Midpoint(E, F);I = IntersectionOfLinesFromPoints(A, H, B, ",
+  "verify": 1.476904871232462e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 753.0,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, E, G, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = ReflectionIn",
+  "verify": 1.3959895450707657e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 753.0,
+  "ty": "ConcyclicPoints",
+  "stmt": "D, E, G, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = ReflectionIn",
+  "verify": 3.39828006010373e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 753.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, C], [B, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, E, F);I = Inter",
+  "verify": 3.92896175379626e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 753.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [C, E], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, E, F);I = Inter",
+  "verify": 2.891086901794399e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 753.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, E], [B, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, E, F);I = Inter",
+  "verify": 3.92896175379626e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 753.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, B], [C, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, E, F);I = Inter",
+  "verify": 2.2580982821354623e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 753.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [C, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, E, F);I = Inter",
+  "verify": 2.4086381676111595e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 753.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, F], [C, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, E, F);I = Inter",
+  "verify": 2.4086381676111595e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, D], [B, I], [E, F]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.471190421032138e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [D, G], [E, F]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.471190421032138e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [B, I], [E, F]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.1769523368257104e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, D], [C, H], [F, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.0628776258085302e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, H], [D, E], [F, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.6856678585846731e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, E], [C, H], [F, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.0830701637097648e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, C], [D, H], [F, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.7251928249905798e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, E], [D, H], [F, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.7232157398871645e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, E], [D, H], [F, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.9906071057583623e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [B, C], [E, F]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.1464658555414463e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [C, G], [E, F]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.199845220747151e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [B, G], [E, F]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.1464658555414463e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, C], [B, I], [F, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 3.5406952040575295e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [C, E], [F, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 3.0736983200931567e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, E], [B, I], [F, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 3.776257936114449e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, C], [D, H], [F, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 2.8685666445610074e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, G], [D, H], [F, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 3.4456217692059613e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, G], [D, H], [F, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 3.202120905556475e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, B], [C, I], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Inter",
+  "verify": 1.7984523777969929e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [C, I], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Inter",
+  "verify": 1.3723095087019992e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, F], [C, I], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Inter",
+  "verify": 2.0584642630529992e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, B], [D, I], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Inter",
+  "verify": 1.910715010311945e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [D, I], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Inter",
+  "verify": 1.9107150103119436e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, F], [D, I], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Inter",
+  "verify": 1.277972377635194e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, D], [C, I], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, A, C);I = Inter",
+  "verify": 1.9245962457711494e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, I], [D, E], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, A, C);I = Inter",
+  "verify": 1.9245962457711494e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, E], [C, I], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, A, C);I = Inter",
+  "verify": 2.6336580205289417e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [B, D], [F, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, A, C);I = Inter",
+  "verify": 7.735052609743278e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [D, E], [F, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, A, C);I = Inter",
+  "verify": 6.259580146613076e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [B, E], [F, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, A, C);I = Inter",
+  "verify": 9.65763794048868e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [B, D], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, A, E);I = Inter",
+  "verify": 1.1648872013878004e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [D, E], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, A, E);I = Inter",
+  "verify": 1.6713598976433668e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [B, E], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, A, E);I = Inter",
+  "verify": 6.513959196145254e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, D], [C, I], [F, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, A, E);I = Inter",
+  "verify": 2.593254632168319e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, I], [D, E], [F, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, A, E);I = Inter",
+  "verify": 2.432774121644395e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 750.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, E], [C, I], [F, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, A, E);I = Inter",
+  "verify": 3.35334650711421e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 749.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, H], [D, I], [F, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Inter",
+  "verify": 1.2102945720298025e-14,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 748.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [C, D], [E, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 3.425496237197774e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 748.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [C, D], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.813586207942444e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 748.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [D, F], [E, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 4.281870296497219e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 748.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [D, F], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 2.57518316568709e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 748.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [C, F], [E, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 3.425496237197774e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 748.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, I], [C, F], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, B, E, G);I = Intersection",
+  "verify": 1.813586207942444e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 748.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [C, D], [E, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 6.427494002385805e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 748.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [C, D], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 2.720379311913665e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 748.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [D, F], [E, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 6.427494002385805e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 748.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [D, F], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 2.720379311913665e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 748.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [C, F], [E, G]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 6.427494002385805e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 748.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [C, F], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = IntersectionOfLinesFromPoints(A, F, E, G);I = Intersection",
+  "verify": 2.720379311913665e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 747.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, E, F, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = ReflectionInLineFromPoints(F, E, I)",
+  "verify": 2.572076535675572e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 747.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "C, E, F, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = ReflectionInLineFromPoints(F, E, I)",
+  "verify": 8.891856310776883e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 747.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, B], [D, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, E, F);I = Inter",
+  "verify": 3.178650199377842e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 747.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [D, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, E, F);I = Inter",
+  "verify": 3.6327430850032493e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 747.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, F], [D, H], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, E, F);I = Inter",
+  "verify": 3.178650199377842e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 743.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, C, D, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(A, I, D, F)",
+  "verify": 2.220446049250313e-16,
+  "noncyclic": false,
+  "coincide": [
+   "J=mBC+"
+  ]
+ },
+ {
+  "rank": 743.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, B, D, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(A, I, D, F)",
+  "verify": 2.220446049250313e-16,
+  "noncyclic": false,
+  "coincide": [
+   "J=mBC+"
+  ]
+ },
+ {
+  "rank": 742.5882352941177,
+  "ty": "ParallelLines",
+  "stmt": "[B, H], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, F);J = ReflectionInLineFromPoints(C, B, I)",
+  "verify": 3.1823494007239813e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 742.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[A, H], [F, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, G);J = ReflectionInLineFromPoints(C, A, I)",
+  "verify": 7.890630748510912e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 742.5882352941177,
+  "ty": "ParallelLines",
+  "stmt": "[A, G], [F, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, F, H);J = ReflectionInLineFromPoints(B, A, I)",
+  "verify": 3.162321921237508e-12,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 740.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, B], [E, F], [H, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(A, B, E);J = IntersectionOfLinesFromPoints(A, I, E, G)",
+  "verify": 1.5002294578432348e-15,
+  "noncyclic": false,
+  "coincide": [
+   "I=mAB+"
+  ]
+ },
+ {
+  "rank": 739.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, F, I, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(E, D, H);J = IntersectionOfLinesFromPoints(A, I, F, G)",
+  "verify": 7.226093731862437e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 738.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [C, I], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, D, F);J = IntersectionOfLinesFromPoints(A, I, B, H)",
+  "verify": 4.769492723143336e-16,
+  "noncyclic": false,
+  "coincide": [
+   "I=mBC+",
+   "J=iPAB"
+  ]
+ },
+ {
+  "rank": 738.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, G], [D, F], [H, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, D, F);J = IntersectionOfLinesFromPoints(B, I, C, E)",
+  "verify": 1.1289886191502395e-15,
+  "noncyclic": false,
+  "coincide": [
+   "iPCD",
+   "I=mBC+"
+  ]
+ },
+ {
+  "rank": 738.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, G], [F, I], [H, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, D, F);J = IntersectionOfLinesFromPoints(B, I, C, E)",
+  "verify": 1.2644672534482683e-15,
+  "noncyclic": false,
+  "coincide": [
+   "iPCD",
+   "I=mBC+"
+  ]
+ },
+ {
+  "rank": 738.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[C, G], [D, I], [H, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, D, F);J = IntersectionOfLinesFromPoints(B, I, C, E)",
+  "verify": 1.1289886191502395e-15,
+  "noncyclic": false,
+  "coincide": [
+   "iPCD",
+   "I=mBC+"
+  ]
+ },
+ {
+  "rank": 738.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, E], [B, I], [F, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(A, B, E);J = IntersectionOfLinesFromPoints(A, G, H, I)",
+  "verify": 4.863065632333934e-16,
+  "noncyclic": false,
+  "coincide": [
+   "I=mAB+",
+   "J=iPDA"
+  ]
+ },
+ {
+  "rank": 738.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [D, H], [F, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(A, E, H);J = IntersectionOfLinesFromPoints(A, E, B, I)",
+  "verify": 3.337780623480241e-15,
+  "noncyclic": false,
+  "coincide": [
+   "iPDA",
+   "I=mAB+"
+  ]
+ },
+ {
+  "rank": 738.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [F, J], [H, I]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(A, E, H);J = IntersectionOfLinesFromPoints(A, E, B, I)",
+  "verify": 1.620991189632817e-14,
+  "noncyclic": false,
+  "coincide": [
+   "iPDA",
+   "I=mAB+"
+  ]
+ },
+ {
+  "rank": 738.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [D, I], [F, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(A, E, H);J = IntersectionOfLinesFromPoints(A, E, B, I)",
+  "verify": 3.755003201415271e-15,
+  "noncyclic": false,
+  "coincide": [
+   "iPDA",
+   "I=mAB+"
+  ]
+ },
+ {
+  "rank": 738.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, I], [B, H], [G, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = Circumcenter(A, E, H);J = IntersectionOfLinesFromPoints(B, F, C, I)",
+  "verify": 3.508612756936385e-15,
+  "noncyclic": false,
+  "coincide": [
+   "I=mAB+",
+   "J=iPBC"
+  ]
+ },
+ {
+  "rank": 738.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, B], [D, I], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Inter",
+  "verify": 7.547702297860997e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 738.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [D, I], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Inter",
+  "verify": 7.547702297860997e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 738.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, F], [D, I], [G, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Inter",
+  "verify": 7.547702297860997e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 738.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, B], [C, I], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Inter",
+  "verify": 1.910715010311945e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 738.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, F], [C, I], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Inter",
+  "verify": 1.4909677739077265e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 738.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, F], [C, I], [E, H]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(A, C, F);I = Inter",
+  "verify": 1.910715010311945e-16,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 733.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "B, J, E, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(A, I, D, F)",
+  "verify": 3.429435380900764e-16,
+  "noncyclic": false,
+  "coincide": [
+   "J=mBC+"
+  ]
+ },
+ {
+  "rank": 733.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "B, J, F, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(A, I, D, F)",
+  "verify": 1.5432459214053438e-15,
+  "noncyclic": false,
+  "coincide": [
+   "J=mBC+"
+  ]
+ },
+ {
+  "rank": 733.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "C, J, E, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(A, I, D, F)",
+  "verify": 1.886189459495421e-15,
+  "noncyclic": false,
+  "coincide": [
+   "J=mBC+"
+  ]
+ },
+ {
+  "rank": 733.5882352941177,
+  "ty": "EqualLineSegments",
+  "stmt": "C, J, F, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, G, H);J = IntersectionOfLinesFromPoints(A, I, D, F)",
+  "verify": 6.858870761801539e-16,
+  "noncyclic": false,
+  "coincide": [
+   "J=mBC+"
+  ]
+ },
+ {
+  "rank": 727.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, C, E, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = IntersectionOfLinesFromPoints(C, G, E, I)",
+  "verify": 3.1694277755411975e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 727.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, D, G, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = IntersectionOfLinesFromPoints(C, G, E, I)",
+  "verify": 5.791816453902319e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 727.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, G, H, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = IntersectionOfLinesFromPoints(C, G, E, I)",
+  "verify": 7.115660214794283e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 727.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "D, G, H, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = IntersectionOfLinesFromPoints(C, G, E, I)",
+  "verify": 5.957296924013815e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 727.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, D, H, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = IntersectionOfLinesFromPoints(C, G, E, I)",
+  "verify": 5.957296924013815e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 726.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[B, J], [C, E], [G, H]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = IntersectionOfLinesFromPoints(A, I, F, G)",
+  "verify": 3.9863792264593693e-16,
+  "noncyclic": false,
+  "coincide": [
+   "I=iPAB"
+  ]
+ },
+ {
+  "rank": 726.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[B, E], [B, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = IntersectionOfLinesFromPoints(A, I, F, G)",
+  "verify": 6.581742566255142e-16,
+  "noncyclic": false,
+  "coincide": [
+   "I=iPAB"
+  ]
+ },
+ {
+  "rank": 726.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[C, E], [C, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, H);J = IntersectionOfLinesFromPoints(A, I, F, G)",
+  "verify": 8.424767193039485e-16,
+  "noncyclic": false,
+  "coincide": [
+   "I=iPAB"
+  ]
+ },
+ {
+  "rank": 725.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "C, D, F, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, F);J = IntersectionOfLinesFromPoints(B, I, G, H)",
+  "verify": 5.506675860795074e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 725.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "C, F, G, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, F);J = IntersectionOfLinesFromPoints(B, I, G, H)",
+  "verify": 8.048218565777426e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 725.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "D, F, G, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, F);J = IntersectionOfLinesFromPoints(B, I, G, H)",
+  "verify": 6.1420615370406624e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 725.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "C, D, G, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, F);J = IntersectionOfLinesFromPoints(B, I, G, H)",
+  "verify": 5.930266311625466e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 725.5882352941177,
+  "ty": "ConcyclicPoints",
+  "stmt": "B, D, H, J",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, F);J = IntersectionOfLinesFromPoints(B, I, G, H)",
+  "verify": 4.914523724999163e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 722.0,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, B, C, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(F, E, G);I = ReflectionInLineFr",
+  "verify": 9.325873406851315e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 722.0,
+  "ty": "ConcyclicPoints",
+  "stmt": "A, B, D, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = ReflectionInLineFromPoints(F, E, G);I = ReflectionInLineFr",
+  "verify": 9.325873406851315e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 717.5882352941177,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, G], [D, J], [E, F]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = IntersectionOfLinesFromPoints(C, G, E, I)",
+  "verify": 3.323903274205214e-16,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 717.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[A, G], [A, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = IntersectionOfLinesFromPoints(C, G, E, I)",
+  "verify": 1.5560239820980612e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 717.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[D, G], [D, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, F, E, H);J = IntersectionOfLinesFromPoints(C, G, E, I)",
+  "verify": 1.6301890171595087e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 715.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[D, F], [D, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = IntersectionOfLinesFromPoints(A, E, B, F);J = IntersectionOfLinesFromPoints(B, I, G, H)",
+  "verify": 2.990837516702077e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 713.5882352941177,
+  "ty": "PerpendicularLines",
+  "stmt": "[B, F], [B, J]",
+  "cfg": "E = Incenter(A, B, C);F = Incenter(B, C, D);G = Incenter(A, C, D);H = Incenter(A, B, D);I = ReflectionInLineFromPoints(E, G, H);J = IntersectionOfLinesFromPoints(D, F, E, I)",
+  "verify": 1.704338425938542e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 709.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, H], [B, D], [F, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Inter",
+  "verify": 8.048728363998598e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 709.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, H], [D, E], [F, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Inter",
+  "verify": 8.048728363998598e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 709.0,
+  "ty": "ConcurrentLines",
+  "stmt": "[A, H], [B, E], [F, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Inter",
+  "verify": 8.048728363998598e-15,
+  "noncyclic": true,
+  "coincide": []
+ },
+ {
+  "rank": 707.0,
+  "ty": "EqualLineSegments",
+  "stmt": "C, I, G, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Circu",
+  "verify": 6.065339817984026e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 707.0,
+  "ty": "PerpendicularLines",
+  "stmt": "[D, E], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Circu",
+  "verify": 1.5461085787135308e-14,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 707.0,
+  "ty": "PerpendicularLines",
+  "stmt": "[B, E], [G, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Circu",
+  "verify": 1.558805933699747e-14,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 707.0,
+  "ty": "EqualLineSegments",
+  "stmt": "D, I, E, I",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Circu",
+  "verify": 4.9387456612030184e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 707.0,
+  "ty": "PerpendicularLines",
+  "stmt": "[B, C], [E, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Circu",
+  "verify": 2.258434131347434e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 707.0,
+  "ty": "PerpendicularLines",
+  "stmt": "[C, G], [E, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Circu",
+  "verify": 2.366154260077318e-15,
+  "noncyclic": false,
+  "coincide": []
+ },
+ {
+  "rank": 707.0,
+  "ty": "PerpendicularLines",
+  "stmt": "[B, G], [E, I]",
+  "cfg": "E = IntersectionOfLinesFromPoints(A, C, B, D);F = IntersectionOfLinesFromPoints(A, B, C, D);G = IntersectionOfLinesFromPoints(A, D, B, C);H = PerpendicularProjectionOnLineFromPoints(F, E, G);I = Circu",
+  "verify": 2.3143072622088547e-15,
+  "noncyclic": false,
+  "coincide": []
+ }
+]

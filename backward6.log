@@ -1,0 +1,43 @@
+objects: 57
+curvi objects present: 16
+scanning collinear...
+coll hits: 732
+unique coll: 244
+scanning concyc (all anchors, curvi present required)...
+concyc hits: 62
+   1.0 A cvABtAC cvABtOm iPAB 2e-15
+   1.0 A cvBCtAC cvBCtOm iPDA 1e-15
+   1.0 A cvCDtAC cvCDtOm iPAB 4e-16
+   1.0 A cvDAtAC cvDAtOm iPDA 2e-15
+   1.0 B cvABtBD cvABtOm iPAB 2e-15
+   1.0 B cvBCtBD cvBCtOm iPBC 1e-15
+   1.0 B cvCDtBD cvCDtOm iPAB 4e-16
+   1.0 B cvDAtBD cvDAtOm iPBC 8e-16
+   1.0 C cvABtAC cvABtOm iPCD 4e-16
+   1.0 C cvBCtAC cvBCtOm iPBC 2e-15
+   1.0 C cvCDtAC cvCDtOm iPCD 2e-15
+   1.0 C cvDAtAC cvDAtOm iPBC 3e-16
+   1.0 D cvABtBD cvABtOm iPCD 4e-16
+   1.0 D cvBCtBD cvBCtOm iPDA 9e-16
+   1.0 D cvCDtBD cvCDtOm iPCD 2e-15
+   1.0 D cvDAtBD cvDAtOm iPDA 8e-16
+   1.0 E Q cvABtOm cvCDtOm 1e-14
+   1.0 E Q cvABtOm tPAB_P 1e-14
+   1.0 E Q cvABtOm tPCD_P 2e-14
+   1.0 E Q cvCDtOm tPAB_P 1e-14
+   1.0 E Q cvCDtOm tPCD_P 1e-14
+   1.0 E cvABtOm cvCDtOm tPAB_P 1e-14
+   1.0 E cvABtOm cvCDtOm tPCD_P 1e-14
+   1.0 E cvABtOm tPAB_P tPCD_P 1e-14
+   1.0 E cvCDtOm tPAB_P tPCD_P 1e-14
+   1.0 F Q cvBCtOm cvDAtOm 2e-14
+   1.0 F Q cvBCtOm tPBC_P 3e-15
+   1.0 F Q cvBCtOm tPDA_P 2e-14
+   1.0 F Q cvDAtOm tPBC_P 9e-15
+   1.0 F Q cvDAtOm tPDA_P 1e-14
+   1.0 F cvBCtOm cvDAtOm tPBC_P 2e-15
+   1.0 F cvBCtOm cvDAtOm tPDA_P 4e-15
+   1.0 F cvBCtOm tPBC_P tPDA_P 5e-14
+   1.0 F cvDAtOm tPBC_P tPDA_P 4e-15
+   1.0 P cvAB cvABtAC cvABtBD 4e-16
+elapsed 3.397068738937378

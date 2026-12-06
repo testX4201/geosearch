@@ -1,0 +1,9 @@
+CONSTANG ('A', 'B') ('HA', 'HB') angle 3.141593 var 0.0e+00
+CONSTANG ('A', 'C') ('HA', 'HC') angle 3.141593 var 0.0e+00
+CONSTANG ('A', 'D') ('HA', 'HD') angle 3.141593 var 0.0e+00
+CONSTANG ('A', 'P') ('HA', 'HC') angle 3.141593 var 0.0e+00
+CONSTANG ('B', 'C') ('HB', 'HC') angle 3.141593 var 0.0e+00
+CONSTANG ('B', 'D') ('HB', 'HD') angle 3.141593 var 0.0e+00
+CONSTANG ('B', 'P') ('HB', 'HD') angle 3.141593 var 0.0e+00
+CONSTANG ('C', 'D') ('HC', 'HD') angle 3.141593 var 0.0e+00
+CONSTANG ('IA', 'IB') ('IC', 'ID') angle 3.141593 var 4.4e-16

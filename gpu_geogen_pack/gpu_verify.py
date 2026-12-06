@@ -35,7 +35,8 @@ def refl64(pt,ln):
     d=(a*pt[0]+b*pt[1]+c)/(a*a+b*b)
     return pt-2*np.array([d*a,d*b])
 
-def replay(seed,bi,ops,pargs,largs,lj,kind,T=4):
+def replay(seed,bi,ops,pargs,largs,lj,kind,T=None):
+    if T is None: T=len(ops)
     # regenerate the exact initial config for batch element bi
     torch.manual_seed(seed+999)
     B=8192

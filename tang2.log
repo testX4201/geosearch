@@ -1,0 +1,38 @@
+built 25 tangential quads
+seed-level cross-world hits: 12
+   ('concyc', ('I', 'K', 'M', 'E'), 1.5631940186722204e-13)
+   ('concyc', ('I', 'L', 'N', 'F'), 1.3642420526593924e-12)
+   ('coll', ('A', 'K', 'E'), 2.0629187057225016e-16)
+   ('coll', ('A', 'N', 'F'), 2.1822331830051524e-15)
+   ('coll', ('B', 'K', 'E'), 8.896198243022842e-16)
+   ('coll', ('B', 'L', 'F'), 7.492636261962333e-16)
+   ('coll', ('C', 'L', 'F'), 3.2193362739658514e-16)
+   ('coll', ('C', 'M', 'E'), 3.946381036583062e-15)
+   ('coll', ('D', 'M', 'E'), 2.8830025779858366e-15)
+   ('coll', ('D', 'N', 'F'), 7.003723368746389e-16)
+   ('coll', ('K', 'M', 'P'), 7.01340116128581e-15)
+   ('coll', ('L', 'N', 'P'), 8.461135692562163e-15)
+depth1 connector objects: 396
+scan pairs done
+depth1 collinear hits: 29516
+   1.0 A C EF_KL 1e-15
+   1.0 A C EF_MN 2e-15
+   1.0 A C FE_KL 1e-15
+   1.0 A C FE_MN 2e-15
+   1.0 A EF_KL P 1e-15
+   1.0 A EF_MN P 2e-15
+   1.0 A FE_KL P 1e-15
+   1.0 A FE_MN P 2e-15
+   1.0 B D EF_KN 7e-16
+   1.0 B D EF_LM 1e-15
+   1.0 B D FE_KN 8e-16
+   1.0 B D FE_LM 9e-16
+   1.0 B EF_KN P 8e-15
+   1.0 B EF_LM P 8e-15
+   1.0 B FE_KN P 8e-15
+   1.0 B FE_LM P 8e-15
+   1.0 C EF_KL P 5e-15
+   1.0 C EF_MN P 2e-15
+   1.0 C FE_KL P 5e-15
+   1.0 C FE_MN P 2e-15
+elapsed 34.81900143623352

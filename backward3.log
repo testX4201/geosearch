@@ -1,0 +1,22 @@
+objects: 53
+tangent-circle centers present: ['tcABBC_0', 'tcABBC_1', 'tcABCD_0', 'tcABCD_1', 'tcABDA_0', 'tcABDA_1', 'tcBCCD_0', 'tcBCCD_1', 'tcBCDA_0', 'tcBCDA_1', 'tcCDDA_0', 'tcCDDA_1']
+tcABBC_0 mean radius of variation across quads: 2.4888451871584385
+tcABBC_1 mean radius of variation across quads: 0.6699811578274227
+tcABCD_0 mean radius of variation across quads: 0.7091032317516619
+tcABCD_1 mean radius of variation across quads: 0.8487242521722825
+elapsed 0.03828859329223633
+scanning collinear...
+coll hits: 30
+   ('coll', ('E', 'iEAD', 'tcABCD_0'), 1.0, 2.9256345548678283e-16)
+   ('coll', ('E', 'iEAD', 'tcABCD_1'), 1.0, 4.0589898087154037e-16)
+   ('coll', ('E', 'iEBC', 'tcABCD_0'), 1.0, 2.549309512520701e-16)
+   ('coll', ('E', 'iEBC', 'tcABCD_1'), 1.0, 3.3850656572167414e-16)
+   ('coll', ('E', 'tcABCD_0', 'tcABCD_1'), 1.0, 1.7709348789110503e-16)
+   ('coll', ('F', 'iFAB', 'tcBCDA_0'), 1.0, 2.7685034965975693e-16)
+   ('coll', ('F', 'iFAB', 'tcBCDA_1'), 1.0, 2.2334014108693927e-16)
+   ('coll', ('F', 'iFCD', 'tcBCDA_0'), 1.0, 2.6610769379239474e-16)
+   ('coll', ('F', 'iFCD', 'tcBCDA_1'), 1.0, 4.1803691741203175e-16)
+   ('coll', ('F', 'tcBCDA_0', 'tcBCDA_1'), 1.0, 2.095705914032309e-16)
+scanning concyc tc-anchored...
+concyc hits: 0
+scan done

@@ -1,0 +1,3 @@
+built 6
+circle-circle tangencies: 0
+line tangencies: 36

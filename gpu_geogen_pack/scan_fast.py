@@ -61,7 +61,7 @@ def scan_fast(P1,names,anc,thresh=4e-5,minshare=0.9,chunk=512):
     return results
 
 if __name__=='__main__':
-    exec(open('/tmp/gpu_enum.py').read().split('if __name__')[0])
+    exec(open('/home/ubuntu/repos/geosearch/gpu_geogen_pack/gpu_enum.py').read().split('if __name__')[0])
     B=int(sys.argv[1]) if len(sys.argv)>1 else 2048
     torch.manual_seed(0)
     ang=torch.sort(torch.rand(B,4,device=dev)*6.283185307,dim=1).values

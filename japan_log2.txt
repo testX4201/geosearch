@@ -1,0 +1,4 @@
+quads: 8
+tested 98010 hits 68
+non-Q concyc hits 0
+X-coll hits 0

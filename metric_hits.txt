@@ -1,0 +1,15 @@
+RATIO-simple |('A', 'B')|/|('HA', 'HB')| = 1.00000000
+RATIO-simple |('A', 'C')|/|('HA', 'HC')| = 1.00000000
+RATIO-simple |('A', 'D')|/|('HA', 'HD')| = 1.00000000
+RATIO-simple |('A', 'HB')|/|('B', 'HA')| = 1.00000000
+RATIO-simple |('A', 'HC')|/|('C', 'HA')| = 1.00000000
+RATIO-simple |('A', 'HD')|/|('D', 'HA')| = 1.00000000
+RATIO-simple |('B', 'C')|/|('HB', 'HC')| = 1.00000000
+RATIO-simple |('B', 'D')|/|('HB', 'HD')| = 1.00000000
+RATIO-simple |('B', 'HC')|/|('C', 'HB')| = 1.00000000
+RATIO-simple |('B', 'HD')|/|('D', 'HB')| = 1.00000000
+RATIO-simple |('C', 'D')|/|('HC', 'HD')| = 1.00000000
+RATIO-simple |('C', 'HD')|/|('D', 'HC')| = 1.00000000
+RATIO-simple |('IA', 'IB')|/|('IC', 'ID')| = 1.00000000
+RATIO-simple |('IA', 'IC')|/|('IB', 'ID')| = 1.00000000
+RATIO-simple |('IA', 'ID')|/|('IB', 'IC')| = 1.00000000

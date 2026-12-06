@@ -1,5 +1,5 @@
 import torch,numpy as np
-surv=torch.load('/tmp/gpu_survivors.pt',weights_only=False)
+surv=torch.load('gpu_survivors_t6.pt',weights_only=False)
 OPN=['inter','mid','ortho','incen','centr','proj','refl','ccen','secinter']
 LN={0:'AB',1:'BC',2:'CD',3:'DA',4:'AC',5:'BD'}
 def pn(i):return 'ABCD'[i] if i<4 else 'P%d'%i

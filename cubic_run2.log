@@ -2,3 +2,26 @@ b 0 nc 27132 rate 1.9207579904108152 hits 103
 b 10 nc 27132 rate 0.1381069633701438 hits 105
 b 20 nc 27132 rate 0.07447677534657117 hits 105
 b 30 nc 27132 rate 0.050916768756395656 hits 105
+b 40 nc 27132 rate 0.04022723665120934 hits 105
+b 50 nc 27132 rate 0.033128327197827274 hits 105
+CUBICDONE
+hit 60 ('A', 'B', 'C', 'D', 'M', 'cABC', 'hABC', 'hABD', 'hACD', 'hBCD')
+hit 60 ('A', 'B', 'C', 'D', 'M', 'cABD', 'hABC', 'hABD', 'hACD', 'hBCD')
+hit 60 ('A', 'B', 'C', 'D', 'M', 'cACD', 'hABC', 'hABD', 'hACD', 'hBCD')
+hit 60 ('A', 'B', 'C', 'D', 'M', 'cBCD', 'hABC', 'hABD', 'hACD', 'hBCD')
+hit 60 ('A', 'B', 'C', 'D', 'M', 'hABC', 'hABD', 'hACD', 'hBCD', 'hEFG')
+hit 60 ('A', 'B', 'C', 'D', 'M', 'hABC', 'hABD', 'hACD', 'hBCD', 'mE')
+hit 60 ('A', 'B', 'C', 'D', 'M', 'hABC', 'hABD', 'hACD', 'hBCD', 'mEF')
+hit 60 ('A', 'B', 'C', 'D', 'M', 'hABC', 'hABD', 'hACD', 'hBCD', 'oABC')
+hit 60 ('A', 'B', 'C', 'D', 'M', 'hABC', 'hABD', 'hACD', 'hBCD', 'oABD')
+hit 60 ('A', 'B', 'C', 'D', 'M', 'hABC', 'hABD', 'hACD', 'hBCD', 'oACD')
+hit 60 ('A', 'B', 'C', 'D', 'M', 'hABC', 'hABD', 'hACD', 'hBCD', 'oBCD')
+hit 60 ('A', 'B', 'C', 'D', 'M', 'hABC', 'hABD', 'hACD', 'hBCD', 'oEFG')
+hit 60 ('A', 'B', 'C', 'D', 'cABC', 'cABD', 'hABC', 'hABD', 'hACD', 'hBCD')
+hit 60 ('A', 'B', 'C', 'D', 'cABC', 'cACD', 'hABC', 'hABD', 'hACD', 'hBCD')
+hit 60 ('A', 'B', 'C', 'D', 'cABC', 'cBCD', 'hABC', 'hABD', 'hACD', 'hBCD')
+hit 60 ('A', 'B', 'C', 'D', 'cABC', 'hABC', 'hABD', 'hACD', 'hBCD', 'hEFG')
+hit 60 ('A', 'B', 'C', 'D', 'cABC', 'hABC', 'hABD', 'hACD', 'hBCD', 'mE')
+hit 60 ('A', 'B', 'C', 'D', 'cABC', 'hABC', 'hABD', 'hACD', 'hBCD', 'mEF')
+hit 60 ('A', 'B', 'C', 'D', 'cABC', 'hABC', 'hABD', 'hACD', 'hBCD', 'mEG')
+hit 60 ('A', 'B', 'C', 'D', 'cABC', 'hABC', 'hABD', 'hACD', 'hBCD', 'mFG')

@@ -1,0 +1,4 @@
+quads: 8
+seed-level hits: 0
+X-concyc-Q hits: 25768
+X-coll hits: 24

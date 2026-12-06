@@ -1,0 +1,49 @@
+quads: 5
+lines: 120
+lpairs: 5532
+valid X constructions: 5418
+200 / 5418 hits 0
+400 / 5418 hits 0
+600 / 5418 hits 0
+800 / 5418 hits 0
+1000 / 5418 hits 0
+1200 / 5418 hits 0
+1400 / 5418 hits 0
+1600 / 5418 hits 0
+1800 / 5418 hits 0
+2000 / 5418 hits 0
+2200 / 5418 hits 0
+2400 / 5418 hits 0
+2600 / 5418 hits 0
+2800 / 5418 hits 0
+3000 / 5418 hits 0
+3200 / 5418 hits 0
+3400 / 5418 hits 0
+3600 / 5418 hits 0
+3800 / 5418 hits 0
+4000 / 5418 hits 0
+4200 / 5418 hits 0
+4400 / 5418 hits 0
+4600 / 5418 hits 0
+4800 / 5418 hits 0
+5000 / 5418 hits 0
+5200 / 5418 hits 0
+5400 / 5418 hits 0
+Q-concyc hits: 0
+tris: 344
+ph2 100 hits 0
+ph2 200 hits 0
+ph2 300 hits 0
+ph2 400 hits 0
+ph2 500 hits 0
+ph2 600 hits 0
+ph2 700 hits 0
+ph2 800 hits 0
+ph2 900 hits 0
+ph2 1000 hits 0
+ph2 1100 hits 0
+ph2 1200 hits 0
+ph2 1300 hits 0
+ph2 1400 hits 0
+ph2 1500 hits 0
+triple concyc hits: 0
