@@ -1580,3 +1580,5 @@ Symbolic null-check confirmed at exact-rational parameter specializations (rel c
 
 ## scan3c vacuity kill (21:20 AEDT) — artifact #19: same-circle tautology
 Three-circle scan produced 200/512 exact concyclicity hits — but vacuous: all four tested points are intersections of the transversal lines with circle3, hence concyclic ON CIRCLE3 ITSELF by construction. The 60% non-zero cases are pure fp noise in intersection computation. Artifact family #19 (same-circle tautology — scan design error, not geometry). Any future multi-circle scan must test points drawn across DIFFERENT circles. Time-cost small. Fleet continues.
+
+NEXT-HEARTBEAT ITEM (queued): correct three-circle scan design — second intersections must be tested across different circles (e.g. line through A on c1,C on c2 meets c1 again at X1c, c2 again at X2c; connector intersections of the grid then tested for concyclicity/connection across circles). Everything else closed.
