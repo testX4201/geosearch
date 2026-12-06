@@ -1,0 +1,13 @@
+loaded exprs
+Traceback (most recent call last):
+  File "/home/ubuntu/repos/geosearch/proof_symbolic.py", line 70, in <module>
+    e=cc2n(U1n,av,bv,U1n,cv,dv,U1n)
+  File "/home/ubuntu/repos/geosearch/proof_symbolic.py", line 55, in cc2n
+    f1,g1,h1=circ3n(P1,P2,P3);f2,g2,h2=circ3n(P4,P5,P6)
+  File "/home/ubuntu/repos/geosearch/proof_symbolic.py", line 53, in circ3n
+    return np.linalg.solve(np.array(M),np.array(rhs))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/numpy/linalg/_linalg.py", line 410, in solve
+    r = gufunc(a, b, signature=signature)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/numpy/linalg/_linalg.py", line 104, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix
