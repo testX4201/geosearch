@@ -1,0 +1,223 @@
+Constructions:
+
+ - IntersectionOfLinesFromPoints({{P, P}, {P, P}})
+ - Midpoint({P, P})
+ - Orthocenter({P, P, P})
+ - Incenter({P, P, P})
+ - Circumcenter({P, P, P})
+ - Centroid({P, P, P})
+ - PerpendicularProjectionOnLineFromPoints(P, {P, P})
+ - ReflectionInLineFromPoints(P, {P, P})
+ - SecondIntersectionOfCircleAndLineFromPoints(P, P, {P, P})
+ - MidpointOfArc(P, {P, P})
+ - OppositePointOnCircumcircle(P, {P, P})
+
+Initial configuration:
+
+CyclicQuadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+
+Theorems:
+
+  1. CollinearPoints: A, B, Y
+  2. CollinearPoints: A, C, X
+  3. CollinearPoints: A, D, Z
+  4. CollinearPoints: B, C, Z
+  5. CollinearPoints: B, D, X
+  6. CollinearPoints: C, D, Y
+  7. ConcyclicPoints: A, B, C, D
+
+Iterations: 1
+MaximalNumberOfPoints: 2
+MaximalNumberOfLines: 1
+MaximalNumberOfCircles: 1
+
+SymmetryGenerationMode: GenerateBothSymmetricAndAsymmetric
+Results:
+
+---------------
+Configuration 9
+---------------
+
+CyclicQuadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = Orthocenter({X, Y, Z})
+
+Interesting theorems:
+
+ 1. EqualLineSegments: A, E, B, E - total ranking 4192.95
+
+  Symmetry                        weight = 10000     ranking = 0.33      contribution = 3333.33   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 1         contribution = -10       
+  NumberOfTheorems                weight = -1        ranking = 15        contribution = -15       
+
+ 2. EqualLineSegments: A, E, C, E - total ranking 4192.95
+
+  Symmetry                        weight = 10000     ranking = 0.33      contribution = 3333.33   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 1         contribution = -10       
+  NumberOfTheorems                weight = -1        ranking = 15        contribution = -15       
+
+ 3. EqualLineSegments: A, E, D, E - total ranking 4192.95
+
+  Symmetry                        weight = 10000     ranking = 0.33      contribution = 3333.33   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 1         contribution = -10       
+  NumberOfTheorems                weight = -1        ranking = 15        contribution = -15       
+
+ 4. EqualLineSegments: B, E, C, E - total ranking 4192.95
+
+  Symmetry                        weight = 10000     ranking = 0.33      contribution = 3333.33   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 1         contribution = -10       
+  NumberOfTheorems                weight = -1        ranking = 15        contribution = -15       
+
+ 5. EqualLineSegments: B, E, D, E - total ranking 4192.95
+
+  Symmetry                        weight = 10000     ranking = 0.33      contribution = 3333.33   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 1         contribution = -10       
+  NumberOfTheorems                weight = -1        ranking = 15        contribution = -15       
+
+ 6. EqualLineSegments: C, E, D, E - total ranking 4192.95
+
+  Symmetry                        weight = 10000     ranking = 0.33      contribution = 3333.33   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 1         contribution = -10       
+  NumberOfTheorems                weight = -1        ranking = 15        contribution = -15
+
+----------------
+Configuration 14
+----------------
+
+CyclicQuadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = Circumcenter({A, B, C})
+
+Interesting theorems:
+
+ 1. PerpendicularLines: [E, X], [Y, Z] - total ranking 2086.11
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 1         contribution = 1000      
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 1         contribution = -10       
+  NumberOfTheorems                weight = -1        ranking = 15        contribution = -15       
+
+ 2. PerpendicularLines: [E, Y], [X, Z] - total ranking 2086.11
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 1         contribution = 1000      
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 1         contribution = -10       
+  NumberOfTheorems                weight = -1        ranking = 15        contribution = -15       
+
+ 3. PerpendicularLines: [E, Z], [X, Y] - total ranking 2086.11
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 1         contribution = 1000      
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 1         contribution = -10       
+  NumberOfTheorems                weight = -1        ranking = 15        contribution = -15
+
+----------------
+Configuration 27
+----------------
+
+CyclicQuadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(Y, {X, Z})
+
+Interesting theorems:
+
+ 1. ConcyclicPoints: A, D, E, X - total ranking 1941.73
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfTheorems                weight = -1        ranking = 14        contribution = -14       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 4         contribution = -40       
+
+ 2. ConcyclicPoints: B, C, E, X - total ranking 1941.73
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfTheorems                weight = -1        ranking = 14        contribution = -14       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 4         contribution = -40       
+
+ 3. ConcyclicPoints: A, C, E, Z - total ranking 1941.73
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfTheorems                weight = -1        ranking = 14        contribution = -14       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 4         contribution = -40       
+
+ 4. ConcyclicPoints: B, D, E, Z - total ranking 1941.73
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfTheorems                weight = -1        ranking = 14        contribution = -14       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 4         contribution = -40
+
+----------------
+Configuration 38
+----------------
+
+CyclicQuadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = SecondIntersectionOfCircleAndLineFromPoints(Y, X, {A, C})
+
+Interesting theorems:
+
+ 1. PerpendicularLines: [E, Z], [X, Y] - total ranking 1931.73
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfTheorems                weight = -1        ranking = 14        contribution = -14       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 5         contribution = -50       
+
+ 2. PerpendicularLines: [E, Y], [E, Z] - total ranking 1931.73
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfTheorems                weight = -1        ranking = 14        contribution = -14       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 5         contribution = -50       
+
+ 3. PerpendicularLines: [E, X], [E, Z] - total ranking 1931.73
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfTheorems                weight = -1        ranking = 14        contribution = -14       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 5         contribution = -50
+
+----------------
+Configuration 53
+----------------
+
+CyclicQuadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = OppositePointOnCircumcircle(Y, {A, C})
+
+Interesting theorems:
+
+ 1. PerpendicularLines: [E, Z], [X, Y] - total ranking 1958.73
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 0.88      contribution = 884.62    
+  NumberOfTheorems                weight = -1        ranking = 17        contribution = -17       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 2         contribution = -20
+
+------------------------------------------------
+Generated configurations: 55
+Configurations with an interesting theorem: 5
+Interesting theorems: 17
+Interesting theorems after global merge: 3

@@ -1638,3 +1638,6 @@ Batch verifier built (triage.py): 208/215 incidence theorems machine-verify exac
 - rank4122 A,B,H,I: H = orthocenter(EFG) = O circumcenter (Brokard); I = foot of F on EG(=polar of F) — power/harmonic kill expected.
 - Killed earlier: rank4245 C,D,H,I (pole-polar 4-step).
 PATTERN: GeoGen's cyclic-quad output is dominated by the diagonal-triangle/anticenter/Brokard classical web — same classical gravity well as everything else. The interesting hope: the GENERAL-quad instance (grun4) where cyclic-specific classicals don't apply, and deeper iterations. 215 is early volume — instances still generating (was 20k+ configs each at 01:00).
+
+## FULL VOLUME MINED + wave 2 launched (01:15 AEDT)
+Wave-1 instances all completed in 4-6 min each (GeoGen per-input generation is FAST — the volume bottleneck is input diversity, not runtime). 5634 theorem entries → only 223 unique incidence theorems (massive internal duplication). Batch-verified 209 exact (TRIAGE_FULL.md). KEY LESSON: per-input runs are minutes — iterate input diversity aggressively. WAVE 2 launched: grun6 (orthocenters-of-faces prebuilt), grun7 (arc midpoints prebuilt), grun8 (deep X it3 maxpts3). Test-solve triage of the 209 is the main queue. Early structural reads: dominated by anticenter/Brokard/pole-polar classical web so far.

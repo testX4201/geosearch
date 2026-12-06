@@ -1,0 +1,611 @@
+---------
+Theorem 1
+---------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = ReflectionInLineFromPoints(A, {X, Y})
+l = PerpendicularLineToLineFromPoints(Z, {X, Y})
+
+ConcurrentLines: [D, E], [X, Y], l - total ranking 1979.11
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 0.88      contribution = 880       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 12        contribution = -12       
+
+---------
+Theorem 2
+---------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = IntersectionOfLinesFromPoints({{A, B}, {X, Z}})
+F = IntersectionOfLinesFromPoints({{C, D}, {X, Z}})
+
+ConcurrentLines: [B, F], [C, E], [X, Y] - total ranking 1972.11
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 0.88      contribution = 880       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 19        contribution = -19       
+
+---------
+Theorem 3
+---------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = IntersectionOfLinesFromPoints({{A, B}, {X, Z}})
+F = IntersectionOfLinesFromPoints({{A, C}, {Y, Z}})
+
+ConcurrentLines: [A, D], [B, F], [C, E] - total ranking 1972.11
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 0.88      contribution = 880       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 19        contribution = -19       
+
+---------
+Theorem 4
+---------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = IntersectionOfLinesFromPoints({{A, B}, {X, Z}})
+F = IntersectionOfLinesFromPoints({{A, C}, {Y, Z}})
+
+ConcurrentLines: [B, C], [E, F], [X, Y] - total ranking 1972.11
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 0.88      contribution = 880       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 19        contribution = -19       
+
+---------
+Theorem 5
+---------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = Midpoint({A, B})
+F = IntersectionOfLinesFromPoints({{C, E}, {X, Y}})
+
+ConcurrentLines: [B, F], [C, D], [E, Z] - total ranking 926
+
+  Level                           weight = 1000      ranking = 0.94      contribution = 940       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 14        contribution = -14       
+
+---------
+Theorem 6
+---------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = Midpoint({A, B})
+F = IntersectionOfLinesFromPoints({{C, D}, {E, X}})
+
+ConcurrentLines: [A, F], [C, E], [Y, Z] - total ranking 925
+
+  Level                           weight = 1000      ranking = 0.94      contribution = 940       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 15        contribution = -15       
+
+---------
+Theorem 7
+---------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(A, {B, C})
+F = IntersectionOfLinesFromPoints({{D, E}, {Y, Z}})
+
+ConcurrentLines: [A, D], [B, F], [E, X] - total ranking 921
+
+  Level                           weight = 1000      ranking = 0.94      contribution = 940       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 19        contribution = -19       
+
+---------
+Theorem 8
+---------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(A, {B, C})
+F = IntersectionOfLinesFromPoints({{A, D}, {E, Y}})
+
+ConcurrentLines: [C, F], [D, E], [X, Z] - total ranking 920
+
+  Level                           weight = 1000      ranking = 0.94      contribution = 940       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 20        contribution = -20       
+
+---------
+Theorem 9
+---------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(A, {B, C})
+F = IntersectionOfLinesFromPoints({{A, D}, {E, Y}})
+
+ConcurrentLines: [A, E], [B, F], [X, Z] - total ranking 920
+
+  Level                           weight = 1000      ranking = 0.94      contribution = 940       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 20        contribution = -20       
+
+----------
+Theorem 10
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(A, {B, C})
+F = ReflectionInLineFromPoints(Y, {A, E})
+
+ConcurrentLines: [A, B], [E, F], [X, Z] - total ranking 914
+
+  Level                           weight = 1000      ranking = 0.94      contribution = 940       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 26        contribution = -26       
+
+----------
+Theorem 11
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(A, {B, C})
+F = IntersectionOfLinesFromPoints({{A, E}, {Y, Z}})
+
+ConcurrentLines: [A, D], [C, F], [E, X] - total ranking 909
+
+  Level                           weight = 1000      ranking = 0.94      contribution = 940       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 31        contribution = -31       
+
+----------
+Theorem 12
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = ReflectionInLineFromPoints(A, {B, C})
+F = ReflectionInLineFromPoints(Y, {B, Z})
+
+ConcurrentLines: [B, C], [D, E], [F, X] - total ranking 902
+
+  Level                           weight = 1000      ranking = 0.94      contribution = 940       
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 1         contribution = -10       
+  NumberOfTheorems                weight = -1        ranking = 28        contribution = -28       
+
+----------
+Theorem 13
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(Y, {X, Z})
+F = IntersectionOfLinesFromPoints({{A, E}, {X, Y}})
+
+ConcurrentLines: [B, E], [D, F], [Y, Z] - total ranking 768
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 12        contribution = -12       
+
+----------
+Theorem 14
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(A, {X, Y})
+F = IntersectionOfLinesFromPoints({{D, E}, {Y, Z}})
+
+ConcurrentLines: [A, E], [B, F], [X, Z] - total ranking 768
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 12        contribution = -12       
+
+----------
+Theorem 15
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(A, {X, Y})
+F = IntersectionOfLinesFromPoints({{C, E}, {Y, Z}})
+
+ConcurrentLines: [A, F], [B, E], [X, Z] - total ranking 768
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 12        contribution = -12       
+
+----------
+Theorem 16
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(A, {X, Y})
+F = IntersectionOfLinesFromPoints({{B, E}, {Y, Z}})
+
+ConcurrentLines: [C, E], [D, F], [X, Z] - total ranking 768
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 12        contribution = -12       
+
+----------
+Theorem 17
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = Midpoint({X, Y})
+F = IntersectionOfLinesFromPoints({{A, E}, {Y, Z}})
+
+ConcurrentLines: [C, F], [D, E], [X, Z] - total ranking 767
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 13        contribution = -13       
+
+----------
+Theorem 18
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = Midpoint({X, Y})
+F = IntersectionOfLinesFromPoints({{A, Y}, {C, E}})
+
+ConcurrentLines: [B, E], [C, D], [F, Z] - total ranking 766
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 14        contribution = -14       
+
+----------
+Theorem 19
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = Midpoint({A, Y})
+F = IntersectionOfLinesFromPoints({{D, E}, {X, Y}})
+
+ConcurrentLines: [A, F], [C, D], [E, Z] - total ranking 766
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 14        contribution = -14       
+
+----------
+Theorem 20
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = Midpoint({A, Y})
+F = IntersectionOfLinesFromPoints({{C, E}, {X, Y}})
+
+ConcurrentLines: [B, F], [C, D], [E, Z] - total ranking 766
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 14        contribution = -14       
+
+----------
+Theorem 21
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = Midpoint({A, Y})
+F = IntersectionOfLinesFromPoints({{C, D}, {E, X}})
+
+ConcurrentLines: [B, F], [D, E], [Y, Z] - total ranking 765
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 15        contribution = -15       
+
+----------
+Theorem 22
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = Midpoint({A, Y})
+F = IntersectionOfLinesFromPoints({{C, D}, {E, X}})
+
+ConcurrentLines: [A, F], [C, E], [Y, Z] - total ranking 765
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 15        contribution = -15       
+
+----------
+Theorem 23
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(Y, {X, Z})
+F = IntersectionOfLinesFromPoints({{A, C}, {B, E}})
+
+ConcurrentLines: [A, E], [B, D], [F, Y] - total ranking 764
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 16        contribution = -16       
+
+----------
+Theorem 24
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(A, {X, Y})
+F = IntersectionOfLinesFromPoints({{B, D}, {C, E}})
+
+ConcurrentLines: [A, C], [B, E], [F, Z] - total ranking 764
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 16        contribution = -16       
+
+----------
+Theorem 25
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(A, {X, Y})
+F = IntersectionOfLinesFromPoints({{A, B}, {D, E}})
+
+ConcurrentLines: [A, E], [C, D], [F, Z] - total ranking 764
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 16        contribution = -16       
+
+----------
+Theorem 26
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(A, {X, Y})
+F = IntersectionOfLinesFromPoints({{A, B}, {C, E}})
+
+ConcurrentLines: [B, E], [C, D], [F, Z] - total ranking 764
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 16        contribution = -16       
+
+----------
+Theorem 27
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(A, {X, Y})
+F = IntersectionOfLinesFromPoints({{A, E}, {Y, Z}})
+
+ConcurrentLines: [C, F], [D, E], [X, Z] - total ranking 762
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 18        contribution = -18       
+
+----------
+Theorem 28
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(Y, {A, C})
+F = IntersectionOfLinesFromPoints({{B, E}, {X, Z}})
+
+ConcurrentLines: [A, F], [B, D], [E, Y] - total ranking 761
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 19        contribution = -19       
+
+----------
+Theorem 29
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(Y, {A, C})
+F = IntersectionOfLinesFromPoints({{B, E}, {X, Y}})
+
+ConcurrentLines: [B, D], [C, F], [E, Z] - total ranking 761
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 19        contribution = -19       
+
+----------
+Theorem 30
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = IntersectionOfLinesFromPoints({{A, B}, {X, Z}})
+F = IntersectionOfLinesFromPoints({{A, C}, {D, E}})
+
+ConcurrentLines: [B, D], [C, E], [F, Y] - total ranking 761
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 19        contribution = -19       
+
+----------
+Theorem 31
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = IntersectionOfLinesFromPoints({{A, B}, {X, Z}})
+F = IntersectionOfLinesFromPoints({{A, C}, {D, E}})
+
+ConcurrentLines: [A, D], [B, F], [X, Y] - total ranking 761
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 19        contribution = -19       
+
+----------
+Theorem 32
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(Y, {A, C})
+F = IntersectionOfLinesFromPoints({{B, D}, {E, Z}})
+
+ConcurrentLines: [B, E], [C, F], [X, Y] - total ranking 760
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 20        contribution = -20       
+
+----------
+Theorem 33
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(A, {X, Y})
+F = IntersectionOfLinesFromPoints({{A, E}, {C, Y}})
+
+ConcurrentLines: [A, B], [D, E], [F, Z] - total ranking 758
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 22        contribution = -22       
+
+----------
+Theorem 34
+----------
+
+Quadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = PerpendicularProjectionOnLineFromPoints(Y, {A, C})
+F = IntersectionOfLinesFromPoints({{B, D}, {E, Y}})
+
+ConcurrentLines: [A, F], [B, E], [X, Z] - total ranking 748
+
+  Level                           weight = 1000      ranking = 0.78      contribution = 780       
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 0         contribution = 0         
+  Symmetry                        weight = 10000     ranking = 0         contribution = 0         
+  NumberOfTheorems                weight = -1        ranking = 32        contribution = -32       

@@ -1,0 +1,16 @@
+---------
+Theorem 1
+---------
+
+CyclicQuadrilateral: A, B, C, D
+X = IntersectionOfLinesFromPoints({{A, C}, {B, D}})
+Y = IntersectionOfLinesFromPoints({{A, B}, {C, D}})
+Z = IntersectionOfLinesFromPoints({{A, D}, {B, C}})
+E = Circumcenter({A, B, C})
+
+PerpendicularLines: [E, X], [Y, Z] - total ranking 2086.11
+
+  Symmetry                        weight = 10000     ranking = 0.11      contribution = 1111.11   
+  Level                           weight = 1000      ranking = 1         contribution = 1000      
+  NumberOfCyclicQuadrilaterals    weight = -10       ranking = 1         contribution = -10       
+  NumberOfTheorems                weight = -1        ranking = 15        contribution = -15       
