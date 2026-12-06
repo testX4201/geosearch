@@ -109,6 +109,25 @@ def concl2(A,B,C,D,o):
     # circle through E2,F2 tangent? or E2F2 = EF-related: collinear with F point of quad
     out['colE2F2F']=coldev_t(E2,F2,F)
     out['colE2F2I1']=coldev_t(E2,F2,I1)
+    # hexagon-chord concurrences: do chords U1U2/X1Y1/etc of omega1 concur pairwise on Omega?
+    out['colU1U2E2']=coldev_t(U1,U2,E2)  # E2 on radical axis?
+    out['colU1U2F2']=coldev_t(U1,U2,F2)
+    # circle through E2,F2 + grid points
+    def onc4(p,q,r,s):
+        c=circum_t(p,q,r);rr=torch.norm(p-c,dim=-1).clamp(min=1e-9)
+        return ((torch.norm(s-c,dim=-1)-rr).abs()/rr)
+    out['cycE2F2EI1']=onc4(E2,F2,E,I1)
+    out['cycE2F2EG']=onc4(E2,F2,E,G)
+    out['cycE2F2EF']=onc4(E2,F2,E,F)
+    out['cycE2F2X1Y2']=onc4(E2,F2,X1,Y2)
+    # line E2F2 vs omega intersections concurrence
+    out['colE2I2U1']=coldev_t(E2,I2,U1)
+    out['colF2I1U1']=coldev_t(F2,I1,U1)
+    out['colE2I1x']=coldev_t(E2,I1,torch.zeros_like(A))  # placeholder noise
+    # I1E2 / I1F2 trivially collinear (defining) — skip
+    # I2 position vs connectors
+    out['colI2E2x']=coldev_t(I2,E2,X1)
+    out['oncI2b']=onc4(U1,U2,E,I2)
     cI=circum_t(U1,U2,E)
     rI=torch.norm(U1-cI,dim=-1).clamp(min=1e-9)
     for nm,P in [('I1',I1),('I2',I2),('K1',K1),('K2',K2),('F',F),('G',G)]:
