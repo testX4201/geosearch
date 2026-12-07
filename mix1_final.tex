@@ -37,7 +37,17 @@ The radical axis of $\omega$ and $\Omega$ is their common tangent $\ell$ at $X$.
 $(PA-u_1)(AB+AC+BC)=2\cdot AC\cdot AT_1$ and $(PA+u_2)(AB+AC-BC)=2\cdot AC\cdot AT_1$.
 \end{lemma}
 \begin{proof}
-Apply Ptolemy's theorem to the cyclic quadrilaterals $AX_1BC$ and $ABCX_2$ with the tangent--chord proportionality, using $t(A,\omega_1)=PA-u_1$, $t(B,\omega_1)=PB-u_1$, $t(C,\omega_1)=PC+u_1$ (and the symmetric signs for $\omega_2$), then collect the terms in $u_1,u_2$ and use the tangent--chord proportionality to remove the factors $c_1,c_2$.
+Since $X_1$ lies on the arc $AB$ not containing $C$, the points occur in order $A,X_1,B,C$ on $\Omega$, so Ptolemy on $AX_1BC$ gives $AB\cdot X_1C=AX_1\cdot BC+X_1B\cdot AC$.
+By Lemma 1, $c_1\cdot X_1C=t(C,\omega_1)=PC+u_1$, $c_1\cdot AX_1=t(A,\omega_1)=PA-u_1$, $c_1\cdot X_1B=t(B,\omega_1)=PB-u_1$ (the signs are read off the positions of $A,B,C$ relative to the touching wedge); substituting and cancelling $c_1$,
+\[
+AB(PC+u_1)=BC(PA-u_1)+AC(PB-u_1),\qquad u_1(AB+AC+BC)=BC\cdot PA+AC\cdot PB-AB\cdot PC.
+\]
+Therefore
+\[
+(PA-u_1)(AB+AC+BC)=PA(AB+AC+BC)-\bigl(BC\cdot PA+AC\cdot PB-AB\cdot PC\bigr)=AB(PA+PC)+AC(PA-PB).
+\]
+Since $P\in AC$ we have $PA+PC=AC$, so the right side is $AB\cdot AC+AC(PA-PB)=AC\,(AB+PA-PB)=2\cdot AC\cdot AT_1$, because $AT_1=\tfrac12(PA+AB-PB)$ is the tangent length from $A$ to the incircle of $\triangle APB$.
+The second identity is the same computation on $ABCX_2$ with the opposite signs.
 \end{proof}
 
 \begin{lemma}

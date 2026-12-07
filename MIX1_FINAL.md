@@ -11,9 +11,11 @@ Prove that the points $E,T_1,T_2,X_1,X_2$ lie on one circle.
 *Proof.* The radical axis of $\omega$ and $\Omega$ is their common tangent $\ell$ at $X$. Since $Z\in\Omega$, $\operatorname{pow}(Z,\omega)=\operatorname{pow}(Z,\omega)-\operatorname{pow}(Z,\Omega)$ is a linear function of $Z$ vanishing exactly on $\ell$; hence $t(Z,\omega)^2 = k\cdot d(Z,\ell)$. For a circle of radius $R$, the distance from a point $Z$ of the circle to the tangent at another point $X$ equals $ZX^2/2R$; combining gives the claim. $\square$
 
 **Lemma 2.** $(PA-u_1)(AB+AC+BC)=2\cdot AC\cdot AT_1$ and $(PA+u_2)(AB+AC-BC)=2\cdot AC\cdot AT_1$.
-*Proof.* Apply Ptolemy to the cyclic quadrilaterals $A X_1 B C$ and $A B C X_2$ with the tangent–chord proportionality, using $t(A,\omega_1)=PA-u_1$, $t(B,\omega_1)=PB-u_1$, $t(C,\omega_1)=PC+u_1$ (and the symmetric signs for $\omega_2$), then collect the terms in $u_1,u_2$ and use the tangent–chord proportionality to remove the factors $c_1,c_2$. $\square$
-
-*Remark.* These identities were verified numerically to $10^{-16}$; the elimination is mechanical.
+*Proof.* Since $X_1$ lies on the arc $AB$ not containing $C$, the points occur in order $A,X_1,B,C$ on $\Omega$, so Ptolemy on $AX_1BC$ gives $AB\cdot X_1C = AX_1\cdot BC + X_1B\cdot AC$. By Lemma 1, $c_1\cdot X_1C = t(C,\omega_1)=PC+u_1$, $c_1\cdot AX_1=t(A,\omega_1)=PA-u_1$, $c_1\cdot X_1B=t(B,\omega_1)=PB-u_1$ (the signs are read off the positions of $A,B,C$ relative to the touching wedge); substituting and cancelling $c_1$,
+$$AB(PC+u_1)=BC(PA-u_1)+AC(PB-u_1),\qquad u_1(AB+AC+BC)=BC\cdot PA+AC\cdot PB-AB\cdot PC.$$
+Therefore
+$$(PA-u_1)(AB+AC+BC)=PA(AB+AC+BC)-\bigl(BC\cdot PA+AC\cdot PB-AB\cdot PC\bigr)=AB(PA+PC)+AC(PA-PB).$$
+Since $P\in AC$ we have $PA+PC=AC$, so the right side is $AB\cdot AC+AC(PA-PB)=AC\,(AB+PA-PB)=2\cdot AC\cdot AT_1$, because $AT_1=\tfrac12(PA+AB-PB)$ is the tangent length from $A$ to the incircle of $\triangle APB$. The second identity is the same computation on $ABCX_2$ with the opposite signs. $\square$
 
 **Lemma 3.** $\displaystyle AU_1\cdot AU_2=\frac{AC\cdot AT_1^{\,2}}{AB\cos^2\frac{\angle PAB}{2}}$, and symmetrically $\displaystyle BV_1\cdot BV_2=\frac{BD\cdot BT_1^{\,2}}{AB\cos^2\frac{\angle PBA}{2}}$.
 *Proof.* Multiply the two identities of Lemma 2 and use $(AB+AC)^2-BC^2 = 4\,AB\cdot AC\cos^2\frac{\angle BAC}{2}$ (the half-angle expansion of the law of cosines). $\square$
