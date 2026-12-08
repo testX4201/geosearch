@@ -2201,3 +2201,7 @@ Every exact incidence found in 12h of scanning has died to ≤3-line classical a
 - Supervisor hard rules logged: check BOTH similicenters; never escalate depth-0 statements in Feuerbach/excircle geometry (all textbook).
 - Depth-2 x-object scan (250k stochastic tuples ×3 filter iterations): 675+1241 raw hits reduced to zero non-artifacts — construction-line collinearities, host-circle 3+ trivialities, Thales diameter trivialities (xFaIaA antipodal), degenerate circle-pair intersections. The depth-2 chord objects in this lane are construction-encoded: every line passes through notable centers making incidences trivial.
 - Lane meta-assessment: excircle-Feuerbach depth-2 chord couplings are artifact-saturated in the grammar scanned.
+
+## 2026-12-09 ~09:35 UTC — universal cevian-Z triviality + tangency axis kill
+- Tangency family (AJbJc)/(IJbJc) tangent (BIC): killed 1-line — circles symmetric across AI sharing point on axis are trivially tangent there. Filter rule added.
+- **Universal theorem (kills the cevian-mirror-pair grammar):** for ANY point P in ANY triangle, E=BP∩AC, F=CP∩AB, Z=BF∩CE ⟹ Z ∈ line AP (verified exact 2e-16 random P, random triangles). Hence every (A-role, driver, Z) collinearity in cevian-chain scans is a projective triviality, and depth-2 objects built on Z inherit it. Scan-design implication: the Lane-P grammar is intrinsically saturated — its nonlinear-looking objects are rational in P with universal incidences.
