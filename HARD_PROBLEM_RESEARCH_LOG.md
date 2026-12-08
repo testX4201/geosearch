@@ -2161,3 +2161,13 @@ Objects: mxV/mcV = V-mixtilinear incircle tangency-point-on-Ω / center; mt1V/mt
 ### SURVIVORS (batch 4 candidates, exactness verified 3 independent seeds ×6 triangles, fp64 ≤3e-14)
 - **T1**: (mt2B, mt2C, mxB, mxC) concyclic — B-mixtilinear and C-mixtilinear incircles: their Ω-tangency points AND their touchpoints on side BC are concyclic. Strictly B-C-symmetric, genuinely nonlinear. Probes negative: line mxBmxC passes through no notable center; not I-inversion-paired (products unequal); circle not tangent to BC. No single-vertex power reduction possible.
 - **T2**: (Hb, Hc, mt1B, mt1C) concyclic — altitude feet + mixtilinear touchpoints on AB/AC. WARNING: power-of-A structure (AHc·Amt1B =? AHb·Amt1C) — metric identity in two variables, high bash risk; mixtilinear tangent lengths have closed forms.
+
+## 2026-12-09 ~02:55 UTC — T1/T2 KILLED (supervisor, 1-line each)
+
+- T1 killed: circle-of-antisimilitude inversion — completely triangle-free fact: ANY two circles tangent to a line and internally tangent to a common circle have concyclic tangency points (Monge + inversion power). Touchpoint-only concyclicities among tangent-circle families are ALL dead by this.
+- T2 killed: mt1B·mt1C ∥ BC by homothety ratio computation; HbHc antiparallel to BC — trivial concyc.
+- NEW FILTERS: (a) antisimilitude-inversion check for any two-tangent-circle concyc; (b) parallel-line check P1P2 ∥ BC before reporting concyc involving side points.
+- Supervisor steering: depth-2 chord/tangency chains (X_B·H∩Ω etc) or symmetric (P,Q) pairs on BC with BP=CQ defining tangent circles Γ.
+
+### meta-note on the night
+Every exact incidence found in 12h of scanning has died to ≤3-line classical arguments: inversion pairs (E,I), homothety/Gergonne axes, anticenter facts, antisimilitude inversion, tangent-length equalities, ninepoint artifacts. The scan finds real theorems constantly — the classical literature covers them all. Only MIX-1-ever survived, which required curvilinear + incenter coupling in 5-point form with no tangent-only structure.
