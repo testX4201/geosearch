@@ -1,0 +1,9 @@
+worlds: 12
+stage1 concyc5: 6
+CONFIRMED concyc5: 6
+EXACT5 2.7e-15 ('Hb', 'Hc', 'Ma', 'Mb', 'Mc')
+EXACT5 4.2e-15 ('Ha', 'Hb', 'Ma', 'Mb', 'Mc')
+EXACT5 8.5e-15 ('Ha', 'Hc', 'Ma', 'Mb', 'Mc')
+EXACT5 9.3e-15 ('Ha', 'Hb', 'Hc', 'Mb', 'Mc')
+EXACT5 1.0e-14 ('Ha', 'Hb', 'Hc', 'Ma', 'Mb')
+EXACT5 1.0e-14 ('Ha', 'Hb', 'Hc', 'Ma', 'Mc')

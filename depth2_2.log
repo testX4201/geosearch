@@ -1,0 +1,13 @@
+worlds: 12 poolsize 60
+stage1 coll: 8
+CONFIRMED coll: 8
+COLL 4.3e-17 ('G', 'dGA', 'mxA')
+COLL 5.6e-17 ('O', 'dOA', 'mcA')
+COLL 6.3e-17 ('Ma', 'dMaA', 'mxA')
+COLL 8.1e-17 ('N', 'dNA', 'mxA')
+COLL 1.1e-16 ('O', 'dOA', 'mxA')
+COLL 1.1e-16 ('H', 'dHA', 'mxA')
+COLL 1.8e-16 ('dOA', 'mcA', 'mxA')
+COLL 3.2e-16 ('K', 'dKA', 'mxA')
+stage1 concyc: 0
+CONFIRMED concyc: 0

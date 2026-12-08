@@ -2171,3 +2171,12 @@ Objects: mxV/mcV = V-mixtilinear incircle tangency-point-on-Ω / center; mt1V/mt
 
 ### meta-note on the night
 Every exact incidence found in 12h of scanning has died to ≤3-line classical arguments: inversion pairs (E,I), homothety/Gergonne axes, anticenter facts, antisimilitude inversion, tangent-length equalities, ninepoint artifacts. The scan finds real theorems constantly — the classical literature covers them all. Only MIX-1-ever survived, which required curvilinear + incenter coupling in 5-point form with no tangent-only structure.
+
+## 2026-12-09 ~06:00 UTC — Triangle-lane rounds 3-6: all negative
+- **Depth-2 chord chains** (`X_V·center ∩ Ω` second intersections): collinear hits all construction tautologies; concyc zero hits after excluding on-Ω trivialities. The objects encode only their own construction.
+- **concyc5 scan**: 6 exact hits, all ninepoint-circle subsets — trivial.
+- **Intersection-object scan** (chord×side and chord×chord intersections, pool 462 keys): 4606 stage-1 collinearity candidates → ZERO confirmed across 12 worlds. No exact collinearities exist in this object space at all.
+- **Parametric symmetric-pair scan** (P,Q on BC with BP=CQ, circle through P,Q internally tangent to Ω): no collinearity of tangency point with any center (residuals ~1).
+- Stochastic scatter scan over the 462-key pool: running at log time.
+- New kill-filter entries added per reviewer: (1) antisimilitude inversion power at X_ext for any two line-tangent + circle-tangent circles (kills T1-class); (2) parallelism mt1B·mt1C ∥ BC via homothety ratio r_B/r = sec²(B/2) (kills T2-class).
+- Meta-updated: the B-C-symmetric triangle mixtilinear space is classically saturated at every depth probed (depth-1 touchpoints, depth-2 chords, intersection objects, parametric families). Combined with quad-lane saturation, the remaining untried spaces are extremely thin.
