@@ -2079,3 +2079,27 @@ Supervisor session produced complete 100% pure-synthetic proof (tangent-chord pr
 
 ### kill chain additions
 - "T1T2E collinear / centers collinear with E in Ω-(PAB)-(PCD) Apollonius" — inversion triviality (structural, one step).
+
+## 2026-12-08 ~17:20 UTC — bicentric round 2 survivors (batch 2 prep)
+
+### Kills this round
+- Curvi-incircle vs quad-incircle tangency: negative all wedges.
+- Apollonius Ω-(PAB)-(PCD) tangent circles: T1T2E/centers-E collinear EXACT but KILLED — inversion at E with k²=EA·EB preserves Ω,(PAB),(PCD); solutions inversion-paired; trivial.
+- Curvi-object collinearity scan (full pool): all hits definitional or classical (O,cX,omX radial; Mbd/Mac diagonal tautologies; KM∩LN=P polar-grid).
+- concyc5 small pool: zero hits.
+- ('E','omCD','tPAB','tPCD') & ('F','omDA','tPBC','tPDA'): exact but MIX-1 4-subsets — restatements, BANNED. (Control-test fp64 artifact initially mislabeled them; direct test shows MIX-1 exact in all cyclic quads.)
+
+### SURVIVOR S1 (cyclic-general, lane 2 — Apollonius/Miquel coupling): Q on the MIX-1 circle
+- THEOREM (mp60 1e-61, non-bicentric cyclic quads): cyclic ABCD, P=AC∩BD, E=AB∩CD, F=BC∩DA. The MIX-1 circle through E,T1,T2,X1,X2 also passes through Q = inverse of P in Ω (zero-jargon: Q = OP ∩ EF).
+- Six-point circle: E,Q,T1,T2,X1,X2.
+- NOT a restatement: adds genuinely new point to the circle. Depth untested (per mandate no solving). Risk: could be polar-grid/Brokard-adjacent triviality — unknown; the inversion-at-E triviality that killed the Apollonius lane does NOT apply (T1,T2 not inversion-paired).
+
+### SURVIVOR CLASS S2 (bicentric-specific, fails cyclic-only control decisively)
+All mp60-verified at ~1e-61 in bicentric quads; residuals in cyclic-only controls 0.4–3.0 (decisive failure). omXY = curvilinear-incircle tangency point on Ω in wedge XY (tangent to diagonals AC,BD and arc XY); l1XY/l2XY = its touchpoints on AC/BD; iXxx = subtriangle incenters.
+- S2a: (iPCD, iPDA, omCD, omDA) concyclic + cyclic rotations (e.g. iPDA,iPAB,omDA,omAB exact too).
+- S2b: (l1CD, l1DA, omCD, omDA) concyclic + rotations.
+- S2c: (iBCD, iDAB, omCD, omDA) and (iPAB, iPBC, omCD, omDA) — same om-pair, other incenter pairs: DISTINCT circles through the same om-pair (coaxal family — pair-matching structure).
+- S2d: (iPCD, iPDA, omAB, omBC) — same incenter pair with the OPPOSITE om-pair.
+- S2e: (iPAB, iPBC, l1CD, l1DA) and (iBCD, iDAB, l1CD, l1DA) — incenter pairs with the diagonal-touchpoint pair.
+- S2f: (I, N, iPBC, omDA) and (I, Mc, iPAB, omCD) — quad incenter + contact point + triangle incenter + om point.
+- WARNING: the om-pair coaxal-pencil structure means each concyc4 is a pair-matching fact; may have a short reason (untested). Honest status: filter-clean per supervisor's listed exclusions (not antisimilitude-pencil, not Reim, not polar-grid, not Fuss/Brokard) but NOT solve-tested.
