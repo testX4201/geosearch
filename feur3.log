@@ -1,0 +1,21 @@
+worlds: 12 poolsize 49
+stage1 concyc: 24
+CONFIRMED concyc: 18
+CONCYC 2.2e-16 ('B', 'C', 'H', 'Xhk')
+CONCYC 2.2e-16 ('A', 'Mb', 'Mc', 'O')
+CONCYC 2.3e-16 ('Ib', 'Ic', 'Ma', 'W2')
+CONCYC 2.9e-16 ('Hext', 'Jb', 'Jc', 'dXeK')
+CONCYC 3.8e-16 ('Hext', 'Jb', 'Jc', 'dXeH')
+CONCYC 4.6e-16 ('Hext', 'Pext', 'Ub', 'Uc')
+CONCYC 4.9e-16 ('Jb', 'Jc', 'dXeH', 'dXeK')
+CONCYC 5.6e-16 ('B', 'C', 'Hp', 'Xhk')
+CONCYC 7.1e-16 ('A', 'Ia', 'Jb', 'Jc')
+CONCYC 7.9e-16 ('B', 'C', 'I', 'Ia')
+CONCYC 8.9e-16 ('B', 'C', 'H', 'Hp')
+CONCYC 9.7e-16 ('B', 'C', 'Ib', 'Ic')
+CONCYC 1.7e-15 ('Hp', 'I', 'Ma', 'Ra')
+CONCYC 2.0e-15 ('Fe', 'Ja', 'Ub', 'Uc')
+CONCYC 3.7e-15 ('Fa', 'Ja', 'Ra', 'W2')
+CONCYC 9.5e-15 ('B', 'C', 'Hb', 'Hc')
+CONCYC 1.1e-14 ('H', 'Ha', 'Hp', 'Ma')
+CONCYC 1.4e-14 ('H', 'Ha', 'I', 'Ra')

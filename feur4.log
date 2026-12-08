@@ -1,0 +1,25 @@
+worlds: 12 poolsize 49
+stage1 concyc: 6
+CONFIRMED mixed concyc: 4
+CONCYC 7.9e-16 ('B', 'C', 'I', 'Ia')
+CONCYC 1.7e-15 ('Hp', 'I', 'Ma', 'Ra')
+CONCYC 2.0e-15 ('Fe', 'Ja', 'Ub', 'Uc')
+CONCYC 1.4e-14 ('H', 'Ha', 'I', 'Ra')
+CONFIRMED mixed coll: 17
+COLL 6.9e-17 ('I', 'Ra', 'W2')
+COLL 7.0e-17 ('I', 'Ra', 'dRaI_9')
+COLL 8.3e-17 ('Fa', 'I', 'dFaI_9')
+COLL 2.1e-16 ('Ra', 'W2', 'dRaI_9')
+COLL 3.0e-16 ('Fa', 'I', 'dFaI_A')
+COLL 4.7e-16 ('Fa', 'dFaI_9', 'dFaI_A')
+COLL 4.9e-16 ('A', 'I', 'Ia')
+COLL 5.6e-16 ('Fa', 'Fe', 'W2')
+COLL 7.1e-16 ('I', 'Ia', 'dRaI_9')
+COLL 7.2e-16 ('A', 'Ia', 'dRaI_9')
+COLL 7.5e-16 ('I', 'Ia', 'W2')
+COLL 1.1e-15 ('I', 'dFaI_9', 'dFaI_A')
+COLL 1.3e-15 ('A', 'I', 'Ra')
+COLL 1.4e-15 ('I', 'Ia', 'Ra')
+COLL 1.6e-15 ('Ia', 'Ra', 'dRaI_9')
+COLL 1.8e-15 ('Ia', 'W2', 'dRaI_9')
+COLL 1.5e-14 ('A', 'Ra', 'dRaI_9')

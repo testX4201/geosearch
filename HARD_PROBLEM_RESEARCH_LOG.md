@@ -2193,3 +2193,11 @@ Every exact incidence found in 12h of scanning has died to ≤3-line classical a
 - Extouch circumcircle through Fe: mp50-verified (1e-51) then LITERATURE KILL — famous textbook theorem (Wikipedia/MathWorld extouch triangle + Feuerbach X(11)).
 - Depth-2 round: Thales trivialities (dFaIa_9 = antipode of Fa on ω9 since N,Fa,Ia collinear), definitional chord artifacts, extouch-Humpty classical analog, ω_A-self artifacts.
 - TWO CANDIDATES PENDING KILL VERDICT: (Hp,I,Ma,Ra) 1.7e-15 and (H,Ha,I,Ra) 1.4e-14, Ra = reflection of Ia across excircle touchpoint chord JbJc. No 5th pool points; mp50 pending.
+
+## 2026-12-09 ~08:45 UTC — Feuerbach depth-2/3 lanes: artifact saturation
+- (Hp,I,Ma,Ra)+(H,Ha,I,Ra) mp50-verified then killed: A-orthocentric inversion power bc·cosA — 2-line PoP.
+- (Fa,Ja,Ra,W2) mp50-verified (1e-51) then killed as exact I↔Ia dual of Session-2 Problem 28.
+- (Fe,Fa,W) collinearity killed 1-line Monge insimilicenter (W=AI∩BC is literally the internal similitude center of ω,ω_A).
+- Supervisor hard rules logged: check BOTH similicenters; never escalate depth-0 statements in Feuerbach/excircle geometry (all textbook).
+- Depth-2 x-object scan (250k stochastic tuples ×3 filter iterations): 675+1241 raw hits reduced to zero non-artifacts — construction-line collinearities, host-circle 3+ trivialities, Thales diameter trivialities (xFaIaA antipodal), degenerate circle-pair intersections. The depth-2 chord objects in this lane are construction-encoded: every line passes through notable centers making incidences trivial.
+- Lane meta-assessment: excircle-Feuerbach depth-2 chord couplings are artifact-saturated in the grammar scanned.
