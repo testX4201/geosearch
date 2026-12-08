@@ -2142,3 +2142,9 @@ Kill risks remaining: unknown synthetic depth (not solve-tested per mandate); th
 - S4 chord U1U2=PE killed in 3 lines: KM bisects angle APB/CPD (classical bicentric lemma) → external homothetic axis of (σ,(PAB),(PCD)) is literally line KM → Gergonne's theorem: U1U2 joins radical center R (on PE) and pole_σ(KM)=E — hence U1U2=PE trivially.
 - NEW HARD FILTER: for any Apollonius tangency-chord incidence, compute external homothetic axis ℓ_ext of the 3 target circles; if ℓ_ext is a known line (KM,LN,AC,BD,EF), Gergonne kills in 1 line.
 - Consequence: all (PAB)/(PCD)/σ-type Apollonius lanes are poisoned — the homothety axis of circle pairs through P with σ tends to classical lines (KM etc). Apollonius-triples must avoid pairs with classical homothety axes.
+
+## 2026-12-08 ~22:40 UTC — triangle lane round 1 negative; scans in flight
+
+- B-C-symmetric triangle scan (standard centers/cevian objects, 15 random triangles): collinear hits all trivial (median/centroid, side-collinear feet, ninepoint diameters); 760 concyc hits essentially all ninepoint-circle artifacts (cOrthic≡N same point degeneracy) and Feuerbach-touchpoint classical facts. Standard-object triangle space is classically saturated at this grammar depth. Deeper objects (mixtilinear, coupled tangent circles) required — same lesson as quad lane.
+- Orthocenter/symmedian bicentric scan fully analyzed: cyclic-general hits are anticenter/similarity classical — not batched.
+- In flight: (1) cross-family scan curvi-objects × orthocenter/symmedian in bicentric; (2) mixed-triple Apollonius scan with automatic Monge/homothety-axis classical-line filter (post-Gergonne methodology).

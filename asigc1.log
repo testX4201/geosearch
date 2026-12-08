@@ -1,0 +1,30 @@
+rows: 10
+concyc hits: 28
+EXACT4 3.6e-16 ('A', 'KMcLN', 'u1A', 'u1B') n10
+EXACT4 5.0e-16 ('K', 'N', 'u3A', 'u3B') n10
+EXACT4 5.4e-16 ('Mc', 'N', 'u3A', 'u3B') n10
+EXACT4 6.1e-16 ('D', 'KMcLN', 'u2A', 'u2B') n10
+EXACT4 6.1e-16 ('D', 'P', 'u2A', 'u2B') n10
+EXACT4 1.9e-15 ('A', 'P', 'u1A', 'u1B') n10
+EXACT4 2.6e-15 ('A', 'B', 'u1A', 'u1B') n10
+EXACT4 3.4e-15 ('L', 'N', 'u3A', 'u3B') n10
+EXACT4 3.8e-15 ('C', 'D', 'u2A', 'u2B') n10
+EXACT4 3.9e-15 ('K', 'Mc', 'u3A', 'u3B') n10
+EXACT4 4.3e-15 ('B', 'KMcLN', 'u1A', 'u1B') n10
+EXACT4 7.6e-15 ('C', 'P', 'u2A', 'u2B') n10
+EXACT4 8.2e-15 ('B', 'P', 'u1A', 'u1B') n10
+EXACT4 9.8e-15 ('C', 'KMcLN', 'u2A', 'u2B') n10
+EXACT4 1.8e-14 ('I', 'Q', 'u3A', 'u3B') n10
+EXACT4 3.1e-14 ('u1A', 'u1B', 'u3A', 'u3B') n10
+EXACT4 4.1e-14 ('K', 'P', 'u1A', 'u3A') n10
+EXACT4 4.1e-14 ('K', 'KMcLN', 'u1A', 'u3A') n10
+EXACT4 5.9e-14 ('KMcLN', 'Mc', 'u2B', 'u3B') n10
+EXACT4 5.9e-14 ('Mc', 'P', 'u2B', 'u3B') n10
+EXACT4 6.2e-14 ('K', 'KMcLN', 'u1B', 'u3B') n10
+EXACT4 6.2e-14 ('K', 'P', 'u1B', 'u3B') n10
+EXACT4 1.1e-13 ('u2A', 'u2B', 'u3A', 'u3B') n10
+EXACT4 1.3e-13 ('KMcLN', 'Mc', 'u2A', 'u3A') n10
+EXACT4 1.4e-13 ('Mc', 'P', 'u2A', 'u3A') n10
+EXACT4 1.7e-13 ('u1A', 'u1B', 'u2A', 'u2B') n10
+EXACT4 6.8e-13 ('L', 'Mc', 'u3A', 'u3B') n10
+EXACT4 6.8e-13 ('K', 'L', 'u3A', 'u3B') n10
