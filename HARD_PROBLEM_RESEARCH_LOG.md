@@ -2061,3 +2061,11 @@ Supervisor session produced complete 100% pure-synthetic proof (tangent-chord pr
 - Installed asymptote, rendered mix1_final.asy → mix1_final.png (2721x2672, publication quality, real coordinates).
 - Label pass 2: T1 SW, T2 SE, P NE — all legible.
 - Package complete: statement + proof + figure + certificate. Awaiting user decision on shutdown.
+
+## 2026-12-08 ~14:00 UTC — New mandate mining, tangential lane hour 1
+- Supervisor mandate: mine fresh ISL G6-G8 candidates in tangential/bicentric + nonlinear-coupled-circle lanes; batch survivors every ~6h; don't solve.
+- Built tang_mega.py: tangential-quad object-soup scanner (54-object pool: vertices, I, touchpoints KLMN, EFPQ, touchpoint-chord intersections, 12 subtriangle in/excenters+touchpoints, 8 vertex circumcenters, diagonal midpoints). Tests exact collinearity/concyclicity across 60 random tangential quads.
+- CONTROLS VALIDATED: scanner rediscovered Newton's theorem (I,Mac,Mbd), the contact-chord concurrence (KM,LN through P), contact quad concyclicity (KLMN on incircle).
+- KILL CHAIN (all exact hits explained): (a) KMcLN==P artifact family (~115 hits); (b) degenerate-triangle artifacts (EAB,FAD,FBC collinear vertex triples — incenter garbage); (c) incenter-excenter lemma (B,C,iT,xT concyclic — Fact 5, any triangle); (d) Thales (B,K,I,L etc — right angles at touchpoints); (e) self-polar diagonal triangle of contact quad KLMN kills the KNcLM-on-BD/EF grid facts (3-line pole-polar); (f) shared-angle bisector collinearities; (g) xFCD==I artifact (quad incircle = F-excircle of corner triangle, trivial restatement) — killed the entire (I,?,xFAB,xFCD) concyc family.
+- NET RESULT lane-T object soup: ZERO novel survivors. Negative result logged honestly.
+- Next: bicentric lane (cyclic+tangential, richer) + nonlinear tangency objects.
