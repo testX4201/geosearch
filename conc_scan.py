@@ -35,6 +35,7 @@ def main():
             X=lineX(p0[a],p0[b],p0[c],p0[d])
             if X is None: continue
             if np.linalg.norm(X)>1e6: continue
+            if any(np.linalg.norm(X-p0[k])<1e-8 for k in keys): continue
             for nm,(x,y) in tl0.items():
                 if coll3(X,p0[x],p0[y])<1e-9:
                     # reject if any defining point already on the classical line (trivial incidence)
@@ -47,7 +48,7 @@ def main():
                     if ok:
                         key=(nm,a,b,c,d)
                         hits.append(key)
-                        print('CONC',nm,a+b,'x',c+d,flush=True)
+                        print('CONC',nm,a+','+b,'x',c+','+d,flush=True)
                     break
     print('hits:',len(hits),flush=True)
 

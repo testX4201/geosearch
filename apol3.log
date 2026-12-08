@@ -1,0 +1,4 @@
+worlds: 5
+/home/ubuntu/repos/geosearch/apol3_scan.py:22: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  sinth=abs(np.cross(dvec,u1))
+hits: 0

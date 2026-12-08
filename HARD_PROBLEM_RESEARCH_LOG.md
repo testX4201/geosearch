@@ -2209,3 +2209,8 @@ Every exact incidence found in 12h of scanning has died to ≤3-line classical a
 ## 2026-12-09 ~12:00 UTC — constructed-circle-pair tangency lane: empty
 - 2912 unique B-C-symmetric 3-point circles, all pairwise tangencies scanned (fp64, 8 worlds). 16 hits sharing a defining point — ALL killed 1-line: homothety h(G,−1/2) (A,G,H)·(G,Ma,O) family; homothety at Fa sending ω9→ωA (dFaX_9/dFaX_A families); parallel-chord perpendicular bisector collapse (Ha,Ma,N)·(Mb,Mc,N); axis-AI triviality for (Hb,Hc,Ra)·(Jb,Jc,Ra) — both centers exactly on AI, shared point Ra on AI.
 - Disjoint-point scan: exactly ONE hit (AJbJc)·(BCI) — itself the axis triviality already killed. **Lane conclusion: tangencies between symmetric constructed circles in the Feuerbach/extouch pool are exhaustively trivial.**
+
+## 2026-12-09 ~23:15 UTC — nonlinear construction lanes: empty
+- Coupled second-intersections (4000 mixed-center circle pairs): 3034 hits all tautological (object on own parent circle), zero survivors.
+- Mirror-paired si collinearities (template 1: P=AB∩(ACX), Q=AC∩(ABX) mirror pairs, circles (X,PX,S)∩(X,QX,R)): 120 common nonlinear objects across 6 worlds, zero collinearities with AH/AI/OH/OI/BC/AK/OK.
+- Wedge-circle Apollonius (template 2): both variants empty — (i) mixtilinear wedge circles: 1 solution found, zero center-passing; (ii) wedge circles tangent to side pairs through classical driver centers X∈{H,O,G,K,N,I}, Apollonius tangent circles across sign/branch combos: zero passes through any classical center, confirmed across 5 worlds.
