@@ -1,0 +1,33 @@
+worlds: 14
+stage1 size4 cands: 111202
+CONFIRMED size4: 10717
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'l1BC', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'l1CD', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'l2AB', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'l2BC', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'l2CD', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'l2DA', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'mAB', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'mBC', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'mCD', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'mDA', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'ocAB', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'ocBC', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'ocDA', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'ol1AB', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'ol2AB', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'ol2BC', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'ol2CD', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1AB', 'ol2DA', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1BC', 'l1CD', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1BC', 'l1DA', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1BC', 'l2AB', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1BC', 'l2CD', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1BC', 'l2DA', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1BC', 'mAB', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1BC', 'mBC', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1BC', 'mCD', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1BC', 'mDA', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1BC', 'ocAB', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1BC', 'ocBC', 'omAB') n14
+EXACT4 0.0e+00 ('iomAB', 'l1BC', 'ocCD', 'omAB') n14

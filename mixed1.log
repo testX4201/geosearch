@@ -1,2 +1,13 @@
 rows: 10
 triples to test: 16
+quad: triples with 2+ sols & non-classical axis: [('cPAB', 'cFAB', 'SIG'), ('cPBC', 'cEAD', 'SIG'), ('cPCD', 'cFAB', 'SIG'), ('cPDA', 'cEAD', 'SIG')]
+quad: triples with 2+ sols & non-classical axis: [('cPAB', 'cFAB', 'SIG'), ('cPBC', 'cEBC', 'SIG'), ('cPCD', 'cFAB', 'SIG'), ('cPDA', 'cEBC', 'SIG')]
+quad: triples with 2+ sols & non-classical axis: [('cPBC', 'cEAD', 'SIG'), ('cPCD', 'cFAB', 'SIG'), ('cPDA', 'cEAD', 'SIG')]
+quad: triples with 2+ sols & non-classical axis: [('cPAB', 'cFCD', 'SIG'), ('cPBC', 'cEAD', 'SIG'), ('cPCD', 'cFCD', 'SIG'), ('cPDA', 'cEAD', 'SIG')]
+quad: triples with 2+ sols & non-classical axis: [('cPBC', 'cEAD', 'SIG'), ('cPCD', 'cFAB', 'SIG'), ('cPDA', 'cEAD', 'SIG')]
+quad: triples with 2+ sols & non-classical axis: [('cPAB', 'cEAD', 'SIG'), ('cPAB', 'cFCD', 'SIG'), ('cPBC', 'cEAD', 'SIG'), ('cPCD', 'cEAD', 'SIG'), ('cPCD', 'cFCD', 'SIG')]
+quad: triples with 2+ sols & non-classical axis: [('cPAB', 'cFCD', 'SIG'), ('cPCD', 'cFCD', 'SIG'), ('cPDA', 'cEBC', 'SIG')]
+quad: triples with 2+ sols & non-classical axis: [('cPAB', 'cFCD', 'SIG'), ('cPCD', 'cEBC', 'SIG'), ('cPCD', 'cFCD', 'SIG'), ('cPDA', 'cEBC', 'SIG')]
+quad: triples with 2+ sols & non-classical axis: [('cPBC', 'cEAD', 'SIG'), ('cPCD', 'cFAB', 'SIG'), ('cPDA', 'cEAD', 'SIG')]
+quad: triples with 2+ sols & non-classical axis: [('cPAB', 'cFAB', 'SIG'), ('cPCD', 'cFAB', 'SIG'), ('cPDA', 'cEBC', 'SIG')]
+common triples: set()

@@ -2148,3 +2148,16 @@ Kill risks remaining: unknown synthetic depth (not solve-tested per mandate); th
 - B-C-symmetric triangle scan (standard centers/cevian objects, 15 random triangles): collinear hits all trivial (median/centroid, side-collinear feet, ninepoint diameters); 760 concyc hits essentially all ninepoint-circle artifacts (cOrthic≡N same point degeneracy) and Feuerbach-touchpoint classical facts. Standard-object triangle space is classically saturated at this grammar depth. Deeper objects (mixtilinear, coupled tangent circles) required — same lesson as quad lane.
 - Orthocenter/symmedian bicentric scan fully analyzed: cyclic-general hits are anticenter/similarity classical — not batched.
 - In flight: (1) cross-family scan curvi-objects × orthocenter/symmedian in bicentric; (2) mixed-triple Apollonius scan with automatic Monge/homothety-axis classical-line filter (post-Gergonne methodology).
+
+## 2026-12-09 ~02:35 UTC — triangle mixtilinear lane first results
+
+Objects: mxV/mcV = V-mixtilinear incircle tangency-point-on-Ω / center; mt1V/mt2V = its touchpoints on the two sides at V. Verified solver against classical theorem (mxA,I,arcBCmid collinear exact 5e-16).
+
+### Kills (self)
+- (Tb,Tc,mt1A,mt2A) concyc: KILLED in 1 line — tangent lengths from A to incircle equal (ATb=ATc) AND tangent lengths from A to A-mixtilinear circle equal (Amt1A=Amt2A) — power of A triviality.
+- All ninepoint/orthic/incenter-excenter/right-angle-diameter hits: trivial, discarded.
+- Outer-branch curvi scan (quad lane): hit list poisoned by iomAB≡omAB duplicate-key degeneracy — scan artifacts, discarded.
+
+### SURVIVORS (batch 4 candidates, exactness verified 3 independent seeds ×6 triangles, fp64 ≤3e-14)
+- **T1**: (mt2B, mt2C, mxB, mxC) concyclic — B-mixtilinear and C-mixtilinear incircles: their Ω-tangency points AND their touchpoints on side BC are concyclic. Strictly B-C-symmetric, genuinely nonlinear. Probes negative: line mxBmxC passes through no notable center; not I-inversion-paired (products unequal); circle not tangent to BC. No single-vertex power reduction possible.
+- **T2**: (Hb, Hc, mt1B, mt1C) concyclic — altitude feet + mixtilinear touchpoints on AB/AC. WARNING: power-of-A structure (AHc·Amt1B =? AHb·Amt1C) — metric identity in two variables, high bash risk; mixtilinear tangent lengths have closed forms.
