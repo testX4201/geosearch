@@ -1,0 +1,5 @@
+worlds: 8 poolsize 39
+circles: 3019
+uniq circles: 2912
+TANGENT-PAIR 1.2e-15 ('A', 'Jb', 'Jc') ('B', 'C', 'I')
+hits: 1

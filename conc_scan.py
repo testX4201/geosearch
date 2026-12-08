@@ -1,65 +1,55 @@
-"""Concurrency scan: intersections of connector lines, tested against all connector lines (aligned fp64)."""
-import sys; sys.path.insert(0,'/home/ubuntu/repos/geosearch')
-import numpy as np, pickle, time
+"""3-line concurrency scan: pairs of lines through pool points concurring with classical lines."""
+import numpy as np
 from itertools import combinations
-from bwcore import build5, randquads, lineX
-t0=time.time()
-rng=np.random.RandomState(7)
-NQ=20
-quads=randquads(rng,NQ)
-Vs=[build5(*q) for q in quads]
-KEY=['A','B','C','D','E','F','P','Q','O',
-     'cvABtOm','cvCDtOm','cvBCtOm','cvDAtOm',
-     'tPAB_P','tPCD_P','tPBC_P','tPDA_P',
-     'cvABtAC','cvABtBD','cvCDtAC','cvCDtBD',
-     'iPAB','iPCD','iPBC','iPDA']
-KEY=[k for k in KEY if all(k in V and isinstance(V.get(k),np.ndarray) and np.all(np.isfinite(V[k])) for V in Vs)]
-print('key objects:',len(KEY))
-arr={k:np.array([V[k] for V in Vs]) for k in KEY}
-pairs=list(combinations(range(len(KEY)),2))
-def lineXb(P1,P2,P3,P4):
-    x1,y1=P1[:,0],P1[:,1];x2,y2=P2[:,0],P2[:,1]
-    x3,y3=P3[:,0],P3[:,1];x4,y4=P4[:,0],P4[:,1]
-    d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4)
-    dm=np.where(np.abs(d)<1e-13,np.nan,d)
-    px=((x1*y2-y1*x2)*(x3-x4)-(x1-x2)*(x3*y4-y3*x4))/dm
-    py=((x1*y2-y1*x2)*(y3-y4)-(y1-y2)*(x3*y4-y3*x4))/dm
-    return np.stack([px,py],1)
-# lines involving at least one tOm object
-tom_idx=[i for i,k in enumerate(KEY) if k.endswith('tOm')]
-hits=[]
-# scan: for line pairs sharing NO endpoint, compute intersection Z, test Z on all other lines through pairs
-# restrict: at least one of the two lines involves a tOm object
-count=0
-for (i,j) in pairs:
-    for (l,m) in pairs:
-        if len({i,j,l,m})<4: continue
-        # require at least one tOm among the four endpoints
-        if not any(x in tom_idx for x in (i,j,l,m)): continue
-        Z=lineXb(arr[KEY[i]],arr[KEY[j]],arr[KEY[l]],arr[KEY[m]])
-        # valid?
-        valid=np.all(np.isfinite(Z),axis=1)
-        if valid.sum()<NQ*0.9: continue
-        # test Z against all lines (u,v) disjoint-ish
-        for (u,v) in pairs:
-            if u in (i,j,l,m) and v in (i,j,l,m): continue
-            X1=arr[KEY[u]];X2=arr[KEY[v]]
-            vv1=X2-X1;vv2=Z-X1
-            num=np.abs(vv1[:,0]*vv2[:,1]-vv1[:,1]*vv2[:,0])
-            den=np.linalg.norm(vv1,axis=1)*np.linalg.norm(vv2,axis=1)
-            dev=num/np.maximum(den,1e-12)
-            dev=dev[valid]
-            frac=(dev<1e-9).mean()
-            if frac>0.95:
-                hits.append((tuple(sorted([(KEY[i],KEY[j]),(KEY[l],KEY[m])])),(KEY[u],KEY[v]),float(frac),float(dev.max())))
-print('raw concurrency hits:',len(hits))
-# dedupe
-seen=set();out=[]
-for h in hits:
-    t=(h[0],h[1])
-    if t in seen: continue
-    seen.add(t);out.append(h)
-print('unique:',len(out))
-for h in out[:25]: print('  ',h)
-pickle.dump(out,open('conc_hits.pkl','wb'))
-print('elapsed',time.time()-t0)
+import sys
+from tri_scan import coll3, colarea, lineX
+from tri_mix_scan import norm_tri
+from feur2_scan import build_depth2, symmetric_tuple_p
+
+def main():
+    rng=np.random.RandomState(5)
+    worlds=[]
+    tries=0
+    while len(worlds)<7 and tries<300:
+        tries+=1
+        q=norm_tri(rng)
+        p=build_depth2(*q)
+        p.pop('Kb',None)
+        if len(p)>25: worlds.append(p)
+    p0=worlds[0]
+    keys=sorted(p0)
+    print('worlds:',len(worlds),'keys',len(keys),flush=True)
+    # classical test lines: OH, OI, AI, OK, AIa
+    tl0={}
+    for nm,(x,y) in {'OH':('O','H'),'OI':('O','I'),'AI':('A','I'),'OK':('O','K'),'HG':('H','G')}.items():
+        if x in p0 and y in p0: tl0[nm]=(x,y)
+    # scan: for each pair of disjoint point-pairs (lines), compute intersection X, test on classical line
+    pairs=[(a,b) for a,b in combinations(keys,2) if colarea(p0[a],p0[b],p0[b]+np.array([1.,0.])) is not None]
+    hits=[]
+    pl=list(combinations(keys,2))
+    for i in range(len(pl)):
+        a,b=pl[i]
+        for j in range(i+1,len(pl)):
+            c,d=pl[j]
+            if len({a,b,c,d})<4: continue
+            X=lineX(p0[a],p0[b],p0[c],p0[d])
+            if X is None: continue
+            if np.linalg.norm(X)>1e6: continue
+            for nm,(x,y) in tl0.items():
+                if coll3(X,p0[x],p0[y])<1e-9:
+                    # reject if any defining point already on the classical line (trivial incidence)
+                    if any(coll3(p0[k],p0[x],p0[y])<1e-9 for k in (a,b,c,d)): continue
+                    # confirm across worlds
+                    ok=True
+                    for w in worlds[1:]:
+                        Xw=lineX(w[a],w[b],w[c],w[d])
+                        if Xw is None or coll3(Xw,w[x],w[y])>1e-8: ok=False;break
+                    if ok:
+                        key=(nm,a,b,c,d)
+                        hits.append(key)
+                        print('CONC',nm,a+b,'x',c+d,flush=True)
+                    break
+    print('hits:',len(hits),flush=True)
+
+if __name__=='__main__':
+    main()
