@@ -2069,3 +2069,13 @@ Supervisor session produced complete 100% pure-synthetic proof (tangent-chord pr
 - KILL CHAIN (all exact hits explained): (a) KMcLN==P artifact family (~115 hits); (b) degenerate-triangle artifacts (EAB,FAD,FBC collinear vertex triples — incenter garbage); (c) incenter-excenter lemma (B,C,iT,xT concyclic — Fact 5, any triangle); (d) Thales (B,K,I,L etc — right angles at touchpoints); (e) self-polar diagonal triangle of contact quad KLMN kills the KNcLM-on-BD/EF grid facts (3-line pole-polar); (f) shared-angle bisector collinearities; (g) xFCD==I artifact (quad incircle = F-excircle of corner triangle, trivial restatement) — killed the entire (I,?,xFAB,xFCD) concyc family.
 - NET RESULT lane-T object soup: ZERO novel survivors. Negative result logged honestly.
 - Next: bicentric lane (cyclic+tangential, richer) + nonlinear tangency objects.
+
+## 2026-12-08 ~14:20 UTC — bicentric mining round 2 (supervisor mandate)
+
+- Curvilinear incircles (all 4 wedges) vs quad incircle σ tangency: NO — max/med residuals O(0.1–1). Dead.
+- Vertex-circumcircle tangency lattice: negative (round 1).
+- Apollonius lane (cyclic quads): circles tangent internally to Ω and externally to (PAB),(PCD): robust 2 solutions per quad. T1,T2,E collinear and centers collinear with E at machine precision — BUT killed synthetically: inversion at E with k²=EA·EB preserves Ω (power of E), (PAB) and (PCD) (power of E to each is EA·EB=EC·ED). Hence the two solutions are inversion images; tangency points on Ω are inverse pairs → collinear with E trivially; centers likewise collinear with E by the classical center-ray fact. DEAD — one-inversion triviality. Entire (PAB)/(PCD)/Ω tangent-circle family is poisoned by this inversion: any incidence in it is automatic.
+- Next: circles through P/E/F/O/I tangent to Ω and incircle σ in bicentric quads (no invariance inversion exists since σ is not preserved) + tangential-only/cyclic-only controls.
+
+### kill chain additions
+- "T1T2E collinear / centers collinear with E in Ω-(PAB)-(PCD) Apollonius" — inversion triviality (structural, one step).
