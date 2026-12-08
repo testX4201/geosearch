@@ -2180,3 +2180,10 @@ Every exact incidence found in 12h of scanning has died to ≤3-line classical a
 - Stochastic scatter scan over the 462-key pool: running at log time.
 - New kill-filter entries added per reviewer: (1) antisimilitude inversion power at X_ext for any two line-tangent + circle-tangent circles (kills T1-class); (2) parallelism mt1B·mt1C ∥ BC via homothety ratio r_B/r = sec²(B/2) (kills T2-class).
 - Meta-updated: the B-C-symmetric triangle mixtilinear space is classically saturated at every depth probed (depth-1 touchpoints, depth-2 chords, intersection objects, parametric families). Combined with quad-lane saturation, the remaining untried spaces are extremely thin.
+
+## 2026-12-09 ~10:40 UTC — Lane P/Q/R: cevian chains all killed
+- **Universal isogonal theorem found and killed**: for ANY interior point P, E=BP∩(BIC), F=CP∩(BIC), Z=BF∩CE gives B,C,P*,Z concyclic where P* isogonal conjugate (verified 1e-16 random P) — supervisor killed in 2 lines directed angles. Scan-design hole found: perturbation control can't detect universal theorems whose companion object moves with P.
+- **w9-host P=H perpendicularity cluster mp60-verified (1e-60!) then killed 0-line**: solver picked E=BH∩ω9=H_b, F=H_c, so (AEF)=diameter-AH circle, X≡H, Z≡A, M1=classical A-Humpty point, M2=A-HM point. Coincidence filter now mandatory.
+- **Y=BE∩CF≡P construction tautology** in all cevian-host modes — any tuple with Y is really about P; Y+dup artifacts poisoned two scan rounds.
+- **circlepair mode degenerate**: E on AC, F on AB means BF=AB, CE=AC, Z≡A trivially.
+- Kill-chain additions: incenter-excenter arc-midpoint reflection (P=I cevian_omega); X_ext antisimilitude power; mt1B·mt1C∥BC parallelism; isogonal pivot theorem; Humpty/HM classical points.

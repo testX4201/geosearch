@@ -1,0 +1,53 @@
+host w9 I worlds: 10
+COLL exact 1.0e-16 ctrl 1.88e-01 ('I', 'W', 'Y')
+COLL exact 1.7e-16 ctrl 1.77e-01 ('H', 'I', 'Y')
+COLL exact 1.3e-16 ctrl 1.70e-01 ('I', 'Ia', 'Y')
+COLL exact 1.4e-16 ctrl 1.58e-01 ('I', 'N', 'Y')
+COLL exact 1.3e-16 ctrl 1.25e-01 ('I', 'O', 'Y')
+COLL exact 1.0e-16 ctrl 7.53e-02 ('I', 'K', 'Y')
+COLL exact 1.5e-16 ctrl 6.99e-02 ('I', 'M1', 'Y')
+COLL exact 9.0e-17 ctrl 5.61e-02 ('G', 'I', 'Y')
+host w9 G worlds: 0
+host w9 K worlds: 10
+COLL exact 3.8e-16 ctrl 1.97e-01 ('H', 'K', 'Y')
+COLL exact 1.5e-16 ctrl 1.96e-01 ('K', 'W', 'Y')
+COLL exact 4.0e-16 ctrl 1.71e-01 ('K', 'M1', 'Y')
+COLL exact 2.3e-16 ctrl 1.56e-01 ('Ia', 'K', 'Y')
+COLL exact 3.9e-16 ctrl 1.54e-01 ('K', 'M2', 'Y')
+COLL exact 4.0e-16 ctrl 1.22e-01 ('K', 'O', 'Y')
+COLL exact 1.9e-16 ctrl 9.90e-02 ('K', 'N', 'Y')
+COLL exact 4.0e-16 ctrl 7.53e-02 ('I', 'K', 'Y')
+host w9 O worlds: 10
+COLL exact 2.3e-16 ctrl 1.30e-01 ('M1', 'O', 'Y')
+COLL exact 2.0e-16 ctrl 1.28e-01 ('Ia', 'O', 'Y')
+COLL exact 5.4e-16 ctrl 1.28e-01 ('M2', 'O', 'Y')
+COLL exact 2.5e-16 ctrl 1.16e-01 ('O', 'W', 'Y')
+COLL exact 3.5e-16 ctrl 1.15e-01 ('G', 'O', 'Y')
+COLL exact 0.0e+00 ctrl 1.15e-01 ('H', 'N', 'P')
+COLL exact 3.5e-16 ctrl 1.15e-01 ('H', 'N', 'Y')
+COLL exact 3.5e-16 ctrl 1.15e-01 ('H', 'O', 'Y')
+host w9 Ia worlds: 10
+COLL exact 5.8e-16 ctrl 1.77e-01 ('Ia', 'W', 'Y')
+COLL exact 5.8e-16 ctrl 1.76e-01 ('Ia', 'M1', 'Y')
+COLL exact 2.9e-16 ctrl 1.70e-01 ('H', 'Ia', 'Y')
+COLL exact 2.5e-16 ctrl 1.58e-01 ('Ia', 'M2', 'Y')
+COLL exact 2.7e-16 ctrl 1.51e-01 ('Ia', 'K', 'Y')
+COLL exact 3.6e-16 ctrl 1.44e-01 ('I', 'Ia', 'Y')
+COLL exact 3.0e-16 ctrl 1.39e-01 ('Ia', 'N', 'Y')
+COLL exact 4.0e-16 ctrl 1.25e-01 ('G', 'Ia', 'Y')
+host w9 N worlds: 10
+COLL exact 1.7e-16 ctrl 1.80e-01 ('N', 'W', 'Y')
+COLL exact 8.3e-16 ctrl 1.63e-01 ('M1', 'N', 'Y')
+COLL exact 5.2e-16 ctrl 1.58e-01 ('I', 'N', 'Y')
+COLL exact 4.7e-16 ctrl 1.52e-01 ('Ia', 'N', 'Y')
+COLL exact 4.7e-16 ctrl 1.30e-01 ('G', 'N', 'Y')
+COLL exact 0.0e+00 ctrl 1.30e-01 ('H', 'O', 'P')
+COLL exact 4.7e-16 ctrl 1.30e-01 ('H', 'N', 'Y')
+COLL exact 4.7e-16 ctrl 1.30e-01 ('H', 'O', 'Y')
+pair cp I worlds: 0
+pair cp H worlds: 0
+pair cp G worlds: 0
+pair cp K worlds: 0
+pair cp O worlds: 0
+pair cp Ia worlds: 0
+pair cp N worlds: 0
