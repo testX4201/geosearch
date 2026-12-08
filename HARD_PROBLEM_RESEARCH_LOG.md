@@ -2117,3 +2117,22 @@ All mp60-verified at ~1e-61 in bicentric quads; residuals in cyclic-only control
 
 ### Positive knowledge gained (structural, reusable)
 - I-inversion lemma: in bicentric quads the curvilinear-incircle Ω-tangency points omXY are the I-inverses of the P-triangle incenters iPXY with one universal constant. This is itself a neat (if classical-flavored) fact — explains all S2 structure.
+
+## 2026-12-08 ~20:45 UTC — SURVIVOR S4 (nonlinear Apollonius–incircle coupling, bicentric-specific)
+
+**S4**: In bicentric ABCD (P=AC∩BD, E=AB∩CD, incircle σ), let ω1,ω2 be the two circles externally tangent to all three of (PAB),(PCD),σ, touching σ at U1,U2. Then line U1U2 passes through BOTH P and E (i.e. U1U2 = line PE).
+
+Verification status:
+- fp64 exact (1e-16) across 12+ random bicentric quads.
+- mp60 exact: 1.6e-57 / 6.8e-60 on two independent quads.
+- Tangential-only control FAILS decisively (residuals 0.014–0.74) — genuinely bicentric.
+- Cyclic-only control impossible (σ doesn't exist) — object intrinsically bicentric.
+- NOT inversion-paired: power of E wrt σ ≠ EA·EB (diffs 0.1–0.5), so the E-inversion preserving Ω,(PAB),(PCD) does not preserve σ; inversion at P impossible ((PAB),(PCD) through P invert to lines). I-inversion irrelevant (objects not iPXY/omXY).
+- NOT homothety-reducible: P is neither exsimilicenter nor insimilicenter of ω1,ω2 (distances 0.3–9).
+- Formulation clean: both solutions externally tangent, sign pattern (1,1,1) consistent.
+
+Kill risks remaining: unknown synthetic depth (not solve-tested per mandate); the line PE may have hidden polar meaning wrt σ.
+
+### Other results this round
+- Orthocenter/symmedian scan (bicentric): 86 collinear + 14 concyc hits, but essentially all killed: same-triangle Euler lines, shared-altitude trivialities, anticenter classical theorem (orthocenter quad congruent to ABCD), centroid quad trivial homothety, altitude-perp-diagonal trivialities. The survivors-of-filter (P,cPAB,hPCD / F,hPAB,hPCD / P,sABC,sCDA etc) are cyclic-GENERAL, fail in arbitrary quads, but smell like angle-chase/classical anticenter theory — NOT batched, low confidence.
+- I-inversion structural lemma (from supervisor kill): I,iPXY,omXY collinear with constant product — explains all S2.

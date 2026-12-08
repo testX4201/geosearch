@@ -1,0 +1,12 @@
+quads with 2+ solutions: 12
+coll hits: 10
+EXACT 7.3e-17 ('cB', 'cPAB', 'u1B') n12
+EXACT 8.9e-17 ('cA', 'cPCD', 'u2A') n12
+EXACT 1.4e-16 ('cB', 'cPCD', 'u2B') n12
+EXACT 1.5e-16 ('cA', 'cPAB', 'u1A') n12
+EXACT 1.6e-16 ('I', 'cB', 'u3B') n12
+EXACT 1.7e-16 ('I', 'cA', 'u3A') n12
+EXACT 8.6e-15 ('E', 'u3A', 'u3B') n12
+EXACT 5.3e-14 ('P', 'u3A', 'u3B') n12
+EXACT 5.3e-14 ('KMcLN', 'u3A', 'u3B') n12
+EXACT 4.0e-13 ('Q', 'cA', 'cB') n12
