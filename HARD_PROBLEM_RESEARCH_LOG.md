@@ -2136,3 +2136,9 @@ Kill risks remaining: unknown synthetic depth (not solve-tested per mandate); th
 ### Other results this round
 - Orthocenter/symmedian scan (bicentric): 86 collinear + 14 concyc hits, but essentially all killed: same-triangle Euler lines, shared-altitude trivialities, anticenter classical theorem (orthocenter quad congruent to ABCD), centroid quad trivial homothety, altitude-perp-diagonal trivialities. The survivors-of-filter (P,cPAB,hPCD / F,hPAB,hPCD / P,sABC,sCDA etc) are cyclic-GENERAL, fail in arbitrary quads, but smell like angle-chase/classical anticenter theory — NOT batched, low confidence.
 - I-inversion structural lemma (from supervisor kill): I,iPXY,omXY collinear with constant product — explains all S2.
+
+## 2026-12-08 ~21:35 UTC — S4 KILLED (supervisor, Gergonne 1814)
+
+- S4 chord U1U2=PE killed in 3 lines: KM bisects angle APB/CPD (classical bicentric lemma) → external homothetic axis of (σ,(PAB),(PCD)) is literally line KM → Gergonne's theorem: U1U2 joins radical center R (on PE) and pole_σ(KM)=E — hence U1U2=PE trivially.
+- NEW HARD FILTER: for any Apollonius tangency-chord incidence, compute external homothetic axis ℓ_ext of the 3 target circles; if ℓ_ext is a known line (KM,LN,AC,BD,EF), Gergonne kills in 1 line.
+- Consequence: all (PAB)/(PCD)/σ-type Apollonius lanes are poisoned — the homothety axis of circle pairs through P with σ tends to classical lines (KM etc). Apollonius-triples must avoid pairs with classical homothety axes.
