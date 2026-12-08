@@ -2103,3 +2103,17 @@ All mp60-verified at ~1e-61 in bicentric quads; residuals in cyclic-only control
 - S2e: (iPAB, iPBC, l1CD, l1DA) and (iBCD, iDAB, l1CD, l1DA) — incenter pairs with the diagonal-touchpoint pair.
 - S2f: (I, N, iPBC, omDA) and (I, Mc, iPAB, omCD) — quad incenter + contact point + triangle incenter + om point.
 - WARNING: the om-pair coaxal-pencil structure means each concyc4 is a pair-matching fact; may have a short reason (untested). Honest status: filter-clean per supervisor's listed exclusions (not antisimilitude-pencil, not Reim, not polar-grid, not Fuss/Brokard) but NOT solve-tested.
+
+## 2026-12-08 ~18:25 UTC — supervisor kill verdicts on batch 2 (ALL KILLED)
+
+- S1 (Q on MIX-1 circle): KILLED — 1-line power-of-a-point: Brokard conjugacy gives circle on diameter EF orthogonal to Ω, so FE·FQ = Pow_Ω(F) = FX1·FX2 whenever X1X2 through F — E,Q,X1,X2 concyclic trivially. (Also implies line X1X2 through F structure — the whole six-point circle is polar-grid triviality.)
+- S2a–S2f: KILLED — I-inversion: I, iPXY, omXY collinear all 4 wedges AND |I-iPXY|·|I-omXY| = const (verified 1e-12). A single positive inversion at I maps iPXY ↔ omXY across all wedges; every S2 concyc is two inverse pairs — trivial. S2f collapses to collinearity.
+- S3: arc-selection bug + single-wedge lemma (not a quad coupling) — killed/deprioritized.
+
+### New mandatory filters (supervisor)
+- I-inversion pairing filter: reject any concyclicity where two pairs are I-collinear with equal products, or circles through I whose I-inverse is a known collinearity.
+- E-inversion filter (from Apollonius kill): inversion at E with k²=EA·EB preserves Ω,(PAB),(PCD).
+- Mine non-inversion-paired constructions: Apollonius tangency circles, Miquel/symmedian/orthocenter couplings in bicentric.
+
+### Positive knowledge gained (structural, reusable)
+- I-inversion lemma: in bicentric quads the curvilinear-incircle Ω-tangency points omXY are the I-inverses of the P-triangle incenters iPXY with one universal constant. This is itself a neat (if classical-flavored) fact — explains all S2 structure.
