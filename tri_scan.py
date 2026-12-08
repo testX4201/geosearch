@@ -27,6 +27,7 @@ def incenter(A,B,C):
 
 def excenter(A,B,C,which):
     a=np.linalg.norm(B-C);b=np.linalg.norm(A-C);c=np.linalg.norm(A-B)
+    which=which.lower()
     if which=='a': return (-a*A+b*B+c*C)/(-a+b+c)
     if which=='b': return (a*A-b*B+c*C)/(a-b+c)
     return (a*A+b*B-c*C)/(a+b-c)

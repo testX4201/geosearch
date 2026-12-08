@@ -1,0 +1,68 @@
+/home/ubuntu/repos/geosearch/feur_scan.py:16: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  ar=abs(np.cross(B-A,C-A))/2
+worlds: 12 poolsize 27
+COINCIDENCE: Ia Ib
+COINCIDENCE: Ia Ic
+COINCIDENCE: Ib Ic
+COINCIDENCE: Jb Uc
+COINCIDENCE: Jc Kb
+COINCIDENCE: Jc Ub
+COINCIDENCE: Kb Ub
+stage1 coll: 24
+CONFIRMED coll: 24
+COLL 0.0e+00 ('A', 'Ib', 'Ic')
+COLL 0.0e+00 ('Fa', 'Ib', 'Ic')
+COLL 0.0e+00 ('Fe', 'Ib', 'Ic')
+COLL 0.0e+00 ('G', 'Ib', 'Ic')
+COLL 0.0e+00 ('H', 'Ib', 'Ic')
+COLL 0.0e+00 ('H', 'N', 'O')
+COLL 0.0e+00 ('Ha', 'Ib', 'Ic')
+COLL 0.0e+00 ('Hp', 'Ib', 'Ic')
+COLL 0.0e+00 ('I', 'Ib', 'Ic')
+COLL 0.0e+00 ('Jb', 'Jc', 'Kb')
+COLL 5.0e-17 ('Fe', 'I', 'N')
+COLL 5.6e-17 ('B', 'C', 'Ma')
+COLL 6.7e-17 ('G', 'H', 'N')
+COLL 9.4e-17 ('Ha', 'Ja', 'Ma')
+COLL 1.0e-16 ('A', 'G', 'Ma')
+COLL 1.1e-16 ('B', 'C', 'Ha')
+COLL 1.1e-16 ('B', 'C', 'Ja')
+COLL 1.3e-16 ('G', 'Hp', 'Ma')
+COLL 1.3e-16 ('G', 'H', 'O')
+COLL 1.6e-16 ('Fa', 'Ia', 'N')
+COLL 2.0e-16 ('A', 'G', 'Hp')
+COLL 2.0e-16 ('A', 'H', 'Ha')
+COLL 2.7e-16 ('G', 'N', 'O')
+COLL 4.0e-16 ('A', 'Hp', 'Ma')
+stage1 concyc: 66
+CONFIRMED concyc: 63
+CONCYC 1.4e-16 ('Fa', 'G', 'Ib', 'Ic')
+CONCYC 1.8e-16 ('B', 'C', 'Ib', 'Ic')
+CONCYC 1.8e-16 ('Fe', 'Ha', 'Ib', 'Ic')
+CONCYC 2.2e-16 ('G', 'Hp', 'Ib', 'Ic')
+CONCYC 2.2e-16 ('A', 'Mb', 'Mc', 'O')
+CONCYC 2.3e-16 ('Fa', 'I', 'Ib', 'Ic')
+CONCYC 2.5e-16 ('Hb', 'Hc', 'Ib', 'Ic')
+CONCYC 2.9e-16 ('A', 'I', 'Ib', 'Ic')
+CONCYC 3.5e-16 ('G', 'I', 'Ib', 'Ic')
+CONCYC 3.6e-16 ('Ha', 'Hp', 'Ib', 'Ic')
+CONCYC 3.7e-16 ('A', 'G', 'Ib', 'Ic')
+CONCYC 3.7e-16 ('H', 'Ha', 'Ib', 'Ic')
+CONCYC 4.3e-16 ('G', 'H', 'Ib', 'Ic')
+CONCYC 4.4e-16 ('Fe', 'G', 'Ib', 'Ic')
+CONCYC 4.5e-16 ('A', 'H', 'Ib', 'Ic')
+CONCYC 4.9e-16 ('G', 'Ha', 'Ib', 'Ic')
+CONCYC 4.9e-16 ('Hp', 'I', 'Ib', 'Ic')
+CONCYC 5.0e-16 ('G', 'Jb', 'Jc', 'Kb')
+CONCYC 5.5e-16 ('H', 'I', 'Ib', 'Ic')
+CONCYC 6.2e-16 ('Jb', 'Jc', 'K', 'Kb')
+CONCYC 6.3e-16 ('H', 'Hp', 'Ib', 'Ic')
+CONCYC 6.7e-16 ('Fa', 'Ha', 'Mb', 'Mc')
+CONCYC 6.8e-16 ('Fe', 'I', 'Ib', 'Ic')
+CONCYC 7.3e-16 ('Fe', 'Hp', 'Ib', 'Ic')
+CONCYC 7.5e-16 ('Ha', 'Jb', 'Jc', 'Kb')
+CONCYC 7.8e-16 ('Fa', 'Ma', 'Mb', 'Mc')
+CONCYC 7.8e-16 ('Ha', 'Ma', 'Mb', 'Mc')
+CONCYC 8.4e-16 ('A', 'Hp', 'Ib', 'Ic')
+CONCYC 8.9e-16 ('B', 'C', 'H', 'Hp')
+CONCYC 8.9e-16 ('Fa', 'Ja', 'Ub', 'Uc')

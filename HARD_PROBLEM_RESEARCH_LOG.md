@@ -2187,3 +2187,9 @@ Every exact incidence found in 12h of scanning has died to ≤3-line classical a
 - **Y=BE∩CF≡P construction tautology** in all cevian-host modes — any tuple with Y is really about P; Y+dup artifacts poisoned two scan rounds.
 - **circlepair mode degenerate**: E on AC, F on AB means BF=AB, CE=AC, Z≡A trivially.
 - Kill-chain additions: incenter-excenter arc-midpoint reflection (P=I cevian_omega); X_ext antisimilitude power; mt1B·mt1C∥BC parallelism; isogonal pivot theorem; Humpty/HM classical points.
+
+## 2026-12-09 ~07:30 UTC — Feuerbach excircle lane round 1
+- excenter() case-sensitivity bug found+fixed (all prior Ia-dependent scans invalid but already killed).
+- Extouch circumcircle through Fe: mp50-verified (1e-51) then LITERATURE KILL — famous textbook theorem (Wikipedia/MathWorld extouch triangle + Feuerbach X(11)).
+- Depth-2 round: Thales trivialities (dFaIa_9 = antipode of Fa on ω9 since N,Fa,Ia collinear), definitional chord artifacts, extouch-Humpty classical analog, ω_A-self artifacts.
+- TWO CANDIDATES PENDING KILL VERDICT: (Hp,I,Ma,Ra) 1.7e-15 and (H,Ha,I,Ra) 1.4e-14, Ra = reflection of Ia across excircle touchpoint chord JbJc. No 5th pool points; mp50 pending.
