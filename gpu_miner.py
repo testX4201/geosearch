@@ -2219,26 +2219,115 @@ def angle_eq_supp_closure(eqkeys,suppseeds):
         if ra!=rb:supp.add(tuple(sorted([ra,rb])))
     return find,supp
 
-def xoncirc_angle_chase_trivial(hit,anglefind,suppkeys):
-    """X=(ab)∩(cd) lying on circle UVW often restates supplementarity/equality of the two
-    polygon angles obtained by replacing X with the other endpoint of each parent line."""
+def vertex_concyc_angle_chase_trivial(hit,anglefind,suppkeys):
+    """A hidden cyclic quadruple is input-trivial if one same-chord angle equality
+    (same-arc pair) or supplementary pair (opposite-arc pair) is already in the input closure."""
+    if hit[0]!='vconcyc4':return False
+    q=hit[1]
+    for i,j in combinations(range(4),2):
+        u,v=q[i],q[j]
+        oth=[q[k] for k in range(4) if k not in (i,j)]
+        p,r=oth
+        a1=canonical_angle(u+p+v);a2=canonical_angle(u+r+v)
+        ra,rb=anglefind(a1),anglefind(a2)
+        samearc=(j-i)%4 in (1,3)
+        if samearc and ra==rb:return True
+        if (not samearc) and tuple(sorted([ra,rb])) in suppkeys:return True
+    return False
+
+
+def _xuv_cyclicity_angle_trivial(lines,u,v,w,anglefind,suppkeys):
+    la,lb=lines
+    for lineu,linev in [(la,lb),(lb,la)]:
+        if u not in lineu or v not in linev:continue
+        ou=lineu[0] if lineu[1]==u else lineu[1]
+        ov=linev[0] if linev[1]==v else linev[1]
+        av=canonical_angle(ov+v+w)
+        au=canonical_angle(w+u+ou)
+        ra,rb=anglefind(av),anglefind(au)
+        if ra==rb:return True
+        if tuple(sorted([ra,rb])) in suppkeys:return True
+    return False
+
+def xoncirc_angle_chase_trivial(hit,anglefind,suppkeys,basequads=()):
+    """Reject intersection-on-circumcircle hits that are one-step input angle chases.
+    If the target triple lies on an explicit cyclic base quadruple, use endpoint vertices
+    from the parent lines plus any third base-circle vertex as an equivalent circle."""
     if hit[0]!='xoncirc':return False
     pr=parse_xobject(hit[1])
     if not pr:return False
-    l1,l2=pr;T=hit[2]
+    lines=tuple(pr);T=hit[2];l1,l2=lines
     for la,lb in [(l1,l2),(l2,l1)]:
         ua=[x for x in T if x in la];vb=[x for x in T if x in lb]
-        if len(ua)!=1 or len(vb)!=1:continue
-        u,v=ua[0],vb[0]
-        rem=[x for x in T if x not in (u,v)]
-        if len(rem)!=1:continue
-        w=rem[0]
-        ou=la[0] if la[1]==u else la[1]
-        ov=lb[0] if lb[1]==v else lb[1]
-        av=canonical_angle(ov+v+w)   # angle XVW with X replaced along line lb
-        au=canonical_angle(w+u+ou)   # angle WUX with X replaced along line la
-        if anglefind(av)==anglefind(au):return True
-        if tuple(sorted([anglefind(av),anglefind(au)])) in suppkeys:return True
+        if len(ua)==1 and len(vb)==1:
+            u,v=ua[0],vb[0];rem=[x for x in T if x not in (u,v)]
+            if len(rem)==1 and _xuv_cyclicity_angle_trivial(lines,u,v,rem[0],anglefind,suppkeys):return True
+    for q0 in basequads:
+        q=''.join(sorted(q0))
+        if not set(T)<=set(q):continue
+        for u in [x for x in q if x in l1]:
+            for v in [x for x in q if x in l2]:
+                if u==v:continue
+                for w in q:
+                    if w in (u,v):continue
+                    if _xuv_cyclicity_angle_trivial(lines,u,v,w,anglefind,suppkeys):return True
+    return False
+
+
+def ang2_perp_bisector_linecoin_trivial(conds,hit,anglefind,suppkeys):
+    """If alpha is supplementary to angle UDV and beta=alpha/2 is an angle between
+    DU (or DV) and another line through U/V, then that other line is perpendicular to the
+    internal bisector at D. This turns linecoin(gD,pDXY) into a one-line complement chase."""
+    if hit[0]!='linecoin':return False
+    parts=hit[1].split(',')
+    for g in parts:
+        if not (len(g)==2 and g.startswith('g')):continue
+        d=g[1]
+        for p in parts:
+            if not p.startswith('p') or len(p)<4 or p[1]!=d:continue
+            target=''.join(sorted(p[2:]))
+            for c in conds:
+                if c[0]!='ang2':continue
+                big,small=c[1],c[2]
+                if len(big)!=3 or len(small)!=3 or d not in (small[0],small[2]):continue
+                # big and the angle at d subtend the same endpoints; in the cyclic closure they are supplementary
+                end1,end2=big[0],big[2]
+                atd=canonical_angle(end1+d+end2)
+                if tuple(sorted([anglefind(big),anglefind(atd)])) not in suppkeys:continue
+                center=small[1]
+                if center not in (end1,end2):continue
+                other=small[0] if small[2]==d else small[2]
+                if ''.join(sorted(center+other))==target:return True
+    return False
+
+
+def connector_forced_vertex_line(pair,brianchon=False):
+    """If two constructed intersections lie on a common polygon connector line, their join is that line.
+    With brianchon=True in a tangential hexagon, X=(AD)∩(CF) is also treated as lying on BE."""
+    if ',' not in pair:return None
+    a,b=pair.split(',',1)
+    if not (a.startswith('X') and b.startswith('X')):return None
+    la=parse_xobject(a);lb=parse_xobject(b)
+    if not la or not lb:return None
+    sa=set(la);sb=set(lb)
+    common=sa&sb
+    if common:return sorted(common)[0]
+    if brianchon:
+        # Brianchon: AD, BE, CF concur in a tangential hexagon.
+        for x,lines in [(a,sa),(b,sb)]:
+            if lines=={'AD','CF'}:
+                other=sb if x==a else sa
+                if 'BE' in other:return 'BE'
+    return None
+
+def connector_direction_input_trivial(hit,conds,n,brianchon=False):
+    if hit[0] not in ('perp','para') or len(hit)<3 or ',' not in str(hit[1]):return False
+    ln=connector_forced_vertex_line(hit[1],brianchon=brianchon)
+    if not ln:return False
+    target=''.join(sorted(hit[2]))
+    if target==ln:return True
+    for c in conds:
+        if c[0]==hit[0] and {''.join(sorted(c[1])),''.join(sorted(c[2]))}=={ln,target}:return True
     return False
 
 
@@ -2380,7 +2469,7 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         for c0 in conds:
             if c0[0]=='cyc4':suppseeds |= cyc_quad_suppkeys_gpu(c0[1])
         anglefind,angsuppkeys=angle_eq_supp_closure(scaninputanglekeys,suppseeds)
-        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not radius_after_hidden_cyclicity_trivial(h,xoncirc) and not xoncirc_angle_chase_trivial(h,anglefind,angsuppkeys)}
+        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not radius_after_hidden_cyclicity_trivial(h,xoncirc) and not xoncirc_angle_chase_trivial(h,anglefind,angsuppkeys,basequads) and not vertex_concyc_angle_chase_trivial(h,anglefind,angsuppkeys) and not ang2_perp_bisector_linecoin_trivial(scanconds,h,anglefind,angsuppkeys) and not connector_direction_input_trivial(h,scanconds,n)}
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue

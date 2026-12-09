@@ -2573,3 +2573,15 @@ New machinery:
 - static reduction of `X=(ab)∩(cd)` lying on circle `UVW` to an equality/supplementarity angle chase whenever the triangle contains one endpoint from each parent line. Such `xoncirc` hits are rejected as disguised input cyclicity.
 
 This correction invalidates some earlier overaggressive “barren” classifications. Those lanes are being rescanning with sound closure. No clean survivor.
+
+### 10:05-10:40 AEDT — post-correction triage: four more artifact families killed
+
+The first sound-closure hits appeared and all died to short arguments:
+
+1. **Free hexagon `X=AC∩BF` on circle `BDE`/`CDE`** (`BCDE`, `ABEF` cyclic; `∠DBF=∠ACD`): since `B,C,D,E` are already cyclic, the two target circles are the same. The input angle equality is exactly the angle between `BF` and `AC` versus `DB` and `CD`, hence `X,B,C,D` cyclic in one directed-angle line. Killed; generalized the hidden-cyclicity prefilter to use endpoint vertices from a base cyclic quadruple even when they are not in the target triple.
+2. **Tangential hexagon `linecoin(gD,pDBE)`** (`CDEF` cyclic, `∠BED=½∠CFE`): in cyclic `CDEF`, diagonal-chord angles `∠CFE` and `∠CDE` are supplementary. Therefore half of `∠CFE` is the complement of half the interior angle at `D`; the input half-angle says precisely that `BE` is perpendicular to the angle bisector at `D`. Product condition was a decoy. Killed; encoded this complement/bisector artifact.
+3. **Tangential hexagon `linecoin(BE,gB,gE)`** (`BDEF` cyclic, `∠BDF=½∠DEF`): same-side cyclic equality gives `∠BDF=∠BEF`, so the input immediately says `BE` bisects `∠DEF`. In any tangential polygon the incenter lies on every angle bisector, so the same line is also the bisector at `B`. The other angle and sum conditions were decoys. Killed; half-angle detection now substitutes through cyclic angle equalities before applying incenter transfer.
+4. **Tangential pentagon adjacent-angle equality `∠BCD=∠CDE`** (`AE+BC=AB+DE`): tangent-length substitution gives `(x_E+x_A)+(x_B+x_C)=(x_A+x_B)+(x_D+x_E)`, hence `x_C=x_D`; since `x_V=r cot(V/2)`, the interior angles at `C,D` are equal immediately. The large circumcenter/perpendicular cluster around `CD` is the corresponding perpendicular-bisector artifact. Killed; exact linear algebra over tangent lengths now detects forced `x_u=x_v` and adjacent-angle equality artifacts.
+5. **Tangential hexagon pencil `BE,pCAD,pDCF` and associated perpendicular connectors** (`BE⊥CD` input): `AD,BE,CF` concur by Brianchon. The two perpendiculars are altitudes of the triangle formed by `AD,CF,CD`; because `BE` is the line through the Brianchon point perpendicular to `CD`, the pencil is a three-line Brianchon+orthocenter fact. The connector perpendiculars are even more direct once the Brianchon point is known to lie on `BE`. Killed; encoded both shared-line connector and Brianchon orthocenter filters.
+
+No clean survivor. Fleet restarted with sound cyclic closure and these artifact filters.
