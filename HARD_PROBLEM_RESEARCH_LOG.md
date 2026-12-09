@@ -2220,3 +2220,21 @@ Every exact incidence found in 12h of scanning has died to ≤3-line classical a
 - Curvilinear 3-vertex scan: wedge circles tangent to two sides + hosts (BIC)/(BHC)/ω9 exist at all vertices; Apollonius tangents found — but the ω9 "through Fe/Fa" hit is ω9 itself (host trivially tangent to its own curvilinear circles, Fe/Fa trivially on it). Artifact.
 - Mega scatter at 30M+ tuples: zero non-classical survivors; all hits in ~20 repeating classical families (diameter-AH, BCHbHc, BCIbIc, extouch-Fe, midline homotheties, orthocentric inversion).
 - H1/H2/H3 heartbeat queue confirmed stale (killed 12-04 per log lines 1614-1615; GeoGen-era negative already rigorous).
+
+## 2026-12-09 — Polygon-mandate era (pentagon/hexagon redirection)
+
+User redirected all agents to conditional weird polygon geometry (USA TST 2020/6 style). Triangle lanes permanently closed.
+
+### KILL — cyclic hexagon `AB⊥DE, AC=BD ⟹ (AC∩BD)(CE∩AB) ⊥ AE` (supervisor kill, 19:09 AEDT)
+- fp64/mp60-exact, both conditions necessary, non-degenerate — but a **3-line angle chase**: X=AC∩BD turns out to be the **circumcenter of △YBC** (XB=XC from isosceles trapezoid; angle condition from arc chase), then isosceles △XYB gives the perpendicularity in one step.
+- Additional defects: branch-dependent (fails on the AB∥CD branch of AC=BD); vertex F entirely unused.
+- Also the original mislabeled branch: chord-direction sum-diff of π is PERPENDICULAR not parallel — logged as a construction lesson.
+- **Meta-lesson (added to kill-chain catalog):** before escalating any polygon candidate, check whether any constructed intersection coincides with a subtriangle circumcenter/orthocenter/incenter — that coincidence is usually the 3-line kill.
+
+### Universal-triviality additions
+- All coll3 triples of diagonal-intersection X-objects in cyclic hexagons tested so far are universal Pascal trivialities (hold in random cyclic hexagons at fp64 exactness).
+- Parallel-chain pentagon baseline (AB∥CD+BC∥DE, no metric coupling): clean — zero nontrivial incidences. Shared-parent-line trivialities dominate naive scans (X-pairs sharing a parent line ARE that line).
+- eq-only or decoupled metric conditions (AC=BD with AB∥CD) don't involve E — parallelogram triviality (AC≡BD as vectors when CD=AB same direction).
+
+### Current frontier
+Random-family mining: 6 parallel workers sampling random 3-condition families (eq/para/perp mixes) on pentagons/hexagons, solver-generated instances, scanning collinearity/perp/para/concyclicity among diagonal-intersection objects with shared-parent-line filters. Results pending.

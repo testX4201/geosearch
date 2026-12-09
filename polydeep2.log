@@ -1,0 +1,75 @@
+pentAC=BD=CE worlds: 6
+pentAC=BD=CE objects: 10
+pentAC=BD=CE hits: 0
+hex-parallel worlds: 6
+hex-parallel objects: 24
+HIT hex-parallel coll3obj XACBD XACBE XACBF
+HIT hex-parallel coll3obj XACBD XACBE XACDF
+HIT hex-parallel coll3obj XACBD XACBF XACDF
+HIT hex-parallel coll3obj XACBD XAEBD XBDCE
+HIT hex-parallel coll3obj XACBD XAEBD XBDCF
+HIT hex-parallel coll3obj XACBD XAEDF XBECF
+HIT hex-parallel coll3obj XACBD XBDCE XBDCF
+HIT hex-parallel coll3obj XACBE XACBF XACDF
+HIT hex-parallel coll3obj XACBE XADBE XBECF
+HIT hex-parallel coll3obj XACBE XADBE XBEDF
+HIT hex-parallel coll3obj XACBE XBECF XBEDF
+HIT hex-parallel coll3obj XACBF XADBE XCEDF
+HIT hex-parallel coll3obj XACBF XADBF XAEBF
+HIT hex-parallel coll3obj XACBF XADBF XBFCE
+HIT hex-parallel coll3obj XACBF XAEBF XBFCE
+HIT hex-parallel coll3obj XACDF XAEDF XBEDF
+HIT hex-parallel coll3obj XACDF XAEDF XCEDF
+HIT hex-parallel coll3obj XACDF XBEDF XCEDF
+HIT hex-parallel coll3obj XADBE XADBF XADCE
+HIT hex-parallel coll3obj XADBE XADBF XADCF
+HIT hex-parallel coll3obj XADBE XADCE XADCF
+HIT hex-parallel coll3obj XADBE XBECF XBEDF
+HIT hex-parallel coll3obj XADBF XADCE XADCF
+HIT hex-parallel coll3obj XADBF XAEBF XBFCE
+HIT hex-parallel coll3obj XADCE XBDCE XBFCE
+HIT hex-parallel coll3obj XADCE XBDCE XCEDF
+HIT hex-parallel coll3obj XADCE XBFCE XCEDF
+HIT hex-parallel coll3obj XADCF XAEBF XBDCE
+HIT hex-parallel coll3obj XADCF XAECF XBDCF
+HIT hex-parallel coll3obj XADCF XAECF XBECF
+HIT hex-parallel coll3obj XADCF XBDCF XBECF
+HIT hex-parallel coll3obj XAEBD XAEBF XAECF
+HIT hex-parallel coll3obj XAEBD XAEBF XAEDF
+HIT hex-parallel coll3obj XAEBD XAECF XAEDF
+HIT hex-parallel coll3obj XAEBD XBDCE XBDCF
+HIT hex-parallel coll3obj XAEBF XAECF XAEDF
+HIT hex-parallel coll3obj XAECF XBDCF XBECF
+HIT hex-parallel coll3obj XAEDF XBEDF XCEDF
+HIT hex-parallel coll3obj XBDCE XBFCE XCEDF
+hex-parallel hits: 39
+hexAD=BE=CF worlds: 6
+hexAD=BE=CF objects: 22
+HIT hexAD=BE=CF coll3obj XACBD XACBE XACBF
+HIT hexAD=BE=CF coll3obj XACBD XACBE XACDF
+HIT hexAD=BE=CF coll3obj XACBD XACBF XACDF
+HIT hexAD=BE=CF coll3obj XACBD XAEDF XBECF
+HIT hexAD=BE=CF coll3obj XACBD XBDCE XBDCF
+HIT hexAD=BE=CF coll3obj XACBE XACBF XACDF
+HIT hexAD=BE=CF coll3obj XACBE XADBE XBECF
+HIT hexAD=BE=CF coll3obj XACBE XADBE XBEDF
+HIT hexAD=BE=CF coll3obj XACBE XBECF XBEDF
+HIT hexAD=BE=CF coll3obj XACBF XADBE XCEDF
+HIT hexAD=BE=CF coll3obj XACBF XADBF XAEBF
+HIT hexAD=BE=CF coll3obj XACDF XAEDF XBEDF
+HIT hexAD=BE=CF coll3obj XACDF XAEDF XCEDF
+HIT hexAD=BE=CF coll3obj XACDF XBEDF XCEDF
+HIT hexAD=BE=CF coll3obj XADBE XADBF XADCE
+HIT hexAD=BE=CF coll3obj XADBE XADBF XADCF
+HIT hexAD=BE=CF coll3obj XADBE XADCE XADCF
+HIT hexAD=BE=CF coll3obj XADBE XBECF XBEDF
+HIT hexAD=BE=CF coll3obj XADBF XADCE XADCF
+HIT hexAD=BE=CF coll3obj XADCE XBDCE XCEDF
+HIT hexAD=BE=CF coll3obj XADCF XAEBF XBDCE
+HIT hexAD=BE=CF coll3obj XADCF XAECF XBDCF
+HIT hexAD=BE=CF coll3obj XADCF XAECF XBECF
+HIT hexAD=BE=CF coll3obj XADCF XBDCF XBECF
+HIT hexAD=BE=CF coll3obj XAEBF XAECF XAEDF
+HIT hexAD=BE=CF coll3obj XAECF XBDCF XBECF
+HIT hexAD=BE=CF coll3obj XAEDF XBEDF XCEDF
+hexAD=BE=CF hits: 27

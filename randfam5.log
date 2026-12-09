@@ -1,0 +1,12 @@
+w5-f0-5 conds [('eq', 'AD', 'CE'), ('eq', 'AE', 'AD'), ('eq', 'AC', 'BD')] barren
+w5-f1-5 conds [('perp', 'AB', 'CD'), ('eq', 'BC', 'BE'), ('eq', 'AD', 'CD')] barren
+w5-f2-5 conds [('eq', 'BE', 'CE'), ('eq', 'AD', 'DE'), ('perp', 'AB', 'CE')] barren
+w5-f3-5 conds [('eq', 'AC', 'BE'), ('eq', 'AB', 'AE'), ('eq', 'AB', 'BE')] barren
+w5-f4-5 conds [('eq', 'BD', 'AD'), ('eq', 'CD', 'AD'), ('perp', 'AC', 'BE')] barren
+w5-f5-5 conds [('eq', 'DE', 'AE'), ('eq', 'AE', 'DE'), ('perp', 'BD', 'AC')] barren
+w5-f6-5 conds [('eq', 'AE', 'BE'), ('eq', 'AC', 'BC'), ('perp', 'BC', 'AE')] barren
+w5-f7-5 conds [('para', 'DE', 'AB'), ('eq', 'AE', 'DE'), ('eq', 'AC', 'CD')] barren
+w5-f8-5 conds [('eq', 'BD', 'DE'), ('eq', 'AE', 'AD'), ('eq', 'AE', 'DE')] barren
+w5-f9-5 conds [('perp', 'CD', 'BE'), ('para', 'BD', 'CE'), ('eq', 'DE', 'AC')] barren
+w5-f10-5 conds [('para', 'DE', 'AC'), ('eq', 'AE', 'BC'), ('eq', 'CE', 'AB')] barren
+w5-f11-5 conds [('eq', 'CD', 'CE'), ('eq', 'AB', 'BE'), ('eq', 'AC', 'CD')] underdetermined (7)

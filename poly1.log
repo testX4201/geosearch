@@ -1,0 +1,17 @@
+PENT-AC=BD=CE worlds: 6
+PENT-AC=BD=CE common objects: 5
+PENT-AC=BD=CE hits: 0
+HEX-AB//DE,BC//EF worlds: 6
+HEX-AB//DE,BC//EF common objects: 18
+/home/ubuntu/repos/geosearch/poly_mega.py:17: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  return abs(np.cross(B-A,C-A))/max(1e-9,np.linalg.norm(B-A)*np.linalg.norm(C-A))
+HEX-AB//DE,BC//EF hits: 0
+HEX-AD=BE=CF worlds: 6
+HEX-AD=BE=CF common objects: 16
+HEX-AD=BE=CF hits: 0
+pentAC=BD=CE worlds: 6
+pentAC=BD=CE common objects: 5
+pentAC=BD=CE hits: 0
+hexAB∥DE,BC∥EF worlds: 6
+hexAB∥DE,BC∥EF common objects: 18
+hexAB∥DE,BC∥EF hits: 0

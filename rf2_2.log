@@ -1,0 +1,7 @@
+w2-f0-n5 barren
+w2-f1-n5 barren
+w2-f2-n5 CONDS [('eq', 'AB', 'CD'), ('perp', 'AC', 'BE'), ('perp', 'AC', 'BD')] HITS 2
+  HIT w2-f2-n5 ('para', 'XABDE,XACBD', 'DE')
+  HIT w2-f2-n5 ('para', 'XACBD,XBCDE', 'DE')
+w2-f3-n5 barren
+w2-f4-n5 barren

@@ -1,0 +1,20 @@
+w2-f0-5 conds [('para', 'AE', 'BC'), ('perp', 'BD', 'AC'), ('perp', 'BD', 'AE')] underdetermined (1)
+w2-f1-5 CONDS [('perp', 'CE', 'AB'), ('eq', 'AE', 'BC'), ('eq', 'CE', 'AB')] COMMON-HITS 6
+  HIT w2-f1-5 ('perp', 'XABCDXABCE', 'CE')
+  HIT w2-f1-5 ('perp', 'XABCDXABDE', 'CE')
+  HIT w2-f1-5 ('perp', 'XABCEXADCE', 'AB')
+  HIT w2-f1-5 ('perp', 'XABCEXAEBC', 'AC')
+  HIT w2-f1-5 ('perp', 'XABCEXBDCE', 'AB')
+  HIT w2-f1-5 ('perp', 'XADCEXBDCE', 'AB')
+w2-f2-5 conds [('perp', 'CD', 'BE'), ('perp', 'CE', 'AD'), ('para', 'BC', 'AE')] barren
+w2-f3-5 conds [('eq', 'DE', 'BC'), ('perp', 'BC', 'AD'), ('perp', 'BE', 'AC')] barren
+w2-f4-5 conds [('perp', 'AE', 'BD'), ('eq', 'BC', 'AC'), ('para', 'BC', 'AD')] barren
+w2-f5-5 conds [('eq', 'AE', 'CE'), ('eq', 'AC', 'BE'), ('perp', 'DE', 'AC')] barren
+w2-f6-5 conds [('perp', 'CD', 'AB'), ('eq', 'AE', 'CE'), ('perp', 'BD', 'AC')] barren
+w2-f7-5 conds [('eq', 'AD', 'AB'), ('eq', 'AB', 'BD'), ('perp', 'AB', 'DE')] barren
+w2-f8-5 conds [('eq', 'BC', 'AD'), ('para', 'DE', 'BC'), ('eq', 'CE', 'AE')] barren
+w2-f9-5 conds [('eq', 'AD', 'BE'), ('eq', 'BD', 'AE'), ('para', 'BE', 'AC')] barren
+w2-f10-5 conds [('perp', 'AD', 'CE'), ('eq', 'DE', 'AE'), ('eq', 'AC', 'CE')] barren
+w2-f11-5 CONDS [('perp', 'BC', 'AE'), ('perp', 'AE', 'BD'), ('eq', 'BD', 'AB')] COMMON-HITS 2
+  HIT w2-f11-5 ('perp', 'XADBCXAEBC', 'AE')
+  HIT w2-f11-5 ('perp', 'XAEBCXBCDE', 'AE')
