@@ -140,13 +140,18 @@ for step in range(100000):
   scanconds.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
   for ak in sorted(gpu_miner.cyc_quad_anglekeys_gpu(q)):scanconds.append(('ang',ak[0],ak[1]))
  scanconds += base
+ suppseeds=set()
+ for q in sorted(basequads):suppseeds |= gpu_miner.cyc_quad_suppkeys_gpu(q)
+ anglefind,angsuppkeys=gpu_miner.angle_eq_supp_closure({tuple(sorted([c[1],c[2]])) for c in scanconds if c[0]=='ang'},suppseeds)
  goods=[]
  for h in sorted(common,key=repr):
   if same_target(h,t):continue
-  if h[0]=='vang' and gpu_miner.input_implies_angle_equality(scanconds,h[1],h[2]):continue
+  if h[0]=='vang' and (gpu_miner.input_implies_angle_equality(scanconds,h[1],h[2]) or anglefind(gpu_miner.canonical_angle(h[1]))==anglefind(gpu_miner.canonical_angle(h[2])) or tuple(sorted([gpu_miner.canonical_angle(h[1]),gpu_miner.canonical_angle(h[2])])) in angsuppkeys or gpu_miner.fan_angle_linear_trivial(scanconds,h[1],h[2],6)):continue
   if gpu_miner.additive_product_linear_trivial(scanconds,h,6) or gpu_miner.scaled_ptol_multiplicative_trivial(scanconds,h,6):continue
   if two_center_fan_trivial(scanconds,h):continue
   if gpu_miner.angle_subtraction_trivial(scanconds,h):continue
+  if gpu_miner.reflection_symmetry_dimension_trap(base,h,6):continue
+  if gpu_miner.directed_angle_chase_trivial(base,basequads,h,6):continue
   ci=as_input(h)
   if ci is None:continue
   # every vertex materially participates across the three proposed hypotheses
@@ -165,7 +170,18 @@ for step in range(100000):
   if len(fs)<4:continue
   res=[eval_target(P,t) for P in fs]
   if max(res)<2e-7:
-   rec={'base':base,'input':ci,'hit':h,'target':t,'res':res,'step':step}
+   decoy=False;relaxinfo=[]
+   for kk in range(len(fwd)):
+    sub=[x for jj,x in enumerate(fwd) if jj!=kk];vals=[]
+    for sd in range(2):
+     try:zz=lanevalidate.solve_mixed(sub,6,seed=9100+37*sd+step,batch=512,need=2)
+     except Exception:continue
+     vals += [eval_target(P,t) for P in zz]
+    relaxinfo.append((kk,vals))
+    if vals and max(vals)<2e-7:decoy=True;break
+   if decoy:
+    print('  bwdecoy',ci,'target',t,'hyp',kk,flush=True);continue
+   rec={'base':base,'input':ci,'hit':h,'target':t,'res':res,'relax':relaxinfo,'step':step}
    out.append(rec);pickle.dump(out,open('bwhex%d_hits.pkl'%wid,'wb'))
    print('  BW-CAND',ci,'=>',h,'target',t,'res',max(res),'n',len(fs),flush=True)
   else:print('  bwreject',ci,'res',round(max(res),4),flush=True)

@@ -2803,3 +2803,11 @@ The inverse tangential-hexagon scanner is now productive, but its first validate
 - `g6w73-f299` was killed manually as a hidden parallel: the repeated half-angle inputs imply `∠AEB=∠CAD`; cyclicity of `ABCE` transfers this to `∠ACB=∠CAD`, hence `BC∥AD`, making `∠ADB=∠CBD` immediate.
 
 The backward lane itself is sound and useful: it quickly exposes necessary-but-insufficient relations (`bwreject`) and now validates sufficiency before printing candidates. Current compute continues on randomized target/pair backward hexagons plus the purified mixed/free fleets.
+
+### Hidden-symmetry hexagon killed; backward necessity filtering added (09:38-09:45 AEDT)
+
+`bwhex0-14` was escalated only as a potential survivor and was then correctly killed by the supervisor as a symmetry-dimension trap plus short reflection-axis artifact. In a tangential hexagon, reflection-symmetric examples (`x_A=x_F,x_B=x_E,x_C=x_D`) form a 2D family, exactly matching `5-3=2` degrees of freedom after the three hypotheses. The first local tangent-length factorization gives `x_C=x_D`, after which the perpendicular bisector of `CD` passes through the incenter and reflection swaps the relevant tangent lines. A general reflection-symmetry dimension heuristic is now encoded and hooked into the backward/mixed lanes.
+
+The same triage exposed another validation flaw: backward candidates can validate because they select a large symmetric branch rather than because the hypotheses force an asymmetric theorem. The backward scanner now uses directed-angle linear algebra to kill pure angle-chase rearrangements and numerically drops every proposed hypothesis before printing a candidate. The directed test correctly kills the recurring `∠BAE=∠DBE ⇒ ∠AEB=∠AFD` rearrangement while not killing Problem 57.
+
+A second backward candidate, `cyc(ACDE)+cyc(BCDF)+∠AEB=∠AFC ⇒ ∠CFE=∠DAE`, initially validated exactly but was killed as a double decoy: dropping either cyclic quadruple still gave exact residuals on all relaxation instances. In fact the underlying pure tangential-hexagon implication `∠AEB=∠AFC ⇒ ∠CFE=∠DAE` held numerically in tangential lane, while random free hexagons had nonzero residuals. This core tangential implication may be a separate minor theorem, but it is outside the current coupled multi-circle lane and is not being treated as a survivor.

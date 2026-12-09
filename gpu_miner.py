@@ -1490,6 +1490,114 @@ def remap_condition(c,mp):
         return tuple([c[0]]+[canonical_angle(_dihedral_remap_vertex_string(str(x),mp)) for x in c[1:]])
     return tuple(_dihedral_remap_vertex_string(x,mp) if isinstance(x,str) else x for x in c)
 
+
+def geometry_condition_signature(c):
+    c=tuple(c)
+    if c[0]=='cyc4':return ('cyc4',''.join(sorted(c[1])))
+    if c[0]=='ang':return ('ang',)+tuple(sorted([canonical_angle(c[1]),canonical_angle(c[2])]))
+    if c[0]=='ang2':return ('ang2',canonical_angle(c[1]),canonical_angle(c[2]))
+    if c[0] in ('eq','perp','para'):
+        return (c[0],)+tuple(sorted([''.join(sorted(x)) for x in c[1:3]]))
+    if c[0]=='sum':return ('sum',tuple(sorted([tuple(sorted([''.join(sorted(c[1])),''.join(sorted(c[2]))])),tuple(sorted([''.join(sorted(c[3])),''.join(sorted(c[4]))]))])))
+    if c[0]=='prod':
+        def pm(x,y):return tuple(sorted([''.join(sorted(x)),''.join(sorted(y))]))
+        return ('prod',tuple(sorted([pm(c[1],c[2]),pm(c[3],c[4])])))
+    if c[0]=='prod3':return ('prod3',tuple(sorted([tuple(sorted(c[1:4])),tuple(sorted(c[4:7]))])))
+    if c[0]=='ptol':return ('ptol',tuple(sorted([tuple(sorted([''.join(sorted(c[1])),''.join(sorted(c[2]))])),tuple(sorted([''.join(sorted(c[3])),''.join(sorted(c[4]))]))])),tuple(sorted([''.join(sorted(c[5])),''.join(sorted(c[6]))])))
+    return tuple(str(x) for x in c)
+
+def remap_geometry_condition(c,mp):
+    c=list(c)
+    if c[0] in ('ang','ang2'):
+        return tuple([c[0]]+[canonical_angle(_dihedral_remap_vertex_string(str(x),mp)) for x in c[1:]])
+    return tuple(_dihedral_remap_vertex_string(x,mp) if isinstance(x,str) else x for x in c)
+
+def _hit_signature_for_symmetry(h):
+    if h[0]=='vang':return ('ang',)+tuple(sorted([canonical_angle(h[1]),canonical_angle(h[2])]))
+    if h[0]=='veq':return ('eq',)+tuple(sorted([''.join(sorted(h[1])),''.join(sorted(h[2]))]))
+    if h[0]=='vprod':
+        def pm(x,y):return tuple(sorted([''.join(sorted(x)),''.join(sorted(y))]))
+        return ('prod',tuple(sorted([pm(h[1][0],h[1][1]),pm(h[2][0],h[2][1])])))
+    return None
+
+def remap_hit_for_symmetry(h,mp):
+    def rv(x):return _dihedral_remap_vertex_string(str(x),mp)
+    if h[0]=='vang':return ('vang',canonical_angle(rv(h[1])),canonical_angle(rv(h[2])))
+    if h[0]=='veq':return ('veq',''.join(sorted(rv(h[1]))),''.join(sorted(rv(h[2]))))
+    if h[0]=='vprod':
+        def rp(pr):return tuple(''.join(sorted(rv(x))) for x in pr)
+        return ('vprod',rp(h[1]),rp(h[2]))
+    return h
+
+
+def directed_angle_chase_trivial(inputconds,basequads,hit,n):
+    """Exact linear algebra on directed line directions for pure angle-chase artifacts.
+    Input angle equalities are converted using the convex ray order; cyclic quadruples
+    contribute directed same-chord angle congruences with endpoint order held fixed."""
+    if hit[0]!='vang':return False
+    import sympy as sp
+    V=VALL[:n];lines=[''.join(x) for x in combinations(V,2)];ix={s:i for i,s in enumerate(lines)}
+    def order_at(b):
+        i=V.index(b);return [V[(i+k)%n] for k in range(1,n)]
+    def rawvec(t):
+        x,b,z=t[0],t[1],t[2]
+        if len({x,b,z})<3:return None
+        v=[0]*len(lines)
+        v[ix[''.join(sorted(b+z))]]+=1
+        v[ix[''.join(sorted(b+x))]]-=1
+        return v
+    def oriented_sign(t):
+        x,b,z=t[0],t[1],t[2];oo=order_at(b)
+        try:return 1 if oo.index(z)>oo.index(x) else -1
+        except ValueError:return 1
+    def unoriented_rel(a,b):
+        va=rawvec(canonical_angle(a));vb=rawvec(canonical_angle(b))
+        sa=oriented_sign(canonical_angle(a));sb=oriented_sign(canonical_angle(b))
+        return [sa*x-sb*y for x,y in zip(va,vb)]
+    def directed_rel(u,x,v,y):
+        # directed congruence of angles uxv and uyv, endpoints u,v kept in the same order
+        t1=u+x+v;t2=u+y+v
+        va=rawvec(t1);vb=rawvec(t2)
+        return [aa-bb for aa,bb in zip(va,vb)]
+    rels=[]
+    for c in inputconds:
+        if c[0]=='ang':rels.append(unoriented_rel(c[1],c[2]))
+    for q in basequads:
+        q=list(q)
+        for ii,jj in combinations(range(4),2):
+            u,v=q[ii],q[jj];oth=[q[k] for k in range(4) if k not in (ii,jj)]
+            if len(oth)==2:rels.append(directed_rel(u,oth[0],v,oth[1]))
+    if not rels:return False
+    tv=unoriented_rel(hit[1],hit[2])
+    if not any(tv):return True
+    R=np.array(rels,dtype=float)
+    return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(np.vstack([R,np.array(tv,dtype=float)]),tol=1e-9)
+
+
+def reflection_symmetry_dimension_trap(conds,hit,n):
+    """Heuristic for tangential lanes: reject forcing-the-symmetry problems where every
+    hypothesis is invariant under a dihedral reflection and the expected dimension count
+    already matches the symmetric subspace."""
+    hsig=_hit_signature_for_symmetry(hit)
+    if hsig is None:return False
+    inp={geometry_condition_signature(c) for c in conds}
+    # only meaningful when all hypotheses are equality-type geometric constraints
+    for mp in dihedral_permutations(n):
+        inv={v:k for k,v in mp.items()}
+        if inv!=mp or all(mp[v]==v for v in mp):continue  # nonidentity reflections only
+        rim={geometry_condition_signature(remap_geometry_condition(c,mp)) for c in conds}
+        if rim!=inp:continue
+        if _hit_signature_for_symmetry(remap_hit_for_symmetry(hit,mp))!=hsig:continue
+        orbits=[];seen=set()
+        for v in VALL[:n]:
+            if v in seen:continue
+            orb={v,mp[v]};seen|=orb;orbits.append(orb)
+        symdim=len(orbits)-1       # tangent-length orbits minus one closure equation
+        expected=(n-1)-len(conds)  # tangential n-gon shape dimension minus scalar hypotheses
+        if symdim>=expected:return True
+    return False
+
+
 def dihedral_problem57_duplicate(conds,hit,n):
     """Direct or converse dihedral relabeling of Problem 57 (pentagons only)."""
     if n!=5:return False
