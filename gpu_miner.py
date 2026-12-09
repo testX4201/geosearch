@@ -38,6 +38,11 @@ def cpu_resid(P,conds):
                 a=P[V.index(t[0])];b=P[V.index(t[1])];d=P[V.index(t[2])]
                 return ((b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]))/2
             out.append(ar(c[1])**2-ar(c[2])**2)
+        elif c[0]=='areasum':
+            def ar(t):
+                a=P[V.index(t[0])];b=P[V.index(t[1])];d=P[V.index(t[2])]
+                return ((b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]))/2
+            out.append(ar(c[1])+ar(c[2])-ar(c[3])-ar(c[4]))
         elif c[0]=='ang':
             def acosang(t):
                 b=V.index(t[1])
@@ -102,6 +107,11 @@ def make_resid_torch(conds,n):
                     a=P[idx[t[0]]];b=P[idx[t[1]]];d=P[idx[t[2]]]
                     return ((b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]))/2
                 rs.append(ar(c[1])**2-ar(c[2])**2)
+            elif c[0]=='areasum':
+                def ar(t):
+                    a=P[idx[t[0]]];b=P[idx[t[1]]];d=P[idx[t[2]]]
+                    return ((b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]))/2
+                rs.append(ar(c[1])+ar(c[2])-ar(c[3])-ar(c[4]))
             elif c[0] in ('ang','ang2'):
                 def acosang(t):
                     b=idx[t[1]]
@@ -287,17 +297,19 @@ def rand_gpu_conds(rng,n,k):
         u=rng.rand()
         if u<0.03:t='ang'
         elif u<0.24:t='ang2'
-        elif u<0.40:t='area'
-        elif u<0.53:t='prod'
-        elif u<0.64:t='prod3'
-        elif u<0.76:t='ptol'
-        elif u<0.86:t='sum'
-        elif u<0.90:t='perp'
+        elif u<0.32:t='area'
+        elif u<0.44:t='areasum'
+        elif u<0.56:t='prod'
+        elif u<0.67:t='prod3'
+        elif u<0.78:t='ptol'
+        elif u<0.87:t='sum'
+        elif u<0.91:t='perp'
         elif u<0.97:t='eq'
         else:t='para'
         if t=='eq' and any(c[0]=='eq' for c in conds): continue
         if t=='prod' and any(c[0]=='prod' for c in conds): continue
         if t=='sum' and any(c[0]=='sum' for c in conds): continue
+        if t=='areasum' and any(c[0]=='areasum' for c in conds): continue
         if t in ('eq','para','perp'):
             s1=segs[rng.randint(len(segs))];s2=segs[rng.randint(len(segs))]
             if s1==s2: continue
@@ -314,6 +326,13 @@ def rand_gpu_conds(rng,n,k):
             key=(t,)+tuple(sorted([tt1,tt2]))
             if key in usedkeys:continue
             usedkeys.add(key);conds.append((t,''.join(tt1),''.join(tt2)))
+        elif t=='areasum':
+            tris=[''.join(x) for x in combinations(V,3)]
+            ss=list(rng.choice(len(tris),size=4,replace=False));ss=[tris[int(x)] for x in ss]
+            if len(set(''.join(ss)))<min(n,5):continue
+            key=(t,)+tuple(ss)
+            if key in usedkeys:continue
+            usedkeys.add(key);conds.append(key)
         elif t in ('ang','ang2'):
             t1=triples[rng.randint(len(triples))];t2=triples[rng.randint(len(triples))]
             if t1==t2: continue
@@ -1234,6 +1253,59 @@ def multiplicative_trivial(conds,hit,n):
     except Exception:return False
 
 
+def additive_product_trivial(conds,hit,inputkeys=None):
+    """Detect additive Ptolemy-type target equations in the linear span of input prod/ptol relations.
+    Monomials are unordered pairs of length-equivalence classes."""
+    if hit[0]!='vptol':return False
+    rep=canon_seg_reps(inputkeys or set())
+    def mon(a,b):return tuple(sorted([rep(a),rep(b)]))
+    rows=[];mons=set()
+    def addrow(terms):
+        for m,e in terms:mons.add(m)
+        rows.append(terms)
+    for c in conds:
+        if c[0]=='prod':addrow([(mon(c[1],c[2]),1),(mon(c[3],c[4]),-1)])
+        elif c[0]=='ptol':addrow([(mon(c[1],c[2]),1),(mon(c[3],c[4]),1),(mon(c[5],c[6]),-1)])
+    tterms=[(mon(hit[1][0],hit[1][1]),1),(mon(hit[2][0],hit[2][1]),1),(mon(hit[3][0],hit[3][1]),-1)]
+    for m,e in tterms:mons.add(m)
+    if not rows:return False
+    ml=sorted(mons);ix={m:i for i,m in enumerate(ml)}
+    def vec(terms):
+        v=np.zeros(len(ml))
+        for m,e in terms:v[ix[m]]+=e
+        return v
+    R=np.array([vec(r) for r in rows],dtype=float).T
+    tv=vec(tterms)
+    if not np.any(tv):return True
+    aug=np.column_stack([R,tv])
+    return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(aug,tol=1e-9)
+
+def additive_sum_trivial(conds,hit,inputkeys=None):
+    """Detect two-term length-sum targets in the linear span of input length equalities and sums."""
+    if hit[0]!='vsum':return False
+    rep=canon_seg_reps(inputkeys or set())
+    segs=set();rows=[]
+    def addrow(terms):
+        for s,e in terms:segs.add(rep(s))
+        rows.append([(rep(s),e) for s,e in terms])
+    for c in conds:
+        if c[0]=='eq':addrow([(c[1],1),(c[2],-1)])
+        elif c[0]=='sum':addrow([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)])
+    tterms=[(rep(hit[1][0]),1),(rep(hit[1][1]),1),(rep(hit[2][0]),-1),(rep(hit[2][1]),-1)]
+    for s,e in tterms:segs.add(s)
+    if not rows:return False
+    sl=sorted(segs);ix={s:i for i,s in enumerate(sl)}
+    def vec(terms):
+        v=np.zeros(len(sl))
+        for s,e in terms:v[ix[s]]+=e
+        return v
+    R=np.array([vec(r) for r in rows],dtype=float).T
+    tv=vec(tterms)
+    if not np.any(tv):return True
+    aug=np.column_stack([R,tv])
+    return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(aug,tol=1e-9)
+
+
 def canon_seg_reps(inputkeys):
     parent={}
     def find(x):
@@ -1392,6 +1464,98 @@ def vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,inputkeys=None):
     return out
 
 
+def canon_areasum_key(pair1,pair2):
+    a=tuple(sorted(''.join(sorted(x)) for x in pair1));b=tuple(sorted(''.join(sorted(x)) for x in pair2))
+    return tuple(sorted([a,b]))
+
+_AREASUM_CACHE={}
+def _areasum_entries(n):
+    if n in _AREASUM_CACHE:return _AREASUM_CACHE[n]
+    V=VALL[:n];tris=[''.join(x) for x in combinations(V,3)];ix={t:i for i,t in enumerate(tris)}
+    entries=[]
+    for ss in combinations(tris,4):
+        pairparts=set()
+        for j in range(1,4):
+            rem=[x for x in range(1,4) if x!=j]
+            pairs=tuple(sorted([tuple(sorted([0,j])),tuple(sorted(rem))]))
+            pairparts.add(pairs)
+        for pairs in pairparts:
+            left=tuple(sorted([ss[pairs[0][0]],ss[pairs[0][1]]]));right=tuple(sorted([ss[pairs[1][0]],ss[pairs[1][1]]]))
+            inds=((ix[left[0]],ix[left[1]]),(ix[right[0]],ix[right[1]]))
+            entries.append(((left,right),inds))
+    arr=np.array([x[1] for x in entries],dtype=int)
+    _AREASUM_CACHE[n]=(entries,arr)
+    return entries,arr
+
+def additive_area_trivial(conds,hit):
+    """Detect area-sum targets in the linear span of input area/areasum equations."""
+    if hit[0]!='vareasum':return False
+    rows=[];tris=set()
+    def addrow(terms):
+        for t,e in terms:tris.add(''.join(sorted(t)))
+        rows.append([(''.join(sorted(t)),e) for t,e in terms])
+    for c in conds:
+        if c[0]=='area':addrow([(c[1],1),(c[2],-1)])
+        elif c[0]=='areasum':addrow([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)])
+    tterms=[(hit[1][0],1),(hit[1][1],1),(hit[2][0],-1),(hit[2][1],-1)]
+    for t,e in tterms:tris.add(''.join(sorted(t)))
+    tterms=[(''.join(sorted(t)),e) for t,e in tterms]
+    if not rows:return False
+    tl=sorted(tris);ix={t:i for i,t in enumerate(tl)}
+    def vec(terms):
+        v=np.zeros(len(tl))
+        for t,e in terms:v[ix[t]]+=e
+        return v
+    R=np.array([vec(r) for r in rows],dtype=float).T;tv=vec(tterms)
+    if not np.any(tv):return True
+    return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(np.column_stack([R,tv]),tol=1e-9)
+_AREA_CTRL={}
+def _area_controls(n):
+    if n in _AREA_CTRL:return _AREA_CTRL[n]
+    rng=np.random.RandomState(9917+n)
+    rows=[]
+    for z in range(4):
+        Q=rng.randn(n,2)*2+np.arange(n)[:,None]*np.array([3.0,0.0])
+        V=VALL[:n];vals=[]
+        for tt in combinations(V,3):
+            a,b,c=[Q[V.index(x)] for x in tt]
+            vals.append(np.cross(b-a,c-a)/2)
+        rows.append(np.array(vals))
+    _AREA_CTRL[n]=([''.join(x) for x in combinations(VALL[:n],3)],np.array(rows))
+    return _AREA_CTRL[n]
+
+def universal_area_relation(terms,n):
+    """True if a signed linear triangle-area relation holds for random generic point sets."""
+    tris,M=_area_controls(n);ix={t:i for i,t in enumerate(tris)}
+    v=np.zeros(len(tris))
+    for t,e in terms:v[ix[''.join(sorted(t))]]+=e
+    return bool(np.max(np.abs(M@v))<1e-8)
+
+
+def vertex_areasum_relations(P,n,inputareasumkeys):
+    """Scan signed two-triangle area-sum equalities among four distinct triangles."""
+    V=VALL[:n];tris=[''.join(x) for x in combinations(V,3)]
+    vals=[]
+    for t in tris:
+        a,b,c=[P[V.index(x)] for x in t]
+        vals.append(np.cross(b-a,c-a)/2)
+    arrv=np.array(vals)
+    entries,arr=_areasum_entries(n)
+    if not len(arr):return set()
+    val=arrv[arr[:,0,0]]+arrv[arr[:,0,1]]-arrv[arr[:,1,0]]-arrv[arr[:,1,1]]
+    scale=np.maximum(1.0,np.abs(arrv[arr[:,0,0]]))
+    good=np.where(np.abs(val)<1e-9*scale)[0]
+    out=set()
+    for ii in good:
+        key,inds=entries[int(ii)]
+        ck=canon_areasum_key(key[0],key[1])
+        if ck in inputareasumkeys:continue
+        terms=[(key[0][0],1),(key[0][1],1),(key[1][0],-1),(key[1][1],-1)]
+        if universal_area_relation(terms,n):continue
+        out.add(('vareasum',key[0],key[1]))
+    return out
+
+
 def concyc_trivial_by_angle_closure(hit,acommon,inputanglekeys,conds):
     eqv=concyc_angle_transfer_equiv(hit)
     if eqv is None:return False
@@ -1407,6 +1571,7 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
     for f in range(nfams):
         conds=rand_gpu_conds(rng,n,k)
         if conds is None: continue
+        if any(c[0]=='areasum' and universal_area_relation([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)],n) for c in conds):continue
         tag='g6w%d-f%d-n%d'%(wid,f,n)
         try:
             z0=seeds_torch(batch,n,rng,device)
@@ -1451,8 +1616,9 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         inputsumkeys={tuple(sorted(x)) for x in inputsumkeys}
         inputareakeys={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='area'}
         inputprod3keys={canon_prod3_key((c[1],c[2],c[3]),(c[4],c[5],c[6]),scaninputkeys) for c in conds if c[0]=='prod3'}
+        inputareasumkeys={canon_areasum_key((c[1],c[2]),(c[3],c[4])) for c in conds if c[0]=='areasum'}
         inputptolkeys={canon_ptol_key((c[1],c[2]),(c[3],c[4]),(c[5],c[6]),scaninputkeys) for c in conds if c[0]=='ptol'}
-        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys) for P in inst]
+        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys)|vertex_areasum_relations(P,n,inputareasumkeys) for P in inst]
         acommon=set.intersection(*aworlds)
         oworlds=[scan3_fast(P,n) for P in inst]
         ocommon=set.intersection(*oworlds)
@@ -1462,8 +1628,8 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n)
-        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and input_implies_angle_equality(conds,h[1],h[2])) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(augconds,h,n)}
-        vcommon={h for h in vcommon if not multiplicative_trivial(augconds,h,n)}
+        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and input_implies_angle_equality(conds,h[1],h[2])) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h)}
+        vcommon={h for h in vcommon if not multiplicative_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h)}
         ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,inputanglekeys,conds)}
         ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds)}
         if vcommon or acommon or ocommon:

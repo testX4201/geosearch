@@ -2407,3 +2407,18 @@ No clean survivor. The hidden-equilateral pentagon was the most elegant structur
 * More important correctness fix: the triviality closure was inferring parallels from equal angles whenever the two angles shared the angle-vertex connector as a ray. That inference is orientation-dependent and false in general; in particular the equality chain `AB=BC=CD` created isosceles base angles, then the unsound converse step manufactured bogus parallels such as `AB∥BC`, poisoning `inputanglekeys` and causing `forced_isosceles_trapezoids` to reject essentially every chain-mix family. The converse-angle-to-parallel closure has been removed. Chain-mix generation recovered from 0/100 valid samples to 98/100.
 * Tangential generation now rejects equality of two adjacent polygon sides: in a tangential polygon this cancels the shared tangent length and immediately forces equal tangent lengths/base angles at the neighboring vertices, a shallow artifact responsible for several false-looking hits.
 * Fleet relaunched after these correctness fixes. No survivor.
+
+## 2026-12-10 ~03:55 AEDT — chain-pentagon hidden-equilateral hit killed analytically; area-sum grammar added
+
+### KILL — `g6w91-f12` hidden-equilateral pentagon
+- Mined family: convex pentagon `ABCDE` with `AB=BC=CD`, `[ABC]=[BDE]`, `∠CBE=∠DAE`, and `∠ABC=2∠ADB`; scan suggested `AB=AC` (equivalently equilateral `ABC`). Deep fp64 validation found 40/40 diverse solver instances exact at about `1e-15`, including after deleting the area condition.
+- Nevertheless **dead below benchmark**. Put `x=∠ABC` and `y=∠CBD`. Since `BC=CD`, `∠BDC=y`; the law of sines in `ABD` gives
+  `sin(3x/2-y)=2sin(x/2)cos y`, which factors (after expanding) into the two alternatives `x=60°` or `y=x/2`. In the second alternative `∠ABD=∠ADB`, so `AD=AB`; combined with `AB=BC=CD`, convex `ABCD` is a rhombus and `AD∥BC`. The angle equality `∠CBE=∠DAE` is then incompatible with the convex placement of `E` (the relevant rays are forced parallel). Hence only the equilateral branch remains. This is a short trigonometric branch argument plus a one-line parallelism obstruction; the area equality is unnecessary. Not remotely G5–G8.
+- Useful kill pattern: conditional equal-side chains with one half-angle often split into an equilateral branch versus a rhombus/parallel branch. Treat resulting equalities as branch artifacts unless additional genuinely non-angle couplings remain necessary after minimization.
+
+### Miner changes
+- Removed an unsound converse-angle-to-parallel inference that had poisoned the input-triviality closure; corrected chain-mix generation from 0/100 to 98/100 valid samples.
+- Added additive linear-span filters for Ptolemy-type relations and two-term length sums (kills direct substitution artifacts such as input `ptol` plus one product equality rearranged into a “new” `ptol`).
+- Added direct vertex-collinearity targets (`vcoll`, especially important for interior-point/diagonal conclusions) and validation support.
+- Added signed two-plus-two triangle-area-sum inputs/targets (`areasum`) with vectorized scanning, linear-span filtering, and random-generic controls rejecting universal oriented-area identities. This opens the ISL-2019-G5-style area-coupled interior-point space without copying its exact four-area statement.
+- Relaunched the fleet with an additional anchored interior-point lane (`AF=AE`, `BF=BC`, nonlinear polygon couplings) inspired by, but not identical to, ISL 2019 G5.

@@ -32,6 +32,15 @@ def target_res(P,h):
     if typ in ('veq','eq'):return abs(L(P,h[1])**2-L(P,h[2])**2)
     if typ=='vang':return abs(anglecos(P,h[1])-anglecos(P,h[2]))
     if typ=='vprod':return abs(L(P,h[1][0])*L(P,h[1][1])-L(P,h[2][0])*L(P,h[2][1]))
+    if typ=='vcoll':
+        ids=[VALL[:len(P)].index(x) for x in h[1]]
+        a,b,c=P[ids[0]],P[ids[1]],P[ids[2]]
+        return abs(np.cross(b-a,c-a))/max(1e-9,np.linalg.norm(b-a))
+    if typ=='vareasum':
+        def sar(t):
+            a,b,c=[pt(P,x) for x in t]
+            return np.cross(b-a,c-a)/2
+        return abs(sar(h[1][0])+sar(h[1][1])-sar(h[2][0])-sar(h[2][1]))
     if typ=='vsum':return abs(L(P,h[1][0])+L(P,h[1][1])-L(P,h[2][0])-L(P,h[2][1]))
     if typ=='vprod3':return abs(L(P,h[1][0])*L(P,h[1][1])*L(P,h[1][2])-L(P,h[2][0])*L(P,h[2][1])*L(P,h[2][2]))
     if typ=='vptol':return abs(L(P,h[1][0])*L(P,h[1][1])+L(P,h[2][0])*L(P,h[2][1])-L(P,h[3][0])*L(P,h[3][1]))

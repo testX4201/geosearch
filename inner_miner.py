@@ -45,7 +45,7 @@ def rand_inner_conds(rng):
     extra=[];tries=0;used=set()
     target=3 if rng.rand()<0.65 else 2
     while len(extra)<target and tries<300:
-        tries+=1;t=['ang','ang','ang2','area','prod','sum','perp'][rng.randint(7)]
+        tries+=1;t=['ang','ang','ang2','area','areasum','prod','sum','perp'][rng.randint(8)]
         if t in ('eq','perp'):
             s1=segs[rng.randint(len(segs))];s2=segs[rng.randint(len(segs))]
             if s1==s2 or (t=='perp' and set(s1)&set(s2)):continue
@@ -59,6 +59,14 @@ def rand_inner_conds(rng):
             key=(t,)+tuple(sorted([tt1,tt2]))
             if key in used:continue
             used.add(key);extra.append((t,''.join(tt1),''.join(tt2)))
+        elif t=='areasum':
+            if any(c[0]=='areasum' for c in extra):continue
+            tris=list(combinations(V,3))
+            ss=list(rng.choice(len(tris),size=4,replace=False));ss=[''.join(tris[int(x)]) for x in ss]
+            if len(set(''.join(ss)))<5:continue
+            key=(t,)+tuple(ss)
+            if key in used:continue
+            used.add(key);extra.append(key)
         elif t in ('prod','sum'):
             ss=list(rng.choice(segs,size=4,replace=False))
             key=(t,)+tuple(ss)
@@ -110,15 +118,16 @@ def inner_worker(wid,nfams,seed,batch=512):
         inputareakeys={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='area'}
         inputprod3keys={gpu_miner.canon_prod3_key((c[1],c[2],c[3]),(c[4],c[5],c[6]),scaninputkeys) for c in conds if c[0]=='prod3'}
         inputptolkeys={gpu_miner.canon_ptol_key((c[1],c[2]),(c[3],c[4]),(c[5],c[6]),scaninputkeys) for c in conds if c[0]=='ptol'}
-        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|gpu_miner.vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|gpu_miner.vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|gpu_miner.vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys) for P in inst]
+        inputareasumkeys={gpu_miner.canon_areasum_key((c[1],c[2]),(c[3],c[4])) for c in conds if c[0]=='areasum'}
+        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|gpu_miner.vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|gpu_miner.vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|gpu_miner.vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys)|gpu_miner.vertex_areasum_relations(P,n,inputareasumkeys) for P in inst]
         acommon=set.intersection(*aworlds)
         oworlds=[scan3_fast(P,n) for P in inst];ocommon=set.intersection(*oworlds)
         xmap=isosceles_x_map(inputanglekeys)
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
         ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,inputanglekeys) and not line_hit_input_trivial(h,inputkeys,inputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
-        vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(augconds,h,n)}
+        vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_area_trivial(augconds,h)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
-        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and gpu_miner.input_implies_angle_equality(conds,h[1],h[2])) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not gpu_miner.multiplicative_trivial(augconds,h,n)}
+        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and gpu_miner.input_implies_angle_equality(conds,h[1],h[2])) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_area_trivial(augconds,h)}
         ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,inputanglekeys,conds)}
         # require at least one reported hit involving the interior point F, otherwise P is decorative here
         def usesF(h):return 'F' in str(h)

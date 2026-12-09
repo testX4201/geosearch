@@ -495,6 +495,9 @@ def vertex_relations(P,n,inputkeys,eqclasses):
         for cls in eqclasses:
             if s in cls: return frozenset(cls)
         return frozenset([s])
+    for i,j,k in combinations(range(n),3):
+        if coll3(P[i],P[j],P[k])<1e-9:
+            out.add(('vcoll',''.join(sorted(V[i]+V[j]+V[k]))))
     for s1,s2 in combinations(segs,2):
         key=tuple(sorted([s1,s2]))
         v1,v2=seg(s1),seg(s2)
