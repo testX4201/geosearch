@@ -2312,3 +2312,36 @@ The rebiased m5 fleet (pentagon k=3 workers 40–45, hexagon k=3 workers 46–49
 ### New frontier
 - Launched a targeted ISL-G1-backbone fleet: pentagons with fixed consecutive-side chain `AB=BC=CD` plus two random nontrivial angle equalities, scanning metric/angle/object/concurrency consequences. This is not to reuse the known G1 statement, but to mutate its conditional pentagon architecture.
 - General mixed nonlinear fleets continue for pentagons/hexagons. Pure parallel-only lanes are permanently stopped.
+
+## 2026-12-10 ~01:50 AEDT — bicentric mp80 survivor escalated and killed; arc-monotonicity screen added
+
+### Scanner/miner upgrades since 14:05 UTC
+- Rewrote the object scanner into `scan3_fast`: vectorized collinearity, perpendicular/parallel object-join scanning, reordered circumcyclicity generation (about 8.5x faster on pentagons), while preserving exact output on regression tests.
+- Added direct object-on-polygon-line (`on`) targets; these often were previously encoded indirectly as spurious parallel object-join hits.
+- Added random-control universality tests for tangential and cyclic polygons. Example: the tangential-hexagon side-intersection collinearity `(AB∩DE, AC∩DF, BC∩EF)` is exact in random tangential hexagons and is therefore a Pascal/Brianchon-type universal triviality, not a conditional theorem.
+- Added circumcenter-vertex coincidence screening: if input-trivial equal lengths make an existing polygon vertex equidistant from a triangle's vertices, hits involving that subtriangle circumcenter are rejected. This kills the recurrent `OCDF=B`-style artifact in interior-point lanes.
+- Added equality-class product tautology filtering: if `AF=AE` and `BF=BC`, products such as `AE·BC=AF·BF` are no longer reported as discoveries.
+- Added angle-doubling constraints (`ang2`) and triangle-area equality constraints (`area`) to the nonlinear grammars. These are intended to escape single-chord/parallelogram linearization.
+- Interior-point miner created: convex pentagon `ABCDE` plus interior point `P` (logged as `F`) anchored by ISL-2019-G5-style equalities `AP=AE`, `BP=BC`, plus nonlinear polygon couplings. Early output was dominated by product tautologies and circumcenter coincidences; both are now filtered.
+
+### KILL — tangential pentagon tgw95-f3
+- Family: tangential `ABCDE`, `CE=AB`, `∠ADB=∠CBE`, `∠ACD=∠ACB` gave `∠BAC=∠CAE`.
+- Dead by incenter angle-bisector transfer: in a tangential polygon `∠ACD=∠ACB` means `CI` bisects angle `C`; with the polygonal angle-bisector structure this forces `A,C,I` collinear, so `AI` is the `A`-angle bisector and the conclusion follows immediately. Validation also showed the first two conditions unnecessary. Dead.
+
+### KILL — bicentric-pentagon conditional incenter collinearity (supervisor kill after escalation)
+- Candidate: convex bicentric pentagon `ABCDE` with incenter `I`, `AC+BD=AE+DE` implies `A,I,D` collinear.
+- Strong numerics: mp80 refinement of 6 independent continuous solutions; input residuals at worst about `7.5e-63`, targets `AC-AE`, `BD-DE`, and `dist(I,AD)` zero to mp60+; fp64 necessity controls showed cyclic-only and tangential-only counterexamples to necessity of the two-circle coupling.
+- Nevertheless **dead below benchmark**. Supervisor reduced the proof to a 4-line arc-interlacing monotonicity argument: angle bisectors meet the circumcircle at arc midpoints; interior intersection forces endpoint interlacing; the two chord differences have the same sign; their zero sum forces both to vanish; then `D` is the relevant arc midpoint and lies on `AI`. Roughly JBMO/IMO-1 level, far below the target.
+- Mandatory new screen: reject sum-of-chords equalities `(X-Y)+(Z-W)=0` when the two differences vanish individually (`X=Y` and `Z=W`). Such conditions are sign/monotonicity forced-sum collapses, not genuinely coupled identities. Implemented as `sum_difference_collapse` in the mining fleet.
+
+### Kill chain catalog additions
+- Tangential universal projective incidences (Brianchon/Pascal-type side-intersection collinearities) detected by random tangential controls.
+- Universal cyclic Pascal collinearities detected by random cyclic controls.
+- Circumcenter-vertex coincidences from equality classes (`B` equidistant from `C,D,F`, so `O_{CDF}=B`).
+- Interior-angle-bisector transfer in tangential polygons.
+- Arc-interlacing/sign monotonicity collapse in cyclic/bicentric chord-sum conditions.
+
+### Current fleet/status (01:50 AEDT)
+- Relaunched with strict hull-order, center-coincidence, universal-control, product-tautology, sum-collapse filters.
+- Active lanes: ISL-G1-backbone chain pentagons; non-cyclic mixed nonlinear pentagons/hexagons; tangential pentagons/hexagons; interior-point pentagons; lower-priority cyclic/bicentric coupled lanes.
+- No clean survivor. The strongest candidate in days was the bicentric sum/incenter theorem above, but its proof was too short. The search remains honestly negative.

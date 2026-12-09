@@ -1,0 +1,123 @@
+"""Pentagon + interior point miner, inspired by ISL-style hidden-object conditional pentagons.
+Labels in logs use F for the interior point P."""
+import sys
+import numpy as np
+import torch
+from itertools import combinations
+import gpu_miner
+from gpu_miner import (lm_solve,unpack,refine_cpu,greedy_diverse,input_keys_and_filters,
+                       canonical_angle,canonical_seg,VALL,canon_products,prodkey4,
+                       vertex_angle_concyc,vertex_product_relations,isosceles_x_map,
+                       object_hit_input_trivial,line_hit_input_trivial,veq_sum_trivial,circumcenter_vertex_coincidences,hit_uses_center_coincidence,sum_difference_collapse,
+                       aa_similarity_maps,vprod_similarity_trivial)
+from miner3 import convex_hull_order,degenerate,symmetry_axis,scan3_fast,vertex_relations
+
+def inside_convex(P,p,eps=0.01):
+    n=5;signs=[]
+    for i in range(n):
+        a=P[i];b=P[(i+1)%n]
+        cr=np.cross(b-a,p-a)
+        if abs(cr)<eps:return False
+        signs.append(cr>0)
+    return all(signs) or not any(signs)
+
+def seeds_inner(batch,rng,device):
+    # convex pentagon seeds, then P as a random convex combination of vertices
+    z5=gpu_miner.seeds_torch(batch,5,rng,device).detach().cpu().numpy()
+    out=[]
+    for q in range(batch):
+        P5=unpack(z5[q],5)
+        w=rng.dirichlet(np.ones(5)*1.5)
+        pp=(w[:,None]*P5).sum(0)
+        z=np.r_[z5[q],pp]
+        out.append(z)
+    return torch.tensor(np.array(out),dtype=torch.float64,device=device)
+
+def rand_inner_conds(rng):
+    # fixed ISL-2019-style anchoring of P=F, plus 2 or 3 coupled polygon-only nonlinear conditions
+    base=[('eq','AF','AE'),('eq','BF','BC')]
+    V='ABCDE';segs=[''.join(x) for x in combinations(V,2)]
+    triples=[]
+    for b in V:
+        others=[x for x in V if x!=b]
+        for a,c in combinations(others,2):triples.append(canonical_angle(a+b+c))
+    triples=sorted(set(triples))
+    extra=[];tries=0;used=set()
+    target=3 if rng.rand()<0.65 else 2
+    while len(extra)<target and tries<300:
+        tries+=1;t=['ang','ang','ang2','area','prod','sum','perp'][rng.randint(7)]
+        if t in ('eq','perp'):
+            s1=segs[rng.randint(len(segs))];s2=segs[rng.randint(len(segs))]
+            if s1==s2 or (t=='perp' and set(s1)&set(s2)):continue
+            key=(t,)+tuple(sorted([s1,s2]))
+            if key in used:continue
+            used.add(key);extra.append((t,s1,s2))
+        elif t=='area':
+            tris=list(combinations(V,3))
+            tt1=tris[rng.randint(len(tris))];tt2=tris[rng.randint(len(tris))]
+            if tt1==tt2:continue
+            key=(t,)+tuple(sorted([tt1,tt2]))
+            if key in used:continue
+            used.add(key);extra.append((t,''.join(tt1),''.join(tt2)))
+        elif t in ('prod','sum'):
+            ss=list(rng.choice(segs,size=4,replace=False))
+            key=(t,)+tuple(ss)
+            if key in used:continue
+            used.add(key);extra.append((t,)+tuple(ss))
+        else:
+            t1=triples[rng.randint(len(triples))];t2=triples[rng.randint(len(triples))]
+            if t1==t2:continue
+            def chord(tt):return ''.join(sorted(tt[0]+tt[2]))
+            if chord(t1)==chord(t2):continue
+            key=(t,)+tuple(sorted([t1,t2]))
+            if key in used:continue
+            used.add(key);extra.append((t,t1,t2))
+    return base+extra if len(extra)==target else None
+
+def inner_worker(wid,nfams,seed,batch=512):
+    rng=np.random.RandomState(seed+wid*9173);device='cuda' if torch.cuda.is_available() else 'cpu';n=6
+    for f in range(nfams):
+        conds=rand_inner_conds(rng)
+        if conds is None:continue
+        tag='inw%d-f%d'%(wid,f)
+        try:
+            z0=seeds_inner(batch,rng,device);z,mx=lm_solve(conds,n,z0)
+            zz=z.detach().cpu().numpy();raw=[]
+            for q in np.where((mx<2e-7).detach().cpu().numpy())[0]:
+                P0=unpack(zz[q],n)
+                if not convex_hull_order(P0[:5],5) or degenerate(P0[:5],5):continue
+                if not inside_convex(P0[:5],P0[5]):continue
+                if min(np.linalg.norm(P0[i]-P0[j]) for i in range(n) for j in range(i+1,n))<0.06:continue
+                if np.linalg.norm(P0).max()>80:continue
+                raw.append(P0)
+                if len(raw)>=60:break
+            cands=[]
+            for P0 in greedy_diverse(raw,12):
+                P=refine_cpu(P0,conds,n)
+                if P is not None and convex_hull_order(P[:5],5) and not degenerate(P[:5],5) and inside_convex(P[:5],P[5]):cands.append(P)
+            inst=greedy_diverse(cands,8)
+        except Exception as ex:
+            print(tag,'gpu-error',repr(ex),flush=True);continue
+        if len(inst)<8:print(tag,'underdet',len(inst),flush=True);continue
+        inputkeys,inputanglekeys,eqclasses,trivialquads=input_keys_and_filters(conds,n)
+        vworlds=[vertex_relations(P,n,inputkeys,eqclasses) for P in inst];vcommon=set.intersection(*vworlds)
+        inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},inputkeys)
+        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,inputkeys) for P in inst]
+        acommon=set.intersection(*aworlds)
+        oworlds=[scan3_fast(P,n) for P in inst];ocommon=set.intersection(*oworlds)
+        xmap=isosceles_x_map(inputanglekeys)
+        cmap=circumcenter_vertex_coincidences(eqclasses,n)
+        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,inputanglekeys) and not line_hit_input_trivial(h,inputkeys,inputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
+        vcommon={h for h in vcommon if not veq_sum_trivial(h,conds,eqclasses)}
+        if sum_difference_collapse(conds,vcommon,eqclasses):print(tag,'sum-difference-collapse',flush=True);continue
+        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps)}
+        # require at least one reported hit involving the interior point F, otherwise P is decorative here
+        def usesF(h):return 'F' in str(h)
+        vcommon={h for h in vcommon if usesF(h)};acommon={h for h in acommon if usesF(h)};ocommon={h for h in ocommon if usesF(h)}
+        if vcommon or acommon or ocommon:
+            print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)
+            for c in sorted(vcommon)[:10]:print('  VHIT',tag,c,flush=True)
+            for c in sorted(acommon)[:10]:print('  AHIT',tag,c,flush=True)
+            for c in sorted(ocommon)[:10]:print('  OHIT',tag,c,flush=True)
+        else:print(tag,'barren',flush=True)
+if __name__=='__main__':inner_worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]))

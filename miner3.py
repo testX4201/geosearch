@@ -180,6 +180,8 @@ def scan_line_concurrency_fast(P,n):
         segs=[''.join(V[i] for i in x) for x in combinations(range(n),2)]
         names=list(segs);inc=[set(s) for s in segs]
         for v in V:
+            names.append('g'+v);inc.append({v})
+        for v in V:
             for s in segs:
                 if v not in s:
                     names.append('p'+v+s);inc.append({v})
@@ -192,7 +194,7 @@ def scan_line_concurrency_fast(P,n):
                 x,y,z=[V[q] for q in tri]
                 xy=''.join(sorted(x+y))
                 yz=''.join(sorted(y+z));xz=''.join(sorted(x+z))
-                if nmset=={'p'+x+yz,'p'+y+xz,'p'+z+xy}: ortho=True
+                if nmset=={'p'+x+yz,'p'+y+xz,'p'+z+xyseg}: ortho=True
             if ortho: continue
             trips.append((i1,i2,i3))
         _LC_CACHE[n]=(names,segs,np.array(trips,dtype=int))
@@ -203,6 +205,15 @@ def scan_line_concurrency_fast(P,n):
         a=pt(s[0]);b=pt(s[1])
         v=b-a;nrm=np.linalg.norm(v)
         aa=v[1]/nrm;bb=-v[0]/nrm;cc=-(aa*a[0]+bb*a[1])
+        mats.append([aa,bb,cc])
+    for iv,v in enumerate(V):
+        q=pt(v);u1=pt(V[(iv-1)%n])-q;u2=pt(V[(iv+1)%n])-q
+        u1=u1/np.linalg.norm(u1);u2=u2/np.linalg.norm(u2)
+        vv2=u1+u2
+        if np.linalg.norm(vv2)<1e-12:
+            vv2=np.array([-u1[1],u1[0]])
+        b=q+vv2;vv=b-q;nrm=np.linalg.norm(vv)
+        aa=vv[1]/nrm;bb=-vv[0]/nrm;cc=-(aa*q[0]+bb*q[1])
         mats.append([aa,bb,cc])
     for v in V:
         q=pt(v)
@@ -227,6 +238,96 @@ def scan_line_concurrency_fast(P,n):
     out=set()
     for tr,ok in zip(trips,res<1e-9):
         if ok: out.add(('concr',names[int(tr[0])],names[int(tr[1])],names[int(tr[2])]))
+    return out
+
+
+def scan_pencils_fast(P,n):
+    """Scan maximal pencils of polygon/bisector/perpendicular lines.
+    Duplicate lines are reported once as linecoin and otherwise collapsed, preventing
+    one coincident line from generating hundreds of fake incidences."""
+    V='ABCDEF'[:n]
+    segs=[''.join(V[i] for i in x) for x in combinations(range(n),2)]
+    names=list(segs);inc=[set(s) for s in segs]
+    for v in V:
+        names.append('g'+v);inc.append({v})
+    for v in V:
+        for s in segs:
+            if v not in s:
+                names.append('p'+v+s);inc.append({v})
+    def pt(s): return P[V.index(s)]
+    mats=[]
+    for s in segs:
+        a=pt(s[0]);b=pt(s[1]);v=b-a;nrm=np.linalg.norm(v)
+        aa=v[1]/nrm;bb=-v[0]/nrm;cc=-(aa*a[0]+bb*a[1])
+        mats.append([aa,bb,cc])
+    for iv,v in enumerate(V):
+        q=pt(v);u1=pt(V[(iv-1)%n])-q;u2=pt(V[(iv+1)%n])-q
+        u1=u1/np.linalg.norm(u1);u2=u2/np.linalg.norm(u2)
+        uu=u1+u2
+        if np.linalg.norm(uu)<1e-12: uu=np.array([-u1[1],u1[0]])
+        b=q+uu;vv=b-q;nrm=np.linalg.norm(vv)
+        aa=vv[1]/nrm;bb=-vv[0]/nrm;cc=-(aa*q[0]+bb*q[1])
+        mats.append([aa,bb,cc])
+    for v in V:
+        q=pt(v)
+        for s in segs:
+            if v in s: continue
+            dirv=pt(s[1])-pt(s[0]);pd=np.array([-dirv[1],dirv[0]])
+            b=q+pd;vv=b-q;nrm=np.linalg.norm(vv)
+            aa=vv[1]/nrm;bb=-vv[0]/nrm;cc=-(aa*q[0]+bb*q[1])
+            mats.append([aa,bb,cc])
+    L0=np.array(mats);m0=len(names)
+    # duplicate-line groups, modulo sign
+    parent=list(range(m0))
+    def find(x):
+        while parent[x]!=x:
+            parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb:parent[ra]=rb
+    for i,j in combinations(range(m0),2):
+        d1=np.abs(L0[i]-L0[j]).max();d2=np.abs(L0[i]+L0[j]).max()
+        if min(d1,d2)<2e-8:union(i,j)
+    groups={}
+    for i in range(m0):groups.setdefault(find(i),[]).append(i)
+    out=set()
+    keep=[]
+    for root,grp in groups.items():
+        if len(grp)>1:
+            out.add(('linecoin',','.join(names[q] for q in sorted(grp))))
+        keep.append(grp[0])
+    L=L0[keep];nmm=[names[q] for q in keep];incm=[inc[q] for q in keep];m=len(nmm)
+    seen={}
+    pairs=np.array(list(combinations(range(m),2)),dtype=int)
+    if len(pairs):
+        L1=L[pairs[:,0]];L2=L[pairs[:,1]]
+        den=L1[:,0]*L2[:,1]-L2[:,0]*L1[:,1]
+        good=np.abs(den)>1e-10
+        XY=np.zeros((len(pairs),2));XY[:]=np.inf
+        dd=den[good]
+        a1,b1,c1=L1[good,0],L1[good,1],L1[good,2]
+        a2,b2,c2=L2[good,0],L2[good,1],L2[good,2]
+        XY[good,0]=(b1*c2-b2*c1)/dd
+        XY[good,1]=(c1*a2-a1*c2)/dd
+        finite=np.isfinite(XY[:,0])&(np.linalg.norm(XY,axis=1)<=100)
+        RES=np.abs(L[:,:2]@XY[finite].T+L[:,2,None]) if finite.any() else np.zeros((m,0))
+        for col,pi in enumerate(np.where(finite)[0]):
+            mask=tuple(np.where(RES[:,col]<2e-8)[0])
+            if len(mask)<3:continue
+            common=set(incm[mask[0]])
+            for q in mask[1:]:common &= incm[q]
+            if common:continue
+            # orthocenter-of-a-vertex-triangle triviality
+            nmset={nmm[q] for q in mask};ortho=False
+            for tri in combinations(range(n),3):
+                x,y,z=[V[q] for q in tri]
+                xyseg=''.join(sorted(x+y));yz=''.join(sorted(y+z));xz=''.join(sorted(x+z))
+                if {'p'+x+yz,'p'+y+xz,'p'+z+xyseg}.issubset(nmset):ortho=True
+            if ortho:continue
+            if mask not in seen:seen[mask]=XY[pi]
+    for mask in seen:
+        out.add(('pencil',','.join(nmm[q] for q in mask)))
     return out
 
 def scan3(P,n):
@@ -278,7 +379,102 @@ def scan3(P,n):
             if min(np.linalg.norm(x1-P[i]),np.linalg.norm(x1-P[j]),np.linalg.norm(x2-P[i]),np.linalg.norm(x2-P[j]))<0.03: continue
             if oncir(x2,cc,r)<1e-9:
                 out.add(('concyc',objs[i1][0]+','+objs[i2][0],V[i]+V[j]))
-    out |= scan_line_concurrency_fast(P,n)
+    out |= scan_pencils_fast(P,n)
+    return out
+
+
+_SCAN_CACHE={}
+def scan3_fast(P,n):
+    """Vectorized scan3: same object universe and main filters, much faster for n=5/6."""
+    Xs,lk=buildX(P,n)
+    V='ABCDEF'[:n]
+    objs=list(Xs.items())
+    names=[x[0] for x in objs]
+    key=(n,tuple(names))
+    if key not in _SCAN_CACHE:
+        m=len(names)
+        # line-sharing matrix for X-objects
+        shareline=np.zeros((m,m),bool)
+        for i in range(m):
+            for j in range(m):
+                l1,l2=lk.get(names[i],()),lk.get(names[j],())
+                if l1 and l2 and set(l1)&set(l2):shareline[i,j]=True
+        bothO_pair=np.zeros((m,m),bool)
+        for i in range(m):
+            for j in range(m):
+                n1,n2=names[i],names[j]
+                if n1.startswith('O') and n2.startswith('O'):
+                    common=set(n1[1:])&set(n2[1:])
+                    if len(common)>=2:bothO_pair[i,j]=True
+        trips=[];tmasks=[]
+        for i1,i2,i3 in combinations(range(m),3):
+            if shareline[i1,i2] or shareline[i1,i3] or shareline[i2,i3]:continue
+            ns=[names[i1],names[i2],names[i3]]
+            if all(x.startswith('O') for x in ns):
+                vs=[set(x[1:]) for x in ns];pairshare=False
+                for ch1,ch2 in combinations('ABCDEF',2):
+                    if all(ch1 in vv and ch2 in vv for vv in vs):pairshare=True
+                if pairshare:continue
+            trips.append((i1,i2,i3))
+        pairs=[]
+        for i1,i2 in combinations(range(m),2):
+            if shareline[i1,i2] or bothO_pair[i1,i2]:continue
+            pairs.append((i1,i2))
+        _SCAN_CACHE[key]=(np.array(trips,dtype=int),np.array(pairs,dtype=int))
+    trips,pairs=_SCAN_CACHE[key]
+    X=np.array([x[1] for x in objs])
+    out=set()
+    if len(trips):
+        a=X[trips[:,0]];b=X[trips[:,1]];c=X[trips[:,2]]
+        d01=np.linalg.norm(a-b,axis=1);d02=np.linalg.norm(a-c,axis=1);d12=np.linalg.norm(b-c,axis=1)
+        area=np.abs((b[:,0]-a[:,0])*(c[:,1]-a[:,1])-(b[:,1]-a[:,1])*(c[:,0]-a[:,0]))
+        mask=(area<1e-9)&(np.minimum(np.minimum(d01,d02),d12)>=0.02)
+        for tr in trips[mask]:
+            out.add(('coll3',)+tuple(sorted([names[int(tr[0])],names[int(tr[1])],names[int(tr[2])]])))
+    # perpendicular/parallel object joins to polygon segments
+    segs=[];SV=[]
+    for i,j in combinations(range(n),2):
+        segs.append(V[i]+V[j]);SV.append(P[j]-P[i])
+    SV=np.array(SV)
+    if len(pairs):
+        a=X[pairs[:,0]];b=X[pairs[:,1]];vv=b-a
+        dn=np.linalg.norm(vv,axis=1)
+        for si,(sg,w) in enumerate(zip(segs,SV)):
+            if np.linalg.norm(w)<0.05:continue
+            cr=np.abs(vv[:,0]*w[1]-vv[:,1]*w[0]);dt=np.abs(vv@w)
+            mask=(dn>=0.02)&(dt<1e-9)
+            for pr in pairs[mask]:out.add(('perp',names[int(pr[0])]+','+names[int(pr[1])],sg))
+            mask=(dn>=0.02)&(cr<1e-9)
+            for pr in pairs[mask]:out.add(('para',names[int(pr[0])]+','+names[int(pr[1])],sg))
+    # object-on-polygon-line incidences (often hidden inside spurious parallel hits)
+    for oi,(nm,x) in enumerate(objs):
+        for si,sg in enumerate(segs):
+            a=P[V.index(sg[0])];b=P[V.index(sg[1])];w=b-a
+            if np.linalg.norm(w)<0.05:continue
+            if abs(np.cross(w,x-a))/np.linalg.norm(w)<1e-9:
+                # ignore incidences true by construction of an intersection object
+                lpar=lk.get(nm,())
+                constructed=False
+                if lpar:
+                    for ln in lpar:
+                        if ''.join(V[q] for q in sorted(ln))==sg:constructed=True
+                if not constructed:out.add(('on',nm,sg))
+    # concyclicity: build each vertex-pair/object circle once, then test all objects vectorized
+    for i1 in range(len(objs)):
+        x1=objs[i1][1]
+        for i,j in combinations(range(n),2):
+            cc,r=circle3(P[i],P[j],x1)
+            if cc is None or r<0.03 or r>200: continue
+            if min(np.linalg.norm(x1-P[i]),np.linalg.norm(x1-P[j]))<0.03: continue
+            dd=np.linalg.norm(X-cc,axis=1)
+            cand=np.where((np.abs(dd-r)<1e-9*max(r,1.0)))[0]
+            for i2 in cand:
+                if i2<=i1:continue
+                x2=objs[int(i2)][1]
+                if np.linalg.norm(x1-x2)<0.03:continue
+                if min(np.linalg.norm(x2-P[i]),np.linalg.norm(x2-P[j]))<0.03:continue
+                out.add(('concyc',objs[i1][0]+','+objs[int(i2)][0],V[i]+V[j]))
+    out |= scan_pencils_fast(P,n)
     return out
 
 def vertex_relations(P,n,inputkeys,eqclasses):
