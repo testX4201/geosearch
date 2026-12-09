@@ -2828,3 +2828,13 @@ Two families that passed the initial backward necessity screen were killed by di
 The backward validator now compares every connector length under every nonidentity dihedral reflection/rotation on the forward validation instances and rejects candidates whose entire validated branch is numerically symmetric. It also closes cyclic hypotheses over the Brianchon endpoint-pair circles `ABDE`, `ACDF`, `BCEF`: in a tangential hexagon, Brianchon makes `AD,BE,CF` concurrent, so cyclicity of any two of these endpoint-pair quadruples forces the third by equal power. This closure is now included when computing cyclicity-derived angle/Ptolemy artifacts.
 
 A potentially asymmetric backward hit remains under triage but is contaminated by the forbidden Brianchon opposite-quad mechanism: `cyc(ACDF)+cyc(BCEF)+∠ABE=∠DAF ⇒ AB·AE=AF·BD`. Its lengths are genuinely asymmetric, but `ABDE` cyclicity follows from the first two circle hypotheses in three lines by Brianchon plus power of a point, so this family is not currently being treated as clean.
+
+### Problem 58 promoted: asymmetric coupled-circle tangential hexagon (10:48 AEDT)
+
+The backward candidate `bwhex3-58` was independently triaged and **promoted as Problem 58**:
+
+> Let \(ABCDEF\) be a convex tangential hexagon. Suppose \(A,C,D,F\) are concyclic, \(B,C,E,F\) are concyclic, and \(\angle ABE=\angle DAF\). Prove that \(AB\cdot AE=AF\cdot BD\).
+
+Key triage facts: the incircle is essential beyond Brianchon (dropping tangentiality while keeping Brianchon and all three cyclic quadruples leaves a large nonzero residual); local Jacobian rank is 3/3 on a continuous asymmetric 2D branch; no extraneous convex branch was found in adversarial starts; and the hidden exact structure includes \(\triangle ABF\sim\triangle DCE\), \(\angle APF=\angle BPA\), and \(PA^2=PB\cdot PF\) at the Brianchon point \(P\), without yielding a short synthetic kill. The supervisor's literature search found no matching published problem.
+
+This is the second clean promoted survivor after Problem 57 and the first conditional hexagon. The exact Brianchon endpoint-pair circle family (`ABDE/ACDF/BCEF` in any pair) is now hard-excluded from further backward mining to avoid rediscovering Problem 58 or its dihedral/converse forms.

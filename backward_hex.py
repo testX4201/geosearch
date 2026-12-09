@@ -17,7 +17,9 @@ for q1 in __import__('itertools').combinations(range(6),4):
  for q2 in __import__('itertools').combinations(range(6),4):
   if q1>=q2:continue
   if len(set(q1)&set(q2))==2 and len(set(q1)|set(q2))==6:
-   pairs.append((''.join(V[i] for i in q1),''.join(V[i] for i in q2)))
+   aa=''.join(V[i] for i in q1);bb=''.join(V[i] for i in q2)
+   if aa in {'ABDE','ACDF','BCEF'} or bb in {'ABDE','ACDF','BCEF'}:continue
+   pairs.append((aa,bb))
 # target catalog: angle, product, and Ptolemy couplings using all/most vertices
 segs=[''.join(x) for x in __import__('itertools').combinations(V,2)]
 angs=[gpu_miner.canonical_angle(''.join(x)) for x in __import__('itertools').permutations(V,3)]
@@ -153,9 +155,11 @@ for step in range(100000):
  seen.add(key)
  base=[('cyc4',q1),('cyc4',q2),t]
  try:
-  inst=lanevalidate.solve_mixed(base,6,seed=4000+17*step+wid,batch=1536,need=6)
+  inst=lanevalidate.solve_mixed(base,6,seed=4000+17*step+wid,batch=768,need=6)
  except Exception as e:continue
  if len(inst)<6:continue
+ if numerical_symmetry_branch(inst,6):
+  print('bwhex',wid,step,q1,q2,t,'solutions',len(inst),'symbase',flush=True);continue
  try:common=scan_world(inst[:6],6)
  except Exception:continue
  # discard target itself and relations trivially implied by cyclicity closure
@@ -165,6 +169,14 @@ for step in range(100000):
   scanconds.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
   for ak in sorted(gpu_miner.cyc_quad_anglekeys_gpu(q)):scanconds.append(('ang',ak[0],ak[1]))
  scanconds += base
+ # close equal inscribed angles in explicit circles to equal chord lengths, then close
+ # those chord equalities back to additional visible inscribed angles
+ _ik,_ia,_ie,_it=gpu_miner.input_keys_and_filters(scanconds,6)
+ _ce=gpu_miner.cyclic_inscribed_chord_equalities(basequads,_ia,6)
+ for _ep in sorted(_ce):scanconds.append(('eq',_ep[0],_ep[1]))
+ if _ce:
+  _ik,_ia,_ie,_it=gpu_miner.input_keys_and_filters(scanconds,6)
+  for _ak in sorted(gpu_miner.cyclic_equal_chord_anglekeys(basequads,_ik,6)):scanconds.append(('ang',_ak[0],_ak[1]))
  suppseeds=set()
  for q in sorted(basequads):suppseeds |= gpu_miner.cyc_quad_suppkeys_gpu(q)
  anglefind,angsuppkeys=gpu_miner.angle_eq_supp_closure({tuple(sorted([c[1],c[2]])) for c in scanconds if c[0]=='ang'},suppseeds)
@@ -187,31 +199,45 @@ for step in range(100000):
  if not goods:
   print('bwhex',wid,step,q1,q2,t,'solutions',len(inst),'barren',flush=True);continue
  print('bwhex',wid,step,q1,q2,t,'solutions',len(inst),'rawhits',len(goods),flush=True)
- for h,ci in goods[:4]:
-  fwd=[('cyc4',q1),('cyc4',q2),ci]
+ tried=set()
+ def validate_forward(fwd,desc):
   th=as_hit(t)
-  if gpu_miner.reflection_symmetry_dimension_trap(fwd,th,6):continue
-  if gpu_miner.directed_angle_chase_trivial(fwd,basequads,th,6):continue
+  if gpu_miner.reflection_symmetry_dimension_trap(fwd,th,6):return False
+  if gpu_miner.directed_angle_chase_trivial(fwd,basequads,th,6):return False
+  key=tuple(map(str,fwd))
+  if key in tried:return False
+  tried.add(key)
   try:
-   fs=lanevalidate.solve_mixed(fwd,6,seed=7000+step,batch=1024,need=5)
-  except Exception:continue
-  if len(fs)<4:continue
+   fs=lanevalidate.solve_mixed(fwd,6,seed=7000+step,batch=768,need=4)
+  except Exception:return False
+  if len(fs)<4:return False
   res=[eval_target(P,t) for P in fs]
-  if max(res)<2e-7:
-   if numerical_symmetry_branch(fs,6):
-    print('  bwsymbranch',ci,'target',t,flush=True);continue
-   decoy=False;relaxinfo=[]
-   for kk in range(len(fwd)):
-    sub=[x for jj,x in enumerate(fwd) if jj!=kk];vals=[]
-    for sd in range(2):
-     try:zz=lanevalidate.solve_mixed(sub,6,seed=9100+37*sd+step,batch=512,need=2)
-     except Exception:continue
-     vals += [eval_target(P,t) for P in zz]
-    relaxinfo.append((kk,vals))
-    if vals and max(vals)<2e-7:decoy=True;break
-   if decoy:
-    print('  bwdecoy',ci,'target',t,'hyp',kk,flush=True);continue
-   rec={'base':base,'input':ci,'hit':h,'target':t,'res':res,'relax':relaxinfo,'step':step}
-   out.append(rec);pickle.dump(out,open('bwhex%d_hits.pkl'%wid,'wb'))
-   print('  BW-CAND',ci,'=>',h,'target',t,'res',max(res),'n',len(fs),flush=True)
-  else:print('  bwreject',ci,'res',round(max(res),4),flush=True)
+  if max(res)>=2e-7:
+   print('  bwreject',desc,'res',round(max(res),4),flush=True);return False
+  if numerical_symmetry_branch(fs,6):
+   print('  bwsymbranch',desc,'target',t,flush=True);return False
+  decoy=False;relaxinfo=[]
+  for kk in range(len(fwd)):
+   sub=[x for jj,x in enumerate(fwd) if jj!=kk];vals=[]
+   for sd in range(2):
+    try:zz=lanevalidate.solve_mixed(sub,6,seed=9100+37*sd+step,batch=512,need=2)
+    except Exception:continue
+    vals += [eval_target(P,t) for P in zz]
+   relaxinfo.append((kk,vals))
+   if vals and max(vals)<2e-7:decoy=True;break
+  if decoy:
+   print('  bwdecoy',desc,'target',t,'hyp',kk,flush=True);return False
+  rec={'base':base,'input':desc,'hit':desc,'target':t,'res':res,'relax':relaxinfo,'step':step,'fwd':fwd}
+  out.append(rec);pickle.dump(out,open('bwhex%d_hits.pkl'%wid,'wb'))
+  print('  BW-CAND',desc,'target',t,'res',max(res),'n',len(fs),flush=True)
+  return True
+ # first try single backward relations
+ for h,ci in goods[:4]:
+  validate_forward([('cyc4',q1),('cyc4',q2),ci],ci)
+ # then try pairs: two independent backward observations can jointly pin down the inverse locus
+ from itertools import combinations
+ for (h1,c1),(h2,c2) in combinations(goods[:5],2):
+  if canon_eq_input(c1)==canon_eq_input(c2):continue
+  if c1[0]=='ang' and c2[0]=='ang':
+   if gpu_miner.directed_angle_chase_trivial([('cyc4',q1),('cyc4',q2),c1],basequads,('vang',c2[1],c2[2]),6):continue
+  validate_forward([('cyc4',q1),('cyc4',q2),c1,c2],('pair',c1,c2))
