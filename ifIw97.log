@@ -1,0 +1,38 @@
+inw97-f0 barren
+inw97-f1 barren
+inw97-f2 underdet 2
+inw97-f3 barren
+inw97-f4 barren
+inw97-f5 barren
+inw97-f6 underdet 1
+inw97-f7 barren
+inw97-f8 barren
+inw97-f9 barren
+inw97-f10 underdet 2
+inw97-f11 CONDS [('ang2', 'EDF', 'BCF'), ('sum', 'AB', 'BE', 'BD', 'AC'), ('prod3', 'AE', 'AD', 'EF', 'DF', 'BE', 'AF'), ('eq', 'BF', 'BC'), ('ang2', 'EDF', 'ADE')] VHITS 0 AHITS 3 OHITS 4
+  AHIT inw97-f11 ('vang', 'ADE', 'BFC')
+  AHIT inw97-f11 ('vang', 'ADF', 'BCF')
+  AHIT inw97-f11 ('vang', 'ADF', 'BFC')
+  OHIT inw97-f11 ('concyc', 'XADCF,XBCDF', 'CD')
+  OHIT inw97-f11 ('concyc', 'XADCF,XBFDE', 'BC')
+  OHIT inw97-f11 ('concyc', 'XBCDF,XBFDE', 'BD')
+  OHIT inw97-f11 ('pencil', 'pBAD,pCDF,pFDE')
+inw97-f12 barren
+inw97-f13 barren
+inw97-f14 barren
+inw97-f15 barren
+inw97-f16 barren
+inw97-f17 underdet 5
+inw97-f18 barren
+inw97-f19 barren
+inw97-f20 barren
+inw97-f21 barren
+inw97-f22 barren
+inw97-f23 underdet 0
+inw97-f24 underdet 1
+inw97-f25 underdet 0
+inw97-f26 barren
+inw97-f27 barren
+inw97-f28 barren
+inw97-f29 barren
+inw97-f30 barren

@@ -1,0 +1,23 @@
+tgw95-f0-n5 barren
+tgw95-f1-n5 barren
+tgw95-f2-n5 barren
+tgw95-f3-n5 underdet 5
+tgw95-f4-n5 barren
+tgw95-f5-n5 underdet 0
+tgw95-f6-n5 underdet 0
+tgw95-f7-n5 underdet 0
+tgw95-f8-n5 underdet 0
+tgw95-f9-n5 underdet 0
+tgw95-f10-n5 barren
+tgw95-f11-n5 underdet 0
+tgw95-f12-n5 underdet 0
+tgw95-f13-n5 barren
+tgw95-f14-n5 underdet 0
+tgw95-f15-n5 barren
+tgw95-f16-n5 barren
+tgw95-f17-n5 barren
+tgw95-f18-n5 CONDS [('para', 'BC', 'DE'), ('prod3', 'AD', 'CE', 'BE', 'AB', 'AC', 'DE'), ('prod', 'AE', 'CE', 'AC', 'BE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT tgw95-f18-n5 ('linecoin', 'pABC,pADE')
+  OHIT tgw95-f18-n5 ('pencil', 'pABC,pDAE,pEAD')
+tgw95-f19-n5 underdet 3
+tgw95-f20-n5 underdet 0

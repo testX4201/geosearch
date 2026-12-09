@@ -34,6 +34,7 @@ def target_res(P,h):
     if typ=='vprod':return abs(L(P,h[1][0])*L(P,h[1][1])-L(P,h[2][0])*L(P,h[2][1]))
     if typ=='vsum':return abs(L(P,h[1][0])+L(P,h[1][1])-L(P,h[2][0])-L(P,h[2][1]))
     if typ=='vprod3':return abs(L(P,h[1][0])*L(P,h[1][1])*L(P,h[1][2])-L(P,h[2][0])*L(P,h[2][1])*L(P,h[2][2]))
+    if typ=='vptol':return abs(L(P,h[1][0])*L(P,h[1][1])+L(P,h[2][0])*L(P,h[2][1])-L(P,h[3][0])*L(P,h[3][1]))
     if typ=='vconcyc4':
         mat=[]
         for x in h[1]:

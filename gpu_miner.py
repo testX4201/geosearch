@@ -59,6 +59,10 @@ def cpu_resid(P,conds):
             def ln(s):
                 v=segvec_np(P,s);return np.sqrt(v@v)
             out.append(ln(c[1])*ln(c[2])*ln(c[3])-ln(c[4])*ln(c[5])*ln(c[6]))
+        elif c[0]=='ptol':
+            def ln(s):
+                v=segvec_np(P,s);return np.sqrt(v@v)
+            out.append(ln(c[1])*ln(c[2])+ln(c[3])*ln(c[4])-ln(c[5])*ln(c[6]))
         elif c[0]=='sum':
             def ln(s):
                 v=segvec_np(P,s);return np.sqrt(v@v)
@@ -113,6 +117,10 @@ def make_resid_torch(conds,n):
                 def ln(s):
                     v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
                 rs.append(ln(c[1])*ln(c[2])*ln(c[3])-ln(c[4])*ln(c[5])*ln(c[6]))
+            elif c[0]=='ptol':
+                def ln(s):
+                    v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
+                rs.append(ln(c[1])*ln(c[2])+ln(c[3])*ln(c[4])-ln(c[5])*ln(c[6]))
             elif c[0]=='sum':
                 def ln(s):
                     v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
@@ -248,6 +256,21 @@ def angle_fan_decoys(conds,n):
             out.append(v)
     return out
 
+def classical_ptolemy_pattern(ss,n):
+    """Exact convex-quadrilateral Ptolemy equality pattern (one-step classical converse)."""
+    if len(ss)!=6:return False
+    verts=sorted(set(''.join(ss)))
+    if len(verts)!=4:return False
+    V=VALL[:n];idx=sorted([V.index(x) for x in verts]);q=[V[i] for i in idx]
+    def cs(a,b):return canonical_seg(a,b)
+    diag={cs(q[0],q[2]),cs(q[1],q[3])}
+    opp=[{cs(q[0],q[1]),cs(q[2],q[3])},{cs(q[1],q[2]),cs(q[3],q[0])}]
+    got=set(canonical_seg(*x) for x in ss)
+    if len(got)!=6:return False
+    left={canonical_seg(*ss[0]),canonical_seg(*ss[1])};mid={canonical_seg(*ss[2]),canonical_seg(*ss[3])};right={canonical_seg(*ss[4]),canonical_seg(*ss[5])}
+    return right==diag and {frozenset(left),frozenset(mid)}=={frozenset(opp[0]),frozenset(opp[1])}
+
+
 def rand_gpu_conds(rng,n,k):
     V=VALL[:n]
     segs=[''.join(s) for s in combinations(V,2)]
@@ -265,9 +288,10 @@ def rand_gpu_conds(rng,n,k):
         if u<0.03:t='ang'
         elif u<0.24:t='ang2'
         elif u<0.40:t='area'
-        elif u<0.57:t='prod'
-        elif u<0.68:t='prod3'
-        elif u<0.82:t='sum'
+        elif u<0.53:t='prod'
+        elif u<0.64:t='prod3'
+        elif u<0.76:t='ptol'
+        elif u<0.86:t='sum'
         elif u<0.90:t='perp'
         elif u<0.97:t='eq'
         else:t='para'
@@ -309,6 +333,13 @@ def rand_gpu_conds(rng,n,k):
             key=(t,)+tuple(sorted([t1,t2]))
             if key in usedkeys: continue
             usedkeys.add(key);conds.append((t,t1,t2))
+        elif t=='ptol':
+            ss=rng.choice(len(segs),size=6,replace=False)
+            ss=[segs[int(x)] for x in ss]
+            if classical_ptolemy_pattern(ss,n):continue
+            key=(t,)+tuple(ss)
+            if key in usedkeys:continue
+            usedkeys.add(key);conds.append(key)
         elif t=='prod3':
             ss=rng.choice(len(segs),size=6,replace=False)
             ss=[segs[int(x)] for x in ss]
@@ -831,6 +862,21 @@ def veq_sum_trivial(hit,conds,eqclasses):
             if {a,b}=={h1,h2}: return True
     return False
 
+def input_implies_area_equality(conds,x,y):
+    parent={}
+    def find(z):
+        parent.setdefault(z,z)
+        while parent[z]!=z:
+            parent[z]=parent[parent[z]];z=parent[z]
+        return z
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb:parent[ra]=rb
+    for c in conds:
+        if c[0]=='area':union(''.join(sorted(c[1])),''.join(sorted(c[2])))
+    return find(''.join(sorted(x)))==find(''.join(sorted(y))) and ''.join(sorted(x)) in parent
+
+
 def linecoin_bisector_input(hit,conds):
     """A segment named as coincident with an internal bisector when an ang2 input says exactly that."""
     if hit[0]!='linecoin':return False
@@ -1256,6 +1302,61 @@ def vertex_prod3_relations(P,n,inputprod3keys,inputkeys=None):
     return out
 
 
+def canon_ptol_key(p1,p2,p3,inputkeys=None):
+    if inputkeys is not None:
+        rep=canon_seg_reps(inputkeys)
+    else:rep=lambda x:x
+    a=tuple(sorted(rep(x) for x in p1));b=tuple(sorted(rep(x) for x in p2));c=tuple(sorted(rep(x) for x in p3))
+    # positive terms p1,p2 are interchangeable; result p3 is distinguished
+    return (tuple(sorted([a,b])),c)
+
+_PTOL_CACHE={}
+def _ptol_entries(n):
+    if n in _PTOL_CACHE:return _PTOL_CACHE[n]
+    V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)];ix={s:i for i,s in enumerate(segs)}
+    entries=[]
+    for ss in combinations(segs,6):
+        # enumerate unordered pair partitions once, then designate each pair as result
+        pairparts=set()
+        rest0=list(range(1,6))
+        for j in rest0:
+            rem=[x for x in rest0 if x!=j]
+            for k,l in combinations(rem,2):
+                last=[x for x in rem if x not in (k,l)]
+                pairs=tuple(sorted([tuple(sorted([0,j])),tuple(sorted([k,l])),tuple(sorted([last[0],last[1]]))]))
+                pairparts.add(pairs)
+        for pairs in pairparts:
+            for ri in range(3):
+                res=pairs[ri];pos=[pairs[q] for q in range(3) if q!=ri]
+                names=(tuple(sorted([ss[pos[0][0]],ss[pos[0][1]]])),tuple(sorted([ss[pos[1][0]],ss[pos[1][1]]])),tuple(sorted([ss[res[0]],ss[res[1]]])))
+                key=canon_ptol_key(names[0],names[1],names[2])
+                flat=(names[0][0],names[0][1],names[1][0],names[1][1],names[2][0],names[2][1])
+                classical=classical_ptolemy_pattern(flat,n)
+                inds=((ix[names[0][0]],ix[names[0][1]]),(ix[names[1][0]],ix[names[1][1]]),(ix[names[2][0]],ix[names[2][1]]))
+                entries.append((names,key,classical,inds))
+    arr=np.array([x[3] for x in entries],dtype=int)
+    _PTOL_CACHE[n]=(entries,arr)
+    return entries,arr
+
+def vertex_ptol_relations(P,n,inputptolkeys,inputkeys=None):
+    """Scan additive two-product equals product relations among six distinct segments."""
+    V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)]
+    Larr=np.array([np.linalg.norm(P[V.index(s[0])]-P[V.index(s[1])]) for s in segs])
+    entries,arr=_ptol_entries(n)
+    if not len(arr):return set()
+    prod=Larr[arr[:,:,0]]*Larr[arr[:,:,1]]
+    val=prod[:,0]+prod[:,1]-prod[:,2]
+    scale=np.maximum(1.0,np.abs(prod[:,2]))
+    good=np.where(np.abs(val)<1e-9*scale)[0]
+    out=set()
+    for ii in good:
+        names,key,classical,inds=entries[int(ii)]
+        dynkey=canon_ptol_key(names[0],names[1],names[2],inputkeys)
+        if classical or dynkey in inputptolkeys:continue
+        out.add(('vptol',)+names)
+    return out
+
+
 def canon_sum_key(pairs,inputkeys):
     parent={}
     def find(x):
@@ -1365,7 +1466,8 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         inputsumkeys={tuple(sorted(x)) for x in inputsumkeys}
         inputareakeys={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='area'}
         inputprod3keys={canon_prod3_key((c[1],c[2],c[3]),(c[4],c[5],c[6]),scaninputkeys) for c in conds if c[0]=='prod3'}
-        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys) for P in inst]
+        inputptolkeys={canon_ptol_key((c[1],c[2]),(c[3],c[4]),(c[5],c[6]),scaninputkeys) for c in conds if c[0]=='ptol'}
+        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys) for P in inst]
         acommon=set.intersection(*aworlds)
         oworlds=[scan3_fast(P,n) for P in inst]
         ocommon=set.intersection(*oworlds)
@@ -1375,7 +1477,7 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n)
-        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and input_implies_angle_equality(conds,h[1],h[2])) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not multiplicative_trivial(augconds,h,n)}
+        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and input_implies_angle_equality(conds,h[1],h[2])) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(augconds,h,n)}
         vcommon={h for h in vcommon if not multiplicative_trivial(augconds,h,n)}
         ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,inputanglekeys,conds)}
         ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds)}

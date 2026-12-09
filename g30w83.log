@@ -75,3 +75,15 @@ g6w83-f70-n6 barren
 g6w83-f71-n6 barren
 g6w83-f72-n6 barren
 g6w83-f73-n6 barren
+g6w83-f74-n6 barren
+g6w83-f75-n6 barren
+g6w83-f76-n6 barren
+/home/ubuntu/repos/geosearch/gpu_miner.py:35: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  out.append(np.cross(v1,v2) if c[0]=='para' else v1@v2)
+g6w83-f77-n6 CONDS [('para', 'AC', 'DE'), ('area', 'BDF', 'ACD'), ('eq', 'CD', 'BE'), ('prod3', 'CD', 'DE', 'EF', 'BF', 'CE', 'BE')] VHITS 0 AHITS 1 OHITS 4
+  AHIT g6w83-f77-n6 ('varea', 'ACE', 'BDF')
+  OHIT g6w83-f77-n6 ('linecoin', 'pBAC,pBDE')
+  OHIT g6w83-f77-n6 ('linecoin', 'pFAC,pFDE')
+  OHIT g6w83-f77-n6 ('pencil', 'pBAC,pDBE,pEBD')
+  OHIT g6w83-f77-n6 ('pencil', 'pDEF,pEDF,pFAC')
+g6w83-f78-n6 underdet 0

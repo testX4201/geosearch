@@ -2388,3 +2388,9 @@ No clean survivor. The hidden-equilateral pentagon was the most elegant structur
 * `ifHw98-f12` (`BC=CF` target) was killed: two half-angle inputs sharing `∠ADB` imply `∠BFC=∠CBF`, hence opposite sides `BC=CF` in triangle `BCF`; all other conditions are decoys. Isosceles equalities forced by transitive angle closure are now folded into the metric equality closure.
 * Tangential `tgHw95-f1` validated exactly but was killed as a tangential triviality: `AB=AE` cancels the common tangent length at `A`, forcing equal tangent lengths at `B,E`, hence equal interior angles there in any tangential pentagon. Both nonlinear conditions relaxed exactly. Added a tangential adjacent-side/angle screen.
 * Added direct input-bisector screening for `linecoin CE,gE` artifacts from `ang2` inputs. Fleet continues; no survivor.
+
+## 2026-12-10 ~03:30 AEDT — Ptolemy-type additive product grammar; canonical substitution screen
+
+* Added `ptol` inputs/targets of shape `XY·ZW+UV·ST=AB·CD`, rejecting the exact classical quadrilateral Ptolemy pattern as a one-step converse. First scan results were almost all substitution artifacts: e.g. `AB=CE` plus `AE·AB=BE·CE` forces `AE=BE`, after which a target `ptol` is just an input `ptol` with segments substituted. Canonicalized additive-product keys modulo the inferred equality closure, killing these wholesale.
+* Killed direct area-transitivity artifacts such as two input area equalities sharing a triangle forcing the third equality. Added transitive area closure.
+* First raw ptol families often fail to solve or are barren; this grammar is much more restrictive than the previous two-product grammar. The filtered fleet is now running with canonical ptol scanning. No survivor.

@@ -57,3 +57,10 @@ inw97-f56 barren
 inw97-f57 barren
 inw97-f58 barren
 inw97-f59 underdet 0
+inw97-f60 CONDS [('ang2', 'EBF', 'BEF'), ('eq', 'AB', 'BD'), ('ang2', 'CDE', 'CDF'), ('area', 'BCF', 'ACE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT inw97-f60 ('linecoin', 'DF,gD')
+inw97-f61 underdet 4
+inw97-f62 barren
+inw97-f63 underdet 0
+inw97-f64 barren
+inw97-f65 barren

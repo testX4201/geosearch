@@ -1,0 +1,13 @@
+tgw96-f0-n6 underdet 0
+tgw96-f2-n6 CONDS [('area', 'ABE', 'DEF'), ('area', 'ABE', 'BCD'), ('prod', 'DE', 'CF', 'BC', 'AE')] VHITS 0 AHITS 1 OHITS 0
+  AHIT tgw96-f2-n6 ('varea', 'BCD', 'DEF')
+tgw96-f3-n6 barren
+tgw96-f5-n6 barren
+tgw96-f6-n6 barren
+tgw96-f7-n6 underdet 0
+tgw96-f8-n6 barren
+tgw96-f9-n6 barren
+tgw96-f10-n6 barren
+tgw96-f11-n6 underdet 0
+tgw96-f12-n6 underdet 5
+tgw96-f13-n6 barren
