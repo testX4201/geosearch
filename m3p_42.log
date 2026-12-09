@@ -86,3 +86,18 @@ v3w42-f29-n5 barren
 v3w42-f30-n5 barren
 v3w42-f31-n5 underdet 0
 v3w42-f32-n5 barren
+v3w42-f33-n5 barren
+v3w42-f34-n5 CONDS [('eq', 'BC', 'CE'), ('eq', 'AC', 'BC'), ('perp', 'BD', 'CE')] VHITS 0 OHITS 12
+  OHIT v3w42-f34-n5 ('para', 'XABCD,OABE', 'CD')
+  OHIT v3w42-f34-n5 ('para', 'XABCE,OABE', 'CE')
+  OHIT v3w42-f34-n5 ('para', 'XACBE,OABE', 'AC')
+  OHIT v3w42-f34-n5 ('para', 'XACDE,OABE', 'AC')
+  OHIT v3w42-f34-n5 ('para', 'XADBC,OABE', 'BC')
+  OHIT v3w42-f34-n5 ('para', 'XADCE,OABE', 'CE')
+  OHIT v3w42-f34-n5 ('para', 'XAEBC,OABE', 'BC')
+  OHIT v3w42-f34-n5 ('para', 'XAECD,OABE', 'CD')
+v3w42-f35-n5 barren
+v3w42-f36-n5 underdet 0
+v3w42-f37-n5 underdet 0
+v3w42-f38-n5 barren
+v3w42-f39-n5 barren

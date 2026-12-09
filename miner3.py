@@ -192,16 +192,69 @@ def vertex_relations(P,n,inputkeys,eqclasses):
             out.add(('veq',)+key)
     return out
 
+
+def implication_closure(conds):
+    """compute trivially implied relations: sets of segment pairs related by para/perp via transitivity."""
+    segs=set()
+    for c in conds: segs.add(c[1]);segs.add(c[2])
+    # build para-equivalence and perp pairs hmm — use union-find on oriented-line classes
+    parent={}
+    def find(x):
+        parent.setdefault(x,x)
+        while parent[x]!=x:
+            parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb: parent[ra]=rb
+    perppairs=set()
+    for c in conds:
+        if c[0]=='para': union(c[1],c[2])
+        elif c[0]=='perp': perppairs.add(tuple(sorted([c[1],c[2]])))
+    # closure: iterate propagation
+    implied_para=set()
+    implied_perp=set()
+    segs=list(segs)
+    for i,a in enumerate(segs):
+        for b in segs[i+1:]:
+            if find(a)==find(b): implied_para.add(tuple(sorted([a,b])))
+    changed=True
+    while changed:
+        changed=False
+        # perp-perp: a perp b, b perp c => a para c
+        for p1 in list(perppairs):
+            for p2 in list(perppairs):
+                if p1==p2: continue
+                common=set(p1)&set(p2)
+                if len(common)==1:
+                    other1=[x for x in p1 if x not in common][0]
+                    other2=[x for x in p2 if x not in common][0]
+                    key=tuple(sorted([other1,other2]))
+                    if key not in implied_para and other1!=other2:
+                        implied_para.add(key);changed=True
+        # perp-para substitution both directions
+        for pp in list(perppairs):
+            a,b=pp
+            for x,y in [(a,b),(b,a)]:
+                for z in segs:
+                    if z in (x,y): continue
+                    if tuple(sorted([x,z])) in implied_para or find(x)==find(z):
+                        key=tuple(sorted([y,z]))
+                        rev=tuple(sorted([z,y]))
+                        if key not in perppairs and y!=z:
+                            perppairs.add(key);implied_perp.add(key);changed=True
+    return implied_para,implied_perp,perppairs
+
 def rand_conds(rng,n,k):
     V='ABCDEF'[:n]
     segs=[''.join(s) for s in combinations(V,2)]
     conds=[];used=set()
-    types=['eq','para','perp']
+    types=['para','perp','eq']  # eq rare: reject if already one eq
     tries=0
-    # bias: at most one eq hmm — actually mix: require at least one para or perp hmm — just random
     while len(conds)<k and tries<150:
         tries+=1
         t=types[rng.randint(3)]
+        if t=='eq' and any(c[0]=='eq' for c in conds): continue
         s1=segs[rng.randint(len(segs))];s2=segs[rng.randint(len(segs))]
         if t=='eq':
             if s1==s2: continue
@@ -235,6 +288,9 @@ def worker(wid,n,nfams,k,seed):
         # normalize hmm — quick variance check
         if flat.std(axis=0).mean()<0.02:
             print(tag,'discrete-lowdim',flush=True);continue
+        ip,ipe,ppclosure=implication_closure(conds)
+        for key in ip: inputkeys.add(('para',)+key)
+        for key in ipe: inputkeys.add(('perp',)+key)
         eqclasses=[]
         for c in conds:
             if c[0]=='eq':

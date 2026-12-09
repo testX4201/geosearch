@@ -19,3 +19,24 @@ v3w49-f4-n6 barren
 v3w49-f5-n6 underdet 0
 v3w49-f6-n6 underdet 0
 v3w49-f7-n6 underdet 0
+v3w49-f8-n6 underdet 0
+v3w49-f9-n6 CONDS [('para', 'AC', 'DE'), ('para', 'BE', 'CD'), ('eq', 'AC', 'CE')] VHITS 0 OHITS 3
+  OHIT v3w49-f9-n6 ('concyc', 'XABCD,OABE', 'AC')
+  OHIT v3w49-f9-n6 ('concyc', 'XADCE,OADE', 'CD')
+  OHIT v3w49-f9-n6 ('para', 'XAECD,XBCDE', 'AB')
+v3w49-f10-n6 CONDS [('para', 'BE', 'CD'), ('eq', 'DF', 'EF'), ('para', 'AC', 'BF')] VHITS 0 OHITS 2
+  OHIT v3w49-f10-n6 ('para', 'XABCD,XBFCE', 'AE')
+  OHIT v3w49-f10-n6 ('para', 'XACBD,XBECF', 'DF')
+v3w49-f11-n6 underdet 0
+v3w49-f12-n6 underdet 0
+v3w49-f13-n6 CONDS [('eq', 'CF', 'DE'), ('perp', 'CE', 'DF'), ('perp', 'AE', 'BF')] VHITS 0 OHITS 1
+  OHIT v3w49-f13-n6 ('perp', 'XAEDF,XBFCE', 'EF')
+v3w49-f14-n6 underdet 2
+v3w49-f15-n6 barren
+v3w49-f16-n6 barren
+v3w49-f17-n6 CONDS [('perp', 'BE', 'CD'), ('para', 'AE', 'BD'), ('perp', 'AE', 'CF')] VHITS 1 OHITS 1
+  VHIT v3w49-f17-n6 ('vperp', 'BD', 'CF')
+  OHIT v3w49-f17-n6 ('perp', 'XAECD,XBECF', 'CE')
+v3w49-f18-n6 CONDS [('para', 'AC', 'DE'), ('eq', 'BD', 'EF'), ('para', 'AD', 'EF')] VHITS 0 OHITS 1
+  OHIT v3w49-f18-n6 ('para', 'XADCE,XAFDE', 'CF')
+v3w49-f19-n6 underdet 0

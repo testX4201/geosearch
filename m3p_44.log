@@ -124,3 +124,14 @@ v3w44-f34-n5 CONDS [('eq', 'AB', 'CD'), ('eq', 'AB', 'CE'), ('para', 'BE', 'CD')
 v3w44-f35-n5 underdet 0
 v3w44-f36-n5 CONDS [('eq', 'AB', 'AE'), ('perp', 'AE', 'CD'), ('para', 'AD', 'BC')] VHITS 0 OHITS 1
   OHIT v3w44-f36-n5 ('concyc', 'XADCE,OBCE', 'AE')
+v3w44-f37-n5 underdet 2
+v3w44-f38-n5 CONDS [('eq', 'AC', 'BC'), ('eq', 'BC', 'BD'), ('eq', 'AC', 'CE')] VHITS 0 OHITS 10
+  OHIT v3w44-f38-n5 ('para', 'XABCD,OABE', 'CD')
+  OHIT v3w44-f38-n5 ('para', 'XABCE,OABE', 'CE')
+  OHIT v3w44-f38-n5 ('para', 'XACBD,OABE', 'AC')
+  OHIT v3w44-f38-n5 ('para', 'XACBE,OABE', 'AC')
+  OHIT v3w44-f38-n5 ('para', 'XADBC,OABE', 'BC')
+  OHIT v3w44-f38-n5 ('para', 'XADCE,OABE', 'CE')
+  OHIT v3w44-f38-n5 ('para', 'XAEBC,OABE', 'BC')
+  OHIT v3w44-f38-n5 ('para', 'XAECD,OABE', 'CD')
+v3w44-f39-n5 barren

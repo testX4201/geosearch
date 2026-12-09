@@ -12,3 +12,22 @@ v3w46-f6-n6 underdet 0
 v3w46-f7-n6 underdet 2
 v3w46-f8-n6 underdet 0
 v3w46-f9-n6 barren
+v3w46-f10-n6 barren
+v3w46-f11-n6 CONDS [('para', 'AC', 'BF'), ('eq', 'AD', 'BF'), ('para', 'BD', 'CE')] VHITS 0 OHITS 2
+  OHIT v3w46-f11-n6 ('para', 'XABCE,XBFCD', 'AD')
+  OHIT v3w46-f11-n6 ('para', 'XACBE,XBDCF', 'EF')
+v3w46-f12-n6 barren
+v3w46-f13-n6 underdet 0
+v3w46-f14-n6 underdet 0
+v3w46-f15-n6 underdet 0
+v3w46-f16-n6 barren
+v3w46-f17-n6 underdet 0
+v3w46-f18-n6 underdet 1
+v3w46-f19-n6 underdet 0
+v3w46-f20-n6 underdet 0
+v3w46-f21-n6 barren
+v3w46-f22-n6 underdet 0
+v3w46-f23-n6 underdet 0
+v3w46-f24-n6 barren
+v3w46-f25-n6 underdet 0
+v3w46-f26-n6 underdet 0

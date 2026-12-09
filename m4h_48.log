@@ -1,0 +1,15 @@
+/home/ubuntu/repos/geosearch/miner3.py:35: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  signs.append(np.cross(b-a,c-b))
+v3w48-f0-n6 underdet 0
+v3w48-f1-n6 barren
+/home/ubuntu/repos/geosearch/miner3.py:26: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  if c[0]=='para': r.append(np.cross(v1,v2))
+v3w48-f2-n6 underdet 3
+v3w48-f3-n6 underdet 3
+v3w48-f4-n6 underdet 1
+v3w48-f5-n6 barren
+v3w48-f6-n6 barren
+v3w48-f7-n6 barren
+v3w48-f8-n6 underdet 0
+v3w48-f9-n6 underdet 0
+v3w48-f10-n6 underdet 0

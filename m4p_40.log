@@ -1,0 +1,134 @@
+/home/ubuntu/repos/geosearch/miner3.py:26: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  if c[0]=='para': r.append(np.cross(v1,v2))
+/home/ubuntu/repos/geosearch/miner3.py:35: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  signs.append(np.cross(b-a,c-b))
+v3w40-f0-n5 CONDS [('eq', 'AD', 'DE'), ('eq', 'CD', 'CE'), ('para', 'AD', 'BC')] VHITS 0 OHITS 1
+  OHIT v3w40-f0-n5 ('concyc', 'XAEBC,OADE', 'CE')
+v3w40-f1-n5 CONDS [('eq', 'BD', 'CE'), ('eq', 'AB', 'CD'), ('eq', 'AC', 'BD')] VHITS 1 OHITS 92
+  VHIT v3w40-f1-n5 ('vpara', 'AD', 'BC')
+  OHIT v3w40-f1-n5 ('coll3', 'OABC', 'OABD', 'OACD')
+  OHIT v3w40-f1-n5 ('coll3', 'OABC', 'OABD', 'OBCD')
+  OHIT v3w40-f1-n5 ('coll3', 'OABC', 'OABD', 'XABCE')
+  OHIT v3w40-f1-n5 ('coll3', 'OABC', 'OABD', 'XABDE')
+  OHIT v3w40-f1-n5 ('coll3', 'OABC', 'OABD', 'XACBD')
+  OHIT v3w40-f1-n5 ('coll3', 'OABC', 'OABD', 'XACBE')
+  OHIT v3w40-f1-n5 ('coll3', 'OABC', 'OABD', 'XACDE')
+  OHIT v3w40-f1-n5 ('coll3', 'OABC', 'OABD', 'XADBE')
+v3w40-f2-n5 barren
+v3w40-f3-n5 CONDS [('eq', 'AC', 'CE'), ('eq', 'AB', 'BD'), ('para', 'BC', 'DE')] VHITS 0 OHITS 2
+  OHIT v3w40-f3-n5 ('concyc', 'XADBC,OADE', 'AC')
+  OHIT v3w40-f3-n5 ('concyc', 'XAEBC,OADE', 'AB')
+v3w40-f4-n5 underdet 5
+v3w40-f5-n5 underdet 0
+v3w40-f6-n5 barren
+v3w40-f7-n5 barren
+v3w40-f8-n5 underdet 6
+v3w40-f9-n5 CONDS [('eq', 'AE', 'BD'), ('eq', 'AD', 'AE'), ('para', 'BE', 'CD')] VHITS 0 OHITS 1
+  OHIT v3w40-f9-n5 ('concyc', 'XAECD,OABE', 'AD')
+v3w40-f10-n5 underdet 0
+v3w40-f11-n5 underdet 2
+v3w40-f12-n5 CONDS [('eq', 'AD', 'CE'), ('eq', 'AD', 'AE'), ('eq', 'AC', 'CE')] VHITS 0 OHITS 11
+  OHIT v3w40-f12-n5 ('para', 'XABCD,OCDE', 'AB')
+  OHIT v3w40-f12-n5 ('para', 'XABCE,OCDE', 'AB')
+  OHIT v3w40-f12-n5 ('para', 'XACBD,OCDE', 'AC')
+  OHIT v3w40-f12-n5 ('para', 'XACBE,OCDE', 'AC')
+  OHIT v3w40-f12-n5 ('para', 'XACDE,OCDE', 'AC')
+  OHIT v3w40-f12-n5 ('para', 'XADBC,OCDE', 'AD')
+  OHIT v3w40-f12-n5 ('para', 'XADBE,OCDE', 'AD')
+  OHIT v3w40-f12-n5 ('para', 'XADCE,OCDE', 'AD')
+v3w40-f13-n5 barren
+v3w40-f14-n5 CONDS [('para', 'AB', 'CE'), ('para', 'AE', 'BC'), ('eq', 'BD', 'DE')] VHITS 2 OHITS 12
+  VHIT v3w40-f14-n5 ('veq', 'AB', 'CE')
+  VHIT v3w40-f14-n5 ('veq', 'AE', 'BC')
+  OHIT v3w40-f14-n5 ('coll3', 'OABC', 'OACD', 'XACBE')
+  OHIT v3w40-f14-n5 ('coll3', 'OABC', 'OACE', 'XACBE')
+  OHIT v3w40-f14-n5 ('coll3', 'OABE', 'OBCE', 'XACBE')
+  OHIT v3w40-f14-n5 ('coll3', 'OABE', 'OBDE', 'XACBE')
+  OHIT v3w40-f14-n5 ('coll3', 'OACD', 'OACE', 'XACBE')
+  OHIT v3w40-f14-n5 ('coll3', 'OBCE', 'OBDE', 'XACBE')
+  OHIT v3w40-f14-n5 ('perp', 'XACBE,OABC', 'AC')
+  OHIT v3w40-f14-n5 ('perp', 'XACBE,OABE', 'BE')
+v3w40-f15-n5 barren
+v3w40-f16-n5 barren
+v3w40-f17-n5 CONDS [('eq', 'AB', 'CD'), ('para', 'AB', 'CE'), ('eq', 'AC', 'CE')] VHITS 0 OHITS 1
+  OHIT v3w40-f17-n5 ('concyc', 'XACBE,OABE', 'BC')
+v3w40-f18-n5 barren
+v3w40-f19-n5 CONDS [('perp', 'AC', 'BE'), ('para', 'AE', 'BC'), ('eq', 'AC', 'AD')] VHITS 0 OHITS 1
+  OHIT v3w40-f19-n5 ('concyc', 'XAEBD,OBCD', 'AD')
+v3w40-f20-n5 CONDS [('eq', 'CE', 'DE'), ('para', 'AE', 'BC'), ('eq', 'AC', 'CD')] VHITS 0 OHITS 2
+  OHIT v3w40-f20-n5 ('concyc', 'XAEBD,OBCD', 'DE')
+  OHIT v3w40-f20-n5 ('concyc', 'XBCDE,OADE', 'CD')
+v3w40-f21-n5 underdet 0
+v3w40-f22-n5 CONDS [('para', 'AC', 'BE'), ('eq', 'CD', 'DE'), ('para', 'AB', 'CE')] VHITS 2 OHITS 9
+  VHIT v3w40-f22-n5 ('veq', 'AB', 'CE')
+  VHIT v3w40-f22-n5 ('veq', 'AC', 'BE')
+  OHIT v3w40-f22-n5 ('coll3', 'OABC', 'OBCD', 'XAEBC')
+  OHIT v3w40-f22-n5 ('coll3', 'OABC', 'OBCE', 'XAEBC')
+  OHIT v3w40-f22-n5 ('coll3', 'OABE', 'OACE', 'XAEBC')
+  OHIT v3w40-f22-n5 ('coll3', 'OABE', 'OADE', 'XAEBC')
+  OHIT v3w40-f22-n5 ('coll3', 'OACE', 'OADE', 'XAEBC')
+  OHIT v3w40-f22-n5 ('coll3', 'OBCD', 'OBCE', 'XAEBC')
+  OHIT v3w40-f22-n5 ('concyc', 'XABCD,XABDE', 'CE')
+  OHIT v3w40-f22-n5 ('perp', 'XAEBC,OADE', 'AE')
+v3w40-f23-n5 underdet 0
+v3w40-f24-n5 underdet 5
+v3w40-f25-n5 CONDS [('eq', 'AB', 'AE'), ('perp', 'AC', 'BD'), ('eq', 'BC', 'CD')] VHITS 2 OHITS 36
+  VHIT v3w40-f25-n5 ('veq', 'AB', 'AD')
+  VHIT v3w40-f25-n5 ('veq', 'AD', 'AE')
+  OHIT v3w40-f25-n5 ('coll3', 'OABD', 'OBCD', 'XACBD')
+  OHIT v3w40-f25-n5 ('coll3', 'OABD', 'OBCD', 'XACBE')
+  OHIT v3w40-f25-n5 ('coll3', 'OABD', 'OBCD', 'XACDE')
+  OHIT v3w40-f25-n5 ('coll3', 'OABD', 'OBDE', 'XACBD')
+  OHIT v3w40-f25-n5 ('coll3', 'OABD', 'OBDE', 'XACBE')
+  OHIT v3w40-f25-n5 ('coll3', 'OABD', 'OBDE', 'XACDE')
+  OHIT v3w40-f25-n5 ('coll3', 'OBCD', 'OBDE', 'XACBD')
+  OHIT v3w40-f25-n5 ('coll3', 'OBCD', 'OBDE', 'XACBE')
+v3w40-f26-n5 CONDS [('eq', 'BC', 'CE'), ('eq', 'AC', 'AE'), ('eq', 'CD', 'CE')] VHITS 0 OHITS 12
+  OHIT v3w40-f26-n5 ('para', 'XABCD,OBDE', 'CD')
+  OHIT v3w40-f26-n5 ('para', 'XABCE,OBDE', 'CE')
+  OHIT v3w40-f26-n5 ('para', 'XACBD,OBDE', 'AC')
+  OHIT v3w40-f26-n5 ('para', 'XACBE,OBDE', 'AC')
+  OHIT v3w40-f26-n5 ('para', 'XACDE,OBDE', 'AC')
+  OHIT v3w40-f26-n5 ('para', 'XADBC,OBDE', 'BC')
+  OHIT v3w40-f26-n5 ('para', 'XADCE,OBDE', 'CE')
+  OHIT v3w40-f26-n5 ('para', 'XAEBC,OBDE', 'BC')
+v3w40-f27-n5 CONDS [('eq', 'BD', 'DE'), ('eq', 'BD', 'BE'), ('eq', 'AB', 'BD')] VHITS 0 OHITS 11
+  OHIT v3w40-f27-n5 ('para', 'XABCD,OADE', 'AB')
+  OHIT v3w40-f27-n5 ('para', 'XABCE,OADE', 'AB')
+  OHIT v3w40-f27-n5 ('para', 'XABDE,OADE', 'AB')
+  OHIT v3w40-f27-n5 ('para', 'XACBD,OADE', 'BD')
+  OHIT v3w40-f27-n5 ('para', 'XACBE,OADE', 'BE')
+  OHIT v3w40-f27-n5 ('para', 'XADBC,OADE', 'BC')
+  OHIT v3w40-f27-n5 ('para', 'XADBE,OADE', 'BE')
+  OHIT v3w40-f27-n5 ('para', 'XAEBD,OADE', 'BD')
+v3w40-f28-n5 barren
+v3w40-f29-n5 barren
+v3w40-f30-n5 underdet 0
+v3w40-f31-n5 underdet 0
+v3w40-f32-n5 underdet 4
+v3w40-f33-n5 barren
+v3w40-f34-n5 barren
+v3w40-f35-n5 underdet 0
+v3w40-f36-n5 CONDS [('eq', 'AB', 'AD'), ('eq', 'AB', 'CD'), ('eq', 'AC', 'BD')] VHITS 1 OHITS 171
+  VHIT v3w40-f36-n5 ('vpara', 'AD', 'BC')
+  OHIT v3w40-f36-n5 ('coll3', 'OABC', 'OABD', 'OACD')
+  OHIT v3w40-f36-n5 ('coll3', 'OABC', 'OABD', 'OBCD')
+  OHIT v3w40-f36-n5 ('coll3', 'OABC', 'OABD', 'XABCD')
+  OHIT v3w40-f36-n5 ('coll3', 'OABC', 'OABD', 'XABCE')
+  OHIT v3w40-f36-n5 ('coll3', 'OABC', 'OABD', 'XACBD')
+  OHIT v3w40-f36-n5 ('coll3', 'OABC', 'OABD', 'XACBE')
+  OHIT v3w40-f36-n5 ('coll3', 'OABC', 'OABD', 'XACDE')
+  OHIT v3w40-f36-n5 ('coll3', 'OABC', 'OABD', 'XADBE')
+v3w40-f37-n5 CONDS [('eq', 'BD', 'CE'), ('eq', 'AE', 'BE'), ('eq', 'AC', 'BC')] VHITS 1 OHITS 32
+  VHIT v3w40-f37-n5 ('vperp', 'AB', 'CE')
+  OHIT v3w40-f37-n5 ('coll3', 'OABC', 'OABD', 'XABCE')
+  OHIT v3w40-f37-n5 ('coll3', 'OABC', 'OABD', 'XADCE')
+  OHIT v3w40-f37-n5 ('coll3', 'OABC', 'OABD', 'XBDCE')
+  OHIT v3w40-f37-n5 ('coll3', 'OABC', 'OABE', 'XABCE')
+  OHIT v3w40-f37-n5 ('coll3', 'OABC', 'OABE', 'XADCE')
+  OHIT v3w40-f37-n5 ('coll3', 'OABC', 'OABE', 'XBDCE')
+  OHIT v3w40-f37-n5 ('coll3', 'OABD', 'OABE', 'XABCE')
+  OHIT v3w40-f37-n5 ('coll3', 'OABD', 'OABE', 'XADCE')
+v3w40-f38-n5 barren
+v3w40-f39-n5 CONDS [('perp', 'BC', 'DE'), ('para', 'AC', 'BE'), ('eq', 'BC', 'CD')] VHITS 0 OHITS 1
+  OHIT v3w40-f39-n5 ('concyc', 'XACDE,OBDE', 'CD')

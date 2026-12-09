@@ -115,3 +115,16 @@ v3w41-f29-n5 CONDS [('eq', 'AB', 'CD'), ('eq', 'AC', 'BE'), ('para', 'AC', 'BD')
   OHIT v3w41-f29-n5 ('coll3', 'OABC', 'OABD', 'XACBE')
   OHIT v3w41-f29-n5 ('coll3', 'OABC', 'OABD', 'XACDE')
   OHIT v3w41-f29-n5 ('coll3', 'OABC', 'OABD', 'XADBC')
+v3w41-f30-n5 underdet 1
+v3w41-f31-n5 CONDS [('eq', 'AD', 'BC'), ('para', 'BE', 'CD'), ('eq', 'CD', 'DE')] VHITS 0 OHITS 1
+  OHIT v3w41-f31-n5 ('concyc', 'XBCDE,OBCE', 'BD')
+v3w41-f32-n5 underdet 2
+v3w41-f33-n5 underdet 0
+v3w41-f34-n5 underdet 7
+v3w41-f35-n5 CONDS [('para', 'AD', 'BE'), ('para', 'AC', 'BD'), ('perp', 'AB', 'CE')] VHITS 0 OHITS 2
+  OHIT v3w41-f35-n5 ('para', 'XADBC,XAEBD', 'CE')
+  OHIT v3w41-f35-n5 ('perp', 'XADBC,XAEBD', 'AB')
+v3w41-f36-n5 barren
+v3w41-f37-n5 underdet 0
+v3w41-f38-n5 barren
+v3w41-f39-n5 underdet 0

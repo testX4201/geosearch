@@ -42,3 +42,48 @@ v3w40-f19-n5 CONDS [('eq', 'AC', 'BD'), ('eq', 'AD', 'CD'), ('eq', 'CD', 'DE')] 
   OHIT v3w40-f19-n5 ('para', 'XAEBD,OACE', 'BD')
 v3w40-f20-n5 underdet 0
 v3w40-f21-n5 underdet 0
+v3w40-f22-n5 underdet 0
+v3w40-f23-n5 underdet 0
+v3w40-f24-n5 underdet 5
+v3w40-f25-n5 underdet 0
+v3w40-f26-n5 CONDS [('perp', 'AD', 'CE'), ('eq', 'AE', 'CD'), ('eq', 'AC', 'DE')] VHITS 6 OHITS 65
+  VHIT v3w40-f26-n5 ('veq', 'AC', 'AE')
+  VHIT v3w40-f26-n5 ('veq', 'AC', 'CD')
+  VHIT v3w40-f26-n5 ('veq', 'AE', 'DE')
+  VHIT v3w40-f26-n5 ('veq', 'CD', 'DE')
+  VHIT v3w40-f26-n5 ('vpara', 'AC', 'DE')
+  VHIT v3w40-f26-n5 ('vpara', 'AE', 'CD')
+  OHIT v3w40-f26-n5 ('coll3', 'OABD', 'OACD', 'XABCE')
+  OHIT v3w40-f26-n5 ('coll3', 'OABD', 'OACD', 'XADCE')
+  OHIT v3w40-f26-n5 ('coll3', 'OABD', 'OACD', 'XBDCE')
+  OHIT v3w40-f26-n5 ('coll3', 'OABD', 'OADE', 'XABCE')
+  OHIT v3w40-f26-n5 ('coll3', 'OABD', 'OADE', 'XADCE')
+  OHIT v3w40-f26-n5 ('coll3', 'OABD', 'OADE', 'XBDCE')
+  OHIT v3w40-f26-n5 ('coll3', 'OACD', 'OADE', 'XABCE')
+  OHIT v3w40-f26-n5 ('coll3', 'OACD', 'OADE', 'XADCE')
+v3w40-f27-n5 CONDS [('perp', 'AC', 'BE'), ('para', 'AD', 'BE'), ('perp', 'AB', 'CD')] VHITS 0 OHITS 4
+  OHIT v3w40-f27-n5 ('para', 'XABCD,OACD', 'CD')
+  OHIT v3w40-f27-n5 ('para', 'XBECD,OACD', 'CD')
+  OHIT v3w40-f27-n5 ('perp', 'XABCD,OACD', 'AB')
+  OHIT v3w40-f27-n5 ('perp', 'XBECD,OACD', 'AB')
+v3w40-f28-n5 barren
+v3w40-f29-n5 underdet 0
+v3w40-f30-n5 barren
+v3w40-f31-n5 barren
+v3w40-f32-n5 barren
+v3w40-f33-n5 underdet 0
+v3w40-f34-n5 barren
+v3w40-f35-n5 barren
+v3w40-f36-n5 barren
+v3w40-f37-n5 CONDS [('eq', 'BC', 'CE'), ('eq', 'BC', 'CD'), ('eq', 'AB', 'AD')] VHITS 1 OHITS 40
+  VHIT v3w40-f37-n5 ('vperp', 'AC', 'BD')
+  OHIT v3w40-f37-n5 ('coll3', 'OABD', 'OBCD', 'XACBD')
+  OHIT v3w40-f37-n5 ('coll3', 'OABD', 'OBCD', 'XACBE')
+  OHIT v3w40-f37-n5 ('coll3', 'OABD', 'OBCD', 'XACDE')
+  OHIT v3w40-f37-n5 ('coll3', 'OABD', 'OBDE', 'XACBD')
+  OHIT v3w40-f37-n5 ('coll3', 'OABD', 'OBDE', 'XACBE')
+  OHIT v3w40-f37-n5 ('coll3', 'OABD', 'OBDE', 'XACDE')
+  OHIT v3w40-f37-n5 ('coll3', 'OBCD', 'OBDE', 'XACBD')
+  OHIT v3w40-f37-n5 ('coll3', 'OBCD', 'OBDE', 'XACBE')
+v3w40-f38-n5 underdet 0
+v3w40-f39-n5 barren

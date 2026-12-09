@@ -2248,3 +2248,8 @@ Random-family mining: 6 parallel workers sampling random 3-condition families (e
 - Built exact solver for cyclic hexagons where all 6 lines through Pi perpendicular to chord P(i-1)P(i+1) concur at a point P (4 constraints on 5 dof; solves robustly, 11/20 seeds).
 - FINDING: in every pedal-full hexagon found, the three main diagonals P0P3, P1P4, P2P5 CONCUR (~1e-11 across all seeds). The TST-type Qi collapse to that single concurrency point — the n=6 TST analogue degenerates. Untested whether forced theorem or solver-branch attractor; either way the direct n=6 analogue is degenerate and dead as a candidate. Open question logged: does pedal-full imply diagonal concurrence trivially? (the pedal line at Pi is the altitude of triangle P(i-1)PiP(i+1))
 - Steer: partial-pedal subsets + coupling conditions remain unexplored.
+
+### Miner v3 triage analysis (22:45–23:00) — structural obstruction discovered
+- ~15 vhit families triaged; ALL die to one of five triviality patterns: (1) eq-transitivity chains, (2) para-transitivity, (3) para-perp substitution, (4) perp-perp parallel triviality, (5) equal-length pairs placing points on perpendicular bisectors (2-line kills with decoys), plus SSS-congruence reflection symmetries and 1-line vector parallelogram propagation.
+- STRUCTURAL OBSTRUCTION: any family with 2+ equal-length conditions chained over shared endpoints decomposes into perpendicular-bisector incidences — such families are hopeless for benchmark difficulty. Miners rebiased to at most one eq per family (23:02, fleet m5*). implication-closure filter added to suppress trivially-implied hits.
+- Triage automation: triage.py classifies hits into kill categories.

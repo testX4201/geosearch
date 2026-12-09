@@ -1,0 +1,67 @@
+/home/ubuntu/repos/geosearch/miner3.py:35: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  signs.append(np.cross(b-a,c-b))
+v3w45-f0-n5 underdet 0
+/home/ubuntu/repos/geosearch/miner3.py:26: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  if c[0]=='para': r.append(np.cross(v1,v2))
+v3w45-f1-n5 barren
+v3w45-f2-n5 underdet 0
+v3w45-f3-n5 CONDS [('eq', 'AB', 'BD'), ('eq', 'AC', 'BE'), ('eq', 'BC', 'DE')] VHITS 0 OHITS 11
+  OHIT v3w45-f3-n5 ('coll3', 'OABD', 'OACE', 'OBCE')
+  OHIT v3w45-f3-n5 ('coll3', 'OABD', 'OACE', 'OCDE')
+  OHIT v3w45-f3-n5 ('coll3', 'OABD', 'OBCE', 'OCDE')
+  OHIT v3w45-f3-n5 ('concyc', 'XABCE,OABD', 'AC')
+  OHIT v3w45-f3-n5 ('concyc', 'XABCE,OABD', 'BE')
+  OHIT v3w45-f3-n5 ('concyc', 'XACBE,OABD', 'AB')
+  OHIT v3w45-f3-n5 ('concyc', 'XACBE,OABD', 'CE')
+  OHIT v3w45-f3-n5 ('concyc', 'XBCDE,OABD', 'BD')
+v3w45-f4-n5 CONDS [('eq', 'BD', 'DE'), ('para', 'AC', 'DE'), ('eq', 'AE', 'DE')] VHITS 0 OHITS 1
+  OHIT v3w45-f4-n5 ('concyc', 'XAECD,OACD', 'CE')
+v3w45-f5-n5 barren
+v3w45-f6-n5 barren
+v3w45-f7-n5 barren
+v3w45-f8-n5 underdet 0
+v3w45-f9-n5 underdet 0
+v3w45-f10-n5 underdet 0
+v3w45-f11-n5 CONDS [('perp', 'BE', 'CD'), ('eq', 'BE', 'CE'), ('para', 'AC', 'DE')] VHITS 0 OHITS 1
+  OHIT v3w45-f11-n5 ('concyc', 'XABDE,OABC', 'BE')
+v3w45-f12-n5 CONDS [('eq', 'BC', 'BE'), ('para', 'AD', 'BC'), ('para', 'AC', 'BE')] VHITS 0 OHITS 1
+  OHIT v3w45-f12-n5 ('para', 'XACBD,XAEBC', 'DE')
+v3w45-f13-n5 underdet 0
+v3w45-f14-n5 underdet 0
+v3w45-f15-n5 underdet 0
+v3w45-f16-n5 barren
+v3w45-f17-n5 underdet 1
+v3w45-f18-n5 underdet 0
+v3w45-f19-n5 underdet 3
+v3w45-f20-n5 barren
+v3w45-f21-n5 CONDS [('eq', 'AD', 'CD'), ('para', 'AE', 'BD'), ('para', 'AB', 'CD')] VHITS 0 OHITS 2
+  OHIT v3w45-f21-n5 ('concyc', 'XBDCE,OACE', 'CD')
+  OHIT v3w45-f21-n5 ('para', 'XABDE,XACBD', 'CE')
+v3w45-f22-n5 underdet 0
+v3w45-f23-n5 barren
+v3w45-f24-n5 underdet 0
+v3w45-f25-n5 underdet 3
+v3w45-f26-n5 underdet 0
+v3w45-f27-n5 CONDS [('perp', 'AC', 'BD'), ('eq', 'AE', 'BC'), ('eq', 'AC', 'BE')] VHITS 1 OHITS 170
+  VHIT v3w45-f27-n5 ('vpara', 'AB', 'CE')
+  OHIT v3w45-f27-n5 ('coll3', 'OABC', 'OABD', 'OCDE')
+  OHIT v3w45-f27-n5 ('coll3', 'OABC', 'OABD', 'XACBE')
+  OHIT v3w45-f27-n5 ('coll3', 'OABC', 'OABD', 'XAEBC')
+  OHIT v3w45-f27-n5 ('coll3', 'OABC', 'OABE', 'OACE')
+  OHIT v3w45-f27-n5 ('coll3', 'OABC', 'OABE', 'OBCE')
+  OHIT v3w45-f27-n5 ('coll3', 'OABC', 'OABE', 'XABCD')
+  OHIT v3w45-f27-n5 ('coll3', 'OABC', 'OABE', 'XABDE')
+  OHIT v3w45-f27-n5 ('coll3', 'OABC', 'OABE', 'XACBD')
+v3w45-f28-n5 CONDS [('eq', 'AE', 'BC'), ('para', 'AB', 'CE'), ('eq', 'AD', 'DE')] VHITS 1 OHITS 179
+  VHIT v3w45-f28-n5 ('veq', 'AC', 'BE')
+  OHIT v3w45-f28-n5 ('coll3', 'OABC', 'OABD', 'OCDE')
+  OHIT v3w45-f28-n5 ('coll3', 'OABC', 'OABD', 'XACBE')
+  OHIT v3w45-f28-n5 ('coll3', 'OABC', 'OABD', 'XAEBC')
+  OHIT v3w45-f28-n5 ('coll3', 'OABC', 'OABE', 'OACE')
+  OHIT v3w45-f28-n5 ('coll3', 'OABC', 'OABE', 'OBCE')
+  OHIT v3w45-f28-n5 ('coll3', 'OABC', 'OABE', 'OCDE')
+  OHIT v3w45-f28-n5 ('coll3', 'OABC', 'OABE', 'XABCD')
+  OHIT v3w45-f28-n5 ('coll3', 'OABC', 'OABE', 'XABDE')
+v3w45-f29-n5 CONDS [('eq', 'AC', 'AE'), ('para', 'AB', 'CD'), ('eq', 'BE', 'CE')] VHITS 0 OHITS 1
+  OHIT v3w45-f29-n5 ('concyc', 'XABDE,OCDE', 'AE')
+v3w45-f30-n5 underdet 0
