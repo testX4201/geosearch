@@ -2521,3 +2521,16 @@ Mixed lanes relaunched over non-opposite cyclic quadruples, including base-only 
 - **Negative structural result:** exhaustive base scan of every non-Brianchon cyclic vertex quadruple in tangential pentagons (5/5) and nearly all tangential hexagons found no persistent nonlinear scan hit. Thus “incircle + one cyclic quadruple” alone is barren in the current elementary grammar once opposite-diagonal Brianchon cases are removed. This is useful negative evidence: additional genuinely coupled metric/angular constraints are required.
 - **Kill pattern: cyclic-Ptolemy substitution.** Example `mxw91-f17`: with cyclic ordered `ACDE`, Ptolemy already gives `AC·DE + AE·CD = AD·CE`; since input `CE=AB`, the target `AC·DE+AE·CD=AB·AD` is immediate substitution. Example `mxw92-f8`: cyclic `ABCE` gives `AB·CE+AE·BC=AC·BE`; target RHS `BD·BE` merely substitutes input `AC=BD`. Both dead in one line. Added cyclic-quadruple Ptolemy consequences to scan input closure.
 - Resource purge: stopped generic free-polygon, pure tangential, and old minimizer lanes; compute is now concentrated on mixed tangential+cyclic continuous families plus validators. This is a strategic narrowing, not evidence that the older lanes are impossible.
+
+### 07:55-08:10 AEDT — tangent-length additive substitution purge
+
+- **Kill `mxw93-f3`:** target `BC+DE=CD+CE` under input `CE+AF=EF+AB` in a tangential hexagon. Write side lengths using vertex tangent lengths \(x_A,\ldots,x_F\). The input becomes
+  \[
+  CE+(x_F+x_A)=(x_E+x_F)+(x_A+x_B)\implies CE=x_B+x_E,
+  \]
+  while the target becomes
+  \[
+  (x_B+x_C)+(x_D+x_E)=(x_C+x_D)+CE\implies CE=x_B+x_E.
+  \]
+  Same equation. Two lines; all other conditions irrelevant. Dead.
+- **Filter added:** formal tangent-length substitution for additive length relations. Polygon sides become \(x_i+x_{i+1}\), diagonals remain independent symbols, and any target in the linear span of input additive vectors is rejected. This is exact algebra, not a numerical heuristic.

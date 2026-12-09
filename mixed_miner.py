@@ -381,6 +381,45 @@ def tangential_side_angle_trivial(conds,hit,n):
     return False
 
 
+def tangential_additive_trivial(conds,hit,n):
+    """Formal tangent-length substitution for additive length relations in a tangential polygon.
+    Polygon side V_iV_{i+1} is x_i+x_{i+1}; diagonals remain independent symbols. If the
+    target vector lies in the span of input additive vectors after this substitution, the hit
+    is immediate tangent-length algebra."""
+    if hit[0]!='vsum':return False
+    V=VALL[:n]
+    sideidx={canonical_seg(V[i],V[(i+1)%n]):(i,(i+1)%n) for i in range(n)}
+    syms=['x%d'%i for i in range(n)]
+    def termsig(seg):
+        sg=canonical_seg(*seg)
+        if sg in sideidx:
+            i,j=sideidx[sg];return (('x%d'%i,1),('x%d'%j,1))
+        if sg not in syms:syms.append(sg)
+        return ((sg,1),)
+    def vec(terms):
+        d={}
+        for sg,coef in terms:
+            for x,e in termsig(sg):d[x]=d.get(x,0)+coef*e
+        return d
+    rows=[];allsyms=set()
+    def addrow(rr):
+        vv=vec(rr);rows.append(vv);allsyms.update(vv)
+    for c in conds:
+        if c[0]=='eq':addrow([(c[1],1),(c[2],-1)])
+        elif c[0]=='sum':addrow([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)])
+    tv=vec([(hit[1][0],1),(hit[1][1],1),(hit[2][0],-1),(hit[2][1],-1)])
+    allsyms.update(tv)
+    if not rows:return False
+    names=sorted(allsyms);ix={x:i for i,x in enumerate(names)}
+    def dense(v):
+        z=np.zeros(len(names))
+        for x,e in v.items():z[ix[x]]=e
+        return z
+    R=np.array([dense(v) for v in rows],dtype=float).T;t=dense(tv)
+    if not np.any(t):return True
+    return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(np.column_stack([R,t]),tol=1e-9)
+
+
 def tangential_worker(wid,n,nfams,k,seed,batch=512):
     rng=np.random.RandomState(seed+wid*9173);device='cuda' if torch.cuda.is_available() else 'cpu'
     for f in range(nfams):
@@ -461,11 +500,11 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
         ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
         ocommon={h for h in ocommon if not tangential_universal(h,n)[0] and not brianchon_angle_transfer(h,scaninputanglekeys,n)}
-        vcommon={h for h in vcommon if not gpu_miner.side_angle_collinearity_trivial(scanconds,h,n) and not gpu_miner.supplementary_chord_concyc_trivial(scanconds,h,n) and not gpu_miner.hidden_parallel_scan_trivial(scanconds,h,n) and not veq_sum_trivial(h,scanconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_area_trivial(scanconds,h,n)}
+        vcommon={h for h in vcommon if not gpu_miner.side_angle_collinearity_trivial(scanconds,h,n) and not gpu_miner.supplementary_chord_concyc_trivial(scanconds,h,n) and not gpu_miner.hidden_parallel_scan_trivial(scanconds,h,n) and not veq_sum_trivial(h,scanconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n)}
         if sum_difference_collapse(scanconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if gpu_miner.structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
         if gpu_miner.angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
-        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and (gpu_miner.input_implies_angle_equality(scanconds,h[1],h[2]) or gpu_miner.fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not gpu_miner.area_angle_product_trivial(scanconds,h,n) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not tangential_side_angle_trivial(conds,h,n) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_area_trivial(scanconds,h,n)}
+        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and (gpu_miner.input_implies_angle_equality(scanconds,h[1],h[2]) or gpu_miner.fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not gpu_miner.area_angle_product_trivial(scanconds,h,n) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not tangential_side_angle_trivial(conds,h,n) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n)}
         ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,scanconds)}
         ocommon={h for h in ocommon if not (h[0]=='pencil' and all(x.startswith('g') for x in h[1].split(',')))}
         ocommon={h for h in ocommon if not gpu_miner.linecoin_bisector_input(h,conds) and not gpu_miner.circumcenter_pencil_trivial(scanconds,h,n) and not gpu_miner.circumcenter_chord_collinearity_trivial(h)}
