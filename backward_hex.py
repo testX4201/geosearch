@@ -87,6 +87,14 @@ def two_center_fan_trivial(scanconds,h):
 def scan_world(inst,n):
  vv=[gpu_miner.vertex_angle_concyc(P,n,set(),set())|gpu_miner.vertex_relations(P,n,set(),set())|gpu_miner.vertex_product_relations(P,n,set(),set())|gpu_miner.vertex_ptol_relations(P,n,set(),set())|gpu_miner.vertex_area_sum_relations(P,n,set(),set(),set()) for P in inst]
  return set.intersection(*vv)
+def as_hit(t):
+ if t[0]=='ang':return ('vang',t[1],t[2])
+ if t[0]=='prod':return ('vprod',(t[1],t[2]),(t[3],t[4]))
+ if t[0]=='sum':return ('vsum',(t[1],t[2]),(t[3],t[4]))
+ if t[0]=='perp':return ('vperp',t[1],t[2])
+ if t[0]=='eq':return ('veq',t[1],t[2])
+ return (t[0],)+tuple(t[1:])
+
 def as_input(h):
  if h[0]=='vang':return ('ang',h[1],h[2])
  if h[0]=='vprod':return ('prod',h[1][0],h[1][1],h[2][0],h[2][1])
@@ -164,6 +172,9 @@ for step in range(100000):
  print('bwhex',wid,step,q1,q2,t,'solutions',len(inst),'rawhits',len(goods),flush=True)
  for h,ci in goods[:4]:
   fwd=[('cyc4',q1),('cyc4',q2),ci]
+  th=as_hit(t)
+  if gpu_miner.reflection_symmetry_dimension_trap(fwd,th,6):continue
+  if gpu_miner.directed_angle_chase_trivial(fwd,basequads,th,6):continue
   try:
    fs=lanevalidate.solve_mixed(fwd,6,seed=7000+step,batch=1024,need=5)
   except Exception:continue

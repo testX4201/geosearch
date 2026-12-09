@@ -2777,6 +2777,83 @@ def connector_forced_vertex_line(pair,brianchon=False):
                 if common2:return sorted(common2)[0]
     return None
 
+
+def xoncirc_directed_angle_chase_trivial(inputconds,basequads,hit,n):
+    """Directed line-direction linear algebra for intersection-on-circumcircle artifacts.
+    X=l1∩l2 lies on (u v w) exactly when the directed angle between l1,l2 equals
+    the directed angle between wu,wv. Test whether that line-direction equation is in
+    the span of input angle equalities and cyclic-quadrilateral chord congruences."""
+    if hit[0]!='xoncirc':return False
+    pr=parse_xobject(hit[1])
+    if not pr:return False
+    l1,l2=pr;T=hit[2]
+    V=VALL[:n];lines=[''.join(x) for x in combinations(V,2)];ix={s:i for i,s in enumerate(lines)}
+    def li(a,b):
+        s=''.join(sorted(a+b))
+        return ix.get(s)
+    def linevec(a,b):
+        k=li(a,b)
+        if k is None:return None
+        v=[0]*len(lines);v[k]=1
+        return v
+    def sub(u,v):return [x-y for x,y in zip(u,v)]
+    def order_at(b):
+        i=V.index(b);return [V[(i+k)%n] for k in range(1,n)]
+    def rawvec(t):
+        x,b,z=t[0],t[1],t[2]
+        if len({x,b,z})<3:return None
+        v=[0]*len(lines)
+        v[li(b,z)]+=1;v[li(b,x)]-=1
+        return v
+    def oriented_sign(t):
+        x,b,z=t[0],t[1],t[2];oo=order_at(b)
+        try:return 1 if oo.index(z)>oo.index(x) else -1
+        except ValueError:return 1
+    def unoriented_rel(a,b):
+        ca=canonical_angle(a);cb=canonical_angle(b)
+        va=rawvec(ca);vb=rawvec(cb)
+        sa=oriented_sign(ca);sb=oriented_sign(cb)
+        return [sa*x-sb*y for x,y in zip(va,vb)]
+    def directed_rel(u,x,v,y):
+        va=rawvec(u+x+v);vb=rawvec(u+y+v)
+        return [aa-bb for aa,bb in zip(va,vb)]
+    rels=[]
+    for c in inputconds:
+        if c[0]=='ang':rels.append(unoriented_rel(c[1],c[2]))
+    for q0 in basequads:
+        q=list(q0)
+        for ii,jj in combinations(range(4),2):
+            u,v=q[ii],q[jj];oth=[q[k] for k in range(4) if k not in (ii,jj)]
+            if len(oth)==2:rels.append(directed_rel(u,oth[0],v,oth[1]))
+    if not rels:return False
+    R=np.array(rels,dtype=float);r0=np.linalg.matrix_rank(R,tol=1e-9)
+    targets=[]
+    def add_target(u,v,w):
+        # (l1,l2) = (wu,wv), in line directions
+        a=linevec(*l2);b=linevec(*l1);c=linevec(w,v);d=linevec(w,u)
+        if None not in (a,b,c,d):targets.append(sub(sub(a,b),sub(c,d)))
+    for u in T:
+        if u not in l1:continue
+        for v in T:
+            if v==u or v not in l2:continue
+            for w in T:
+                if w not in (u,v):add_target(u,v,w)
+    # If the hit triple lies on an input cyclic quadruple, any three vertices of that
+    # quadruple determine the same circle; choose line-carrying vertices from the quadruple.
+    for q0 in basequads:
+        q=''.join(sorted(q0))
+        if not set(T)<=set(q):continue
+        for u in q:
+            if u not in l1:continue
+            for v in q:
+                if v==u or v not in l2:continue
+                for w in q:
+                    if w not in (u,v):add_target(u,v,w)
+    for tv in targets:
+        if not any(tv):return True
+        if np.linalg.matrix_rank(np.vstack([R,np.array(tv,dtype=float)]),tol=1e-9)==r0:return True
+    return False
+
 def connector_direction_input_trivial(hit,conds,n,brianchon=False):
     if hit[0] not in ('perp','para') or len(hit)<3 or ',' not in str(hit[1]):return False
     ln=connector_forced_vertex_line(hit[1],brianchon=brianchon)
@@ -3149,7 +3226,7 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         for c0 in conds:
             if c0[0]=='cyc4':suppseeds |= cyc_quad_suppkeys_gpu(c0[1])
         anglefind,angsuppkeys=angle_eq_supp_closure(scaninputanglekeys,suppseeds)
-        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not radius_after_hidden_cyclicity_trivial(h,xoncirc) and not xoncirc_angle_chase_trivial(h,anglefind,angsuppkeys,basequads) and not vertex_concyc_angle_chase_trivial(h,anglefind,angsuppkeys) and not ang2_perp_bisector_linecoin_trivial(scanconds,h,anglefind,angsuppkeys) and not connector_direction_input_trivial(h,scanconds,n) and not tangent_reim_concyc_trivial(h,scaninputanglekeys,basequads,n) and not cyclic_diagonal_midpoint_trivial(h,scanconds,basequads) and not circumcenter_isosceles_connector_trivial(h,scanconds,basequads,n)}
+        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not radius_after_hidden_cyclicity_trivial(h,xoncirc) and not xoncirc_angle_chase_trivial(h,anglefind,angsuppkeys,basequads) and not xoncirc_directed_angle_chase_trivial(scanconds,basequads,h,n) and not vertex_concyc_angle_chase_trivial(h,anglefind,angsuppkeys) and not ang2_perp_bisector_linecoin_trivial(scanconds,h,anglefind,angsuppkeys) and not connector_direction_input_trivial(h,scanconds,n) and not tangent_reim_concyc_trivial(h,scaninputanglekeys,basequads,n) and not cyclic_diagonal_midpoint_trivial(h,scanconds,basequads) and not circumcenter_isosceles_connector_trivial(h,scanconds,basequads,n)}
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
