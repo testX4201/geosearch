@@ -5,7 +5,7 @@ import numpy as np
 import lanevalidate
 from poly_triager import target_res
 
-PRIO={'vconcyc4':0,'vcoll':1,'concyc':2,'linecoin':3,'pencil':4,'mid':5,'vareasum':6,'vptol':7,'vprod3':8,'vprod':9,'vsum':10,'varea':11,'veq':12,'vperp':13,'on':14,'perp':15,'para':16,'coll3':17,'vang':90,'vpara':91}
+PRIO={'vconcyc4':0,'vcoll':1,'concyc':2,'linecoin':3,'pencil':4,'mid':5,'vmid':6,'vareasum':7,'vptol':8,'vprod3':9,'vprod':10,'vsum':11,'varea':12,'veq':13,'vperp':14,'on':15,'perp':16,'para':17,'coll3':18,'vang':90,'vpara':91}
 DONE=set()
 OUT='validation_results.jsonl'
 if os.path.exists(OUT):
@@ -42,7 +42,7 @@ def parse_file(path):
 def vals_for(conds,n,h,lane,seed):
     solve=lanevalidate.solver_for(lane)
     try:
-        inst=solve(conds,seed=seed,batch=768,need=5) if lane=='in' else solve(conds,n,seed=seed,batch=768,need=5)
+        inst=solve(conds,seed=seed,batch=640,need=4) if lane=='in' else solve(conds,n,seed=seed,batch=640,need=4)
     except Exception:
         return {'error':traceback.format_exc(limit=1)}
     full=[]
@@ -54,10 +54,10 @@ def vals_for(conds,n,h,lane,seed):
         sub=[x for jj,x in enumerate(conds) if jj!=k];vals=[]
         for sd in range(seed+101+37*k,seed+105+37*k):
             try:
-                z=solve(sub,seed=sd,batch=512,need=2) if lane=='in' else solve(sub,n,seed=sd,batch=512,need=2)
+                z=solve(sub,seed=sd,batch=384,need=2) if lane=='in' else solve(sub,n,seed=sd,batch=384,need=2)
                 vals += [float(target_res(P,h)) for P in z[:2] if target_res(P,h)<100]
             except Exception:pass
-            if len(vals)>=3:break
+            if len(vals)>=2:break
         rel.append({'cond':repr(c),'vals':vals,'exact':bool(vals) and max(vals)<1e-8})
     return {'nfull':len(inst),'full':full,'relax':rel,'ndecoy':sum(r['exact'] for r in rel)}
 
@@ -65,12 +65,12 @@ def main():
     seenfam=set()
     while True:
         rows=[]
-        for path in glob.glob('cmF*.log')+glob.glob('g38*.log')+glob.glob('tgP*.log')+glob.glob('ifO*.log')+glob.glob('inP*.log'):
+        for path in glob.glob('cmJ*.log')+glob.glob('g42*.log')+glob.glob('tgT*.log')+glob.glob('ifS*.log')+glob.glob('inT*.log'):
             rows += parse_file(path)
         new=[]
         for lane,tag,conds,hits in rows:
             for h in hits:
-                key=lane+'|'+tag+'|'+repr(h)
+                key=lane+'|'+tag+'|'+repr(conds)+'|'+repr(h)
                 if key not in DONE:new.append((key,lane,tag,conds,h))
         if new:
             print('queue',len(new),flush=True)

@@ -498,6 +498,10 @@ def vertex_relations(P,n,inputkeys,eqclasses):
     for i,j,k in combinations(range(n),3):
         if coll3(P[i],P[j],P[k])<1e-9:
             out.add(('vcoll',''.join(sorted(V[i]+V[j]+V[k]))))
+    for i in range(n):
+        for j,k in combinations([x for x in range(n) if x!=i],2):
+            if np.linalg.norm(P[i]-(P[j]+P[k])/2)<1e-9:
+                out.add(('vmid',V[i]+V[j]+V[k]))
     for s1,s2 in combinations(segs,2):
         key=tuple(sorted([s1,s2]))
         v1,v2=seg(s1),seg(s2)

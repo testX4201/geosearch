@@ -68,6 +68,7 @@ def rand_free_inner(rng):
         for x in c[1:]:
             if isinstance(x,str):usedv.update(x)
     if len(usedv)<6:return None
+    if any(c[0]=='areasum' and gpu_miner.universal_area_relation([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)],6) for c in out):return None
     return out
 
 inner_miner.rand_inner_conds=lambda rng:rand_free_inner(rng)

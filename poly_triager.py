@@ -41,6 +41,9 @@ def target_res(P,h):
             a,b,c=[pt(P,x) for x in t]
             return np.cross(b-a,c-a)/2
         return abs(sar(h[1][0])+sar(h[1][1])-sar(h[2][0])-sar(h[2][1]))
+    if typ=='vmid':
+        a=pt(P,h[1][0]);b=pt(P,h[1][1]);c=pt(P,h[1][2])
+        return np.linalg.norm(a-(b+c)/2)
     if typ=='vsum':return abs(L(P,h[1][0])+L(P,h[1][1])-L(P,h[2][0])-L(P,h[2][1]))
     if typ=='vprod3':return abs(L(P,h[1][0])*L(P,h[1][1])*L(P,h[1][2])-L(P,h[2][0])*L(P,h[2][1])*L(P,h[2][2]))
     if typ=='vptol':return abs(L(P,h[1][0])*L(P,h[1][1])+L(P,h[2][0])*L(P,h[2][1])-L(P,h[3][0])*L(P,h[3][1]))

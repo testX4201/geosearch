@@ -2422,3 +2422,10 @@ No clean survivor. The hidden-equilateral pentagon was the most elegant structur
 - Added direct vertex-collinearity targets (`vcoll`, especially important for interior-point/diagonal conclusions) and validation support.
 - Added signed two-plus-two triangle-area-sum inputs/targets (`areasum`) with vectorized scanning, linear-span filtering, and random-generic controls rejecting universal oriented-area identities. This opens the ISL-2019-G5-style area-coupled interior-point space without copying its exact four-area statement.
 - Relaunched the fleet with an additional anchored interior-point lane (`AF=AE`, `BF=BC`, nonlinear polygon couplings) inspired by, but not identical to, ISL 2019 G5.
+
+### Follow-up miner hardening (~04:00 AEDT)
+- Added additive linear-span inference of length equalities from systems of two-term sums. This kills artifacts such as `s+CE=BD+AC` and `s+DE=BD+AC` implying `CE=DE`, after which product hits were tautological.
+- Added universal oriented-area nullspace quotienting. Raw area-sum scans otherwise produced dozens of trivial affine identities or input-plus-universal linear combinations.
+- Fixed tangent-lane `areasum` residuals and reject vacuous universal area-sum inputs.
+- Added structural-collapse screening: families simultaneously forcing multiple independent simple consequences (`veq`/`vpara`/`vperp`) are treated as rigid rhombus/parallelogram/equilateral artifacts rather than candidates.
+- Added direct vertex-midpoint targets (`vmid`) alongside vertex collinearity. Validation queue now prioritizes hidden collinearity/concyclicity/midpoint/area-sum/nonlinear metric conclusions and skips plain angle-chase targets.

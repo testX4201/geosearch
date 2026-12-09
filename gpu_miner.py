@@ -1205,6 +1205,28 @@ def implied_equalities_metric(conds,n):
                         break
             if changed:break
         if changed:continue
+        # additive linear-span consequences among length equalities and two-term sums
+        parent,find=cls_key([])
+        rows=[]
+        def lvec(terms):
+            vv=np.zeros(len(segs))
+            for ss,e in terms:
+                r=find(ss)
+                if r in ix:vv[ix[r]]+=e
+            return vv
+        for c in base:
+            if c[0]=='eq':rows.append(lvec([(c[1],1),(c[2],-1)]))
+            elif c[0]=='sum':rows.append(lvec([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)]))
+        if rows:
+            R=np.array(rows,dtype=float).T
+            for a,b in combinations(segs,2):
+                if find(a)==find(b):continue
+                tv=lvec([(a,1),(b,-1)])
+                if np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(np.column_stack([R,tv]),tol=1e-9):
+                    key=tuple(sorted([a,b]))
+                    base.append(('eq',key[0],key[1]));inferred.add(key);changed=True
+                    break
+        if changed:continue
         # additive cancellation inside sum conditions
         parent,find=cls_key([])
         from collections import Counter
@@ -1464,6 +1486,25 @@ def vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,inputkeys=None):
     return out
 
 
+def structural_simple_collapse(vcommon):
+    """Several independent simple metric/affine consequences usually mean a rhombus,
+    parallelogram, equilateral triangle, or other rigid symmetric artifact."""
+    pars={tuple(sorted(h[1:])) for h in vcommon if h[0]=='vpara'}
+    pers={tuple(sorted(h[1:])) for h in vcommon if h[0]=='vperp'}
+    parent={}
+    def find(x):
+        parent.setdefault(x,x)
+        while parent[x]!=x:parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb:parent[ra]=rb
+    for h in vcommon:
+        if h[0]=='veq':union(h[1],h[2])
+    eqreps={find(h[1]) for h in vcommon if h[0]=='veq'}
+    return len(pars)+len(pers)+len(eqreps)>=2
+
+
 def canon_areasum_key(pair1,pair2):
     a=tuple(sorted(''.join(sorted(x)) for x in pair1));b=tuple(sorted(''.join(sorted(x)) for x in pair2))
     return tuple(sorted([a,b]))
@@ -1487,7 +1528,7 @@ def _areasum_entries(n):
     _AREASUM_CACHE[n]=(entries,arr)
     return entries,arr
 
-def additive_area_trivial(conds,hit):
+def additive_area_trivial(conds,hit,n=None):
     """Detect area-sum targets in the linear span of input area/areasum equations."""
     if hit[0]!='vareasum':return False
     rows=[];tris=set()
@@ -1508,13 +1549,23 @@ def additive_area_trivial(conds,hit):
         return v
     R=np.array([vec(r) for r in rows],dtype=float).T;tv=vec(tterms)
     if not np.any(tv):return True
+    # Quotient out the universal oriented-area relations holding for every point configuration.
+    if n is None:n=max(5,max((VALL.index(x)+1 for t in tris for x in t),default=5))
+    alltris,ns=_area_nullspace(n)
+    extra=[]
+    for u in ns:
+        vv=np.zeros(len(tl))
+        for t,coef in zip(alltris,u):
+            if t in ix:vv[ix[t]]=coef
+        if np.linalg.norm(vv)>1e-9:extra.append(vv)
+    if extra:R=np.column_stack([R,np.array(extra).T])
     return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(np.column_stack([R,tv]),tol=1e-9)
 _AREA_CTRL={}
 def _area_controls(n):
     if n in _AREA_CTRL:return _AREA_CTRL[n]
     rng=np.random.RandomState(9917+n)
     rows=[]
-    for z in range(4):
+    for z in range(80):
         Q=rng.randn(n,2)*2+np.arange(n)[:,None]*np.array([3.0,0.0])
         V=VALL[:n];vals=[]
         for tt in combinations(V,3):
@@ -1523,6 +1574,16 @@ def _area_controls(n):
         rows.append(np.array(vals))
     _AREA_CTRL[n]=([''.join(x) for x in combinations(VALL[:n],3)],np.array(rows))
     return _AREA_CTRL[n]
+_AREA_NULL={}
+def _area_nullspace(n):
+    if n in _AREA_NULL:return _AREA_NULL[n]
+    tris,M=_area_controls(n)
+    _,sv,Vt=np.linalg.svd(M)
+    rank=int(np.sum(sv>1e-10*(sv[0] if len(sv) else 1.0)))
+    ns=Vt[rank:]
+    _AREA_NULL[n]=(tris,ns)
+    return tris,ns
+
 
 def universal_area_relation(terms,n):
     """True if a signed linear triangle-area relation holds for random generic point sets."""
@@ -1627,9 +1688,10 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,inputanglekeys) and not line_hit_input_trivial(h,inputkeys,inputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
+        if structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n)
-        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and input_implies_angle_equality(conds,h[1],h[2])) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h)}
-        vcommon={h for h in vcommon if not multiplicative_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h)}
+        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and input_implies_angle_equality(conds,h[1],h[2])) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
+        vcommon={h for h in vcommon if not multiplicative_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
         ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,inputanglekeys,conds)}
         ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds)}
         if vcommon or acommon or ocommon:

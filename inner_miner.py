@@ -34,9 +34,9 @@ def seeds_inner(batch,rng,device):
     return torch.tensor(np.array(out),dtype=torch.float64,device=device)
 
 def rand_inner_conds(rng):
-    # fixed ISL-2019-style anchoring of P=F, plus 2 or 3 coupled polygon-only nonlinear conditions
+    # fixed ISL-2019-style anchoring of P=F, plus nonlinear couplings that may involve F
     base=[('eq','AF','AE'),('eq','BF','BC')]
-    V='ABCDE';segs=[''.join(x) for x in combinations(V,2)]
+    V='ABCDEF';segs=[''.join(x) for x in combinations(V,2)]
     triples=[]
     for b in V:
         others=[x for x in V if x!=b]
@@ -81,7 +81,9 @@ def rand_inner_conds(rng):
             if key in used:continue
             used.add(key);extra.append((t,t1,t2))
     conds=base+extra if len(extra)==target else None
+    if extra and not any(any(isinstance(x,str) and 'F' in x for x in c[1:]) for c in extra):return None
     if conds is not None and gpu_miner.angle_fan_decoys(conds,5):return None
+    if conds is not None and any(c[0]=='areasum' and gpu_miner.universal_area_relation([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)],6) for c in conds):return None
     return conds
 
 def inner_worker(wid,nfams,seed,batch=512):
@@ -125,9 +127,10 @@ def inner_worker(wid,nfams,seed,batch=512):
         xmap=isosceles_x_map(inputanglekeys)
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
         ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,inputanglekeys) and not line_hit_input_trivial(h,inputkeys,inputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
-        vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_area_trivial(augconds,h)}
+        vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_area_trivial(augconds,h,n)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
-        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and gpu_miner.input_implies_angle_equality(conds,h[1],h[2])) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_area_trivial(augconds,h)}
+        if gpu_miner.structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
+        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and gpu_miner.input_implies_angle_equality(conds,h[1],h[2])) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_area_trivial(augconds,h,n)}
         ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,inputanglekeys,conds)}
         # require at least one reported hit involving the interior point F, otherwise P is decorative here
         def usesF(h):return 'F' in str(h)
