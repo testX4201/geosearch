@@ -1,0 +1,32 @@
+fw31-f0-n5 CONDS [('eq', 'BC', 'CE'), ('eq', 'AE', 'BD'), ('para', 'AB', 'DE')] VHITS 0 OHITS 4
+  OHIT fw31-f0-n5 ('perp', 'OABC,OABD', 'DE')
+  OHIT fw31-f0-n5 ('perp', 'OABC,OABE', 'DE')
+  OHIT fw31-f0-n5 ('perp', 'OADE,OCDE', 'AB')
+  OHIT fw31-f0-n5 ('perp', 'OBDE,OCDE', 'AB')
+fw31-f1-n5 barren
+fw31-f2-n5 barren
+fw31-f3-n5 barren
+fw31-f4-n5 barren
+fw31-f5-n5 CONDS [('eq', 'AB', 'BD'), ('perp', 'AE', 'CD'), ('eq', 'AD', 'CD')] VHITS 0 OHITS 5
+  OHIT fw31-f5-n5 ('para', 'OABE,OACE', 'CD')
+  OHIT fw31-f5-n5 ('para', 'OACD,OBCD', 'AE')
+  OHIT fw31-f5-n5 ('para', 'OACD,OCDE', 'AE')
+  OHIT fw31-f5-n5 ('para', 'OACE,OADE', 'CD')
+  OHIT fw31-f5-n5 ('para', 'OBCD,OCDE', 'AE')
+fw31-f6-n5 CONDS [('eq', 'BE', 'CE'), ('eq', 'AB', 'AC'), ('perp', 'AD', 'CE')] VHITS 1 OHITS 4
+  VHIT fw31-f6-n5 ('vperp', 'AE', 'BC')
+  OHIT fw31-f6-n5 ('para', 'OABC,OBCD', 'AE')
+  OHIT fw31-f6-n5 ('para', 'OABE,OADE', 'BC')
+  OHIT fw31-f6-n5 ('para', 'OACE,OADE', 'BC')
+  OHIT fw31-f6-n5 ('para', 'OBCD,OBCE', 'AE')
+fw31-f7-n5 CONDS [('eq', 'AB', 'AD'), ('para', 'AC', 'DE'), ('eq', 'AB', 'AC')] VHITS 0 OHITS 9
+  OHIT fw31-f7-n5 ('para', 'XABDE,OBCD', 'AB')
+  OHIT fw31-f7-n5 ('para', 'XACBD,OBCD', 'AC')
+  OHIT fw31-f7-n5 ('para', 'XACBE,OBCD', 'AC')
+  OHIT fw31-f7-n5 ('para', 'XADBC,OBCD', 'AD')
+  OHIT fw31-f7-n5 ('para', 'XADBE,OBCD', 'AD')
+  OHIT fw31-f7-n5 ('para', 'XADCE,OBCD', 'AD')
+fw31-f8-n5 barren
+fw31-f9-n5 barren
+fw31-f10-n5 underdet 0
+fw31-f11-n5 underdet 0

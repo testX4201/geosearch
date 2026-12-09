@@ -1,2 +1,15 @@
 w3-f0-n5 barren
 w3-f1-n5 barren
+w3-f2-n5 underdet [('para', 'BD', 'CE'), ('eq', 'BD', 'BE'), ('eq', 'AC', 'AE')] 7
+w3-f3-n5 barren
+w3-f4-n5 barren
+w3-f5-n5 barren
+w3-f6-n5 barren
+w3-f7-n5 barren
+w3-f8-n5 barren
+w3-f9-n5 barren
+w3-f10-n5 barren
+w3-f11-n5 underdet [('para', 'AE', 'CD'), ('eq', 'AC', 'AD'), ('eq', 'AD', 'CE')] 1
+w3-f12-n5 barren
+w3-f13-n5 barren
+w3-f14-n5 underdet [('eq', 'BD', 'CE'), ('para', 'AB', 'DE'), ('para', 'AC', 'DE')] 2

@@ -1,0 +1,11 @@
+fw35-f0-n6 barren
+fw35-f1-n6 CONDS [('para', 'BF', 'CE'), ('para', 'BD', 'EF'), ('perp', 'AC', 'DE')] VHITS 0 OHITS 11
+  OHIT fw35-f1-n6 ('perp', 'OABF,OBCF', 'CE')
+  OHIT fw35-f1-n6 ('perp', 'OABF,OBDF', 'CE')
+  OHIT fw35-f1-n6 ('perp', 'OABF,OBEF', 'CE')
+  OHIT fw35-f1-n6 ('perp', 'OACE,OBCE', 'BF')
+  OHIT fw35-f1-n6 ('perp', 'OACE,OCDE', 'BF')
+  OHIT fw35-f1-n6 ('perp', 'OACE,OCEF', 'BF')
+fw35-f2-n6 barren
+fw35-f3-n6 barren
+fw35-f4-n6 barren

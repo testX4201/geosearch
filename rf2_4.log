@@ -5,3 +5,12 @@ w4-f3-n5 barren
 w4-f4-n5 barren
 w4-f5-n5 barren
 w4-f6-n5 barren
+w4-f7-n5 barren
+w4-f8-n5 barren
+w4-f9-n5 barren
+w4-f10-n5 barren
+w4-f11-n5 CONDS [('perp', 'BC', 'DE'), ('para', 'AC', 'DE'), ('perp', 'BD', 'CE')] HITS 1
+  HIT w4-f11-n5 ('concyc', 'XBCDE,XBDCE', 'BE')
+w4-f12-n5 barren
+w4-f13-n5 barren
+w4-f14-n5 underdet [('eq', 'BC', 'CD'), ('para', 'AE', 'BD'), ('eq', 'AB', 'BC')] 5

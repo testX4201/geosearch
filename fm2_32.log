@@ -1,0 +1,30 @@
+fw32-f0-n5 barren
+fw32-f1-n5 CONDS [('para', 'AB', 'CD'), ('perp', 'AB', 'DE'), ('eq', 'BE', 'CD')] VHITS 0 OHITS 5
+  OHIT fw32-f1-n5 ('perp', 'OABC,OABD', 'CD')
+  OHIT fw32-f1-n5 ('perp', 'OABC,OABE', 'CD')
+  OHIT fw32-f1-n5 ('perp', 'OABD,OABE', 'CD')
+  OHIT fw32-f1-n5 ('perp', 'OACD,OBCD', 'AB')
+  OHIT fw32-f1-n5 ('perp', 'OACD,OCDE', 'AB')
+fw32-f2-n5 barren
+fw32-f3-n5 CONDS [('para', 'BE', 'CD'), ('eq', 'AB', 'AD'), ('eq', 'AD', 'BD')] VHITS 0 OHITS 1
+  OHIT fw32-f3-n5 ('concyc', 'XAECD,OABE', 'AD')
+fw32-f4-n5 barren
+fw32-f5-n5 barren
+fw32-f6-n5 barren
+fw32-f7-n5 underdet 0
+fw32-f8-n5 CONDS [('perp', 'AB', 'CD'), ('perp', 'BD', 'CE'), ('eq', 'AC', 'BE')] VHITS 0 OHITS 7
+  OHIT fw32-f8-n5 ('concyc', 'XABCD,XBDCE', 'BC')
+  OHIT fw32-f8-n5 ('para', 'OABC,OABD', 'CD')
+  OHIT fw32-f8-n5 ('para', 'OABC,OABE', 'CD')
+  OHIT fw32-f8-n5 ('para', 'OABD,OABE', 'CD')
+  OHIT fw32-f8-n5 ('para', 'OACD,OBCD', 'AB')
+  OHIT fw32-f8-n5 ('para', 'OACD,OCDE', 'AB')
+fw32-f9-n5 CONDS [('para', 'AC', 'DE'), ('eq', 'AB', 'AD'), ('para', 'AE', 'BD')] VHITS 0 OHITS 6
+  OHIT fw32-f9-n5 ('concyc', 'XACBE,OBDE', 'AB')
+  OHIT fw32-f9-n5 ('perp', 'OABC,OACD', 'DE')
+  OHIT fw32-f9-n5 ('perp', 'OACD,OACE', 'DE')
+  OHIT fw32-f9-n5 ('perp', 'OADE,OBDE', 'AC')
+  OHIT fw32-f9-n5 ('perp', 'OADE,OCDE', 'AC')
+  OHIT fw32-f9-n5 ('perp', 'OBDE,OCDE', 'AC')
+fw32-f10-n5 underdet 0
+fw32-f11-n5 barren

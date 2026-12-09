@@ -1,0 +1,25 @@
+fw33-f0-n5 barren
+fw33-f1-n5 underdet 3
+fw33-f2-n5 barren
+fw33-f3-n5 barren
+fw33-f4-n5 CONDS [('eq', 'CE', 'DE'), ('para', 'AD', 'BC'), ('perp', 'AE', 'BD')] VHITS 0 OHITS 5
+  OHIT fw33-f4-n5 ('perp', 'OABC,OBCD', 'AD')
+  OHIT fw33-f4-n5 ('perp', 'OABC,OBCE', 'AD')
+  OHIT fw33-f4-n5 ('perp', 'OABD,OACD', 'BC')
+  OHIT fw33-f4-n5 ('perp', 'OACD,OADE', 'BC')
+  OHIT fw33-f4-n5 ('perp', 'OBCD,OBCE', 'AD')
+fw33-f5-n5 barren
+fw33-f6-n5 barren
+fw33-f7-n5 underdet 4
+fw33-f8-n5 CONDS [('eq', 'AC', 'BD'), ('eq', 'AE', 'BE'), ('eq', 'AD', 'BC')] VHITS 2 OHITS 127
+  VHIT fw33-f8-n5 ('veq', 'CE', 'DE')
+  VHIT fw33-f8-n5 ('vpara', 'AB', 'CD')
+  OHIT fw33-f8-n5 ('coll3', 'OABC', 'OABD', 'OACD')
+  OHIT fw33-f8-n5 ('coll3', 'OABC', 'OABD', 'OBCD')
+  OHIT fw33-f8-n5 ('coll3', 'OABC', 'OABD', 'OCDE')
+  OHIT fw33-f8-n5 ('coll3', 'OABC', 'OABD', 'XABCE')
+  OHIT fw33-f8-n5 ('coll3', 'OABC', 'OABD', 'XABDE')
+  OHIT fw33-f8-n5 ('coll3', 'OABC', 'OABD', 'XACBD')
+fw33-f9-n5 barren
+fw33-f10-n5 barren
+fw33-f11-n5 barren

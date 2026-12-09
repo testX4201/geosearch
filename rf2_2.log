@@ -5,3 +5,13 @@ w2-f2-n5 CONDS [('eq', 'AB', 'CD'), ('perp', 'AC', 'BE'), ('perp', 'AC', 'BD')] 
   HIT w2-f2-n5 ('para', 'XACBD,XBCDE', 'DE')
 w2-f3-n5 barren
 w2-f4-n5 barren
+w2-f5-n5 barren
+w2-f6-n5 barren
+w2-f7-n5 barren
+w2-f8-n5 underdet [('para', 'AE', 'BC'), ('eq', 'BE', 'DE'), ('perp', 'AD', 'BC')] 6
+w2-f9-n5 barren
+w2-f10-n5 barren
+w2-f11-n5 barren
+w2-f12-n5 barren
+w2-f13-n5 underdet [('para', 'AD', 'BC'), ('para', 'AD', 'BE'), ('perp', 'BD', 'CE')] 4
+w2-f14-n5 barren

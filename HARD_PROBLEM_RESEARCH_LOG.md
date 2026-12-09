@@ -2238,3 +2238,8 @@ User redirected all agents to conditional weird polygon geometry (USA TST 2020/6
 
 ### Current frontier
 Random-family mining: 6 parallel workers sampling random 3-condition families (eq/para/perp mixes) on pentagons/hexagons, solver-generated instances, scanning collinearity/perp/para/concyclicity among diagonal-intersection objects with shared-parent-line filters. Results pending.
+
+### Random-family mining results (16:30–21:40 AEDT, ~90 families scanned)
+- Solver-based pentagon/hexagon families (3–4 coupled eq/para/perp conditions), constructive coupled families, tangential-polygon families (incircle-based): all barren or trivially degenerate.
+- Kill patterns catalogued: (a) input perpendicularities create trivial Thales concyclicities among intersection points; (b) equal-length pairs sharing vertices force perpendicular-bisector trivialities (AD⊥BC-type, 2-line kills with decoy conditions); (c) parallel conditions sharing a vertex force degenerate vertex collinearity; (d) eq-chains force equilateral/rhombus symmetric inputs; (e) circumcenters of triangles sharing a vertex pair are trivially collinear on the perpendicular bisector; (f) X-object pairs sharing a parent line ARE that line — all derived incidences tautological.
+- Structural lesson: conditions strong enough to be solvable tend to force symmetric/degenerate configurations whose outputs inherit trivially; weak conditions leave too much freedom for exact incidences. The coupled-asymmetric sweet spot is narrow.

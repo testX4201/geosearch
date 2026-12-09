@@ -1,0 +1,20 @@
+w6-f0-n6 CONDS [('para', 'AB', 'CE'), ('eq', 'DF', 'EF'), ('para', 'AB', 'CD')] HITS 1
+  HIT w6-f0-n6 ('para', 'XABCF,XBCDE', 'CF')
+w6-f1-n6 barren
+w6-f2-n6 barren
+w6-f3-n6 CONDS [('perp', 'BC', 'DF'), ('para', 'AF', 'BC'), ('perp', 'BE', 'CF')] HITS 1
+  HIT w6-f3-n6 ('concyc', 'XBCDF,XBECF', 'BF')
+w6-f4-n6 barren
+w6-f5-n6 underdet [('para', 'BF', 'CE'), ('para', 'BC', 'EF'), ('eq', 'AF', 'BE')] 7
+w6-f6-n6 barren
+w6-f7-n6 underdet [('para', 'AC', 'DF'), ('eq', 'BC', 'EF'), ('para', 'AE', 'CD')] 7
+w6-f8-n6 barren
+w6-f9-n6 barren
+w6-f10-n6 barren
+w6-f11-n6 barren
+w6-f12-n6 CONDS [('para', 'AD', 'CE'), ('para', 'AD', 'BE'), ('eq', 'AF', 'CE')] HITS 3
+  HIT w6-f12-n6 ('para', 'XACBE,XADCF', 'CF')
+  HIT w6-f12-n6 ('para', 'XACDE,XBECD', 'AC')
+  HIT w6-f12-n6 ('para', 'XADCF,XBECD', 'CF')
+w6-f13-n6 underdet [('eq', 'AC', 'AE'), ('para', 'AF', 'DE'), ('perp', 'AC', 'DE')] 6
+w6-f14-n6 barren

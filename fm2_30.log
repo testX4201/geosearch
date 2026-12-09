@@ -1,0 +1,24 @@
+fw30-f0-n5 barren
+fw30-f1-n5 CONDS [('eq', 'BD', 'CD'), ('eq', 'AB', 'AC'), ('para', 'AE', 'BC')] VHITS 1 OHITS 27
+  VHIT fw30-f1-n5 ('vperp', 'AD', 'BC')
+  OHIT fw30-f1-n5 ('coll3', 'OABC', 'OBCD', 'XADBE')
+  OHIT fw30-f1-n5 ('coll3', 'OABC', 'OBCD', 'XADCE')
+  OHIT fw30-f1-n5 ('coll3', 'OABC', 'OBCE', 'XADBC')
+  OHIT fw30-f1-n5 ('coll3', 'OABC', 'OBCE', 'XADCE')
+  OHIT fw30-f1-n5 ('coll3', 'OBCD', 'OBCE', 'XADBC')
+  OHIT fw30-f1-n5 ('coll3', 'OBCD', 'OBCE', 'XADCE')
+fw30-f2-n5 underdet 7
+fw30-f3-n5 barren
+fw30-f4-n5 CONDS [('eq', 'AB', 'BC'), ('eq', 'AC', 'BD'), ('para', 'BD', 'CE')] VHITS 0 OHITS 4
+  OHIT fw30-f4-n5 ('perp', 'OABD,OBDE', 'CE')
+  OHIT fw30-f4-n5 ('perp', 'OACE,OBCE', 'BD')
+  OHIT fw30-f4-n5 ('perp', 'OACE,OCDE', 'BD')
+  OHIT fw30-f4-n5 ('perp', 'OBCE,OCDE', 'BD')
+fw30-f5-n5 barren
+fw30-f6-n5 barren
+fw30-f7-n5 CONDS [('eq', 'AB', 'BE'), ('eq', 'AB', 'AE'), ('para', 'AE', 'BD')] VHITS 0 OHITS 1
+  OHIT fw30-f7-n5 ('concyc', 'XADBE,OABD', 'DE')
+fw30-f8-n5 barren
+fw30-f9-n5 underdet 2
+fw30-f10-n5 barren
+fw30-f11-n5 barren
