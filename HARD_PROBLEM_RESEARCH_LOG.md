@@ -2534,3 +2534,10 @@ Mixed lanes relaunched over non-opposite cyclic quadruples, including base-only 
   \]
   Same equation. Two lines; all other conditions irrelevant. Dead.
 - **Filter added:** formal tangent-length substitution for additive length relations. Polygon sides become \(x_i+x_{i+1}\), diagonals remain independent symbols, and any target in the linear span of input additive vectors is rejected. This is exact algebra, not a numerical heuristic.
+
+### 08:10-08:35 AEDT — circumcenter chord direction and incenter-bisector transfers
+
+- **Kill `mxw92-f12` object cluster:** input included `CE⊥AB` and cyclic `CDEF`. Circumcenters of triangles `ACE`, `BCE`, `CDF`, `DEF` are all equidistant from `C,E`, so all lie on the perpendicular bisector of `CE`; since `CE⊥AB`, all their joins are parallel to `AB`. Four apparent hits were one perpendicular-bisector line. Added a connector-direction filter for centers sharing a chord.
+- **Kill `mxw90-f22`:** input half-angle condition made `AC` the internal angle bisector at `A`. In any tangential polygon the incenter `I` lies on every vertex angle bisector, so `A,I,C` are collinear. But `CI` is also the internal angle bisector at `C`, hence `∠BCA=∠ACD` immediately. The exciting-looking metric Ptolemy input and cyclic quadruple were irrelevant to this target. All `I` incidence/parallel/coll3 hits were the same line artifact. Added (i) explicit input-bisector detection from `ang2`, (ii) transfer of the bisector property to the other endpoint of a vertex-vertex line in tangential polygons, and (iii) object filters for hits on those input-forced incenter lines.
+
+These were significant structural artifacts: in tangential lanes, angle-bisector inputs along diagonals create forced incenter collinearities, and cyclic inputs make multiple circumcenters share chord perpendicular bisectors. No clean survivor.

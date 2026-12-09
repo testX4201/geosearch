@@ -206,6 +206,30 @@ def mixed_center_trivial(hit,basequads,n):
             if len(common)>=2 and set(hit[2])<=common:return True
     return False
 
+def circumcenter_connector_direction_trivial(hit,basequads,conds,n):
+    """The join of circumcenters of triangles sharing chord UV lies on the perpendicular
+    bisector of UV. Thus it is parallel/perpendicular to any input line already known to be
+    perpendicular/parallel to UV."""
+    if hit[0] not in ('perp','para') or len(hit)<3 or ',' not in str(hit[1]):return False
+    n1,n2=str(hit[1]).split(',')[:2]
+    def eff(nm):
+        if not nm.startswith('O') or len(nm)<4:return None
+        vs=set(nm[1:])
+        for q in basequads:
+            qs=set(q)
+            if len(vs)==3 and vs<qs:return qs
+        return vs
+    e1,e2=eff(n1),eff(n2)
+    if e1 is None or e2 is None:return False
+    common=e1&e2
+    if len(common)<2:return False
+    uv=canonical_seg(*sorted(common)[:2])
+    seg=canonical_seg(*hit[2])
+    for c in conds:
+        if hit[0]=='para' and c[0]=='perp' and {canonical_seg(*c[1]),canonical_seg(*c[2])}=={uv,seg}:return True
+        if hit[0]=='perp' and c[0]=='para' and {canonical_seg(*c[1]),canonical_seg(*c[2])}=={uv,seg}:return True
+    return False
+
 def scan_mixed_incenter(P,n,conds):
     from miner3 import circle3
     extra={}
@@ -381,6 +405,90 @@ def tangential_side_angle_trivial(conds,hit,n):
     return False
 
 
+def explicit_bisector_lines_mixed(conds,inputanglekeys,n):
+    """Vertex-line internal angle bisectors directly forced by input angle equalities."""
+    V=VALL[:n];lines=set(gpu_miner.input_internal_bisector_lines(inputanglekeys,n).values())
+    def ray_inside(v,a,b,c):
+        if len({v,a,b,c})<4 or min(v,a,b,c)<'A' or max(v,a,b,c)>'Z':return False
+        if v not in V or a not in V or b not in V or c not in V:return False
+        order=[x for x in V if x!=v]
+        ia=order.index(a);ib=order.index(b)
+        cur=ia;chain=[]
+        while cur!=ib:
+            chain.append(order[cur]);cur=(cur+1)%len(order)
+        chain.append(order[cur])
+        return c in chain[1:-1]
+    for c in conds:
+        if c[0]!='ang2':continue
+        whole,half=c[1],c[2]
+        if whole[1]!=half[1]:continue
+        v=whole[1];ew={whole[0],whole[2]};eh={half[0],half[2]};sh=list(ew&eh)
+        if len(sh)!=1:continue
+        new=list(eh-ew)
+        if len(new)!=1:continue
+        a=(ew-{sh[0]}).pop();w=new[0]
+        if ray_inside(v,a,sh[0],w) or ray_inside(v,sh[0],a,w):lines.add(canonical_seg(v,w))
+    return lines
+
+def tangential_bisector_transfer_keys(conds,inputanglekeys,n):
+    """In a tangential polygon the incenter lies on every vertex angle bisector. If a line
+    joining two vertices is the bisector at one endpoint, it is therefore automatically the
+    bisector at the other endpoint too."""
+    V=VALL[:n];out=set()
+    for ln in explicit_bisector_lines_mixed(conds,inputanglekeys,n):
+        u,v=ln[0],ln[1]
+        for center,other in [(u,v),(v,u)]:
+            ci=V.index(center);pr=V[(ci-1)%n];nx=V[(ci+1)%n]
+            a1=canonical_angle(pr+center+other);a2=canonical_angle(other+center+nx)
+            if a1!=a2:out.add(tuple(sorted([a1,a2])))
+    return out
+
+
+def incenter_bisector_input_trivial(hit,inputanglekeys,n,conds=None):
+    """If input half-angle conditions make a diagonal/side through a hull vertex its internal
+    angle bisector, then the tangential incenter I lies on that line by definition. Hits merely
+    restating collinearity/parallelism of objects already on that line are trivial."""
+    if 'I' not in str(hit):return False
+    lines=set(gpu_miner.input_internal_bisector_lines(inputanglekeys,n).values())
+    V=VALL[:n]
+    def ray_inside(v,a,b,c):
+        if len({v,a,b,c})<4 or v not in V or a not in V or b not in V or c not in V:return False
+        order=[x for x in V if x!=v]
+        ia=order.index(a);ib=order.index(b)
+        # walk the boundary chain from a to b that avoids v; vertices on it lie inside angle avb
+        cur=ia;chain=[]
+        while cur!=ib:
+            chain.append(order[cur]);cur=(cur+1)%len(order)
+        chain.append(order[cur])
+        return c in chain[1:-1]
+    for c in (conds or []):
+        if c[0]!='ang2':continue
+        whole,half=c[1],c[2]
+        if whole[1]!=half[1]:continue
+        v=whole[1]
+        ew={whole[0],whole[2]};eh={half[0],half[2]}
+        sh=list(ew&eh)
+        if len(sh)!=1:continue
+        new=list(eh-ew)
+        if len(new)!=1:continue
+        a=(ew-{sh[0]}).pop();w=new[0]
+        if ray_inside(v,a,sh[0],w) or ray_inside(v,sh[0],a,w):lines.add(canonical_seg(v,w))
+    if not lines:return False
+    def obj_on_line(nm,ln):
+        if nm==ln:return True
+        pr=gpu_miner.parse_xobject(nm)
+        return bool(pr and ln in pr)
+    if hit[0]=='on' and len(hit)>=3 and hit[1]=='I' and canonical_seg(*hit[2]) in lines:return True
+    if hit[0] in ('para','perp') and len(hit)>=3:
+        objs=str(hit[1]).split(',');seg=canonical_seg(*hit[2])
+        if 'I' in objs and seg in lines and all(o=='I' or obj_on_line(o,seg) for o in objs):return True
+    if hit[0]=='coll3' and len(hit)>=4 and hit[1]=='I':
+        n1,n2=hit[2],hit[3]
+        for ln in lines:
+            if obj_on_line(n1,ln) and obj_on_line(n2,ln):return True
+    return False
+
+
 def tangential_additive_trivial(conds,hit,n):
     """Formal tangent-length substitution for additive length relations in a tangential polygon.
     Polygon side V_iV_{i+1} is x_i+x_{i+1}; diagonals remain independent symbols. If the
@@ -472,6 +580,9 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         for c0 in conds:
             if c0[0]=='cyc4':
                 for ak in sorted(cyc_quad_anglekeys(c0[1])):scanconds.append(('ang',ak[0],ak[1]))
+        _ik0,_iak0,_ie0,_it0=input_keys_and_filters(scanconds,n)
+        for ak in sorted(tangential_bisector_transfer_keys(scanconds,_iak0,n)):
+            scanconds.append(('ang',ak[0],ak[1]))
         axes=gpu_miner.forced_reflection_axes(augconds,n)
         if axes:print(tag,'forced-reflection-axis',axes,flush=True);continue
         eqtris=gpu_miner.forced_equilateral_triangles(augconds,n)
@@ -498,7 +609,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         oworlds=[scan3_fast(P,n)|scan_mixed_incenter(P,n,conds) for P in inst];ocommon=set.intersection(*oworlds)
         xmap=isosceles_x_map(scaninputanglekeys)
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
-        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
+        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not incenter_bisector_input_trivial(h,scaninputanglekeys,n,scanconds)}
         ocommon={h for h in ocommon if not tangential_universal(h,n)[0] and not brianchon_angle_transfer(h,scaninputanglekeys,n)}
         vcommon={h for h in vcommon if not gpu_miner.side_angle_collinearity_trivial(scanconds,h,n) and not gpu_miner.supplementary_chord_concyc_trivial(scanconds,h,n) and not gpu_miner.hidden_parallel_scan_trivial(scanconds,h,n) and not veq_sum_trivial(h,scanconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n)}
         if sum_difference_collapse(scanconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
@@ -508,7 +619,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,scanconds)}
         ocommon={h for h in ocommon if not (h[0]=='pencil' and all(x.startswith('g') for x in h[1].split(',')))}
         ocommon={h for h in ocommon if not gpu_miner.linecoin_bisector_input(h,conds) and not gpu_miner.circumcenter_pencil_trivial(scanconds,h,n) and not gpu_miner.circumcenter_chord_collinearity_trivial(h)}
-        ocommon={h for h in ocommon if not mixed_center_trivial(h,basequads,n)}
+        ocommon={h for h in ocommon if not mixed_center_trivial(h,basequads,n) and not circumcenter_connector_direction_trivial(h,basequads,scanconds,n)}
         univI=random_tangential_universal_i(n)
         ocommon={h for h in ocommon if not ('I' in str(h) and h in univI)}
         if len(ocommon)>100:print(tag,'object-explosion',len(ocommon),flush=True);continue
