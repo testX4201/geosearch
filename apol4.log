@@ -1,0 +1,7 @@
+worlds: 5
+/home/ubuntu/repos/geosearch/apol4_scan.py:42: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  return abs(np.cross(np.array([-v[1],v[0]]),I-B))
+incircle r 0.497 excircle ra 0.6840258866004603
+inc apollonius solutions: 1
+excA apollonius solutions: 4
+hits: 0

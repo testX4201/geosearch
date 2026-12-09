@@ -25,7 +25,7 @@ def second_isect(c1,r1,c2,r2,shared):
 def circle_line_second(c,r,P,Q,through):
     """second intersection of circle (c,r) with line PQ, given one intersection 'through'"""
     d=Q-P;d=d/np.linalg.norm(d)
-    foot=c-np.dot(c-P,d)*d
+    foot=P+np.dot(c-P,d)*d
     # reflection of 'through' across the perpendicular diameter line
     refl=2*foot-through
     return refl

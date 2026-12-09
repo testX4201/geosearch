@@ -1,0 +1,30 @@
+worlds: 5
+IG hits: 0
+GI hits: 0
+IK hits: 0
+KI hits: 0
+HK hits: 0
+KH hits: 0
+OK hits: 0
+KO hits: 0
+IN hits: 0
+NI hits: 0
+HI hits: 3
+ HIT H I coll A-I-K1A
+ HIT H I coll A-H-K2E
+ HIT H I perp HK2A _ AI
+IH hits: 3
+ HIT I H coll A-I-K2A
+ HIT I H coll A-H-K1D
+ HIT I H coll E-Xb1E-Xc1E
+HG hits: 0
+GH hits: 0
+HO hits: 3
+ HIT H O coll A-H-K2A
+ HIT H O coll D-Xb1D-Xc1D
+ HIT H O coll E-Xb1D-Xc1D
+OH hits: 2
+ HIT O H coll A-H-K1A
+ HIT O H perp HYccARS _ BC
+OI hits: 0
+IO hits: 0
