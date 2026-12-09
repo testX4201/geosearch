@@ -231,12 +231,14 @@ for step in range(100000):
   out.append(rec);pickle.dump(out,open('bwhex%d_hits.pkl'%wid,'wb'))
   print('  BW-CAND',desc,'target',t,'res',max(res),'n',len(fs),flush=True)
   return True
- # first try single backward relations
+ # first try single backward relations; pairs involving an already sufficient single are redundant
+ singlesuccess=set()
  for h,ci in goods[:4]:
-  validate_forward([('cyc4',q1),('cyc4',q2),ci],ci)
+  if validate_forward([('cyc4',q1),('cyc4',q2),ci],ci):singlesuccess.add(canon_eq_input(ci))
  # then try pairs: two independent backward observations can jointly pin down the inverse locus
  from itertools import combinations
  for (h1,c1),(h2,c2) in combinations(goods[:5],2):
+  if canon_eq_input(c1) in singlesuccess or canon_eq_input(c2) in singlesuccess:continue
   if canon_eq_input(c1)==canon_eq_input(c2):continue
   if c1[0]=='ang' and c2[0]=='ang':
    if gpu_miner.directed_angle_chase_trivial([('cyc4',q1),('cyc4',q2),c1],basequads,('vang',c2[1],c2[2]),6):continue

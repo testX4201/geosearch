@@ -2838,3 +2838,12 @@ The backward candidate `bwhex3-58` was independently triaged and **promoted as P
 Key triage facts: the incircle is essential beyond Brianchon (dropping tangentiality while keeping Brianchon and all three cyclic quadruples leaves a large nonzero residual); local Jacobian rank is 3/3 on a continuous asymmetric 2D branch; no extraneous convex branch was found in adversarial starts; and the hidden exact structure includes \(\triangle ABF\sim\triangle DCE\), \(\angle APF=\angle BPA\), and \(PA^2=PB\cdot PF\) at the Brianchon point \(P\), without yielding a short synthetic kill. The supervisor's literature search found no matching published problem.
 
 This is the second clean promoted survivor after Problem 57 and the first conditional hexagon. The exact Brianchon endpoint-pair circle family (`ABDE/ACDF/BCEF` in any pair) is now hard-excluded from further backward mining to avoid rediscovering Problem 58 or its dihedral/converse forms.
+
+### Angle-target backward candidates killed (11:00-11:02 AEDT)
+
+Both mp70-verified angle-target candidates were correctly discarded after short synthetic kills:
+
+- **Candidate A**, `cyc(ABDF)+cyc(BCDE)+∠BFE=∠DCE ⇒ ∠CFE=∠DAE`: cyclic `BCDE` turns the input into tangency of `BD` to `(BFE)`; inversion at `B` sends `(ABDF)` to a line and the tangent circle to a parallel line. Brianchon concurrency `P=AD∩BE∩CF` plus a one-line directed angle chase puts `P,A,E,F` on a circle, yielding the target. Numerically the conclusion already follows from Brianchon concurrency without the incircle.
+- **Candidate B**, `cyc(ABCD)+cyc(BDEF)+∠ABE=∠BDF ⇒ ∠ADC=∠DBF`: cyclic `BDEF` rewrites the input as `∠ABE=∠BEF`; with `M=AB∩EF`, triangle `MBE` is isosceles. Because `MB` and `ME` are tangents to the incircle, the incenter lies on the perpendicular bisector of `BE`, hence `IB=IE`, forcing the opposite vertex-angle equality and therefore the target through cyclic supplements.
+
+Required new prefilters: (i) for tangential-hexagon candidates, test whether Brianchon concurrency alone (without the metric incircle) already forces the conclusion; (ii) detect zigzag angle equalities `∠abc=∠bcd` on tangent side lines, which place the incenter on the perpendicular bisector of `bc` and collapse the relevant vertex angles. These kills reinforce that tangentiality must be essential beyond both Brianchon concurrency and equal-radius/incenter bisector reductions.

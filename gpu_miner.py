@@ -1537,14 +1537,12 @@ def remap_hit_for_symmetry(h,mp):
 
 
 def directed_angle_chase_trivial(inputconds,basequads,hit,n):
-    """Exact linear algebra on directed line directions for pure angle-chase artifacts.
-    Input angle equalities are converted using the convex ray order; cyclic quadruples
-    contribute directed same-chord angle congruences with endpoint order held fixed."""
+    """Linear algebra on line directions for pure angle-chase artifacts.
+    Unoriented angle equalities are tested in both directed sign conventions (independently);
+    this is deliberately strict: if either consistent sign assignment makes the target a
+    finite integer combination of input/cyclic chord relations, we treat it as an angle chase."""
     if hit[0]!='vang':return False
-    import sympy as sp
     V=VALL[:n];lines=[''.join(x) for x in combinations(V,2)];ix={s:i for i,s in enumerate(lines)}
-    def order_at(b):
-        i=V.index(b);return [V[(i+k)%n] for k in range(1,n)]
     def rawvec(t):
         x,b,z=t[0],t[1],t[2]
         if len({x,b,z})<3:return None
@@ -1552,32 +1550,37 @@ def directed_angle_chase_trivial(inputconds,basequads,hit,n):
         v[ix[''.join(sorted(b+z))]]+=1
         v[ix[''.join(sorted(b+x))]]-=1
         return v
-    def oriented_sign(t):
-        x,b,z=t[0],t[1],t[2];oo=order_at(b)
-        try:return 1 if oo.index(z)>oo.index(x) else -1
-        except ValueError:return 1
-    def unoriented_rel(a,b):
+    def sub(u,v):return [x-y for x,y in zip(u,v)]
+    def add(u,v):return [x+y for x,y in zip(u,v)]
+    def angle_options(a,b):
         va=rawvec(canonical_angle(a));vb=rawvec(canonical_angle(b))
-        sa=oriented_sign(canonical_angle(a));sb=oriented_sign(canonical_angle(b))
-        return [sa*x-sb*y for x,y in zip(va,vb)]
+        return [sub(va,vb),add(va,vb)]
     def directed_rel(u,x,v,y):
-        # directed congruence of angles uxv and uyv, endpoints u,v kept in the same order
         t1=u+x+v;t2=u+y+v
         va=rawvec(t1);vb=rawvec(t2)
         return [aa-bb for aa,bb in zip(va,vb)]
-    rels=[]
-    for c in inputconds:
-        if c[0]=='ang':rels.append(unoriented_rel(c[1],c[2]))
+    cyc_rels=[]
     for q in basequads:
         q=list(q)
         for ii,jj in combinations(range(4),2):
             u,v=q[ii],q[jj];oth=[q[k] for k in range(4) if k not in (ii,jj)]
-            if len(oth)==2:rels.append(directed_rel(u,oth[0],v,oth[1]))
-    if not rels:return False
-    tv=unoriented_rel(hit[1],hit[2])
-    if not any(tv):return True
-    R=np.array(rels,dtype=float)
-    return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(np.vstack([R,np.array(tv,dtype=float)]),tol=1e-9)
+            if len(oth)==2:cyc_rels.append(directed_rel(u,oth[0],v,oth[1]))
+    input_opts=[]
+    for c in inputconds:
+        if c[0]=='ang':input_opts.append(angle_options(c[1],c[2]))
+    if not cyc_rels and not input_opts:return False
+    target_opts=angle_options(hit[1],hit[2])
+    import itertools as _it
+    # cap accidental blowup; ordinary candidates have only one or two angle hypotheses
+    if len(input_opts)>4:return False
+    for signs in _it.product([0,1],repeat=len(input_opts)):
+        rels=list(cyc_rels)+[input_opts[i][sg] for i,sg in enumerate(signs)]
+        if not rels:continue
+        R=np.array(rels,dtype=float);r0=np.linalg.matrix_rank(R,tol=1e-9)
+        for tv in target_opts:
+            if not any(tv):return True
+            if np.linalg.matrix_rank(np.vstack([R,np.array(tv,dtype=float)]),tol=1e-9)==r0:return True
+    return False
 
 
 def reflection_symmetry_dimension_trap(conds,hit,n):
@@ -2819,7 +2822,8 @@ def xoncirc_directed_angle_chase_trivial(inputconds,basequads,hit,n):
         ca=canonical_angle(a);cb=canonical_angle(b)
         va=rawvec(ca);vb=rawvec(cb)
         sa=oriented_sign(ca);sb=oriented_sign(cb)
-        return [sa*x-sb*y for x,y in zip(va,vb)]
+        if sa==sb:return [sa*x-sb*y for x,y in zip(va,vb)]
+        return [sa*x+sb*y for x,y in zip(va,vb)]
     def directed_rel(u,x,v,y):
         va=rawvec(u+x+v);vb=rawvec(u+y+v)
         return [aa-bb for aa,bb in zip(va,vb)]
