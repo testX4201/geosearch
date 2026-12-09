@@ -1,3 +1,73 @@
 inw98-f0 barren
 inw98-f1 underdet 0
 inw98-f2 barren
+inw98-f3 barren
+inw98-f4 barren
+inw98-f5 barren
+inw98-f6 barren
+inw98-f7 barren
+inw98-f8 barren
+inw98-f9 barren
+inw98-f10 barren
+inw98-f11 barren
+inw98-f12 CONDS [('ang2', 'BFC', 'ADB'), ('eq', 'AC', 'AD'), ('prod', 'EF', 'CE', 'DE', 'AC'), ('ang2', 'AFD', 'BAC'), ('ang2', 'CBF', 'ADB')] VHITS 1 AHITS 8 OHITS 0
+  VHIT inw98-f12 ('veq', 'BC', 'CF')
+  AHIT inw98-f12 ('vprod', ('AC', 'BC'), ('AD', 'CF'))
+  AHIT inw98-f12 ('vprod', ('AC', 'CF'), ('AD', 'BC'))
+  AHIT inw98-f12 ('vprod3', ('AC', 'BC', 'DE'), ('CE', 'CF', 'EF'))
+  AHIT inw98-f12 ('vprod3', ('AC', 'CF', 'DE'), ('BC', 'CE', 'EF'))
+  AHIT inw98-f12 ('vprod3', ('AD', 'BC', 'DE'), ('CE', 'CF', 'EF'))
+  AHIT inw98-f12 ('vprod3', ('AD', 'CF', 'DE'), ('BC', 'CE', 'EF'))
+  AHIT inw98-f12 ('vsum', ('AC', 'BC'), ('AD', 'CF'))
+  AHIT inw98-f12 ('vsum', ('AC', 'CF'), ('AD', 'BC'))
+inw98-f13 underdet 0
+inw98-f14 underdet 0
+inw98-f15 barren
+inw98-f16 barren
+inw98-f17 barren
+inw98-f18 underdet 0
+inw98-f19 barren
+inw98-f20 barren
+inw98-f21 barren
+inw98-f22 barren
+inw98-f23 barren
+inw98-f24 barren
+inw98-f25 barren
+inw98-f26 CONDS [('eq', 'AB', 'BF'), ('ang2', 'AEF', 'CBD'), ('prod3', 'BF', 'AE', 'DE', 'AF', 'BC', 'AB'), ('ang2', 'ACD', 'EAF'), ('ang2', 'ACD', 'BAF')] VHITS 1 AHITS 2 OHITS 5
+  VHIT inw98-f26 ('vpara', 'AE', 'BF')
+  AHIT inw98-f26 ('vang', 'AEB', 'EBF')
+  AHIT inw98-f26 ('vang', 'AFB', 'EAF')
+  OHIT inw98-f26 ('concyc', 'XABCD,XACBF', 'BC')
+  OHIT inw98-f26 ('concyc', 'XABEF,OAEF', 'BE')
+  OHIT inw98-f26 ('linecoin', 'pCAE,pCBF')
+  OHIT inw98-f26 ('linecoin', 'pDAE,pDBF')
+  OHIT inw98-f26 ('pencil', 'pBCF,pCAE,pFBC')
+inw98-f27 barren
+inw98-f28 barren
+inw98-f29 barren
+inw98-f30 underdet 3
+inw98-f31 barren
+inw98-f32 barren
+inw98-f33 underdet 3
+inw98-f34 barren
+inw98-f35 barren
+inw98-f36 barren
+inw98-f37 barren
+inw98-f38 underdet 1
+inw98-f39 CONDS [('area', 'BDE', 'ACD'), ('sum', 'BC', 'CF', 'BD', 'DF'), ('prod', 'AF', 'CD', 'DE', 'BC'), ('area', 'BDE', 'CDF')] VHITS 1 AHITS 0 OHITS 4
+  VHIT inw98-f39 ('vpara', 'AF', 'CD')
+  OHIT inw98-f39 ('linecoin', 'pBAF,pBCD')
+  OHIT inw98-f39 ('linecoin', 'pEAF,pECD')
+  OHIT inw98-f39 ('pencil', 'pBAF,pCBD,pDBC')
+  OHIT inw98-f39 ('pencil', 'pCDE,pDCE,pEAF')
+inw98-f40 barren
+inw98-f41 barren
+inw98-f42 barren
+inw98-f43 barren
+inw98-f44 CONDS [('prod', 'BE', 'EF', 'BF', 'AF'), ('prod3', 'CD', 'AF', 'CE', 'BE', 'AC', 'EF'), ('ang2', 'ADE', 'AEF'), ('ang2', 'BAC', 'CEF'), ('ang2', 'BCD', 'DCF')] VHITS 0 AHITS 0 OHITS 1
+  OHIT inw98-f44 ('linecoin', 'CF,gC')
+inw98-f45 underdet 0
+inw98-f46 barren
+inw98-f47 underdet 0
+inw98-f48 barren
+inw98-f49 underdet 1

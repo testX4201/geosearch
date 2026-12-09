@@ -831,6 +831,26 @@ def veq_sum_trivial(hit,conds,eqclasses):
             if {a,b}=={h1,h2}: return True
     return False
 
+def linecoin_bisector_input(hit,conds):
+    """A segment named as coincident with an internal bisector when an ang2 input says exactly that."""
+    if hit[0]!='linecoin':return False
+    parts=hit[1].split(',')
+    gs=[x[1] for x in parts if len(x)==2 and x[0]=='g']
+    segs=[x for x in parts if len(x)==2 and x[0]!='g']
+    for v in gs:
+        for sg in segs:
+            if v not in sg:continue
+            other=sg.replace(v,'')
+            for c in conds:
+                if c[0]!='ang2':continue
+                big,small=c[1],c[2]
+                if len(big)!=3 or len(small)!=3 or big[1]!=v or small[1]!=v:continue
+                if other not in small[0]+small[2]:continue
+                shared=[r for r in (big[0],big[2]) if r in (small[0],small[2])]
+                if len(shared)==1:return True
+    return False
+
+
 def area_product_angle_trivial(conds,hit):
     """Equal areas plus equality of the enclosing side-products immediately gives equal included angles."""
     if hit[0]!='vang':return False
@@ -1125,6 +1145,24 @@ def implied_equalities_metric(conds,n):
                 base.append(('eq',key[0],key[1]));inferred.add(key);changed=True
                 break
         if changed:continue
+        # isosceles triangle equalities forced by transitive angle/half-angle inputs
+        for aa,bb,cc in combinations(sorted(set(''.join(segs))),3):
+            pass
+        verts=sorted(set(''.join(segs)))
+        for cen in verts:
+            others=[x for x in verts if x!=cen]
+            for a,b in combinations(others,2):
+                ang1=canonical_angle(a+b+cen)  # center b? placeholder corrected below
+                # sides cen-a and cen-b are equal iff angles at b and a opposite them are equal
+                x=canonical_angle(cen+b+a)
+                y=canonical_angle(cen+a+b)
+                if x!=y and input_implies_angle_equality(conds,x,y):
+                    key=tuple(sorted([canonical_seg(cen,a),canonical_seg(cen,b)]))
+                    if key[0]!=key[1] and not any(c2[0]=='eq' and tuple(sorted([c2[1],c2[2]]))==key for c2 in base):
+                        base.append(('eq',key[0],key[1]));inferred.add(key);changed=True
+                        break
+            if changed:break
+        if changed:continue
         # additive cancellation inside sum conditions
         parent,find=cls_key([])
         from collections import Counter
@@ -1268,6 +1306,14 @@ def vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,inputkeys=None):
     return out
 
 
+def concyc_trivial_by_angle_closure(hit,acommon,inputanglekeys,conds):
+    eqv=concyc_angle_transfer_equiv(hit)
+    if eqv is None:return False
+    if eqv in acommon:return True
+    if tuple(sorted(eqv[1:])) in inputanglekeys:return True
+    return input_implies_angle_equality(conds,eqv[1],eqv[2])
+
+
 def gpu_worker(wid,n,nfams,k,seed,batch=768):
     rng=np.random.RandomState(seed+wid*9173)
     device='cuda' if torch.cuda.is_available() else 'cpu'
@@ -1331,7 +1377,8 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         simaps=aa_similarity_maps(conds,n)
         acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and input_implies_angle_equality(conds,h[1],h[2])) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not multiplicative_trivial(augconds,h,n)}
         vcommon={h for h in vcommon if not multiplicative_trivial(augconds,h,n)}
-        ocommon={h for h in ocommon if not (concyc_angle_transfer_equiv(h) in acommon or (concyc_angle_transfer_equiv(h) and tuple(sorted(concyc_angle_transfer_equiv(h)[1:])) in inputanglekeys))}
+        ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,inputanglekeys,conds)}
+        ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds)}
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)
             for c in sorted(vcommon)[:10]: print('  VHIT',tag,c,flush=True)

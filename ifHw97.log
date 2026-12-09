@@ -1,1 +1,59 @@
 inw97-f0 barren
+inw97-f1 barren
+inw97-f2 barren
+inw97-f3 barren
+inw97-f4 underdet 0
+inw97-f5 underdet 0
+inw97-f6 CONDS [('sum', 'AC', 'EF', 'BC', 'CE'), ('ang2', 'EAF', 'ACB'), ('eq', 'EF', 'AD'), ('ang2', 'CDE', 'ACB')] VHITS 0 AHITS 0 OHITS 1
+  OHIT inw97-f6 ('concyc', 'XAECD,XAFDE', 'AD')
+inw97-f7 barren
+inw97-f9 underdet 0
+inw97-f10 CONDS [('ang2', 'CEF', 'EAF'), ('ang2', 'CDE', 'EDF'), ('prod', 'CF', 'DE', 'AF', 'BF'), ('ang2', 'CBD', 'BCF')] VHITS 0 AHITS 0 OHITS 1
+  OHIT inw97-f10 ('linecoin', 'DF,gD')
+inw97-f11 barren
+inw97-f12 barren
+inw97-f13 underdet 0
+inw97-f14 barren
+inw97-f16 barren
+inw97-f17 barren
+inw97-f18 barren
+inw97-f19 barren
+inw97-f20 barren
+inw97-f21 barren
+inw97-f22 barren
+inw97-f23 barren
+inw97-f24 underdet 5
+inw97-f25 barren
+inw97-f26 underdet 0
+inw97-f27 underdet 4
+inw97-f28 barren
+inw97-f29 barren
+inw97-f30 underdet 2
+inw97-f31 barren
+inw97-f32 barren
+inw97-f33 underdet 7
+inw97-f34 underdet 3
+inw97-f36 barren
+inw97-f37 barren
+inw97-f38 underdet 0
+inw97-f39 barren
+inw97-f40 underdet 0
+inw97-f41 barren
+inw97-f42 underdet 0
+inw97-f43 underdet 0
+inw97-f44 barren
+inw97-f45 barren
+inw97-f46 barren
+inw97-f47 underdet 0
+inw97-f48 barren
+inw97-f49 barren
+inw97-f50 barren
+inw97-f51 barren
+inw97-f52 barren
+inw97-f53 barren
+inw97-f54 underdet 0
+inw97-f55 underdet 1
+inw97-f56 barren
+inw97-f57 barren
+inw97-f58 barren
+inw97-f59 underdet 0

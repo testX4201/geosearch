@@ -118,10 +118,11 @@ def inner_worker(wid,nfams,seed,batch=512):
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(augconds,h,n)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and gpu_miner.input_implies_angle_equality(conds,h[1],h[2])) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not gpu_miner.multiplicative_trivial(augconds,h,n)}
-        ocommon={h for h in ocommon if not (gpu_miner.concyc_angle_transfer_equiv(h) in acommon or (gpu_miner.concyc_angle_transfer_equiv(h) and tuple(sorted(gpu_miner.concyc_angle_transfer_equiv(h)[1:])) in inputanglekeys))}
+        ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,inputanglekeys,conds)}
         # require at least one reported hit involving the interior point F, otherwise P is decorative here
         def usesF(h):return 'F' in str(h)
         vcommon={h for h in vcommon if usesF(h)};acommon={h for h in acommon if usesF(h)};ocommon={h for h in ocommon if usesF(h)}
+        ocommon={h for h in ocommon if not gpu_miner.linecoin_bisector_input(h,conds)}
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)
             for c in sorted(vcommon)[:10]:print('  VHIT',tag,c,flush=True)

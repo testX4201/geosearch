@@ -2380,3 +2380,11 @@ No clean survivor. The hidden-equilateral pentagon was the most elegant structur
 * Killed recurrent angle-bisector artifacts such as `∠ABF/2=∠ABE ⟹ ∠ABE=∠EBF`; these generated most inner-point and hexagon circumcenter noise. Added an automated bisector-conclusion filter.
 * Killed the area/product angle artifact in `tgw95-f46`: equal areas of `ABE,CDE` plus `AE·BE=CD·DE` gives `∠AEB=∠CDE` in one line from the area formula. Added the corresponding screen.
 * Fleet restarted with nonlinear-weighted generation (plain angles/parallelism rare), prod3 support, metric closure, angle closure, and all tautology filters. No survivor yet.
+
+## 2026-12-10 ~03:20 AEDT — first prod3 survivor-looking hits all reduced to decoys
+
+* `g30w80-f44` (`CD⊥AB`, `∠ACD/2=∠BAD`, cubic length product ⟹ `AC=CD`) validated exactly, but relaxation of the cubic product remained exact. Synthetic kill: the first two conditions alone give `∠ADC=90°−∠BAD=∠CAD` in two lines. `E` is only a slack vertex inside the product condition.
+* `ifHw97-f6` looked attractive (interior point, two independent half-angle couplings, hidden concyclicity), but the concyclicity of `X(AE,CD),X(AF,DE),A,D` is exactly the complete-quadrilateral repackaging of `∠EAF=∠CDE`; that angle equality follows transitively because both half-angles are input-equal to `∠ACB`. Added angle-closure filtering for such concyclicities.
+* `ifHw98-f12` (`BC=CF` target) was killed: two half-angle inputs sharing `∠ADB` imply `∠BFC=∠CBF`, hence opposite sides `BC=CF` in triangle `BCF`; all other conditions are decoys. Isosceles equalities forced by transitive angle closure are now folded into the metric equality closure.
+* Tangential `tgHw95-f1` validated exactly but was killed as a tangential triviality: `AB=AE` cancels the common tangent length at `A`, forcing equal tangent lengths at `B,E`, hence equal interior angles there in any tangential pentagon. Both nonlinear conditions relaxed exactly. Added a tangential adjacent-side/angle screen.
+* Added direct input-bisector screening for `linecoin CE,gE` artifacts from `ang2` inputs. Fleet continues; no survivor.

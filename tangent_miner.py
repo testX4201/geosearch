@@ -151,6 +151,24 @@ def brianchon_angle_transfer(hit,inputanglekeys,n):
                         if tuple(sorted([a1,a2])) in inputanglekeys:return True
     return False
 
+def tangential_side_angle_trivial(conds,hit,n):
+    """In a tangential polygon, equality of two adjacent sides sharing X cancels the X tangent
+    length and forces the interior angles at the other endpoints to be equal."""
+    if hit[0]!='vang':return False
+    centers={hit[1][1],hit[2][1]}
+    V='ABCDEF'[:n]
+    sides={canonical_seg(V[i],V[(i+1)%n]) for i in range(n)}
+    for c in conds:
+        if c[0]!='eq':continue
+        s1,s2=canonical_seg(*c[1]),canonical_seg(*c[2])
+        if s1 not in sides or s2 not in sides:continue
+        common=set(s1)&set(s2)
+        if len(common)!=1:continue
+        ends=(set(s1)|set(s2))-common
+        if len(ends)==2 and set(ends)==centers:return True
+    return False
+
+
 def tangential_worker(wid,n,nfams,k,seed,batch=512):
     rng=np.random.RandomState(seed+wid*9173);device='cuda' if torch.cuda.is_available() else 'cpu'
     for f in range(nfams):
@@ -209,9 +227,10 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         ocommon={h for h in ocommon if not tangential_universal(h,n)[0] and not brianchon_angle_transfer(h,inputanglekeys,n)}
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(augconds,h,n)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
-        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and gpu_miner.input_implies_angle_equality(conds,h[1],h[2])) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not gpu_miner.multiplicative_trivial(augconds,h,n)}
-        ocommon={h for h in ocommon if not (gpu_miner.concyc_angle_transfer_equiv(h) in acommon or (gpu_miner.concyc_angle_transfer_equiv(h) and tuple(sorted(gpu_miner.concyc_angle_transfer_equiv(h)[1:])) in inputanglekeys))}
+        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and gpu_miner.input_implies_angle_equality(conds,h[1],h[2])) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not tangential_side_angle_trivial(conds,h,n) and not gpu_miner.multiplicative_trivial(augconds,h,n)}
+        ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,inputanglekeys,conds)}
         ocommon={h for h in ocommon if not (h[0]=='pencil' and all(x.startswith('g') for x in h[1].split(',')))}
+        ocommon={h for h in ocommon if not gpu_miner.linecoin_bisector_input(h,conds)}
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)
             for c in sorted(vcommon)[:10]:print('  VHIT',tag,c,flush=True)
