@@ -685,19 +685,6 @@ def input_keys_and_filters(conds,n):
     for t1,t2 in list(inputanglekeys): gunion(t1,t2)
     for t1,t2 in combinations(triples,2):
         if gfind(t1)==gfind(t2): inputanglekeys.add(tuple(sorted([t1,t2])))
-    # converse-of-alternate-angles triviality: if a trivially equal angle pair uses the
-    # segment joining the two angle vertices as a ray in both, outer rays are trivially parallel
-    def raysegs(t):
-        return [canonical_seg(t[1],t[0]),canonical_seg(t[1],t[2])]
-    for t1,t2 in list(inputanglekeys):
-        u,v=t1[1],t2[1]
-        if u==v: continue
-        uv=canonical_seg(u,v)
-        r1=raysegs(t1);r2=raysegs(t2)
-        if uv in r1 and uv in r2:
-            out1=r1[0] if r1[1]==uv else r1[1]
-            out2=r2[0] if r2[1]==uv else r2[1]
-            inputkeys.add(('para',)+tuple(sorted([out1,out2])))
     # converse isosceles triviality: two trivially equal angles in the same triangle force
     # equality of the opposite sides
     for t1,t2 in list(inputanglekeys):
@@ -739,16 +726,6 @@ def input_keys_and_filters(conds,n):
         for t1,t2 in list(inputanglekeys): gunion2(t1,t2)
         for t1,t2 in combinations(triples,2):
             if gfind2(t1)==gfind2(t2): inputanglekeys.add(tuple(sorted([t1,t2])))
-        # converse parallel again
-        for t1,t2 in list(inputanglekeys):
-            u,v=t1[1],t2[1]
-            if u==v: continue
-            uv=canonical_seg(u,v)
-            r1=raysegs(t1);r2=raysegs(t2)
-            if uv in r1 and uv in r2:
-                out1=r1[0] if r1[1]==uv else r1[1]
-                out2=r2[0] if r2[1]==uv else r2[1]
-                inputkeys.add(('para',)+tuple(sorted([out1,out2])))
         if len(inputanglekeys)==before: break
 
     trivialquads=set()
@@ -1310,6 +1287,58 @@ def vertex_prod3_relations(P,n,inputprod3keys,inputkeys=None):
         key=canon_prod3_key(left,right,inputkeys)
         if key[0]==key[1] or key in inputprod3keys:continue
         out.add(('vprod3',left,right))
+    return out
+
+
+def canon_ptol_key(p1,p2,p3,inputkeys=None):
+    if inputkeys is not None:
+        rep=canon_seg_reps(inputkeys)
+    else:rep=lambda x:x
+    a=tuple(sorted(rep(x) for x in p1));b=tuple(sorted(rep(x) for x in p2));c=tuple(sorted(rep(x) for x in p3))
+    return (tuple(sorted([a,b])),c)
+
+_PTOL_CACHE={}
+def _ptol_entries(n):
+    if n in _PTOL_CACHE:return _PTOL_CACHE[n]
+    V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)];ix={s:i for i,s in enumerate(segs)}
+    entries=[]
+    for ss in combinations(segs,6):
+        pairparts=set()
+        rest0=list(range(1,6))
+        for j in rest0:
+            rem=[x for x in rest0 if x!=j]
+            for k,l in combinations(rem,2):
+                last=[x for x in rem if x not in (k,l)]
+                pairs=tuple(sorted([tuple(sorted([0,j])),tuple(sorted([k,l])),tuple(sorted([last[0],last[1]]))]))
+                pairparts.add(pairs)
+        for pairs in pairparts:
+            for ri in range(3):
+                res=pairs[ri];pos=[pairs[q] for q in range(3) if q!=ri]
+                names=(tuple(sorted([ss[pos[0][0]],ss[pos[0][1]]])),tuple(sorted([ss[pos[1][0]],ss[pos[1][1]]])),tuple(sorted([ss[res[0]],ss[res[1]]])))
+                flat=(names[0][0],names[0][1],names[1][0],names[1][1],names[2][0],names[2][1])
+                classical=classical_ptolemy_pattern(flat,n)
+                inds=((ix[names[0][0]],ix[names[0][1]]),(ix[names[1][0]],ix[names[1][1]]),(ix[names[2][0]],ix[names[2][1]]))
+                entries.append((names,classical,inds))
+    arr=np.array([x[2] for x in entries],dtype=int)
+    _PTOL_CACHE[n]=(entries,arr)
+    return entries,arr
+
+def vertex_ptol_relations(P,n,inputptolkeys,inputkeys=None):
+    """Scan additive two-product equals product relations among six distinct segments."""
+    V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)]
+    Larr=np.array([np.linalg.norm(P[V.index(s[0])]-P[V.index(s[1])]) for s in segs])
+    entries,arr=_ptol_entries(n)
+    if not len(arr):return set()
+    prod=Larr[arr[:,:,0]]*Larr[arr[:,:,1]]
+    val=prod[:,0]+prod[:,1]-prod[:,2]
+    scale=np.maximum(1.0,np.abs(prod[:,2]))
+    good=np.where(np.abs(val)<1e-9*scale)[0]
+    out=set()
+    for ii in good:
+        names,classical,inds=entries[int(ii)]
+        dynkey=canon_ptol_key(names[0],names[1],names[2],inputkeys)
+        if classical or dynkey in inputptolkeys:continue
+        out.add(('vptol',)+names)
     return out
 
 

@@ -2399,3 +2399,11 @@ No clean survivor. The hidden-equilateral pentagon was the most elegant structur
 
 * Found a command-line arity mistake: the intended batch sizes were being passed as family counts, so every worker was still solving only the default 768 seeds per family. Benchmarked the T4 LM solver: throughput rises from ~2k rows/s at batch 768 to ~17k rows/s at batch 12288. Workers relaunched with correct 6k–8k batches.
 * Vectorized the `prod3` target scan with cached pair partitions: about 0.46s to 0.008s per instance for hexagons. This removes the main CPU scanning bottleneck and makes large-batch solving useful.
+
+## 2026-12-10 ~03:15 AEDT — throughput repaired; unsound angle-to-parallel inference removed
+
+* Found and fixed a fleet-wide command-line arity bug: worker batch sizes had been passed as family counts, so large-batch GPU solving was not actually active. Rebenchmarked large batches and relaunched with explicit batch arguments.
+* The `prod3` vectorization edit accidentally deleted `canon_ptol_key`/`vertex_ptol_relations`; the entire relaunched fleet then crashed. Both functions were restored, compile/import-tested, and the fleet relaunched.
+* More important correctness fix: the triviality closure was inferring parallels from equal angles whenever the two angles shared the angle-vertex connector as a ray. That inference is orientation-dependent and false in general; in particular the equality chain `AB=BC=CD` created isosceles base angles, then the unsound converse step manufactured bogus parallels such as `AB∥BC`, poisoning `inputanglekeys` and causing `forced_isosceles_trapezoids` to reject essentially every chain-mix family. The converse-angle-to-parallel closure has been removed. Chain-mix generation recovered from 0/100 valid samples to 98/100.
+* Tangential generation now rejects equality of two adjacent polygon sides: in a tangential polygon this cancels the shared tangent length and immediately forces equal tangent lengths/base angles at the neighboring vertices, a shallow artifact responsible for several false-looking hits.
+* Fleet relaunched after these correctness fixes. No survivor.

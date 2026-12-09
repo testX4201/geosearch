@@ -155,6 +155,13 @@ def brianchon_angle_transfer(hit,inputanglekeys,n):
                         if tuple(sorted([a1,a2])) in inputanglekeys:return True
     return False
 
+def adjacent_side_eq(conds,n):
+    V='ABCDEF'[:n];sides={tuple(sorted((V[i],V[(i+1)%n]))) for i in range(n)}
+    for c in conds:
+        if c[0]=='eq' and tuple(sorted(c[1])) in sides and tuple(sorted(c[2])) in sides and set(c[1])&set(c[2]):return True
+    return False
+
+
 def tangential_side_angle_trivial(conds,hit,n):
     """In a tangential polygon, equality of two adjacent sides sharing X cancels the X tangent
     length and forces the interior angles at the other endpoints to be equal."""
@@ -180,6 +187,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         if conds is None:continue
         # tangential polygons are already metrically constrained; pure parallel conditions overcollapse
         if sum(c[0]=='para' for c in conds)>1:continue
+        if adjacent_side_eq(conds,n):continue
         tag='tgw%d-f%d-n%d'%(wid,f,n)
         try:
             z0=seeds_tangent(batch,n,rng,device)
