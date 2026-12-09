@@ -1486,6 +1486,107 @@ def vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,inputkeys=None):
     return out
 
 
+def _oriented_pair_add(d,i,j,val):
+    if i==j:return
+    if i<j:d[(i,j)]=d.get((i,j),0.0)+val
+    else:d[(j,i)]=d.get((j,i),0.0)-val
+
+def areasum_pair_coeffs(tris,n):
+    """Coefficients of a signed sum of oriented triangle areas in the x_i cross x_j basis."""
+    V=VALL[:n];ix={v:i for i,v in enumerate(V)};d={}
+    for tr,sgn in tris:
+        ids=[ix[x] for x in tr]
+        for a,b in [(ids[0],ids[1]),(ids[1],ids[2]),(ids[2],ids[0])]:
+            _oriented_pair_add(d,a,b,0.5*sgn)
+    return {k:v for k,v in d.items() if abs(v)>1e-12}
+
+def hidden_parallel_areasum(cond,n):
+    """Detect whether a 4-term areasum condition is algebraically just cross(u,v)=0
+    for one pair of vertex segments (a camouflaged parallelism)."""
+    if cond[0]!='areasum':return None
+    tris=[(cond[1],1),(cond[2],1),(cond[3],-1),(cond[4],-1)]
+    got=areasum_pair_coeffs(tris,n)
+    if len(got)!=4:return None
+    V=VALL[:n]
+    vals=list(got.values());scale=vals[0]
+    if abs(scale)<1e-12:return None
+    ngot={k:v/scale for k,v in got.items()}
+    for a,b,c,d in combinations(range(n),4):
+        # test all perfect-matchings as segment pairs; cross products use oriented endpoints,
+        # but proportionality makes endpoint orientation irrelevant.
+        for x,y in [((a,b),(c,d)),((a,c),(b,d)),((a,d),(b,c))]:
+            pat={}
+            def addpair(i,j,val):_oriented_pair_add(pat,i,j,val)
+            (i1,i2),(j1,j2)=x,y
+            addpair(i1,j1,1);addpair(i1,j2,-1);addpair(i2,j1,-1);addpair(i2,j2,1)
+            pat={k:v for k,v in pat.items() if abs(v)>1e-12}
+            if len(pat)!=4 or set(pat)!=set(got):continue
+            ratios=[got[k]/pat[k] for k in pat]
+            if max(ratios)-min(ratios)<1e-9:
+                return (V[x[0]]+V[x[1]],V[y[0]]+V[y[1]])
+    return None
+
+def areasum_hidden_parallel_trivial(conds,hit,n):
+    """Reject families/hits where an input or output areasum is only a restated parallelism."""
+    ps=[]
+    for c in conds:
+        q=hidden_parallel_areasum(c,n)
+        if q is not None:ps.append(q)
+    if hit[0] in ('vareasum','areasum'):
+        if hit[0]=='vareasum':hc=('areasum',)+tuple(''.join(x) for x in hit[1:]+[])
+        else:hc=hit
+        # vareasum layout differs: (vareasum,(tri1,tri2),(tri3,tri4)); normalize below
+        if hit[0]=='vareasum':
+            hc=('areasum',''.join(hit[1][0]),''.join(hit[1][1]),''.join(hit[2][0]),''.join(hit[2][1]))
+        q=hidden_parallel_areasum(hc,n)
+        if q is not None:ps.append(q)
+    if not ps:return False
+    # If the hit is literally one of those parallelisms (or transitive through input parallels), reject.
+    reps={}
+    def canonseg(s):return tuple(sorted(s))
+    pars=[]
+    for c in conds:
+        if c[0]=='para':pars.append((canonseg(c[1]),canonseg(c[2])))
+        elif c[0]=='areasum':
+            q=hidden_parallel_areasum(c,n)
+            if q is not None:pars.append((canonseg(q[0]),canonseg(q[1])))
+    for hp in ps:
+        if hit[0]=='vpara' and canonseg(hit[1])==canonseg(hp[0]) and canonseg(hit[2])==canonseg(hp[1]):return True
+    # A family whose only nonlinear-looking area coupling is a bare parallelism is not a valid
+    # nonlinear/circular family for this mandate.
+    return True
+
+
+def hidden_parallel_scan_trivial(conds,hit,n):
+    if hit[0]=='vareasum':
+        hc=('areasum',''.join(hit[1][0]),''.join(hit[1][1]),''.join(hit[2][0]),''.join(hit[2][1]))
+        return hidden_parallel_areasum(hc,n) is not None
+    if hit[0]=='vpara':
+        hp={tuple(sorted(hit[1])),tuple(sorted(hit[2]))}
+        for c in conds:
+            q=hidden_parallel_areasum(c,n)
+            if q is not None and {tuple(sorted(q[0])),tuple(sorted(q[1]))}==hp:return True
+    return False
+
+
+def angle_cluster_collapse(acommon):
+    """Three or more scan-equal angles in one transitive cluster usually indicate a rigid
+    isosceles/equilateral/parallelism artifact rather than a deep theorem."""
+    parent={}
+    def find(x):
+        parent.setdefault(x,x)
+        while parent[x]!=x:parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb:parent[ra]=rb
+    for h in acommon:
+        if h[0]=='vang':union(h[1],h[2])
+    from collections import Counter
+    cnt=Counter(find(h[1]) for h in acommon if h[0]=='vang')
+    return bool(cnt) and max(cnt.values())>=3
+
+
 def structural_simple_collapse(vcommon):
     """Several independent simple metric/affine consequences usually mean a rhombus,
     parallelogram, equilateral triangle, or other rigid symmetric artifact."""
@@ -1530,7 +1631,7 @@ def _areasum_entries(n):
 
 def additive_area_trivial(conds,hit,n=None):
     """Detect area-sum targets in the linear span of input area/areasum equations."""
-    if hit[0]!='vareasum':return False
+    if hit[0] not in ('vareasum','varea'):return False
     rows=[];tris=set()
     def addrow(terms):
         for t,e in terms:tris.add(''.join(sorted(t)))
@@ -1538,7 +1639,8 @@ def additive_area_trivial(conds,hit,n=None):
     for c in conds:
         if c[0]=='area':addrow([(c[1],1),(c[2],-1)])
         elif c[0]=='areasum':addrow([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)])
-    tterms=[(hit[1][0],1),(hit[1][1],1),(hit[2][0],-1),(hit[2][1],-1)]
+    if hit[0]=='varea':tterms=[(hit[1],1),(hit[2],-1)]
+    else:tterms=[(hit[1][0],1),(hit[1][1],1),(hit[2][0],-1),(hit[2][1],-1)]
     for t,e in tterms:tris.add(''.join(sorted(t)))
     tterms=[(''.join(sorted(t)),e) for t,e in tterms]
     if not rows:return False
@@ -1633,6 +1735,8 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         conds=rand_gpu_conds(rng,n,k)
         if conds is None: continue
         if any(c[0]=='areasum' and universal_area_relation([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)],n) for c in conds):continue
+        if any(hidden_parallel_areasum(c,n) is not None for c in conds):
+            print('g6w%d-f%d-n%d'%(wid,f,n),'hidden-parallel-areasum',flush=True);continue
         tag='g6w%d-f%d-n%d'%(wid,f,n)
         try:
             z0=seeds_torch(batch,n,rng,device)
@@ -1689,9 +1793,10 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
+        if angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n)
-        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and input_implies_angle_equality(conds,h[1],h[2])) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
-        vcommon={h for h in vcommon if not multiplicative_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
+        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and input_implies_angle_equality(conds,h[1],h[2])) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
+        vcommon={h for h in vcommon if not multiplicative_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
         ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,inputanglekeys,conds)}
         ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds)}
         if vcommon or acommon or ocommon:

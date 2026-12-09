@@ -92,6 +92,7 @@ def inner_worker(wid,nfams,seed,batch=512):
         conds=rand_inner_conds(rng)
         if conds is None:continue
         tag='inw%d-f%d'%(wid,f)
+        if any(gpu_miner.hidden_parallel_areasum(c,n) is not None for c in conds):print(tag,'hidden-parallel-areasum',flush=True);continue
         try:
             z0=seeds_inner(batch,rng,device);z,mx=lm_solve(conds,n,z0)
             zz=z.detach().cpu().numpy();raw=[]
@@ -112,6 +113,7 @@ def inner_worker(wid,nfams,seed,batch=512):
             print(tag,'gpu-error',repr(ex),flush=True);continue
         if len(inst)<8:print(tag,'underdet',len(inst),flush=True);continue
         inputkeys,inputanglekeys,eqclasses,trivialquads=input_keys_and_filters(conds,n)
+        if trivialquads:print(tag,'cyclic-input-trivial',sorted(trivialquads),flush=True);continue
         impeq,augconds=gpu_miner.implied_equalities_metric(conds,n)
         scaninputkeys,_,scaneqclasses,_=input_keys_and_filters(augconds,n)
         vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst];vcommon=set.intersection(*vworlds)
@@ -130,7 +132,8 @@ def inner_worker(wid,nfams,seed,batch=512):
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_area_trivial(augconds,h,n)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if gpu_miner.structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
-        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and gpu_miner.input_implies_angle_equality(conds,h[1],h[2])) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_area_trivial(augconds,h,n)}
+        if gpu_miner.angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
+        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and gpu_miner.input_implies_angle_equality(conds,h[1],h[2])) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.hidden_parallel_scan_trivial(augconds,h,n) and not gpu_miner.additive_area_trivial(augconds,h,n)}
         ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,inputanglekeys,conds)}
         # require at least one reported hit involving the interior point F, otherwise P is decorative here
         def usesF(h):return 'F' in str(h)

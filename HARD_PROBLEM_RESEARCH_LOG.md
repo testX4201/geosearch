@@ -2429,3 +2429,18 @@ No clean survivor. The hidden-equilateral pentagon was the most elegant structur
 - Fixed tangent-lane `areasum` residuals and reject vacuous universal area-sum inputs.
 - Added structural-collapse screening: families simultaneously forcing multiple independent simple consequences (`veq`/`vpara`/`vperp`) are treated as rigid rhombus/parallelogram/equilateral artifacts rather than candidates.
 - Added direct vertex-midpoint targets (`vmid`) alongside vertex collinearity. Validation queue now prioritizes hidden collinearity/concyclicity/midpoint/area-sum/nonlinear metric conclusions and skips plain angle-chase targets.
+
+## 2026-12-10 04:00-05:05 AEDT — hidden-cyclic and hidden-parallel area artifact purge
+
+**Kill: `inw86-f7` anchored interior-pentagon lane.** Family:
+`AF=AE`, `BF=BC`, `∠BCF=∠BAC`, `AC·DE=AD·BC`, `∠ADF=∠EBF`. Scan suggested several angle equalities and disguised Ptolemy identities. This is input-trivially cyclic: `BF=BC` makes triangle `BFC` isosceles, hence `∠BCF=∠BFC`; with input `∠BCF=∠BAC`, we get `∠BFC=∠BAC`, so `A,B,C,F` are concyclic. All scan angle hits are direct cyclic-quadrilateral restatements, and the product/Ptolemy identities follow by substituting `BF=BC` and `AF=AE` into Ptolemy. fp64 relaxation confirmed `AF=AE`, `AC·DE=AD·BC`, and `∠ADF=∠EBF` are decoys for `vconcyc4(ABCF)`. Added the missing `cyclic-input-trivial` screen to the interior-point miner (the generic and tangent lanes already had it).
+
+**Mass artifact: area sums can be algebraically hidden parallelisms.** `tgVw96-f5` had input
+`[BDF]+[AEF]=[BEF]+[ADF]` and output `AB∥DE`. Shoelace expansion gives
+`2([BDF]+[AEF]-[BEF]-[ADF])=(B-A)×(D-E)`, so the input is exactly `AB∥DE` in camouflage. Consequently `vpara(AB,DE)` and the two alternate-interior angle hits are tautological; the other `sum`/`prod` inputs are decoys. Focused fp64 validation showed exactly that pattern.
+
+Same artifact in `g44w80-f7`: all six scanned `vareasum` hits algebraically reduced to the input parallel condition `BE∥CD`. Added a symbolic coefficient classifier (`areasum_pair_coeffs` / `hidden_parallel_areasum`) that rewrites any four-term oriented area sum in the `x_i×x_j` basis and detects exact proportionality to a segment-pair cross product. Generation now rejects hidden-parallel area inputs, and scan filtering rejects area-sum hits that are merely hidden parallelisms.
+
+**Additional screen:** `angle_cluster_collapse` rejects scan families where three or more distinct angles fall into one transitive scan-equality cluster. The first exact validation row (`g6w90-f3`, pencil of bisectors) exhibited such a cluster (`∠ABE=∠AEB=∠CBD=...`), indicating a rigid isosceles/equilateral/parallel artifact rather than a deep theorem.
+
+Fleet restarted as generation M (`cmM`, `g45`, `tgW`, `ifV`, `inW`) with these screens. Validator repointed accordingly. Still no clean survivor.

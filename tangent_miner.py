@@ -195,6 +195,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         if adjacent_side_eq(conds,n):continue
         if any(c[0]=='areasum' and gpu_miner.universal_area_relation([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)],n) for c in conds):continue
         tag='tgw%d-f%d-n%d'%(wid,f,n)
+        if any(gpu_miner.hidden_parallel_areasum(c,n) is not None for c in conds):print(tag,'hidden-parallel-areasum',flush=True);continue
         try:
             z0=seeds_tangent(batch,n,rng,device)
             z,mx=lm_tsolve(conds,n,z0)
@@ -248,6 +249,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_product_trivial(augconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(augconds,h,scaninputkeys) and not gpu_miner.additive_area_trivial(augconds,h,n)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if gpu_miner.structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
+        if gpu_miner.angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and gpu_miner.input_implies_angle_equality(conds,h[1],h[2])) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not tangential_side_angle_trivial(conds,h,n) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_product_trivial(augconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(augconds,h,scaninputkeys) and not gpu_miner.additive_area_trivial(augconds,h,n)}
         ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,inputanglekeys,conds)}
         ocommon={h for h in ocommon if not (h[0]=='pencil' and all(x.startswith('g') for x in h[1].split(',')))}
