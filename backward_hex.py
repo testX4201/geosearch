@@ -192,6 +192,8 @@ for step in range(100000):
  suppseeds=set()
  for q in sorted(basequads):suppseeds |= gpu_miner.cyc_quad_suppkeys_gpu(q)
  anglefind,angsuppkeys=gpu_miner.angle_eq_supp_closure({tuple(sorted([c[1],c[2]])) for c in scanconds if c[0]=='ang'},suppseeds)
+ _teq=gpu_miner.tangential_even_edge_equalities(scanconds,6)
+ for _ep in sorted(_teq):scanconds.append(('eq',_ep[0],_ep[1]))
  _zig=gpu_miner.zigzag_incenter_vertex_equalities(anglefind,6)|gpu_miner.tangential_equal_adjacent_side_vertex_angles(scanconds,6)
  if _zig:
   for _ak in sorted(_zig):scanconds.append(('ang',_ak[0],_ak[1]))
@@ -237,6 +239,13 @@ for step in range(100000):
   if numerical_symmetry_branch(fs,6):
    print('  bwsymbranch',desc,'target',t,flush=True);return False
   # Brianchon-only necessity screen: replace the metric incircle by bare concurrence
+
+  if not (isinstance(desc,tuple) and desc and desc[0]=='pair'):
+   try:
+    amb=lanevalidate.solve_mixed(fwd[:-1],6,seed=9800+step,batch=640,need=5)
+    if len(amb)>=4 and gpu_miner.ambient_ratio_repackaging(amb,fwd[-1],th):
+     print('  ambientrepackage',desc,'target',t,flush=True);return False
+   except Exception:pass
   # of the three main diagonals in an otherwise free hexagon. If the target still holds
   # on independent branches, tangentiality is only being used through Brianchon.
   try:

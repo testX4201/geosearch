@@ -2884,3 +2884,16 @@ New filters now active across backward scanners:
 4. cap >80 raw backward hits as symmetry/angle-cluster explosions rather than spending GPU time validating hundreds of mutually redundant equalities.
 
 This purification restarted the fleet. The paired spiral-similarity lane is now restricted to genuinely metric/product/Ptolemy-style nonlinear inputs.
+
+## Bicentric-hexagon lane killed as Poncelet/Ptolemy repackaging; ambient residual filter added (12:09 AEDT)
+
+Two initially robust bicentric-hexagon candidates were escalated only for kill triage and were decisively discarded:
+
+- `AD·BF = CD·EF ⇒ BD·CF = CD·DE` is a one-line consequence of the universal bicentric-hexagon identity `AD·BF·DE ≡ BD·CF·EF`.
+- `AE·BC + BD·CF = AD·CE ⇒ AC·BE = BD·EF` is a repackaging because the input residual and target residual are identically equal on unconstrained bicentric hexagons; equivalently, Ptolemy reduces their difference to the universal identity `BD·(CF+EF) ≡ (AB+AD)·CE`.
+
+Structural lesson: bicentric hexagons have only two shape degrees of freedom (`r/R` plus Poncelet phase) and satisfy many universal metric identities, including opposite tangent-length products. A single extra scalar condition is therefore very likely to be a universal-identity repackaging rather than a genuine conditional theorem.
+
+New filter implemented in `gpu_miner.ambient_ratio_repackaging`: before accepting a backward candidate, solve the ambient hypothesis manifold without the proposed input and reject when the signed/log input residual and target residual are proportional across independent ambient instances. This caught the bicentric product and Ptolemy examples exactly. The filter has been hooked into the backward tangential/pentagon validators.
+
+Compute reallocation: both degenerate paired-spiral workers were stopped (their backward loci were dominated by forced chord-equality clusters), the fully bicentric lane was reduced to one ambient-filtered worker, and two workers were assigned to a higher-degree-of-freedom lane: tangential hexagons with exactly five concyclic vertices. The ordinary two-circle tangential-hexagon and single-circle pentagon lanes were also restarted with the new filters.

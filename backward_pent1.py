@@ -236,6 +236,13 @@ for step in range(100000):
   if numerical_symmetry_branch(fs,5):
    print('  bwsymbranch',desc,'target',t,flush=True);return False
   decoy=False;relaxinfo=[]
+
+  if not (isinstance(desc,tuple) and desc and desc[0]=='pair'):
+   try:
+    amb=lanevalidate.solve_mixed(fwd[:-1],5,seed=9800+step,batch=640,need=5)
+    if len(amb)>=4 and gpu_miner.ambient_ratio_repackaging(amb,fwd[-1],th):
+     print('  ambientrepackage',desc,'target',t,flush=True);return False
+   except Exception:pass
   for kk in range(len(fwd)):
    sub=[x for jj,x in enumerate(fwd) if jj!=kk];vals=[]
    for sd in range(2):

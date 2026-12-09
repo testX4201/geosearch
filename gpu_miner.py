@@ -1565,6 +1565,39 @@ def triangle_isosceles_side_equalities(anglekeys):
         out.add(tuple(sorted([opp(va),opp(vb)])))
     return out
 
+def tangential_even_edge_equalities(conds,n):
+    """Linear consequences of the alternating edge-sum identity in an even tangential polygon.
+    If a sum/equality hypothesis on boundary edges differs from that universal identity
+    by a single edge equality, expose the equality explicitly."""
+    if n%2:return set()
+    V=VALL[:n];edges=[''.join(sorted(V[i]+V[(i+1)%n])) for i in range(n)];ei={e:i for i,e in enumerate(edges)}
+    base=np.zeros(n)
+    for i in range(n):base[i]=1 if i%2==0 else -1
+    rows=[]
+    for c in conds:
+        v=None
+        if c[0]=='eq' and c[1] in ei and c[2] in ei:
+            v=np.zeros(n);v[ei[c[1]]]+=1;v[ei[c[2]]]-=1
+        elif c[0]=='sum' and all(x in ei for x in c[1:]):
+            v=np.zeros(n)
+            for x in c[1:3]:v[ei[x]]+=1
+            for x in c[3:5]:v[ei[x]]-=1
+        if v is not None and np.linalg.norm(v)>0:rows.append(v)
+    out=set()
+    # exact rational row-reduction of universal identity plus hypotheses
+    import sympy as sp
+    M=[list(map(int,base))]+[list(map(int,r)) for r in rows]
+    R=sp.Matrix(M).rref()[0]
+    piv=[]
+    for rr in R.tolist():
+        nz=[j for j,x in enumerate(rr) if x]
+        if nz:
+            v=np.array([float(x) for x in rr],float)
+            if len(nz)==2:
+                i,j=nz
+                if abs(abs(v[i])-abs(v[j]))<1e-10:out.add(tuple(sorted([edges[i],edges[j]])))
+    return out
+
 def tangential_equal_adjacent_side_vertex_angles(conds,n):
     """In a tangential polygon, equal adjacent side lengths meeting at V force equal
     whole interior angles at the two opposite endpoints: the center is equidistant
@@ -3352,3 +3385,42 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
 
 if __name__=='__main__':
     gpu_worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]),int(sys.argv[6]) if len(sys.argv)>6 else 768)
+
+
+def signed_metric_scalar(P,c):
+    """Signed multiplicative/additive residual used to detect universal ambient repackagings."""
+    import numpy as np
+    def L(x):
+        a,b=VALL.index(x[0]),VALL.index(x[1]);return float(np.linalg.norm(P[a]-P[b]))
+    typ=c[0]
+    if typ in ('vprod','prod'):
+        z=c[1]+c[2] if typ=='vprod' else ''.join(c[1:3])+''.join(c[3:5])
+    if typ=='vprod':return float(np.log((L(c[1][0])*L(c[1][1]))/max(1e-300,L(c[2][0])*L(c[2][1]))))
+    if typ=='prod':return float(np.log((L(c[1])*L(c[2]))/max(1e-300,L(c[3])*L(c[4]))))
+    if typ=='vprod3':return float(np.log((L(c[1][0])*L(c[1][1])*L(c[1][2]))/max(1e-300,L(c[2][0])*L(c[2][1])*L(c[2][2]))))
+    if typ=='prod3':return float(np.log((L(c[1])*L(c[2])*L(c[3]))/max(1e-300,L(c[4])*L(c[5])*L(c[6]))))
+    if typ=='veq':return float(np.log(L(c[1])/max(1e-300,L(c[2]))))
+    if typ=='eq':return float(np.log(L(c[1])/max(1e-300,L(c[2]))))
+    if typ=='vsum':return float(L(c[1][0])+L(c[1][1])-L(c[2][0])-L(c[2][1]))
+    if typ=='sum':return float(L(c[1])+L(c[2])-L(c[3])-L(c[4]))
+    if typ=='vptol':return float(L(c[1][0])*L(c[1][1])+L(c[2][0])*L(c[2][1])-L(c[3][0])*L(c[3][1]))
+    if typ=='ptol':return float(L(c[1])*L(c[2])+L(c[3])*L(c[4])-L(c[5])*L(c[6]))
+    return None
+
+def ambient_ratio_repackaging(inst,ci,th):
+    """On unconstrained ambient instances, reject when input/output scalar residuals
+    are proportional (including ratio equality for multiplicative conditions)."""
+    xs=[];ys=[]
+    for P in inst:
+        x=signed_metric_scalar(P,ci);y=signed_metric_scalar(P,th)
+        if x is None or y is None or not np.isfinite(x) or not np.isfinite(y):return False
+        xs.append(x);ys.append(y)
+    if len(xs)<4:return False
+    xs=np.array(xs);ys=np.array(ys)
+    if np.max(np.abs(xs))<1e-9 or np.max(np.abs(ys))<1e-9:return True
+    good=np.abs(xs)>max(1e-8,0.03*np.max(np.abs(xs)))
+    if np.sum(good)<4:return False
+    rr=ys[good]/xs[good]
+    if np.all(np.isfinite(rr)) and abs(np.mean(rr))>1e-9 and float(np.std(rr)/abs(np.mean(rr)))<0.025:
+        return True
+    return False
