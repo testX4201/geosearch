@@ -2634,3 +2634,45 @@ Packaging note: the most concise olympiad-style conclusion is the tangent assert
 - Free-polygon scan now has a circumcenter–isosceles connector filter: if base-angle equality along the two parent lines of \(X\) forces \(X\) onto the perpendicular bisector of chord \(uv\), then \(XO\perp uv\) for every circumcenter \(O\) of a triangle through \(u,v\) is trivial.
 
 Fleet v10 plus reduced rescans is running with these filters. No distinct second survivor yet.
+
+## 2025-12-10 07:10-07:50 AEDT — two robust-looking survivors killed; contact-chord and orthology filters
+
+### Killed: `mxw90-f405` tangential half-angle/contact-chord artifact
+Reduced family:
+```
+tangential ABCDE
+cyc4 ACDE
+ang2 ACD = 2 * angle BDE
+```
+Numerically forced both `tDE,tEA parallel BD` and a perpendicular pencil. Manual kill:
+1. In cyclic `ACDE`, `angle ACD + angle AED = 180°`, so the input makes `angle BDE` exactly half the supplement of the interior angle at `E`.
+2. If `T1,T2` are the incircle touchpoints on `DE,EA`, the tangent-chord theorem gives the same angle between `DE` and `T1T2`; hence `BD parallel T1T2` immediately.
+3. `ET1=ET2`, so the incenter bisector `EI` is perpendicular to `T1T2`, hence to `BD`. Thus `EI` is the altitude from `E` in triangle `BDE`; the apparent pencil is just orthocenter concurrence.
+
+Encoded `contact_chord_parallel_halfangle_trivial` in `mixed_miner.py`.
+
+### Killed: `g6w73-f18` free-pentagon orthology/rotation artifact
+Reduced candidate:
+```
+ACDE cyclic
+angle BEC = 2 angle DAE
+AD·BE = AE·CD
+=> perpendiculars from A to BC, D to AB, E to AC concurrent
+```
+It survived fp64 validation and all relaxation checks, but the supervisor found a decisive 3-line vector/rotation kill:
+1. Orthology/Carnot concurrency is equivalent to `AD·AB=AE·AC` as dot products; subtracting `AD·AE` gives `AD·EB=AE·DC` as dot products.
+2. The input product already gives equality of the magnitudes.
+3. Cyclicity gives `angle DCE=angle DAE`; with `angle BEC=2 angle DAE`, one rotation by alpha simultaneously maps direction `AD` to `AE` and `EB` to `DC`, so the dot products are equal.
+
+Encoded `orthology_product_rotation_trivial` in `gpu_miner.py`, including both subtraction forms of the projection criterion, and hooked it into the free/mixed scan filters.
+
+### Additional algebra-artifact kills
+- `g6w73-f740`: input Ptolemy `DE·AD+BE·CD=BD·CE` minus universal cyclic `BCDE` Ptolemy gives `AD=BC`; then the target product is monomial cancellation. Dead.
+- `mxw95-f16`: target `AB·AD=BD·CE` is literal direct substitution between input Ptolemy and universal cyclic-`BCDE` Ptolemy. Dead.
+- `mxw95-f17` is a relabeling of Problem 57, not distinct.
+
+### Filter-infrastructure fixes
+- `mixed_center_trivial` now unions all expected cyclic quadruples containing a center triple, preventing nondeterministic missed circumcenter/perpendicular-bisector artifacts in five-concyclic lanes.
+- The exact reduced-family query bug was only a Python hashing issue (`tuple(r['hit'])` on nested lists), not a validation failure.
+
+Problem 57 remains the only clean promoted survivor. Its proof is still open; no <=5-line kill found.
