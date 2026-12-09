@@ -2173,6 +2173,37 @@ def cyclic_center_trivial(hit,basequads,conds,n):
     return False
 
 
+def persistent_x_on_vertex_circles(inst,n):
+    """Constructed intersections lying on circumcircles of vertex triples in every instance."""
+    if not inst:return set()
+    from miner3 import buildX,circle3
+    V=VALL[:n];worlds=[]
+    for P in inst:
+        Xs,_=buildX(P,n);cur=set()
+        for nm,x in Xs.items():
+            if not nm.startswith('X'):continue
+            for ids in combinations(range(n),3):
+                tri=''.join(V[i] for i in ids)
+                cc,r=circle3(P[ids[0]],P[ids[1]],P[ids[2]])
+                if cc is not None and r>0.03 and abs(np.linalg.norm(x-cc)-r)<1e-9*max(1.0,r):
+                    cur.add((nm,tri))
+        worlds.append(cur)
+    return set.intersection(*worlds) if worlds else set()
+
+def radius_after_hidden_cyclicity_trivial(hit,xoncirc):
+    """If an intersection X is already on the circumcircle whose center is O, then OX is a
+    radius. Perpendicularity/parallelism claims for OX reduce to immediate tangent-chord facts
+    once the cyclicity is exposed, so they are unsafe scan noise unless mined as cyclicity itself."""
+    if hit[0] not in ('perp','para') or len(hit)<3 or ',' not in str(hit[1]):return False
+    parts=str(hit[1]).split(',')
+    if len(parts)!=2:return False
+    for xnm,onm in [(parts[0],parts[1]),(parts[1],parts[0])]:
+        if xnm.startswith('X') and onm.startswith('O') and len(onm)>=4:
+            tri=''.join(sorted(onm[1:]))
+            if (xnm,tri) in xoncirc:return True
+    return False
+
+
 def gpu_worker(wid,n,nfams,k,seed,batch=768):
     rng=np.random.RandomState(seed+wid*9173)
     device='cuda' if torch.cuda.is_available() else 'cpu'
@@ -2257,7 +2288,8 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         ocommon=set.intersection(*oworlds)
         xmap=isosceles_x_map(scaninputanglekeys)
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
-        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
+        xoncirc=persistent_x_on_vertex_circles(inst,n)
+        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not radius_after_hidden_cyclicity_trivial(h,xoncirc)}
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue

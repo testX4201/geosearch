@@ -2549,3 +2549,11 @@ These were significant structural artifacts: in tangential lanes, angle-bisector
 - **Artifact purge in first circle scan:** circumcenters of subtriangles of an input cyclic quadruple alias to the quadruple's circumcenter. Thus `O(ABC)` and the center of cyclic `ABDF` both lie on the perpendicular bisector of `AB`, making hits like `O(ABC)O(ADF)⊥AB` two-line artifacts. Added effective-center aliasing and connector-direction filters to the free lane.
 - **Critical closure bug fixed:** cyclic same-chord angle consequences had only been generated for sides of the cyclic quadruple, not its diagonals. For example cyclic `ABDE` was missing `∠BAE=∠BDE`. This let a two-line complete-quadrilateral concyclicity artifact survive (`g6w73-f4`). Now all six chords generate angle consequences.
 - **Kill `g6w70-f7`:** cyclic `BCEF` gives Ptolemy `BC·EF+CE·BF=BE·CF`; input `CE·BF=AC·DF` substitutes directly into target `AC·DF+BC·EF=BE·CF`. One line. Cyclic Ptolemy relations are now appended to the additive scan closure, not merely used as input keys.
+
+### 09:05-09:25 AEDT — hidden-cyclicity/radius artifact purged
+
+**Kill: repackaged pentagon perpendicularity.** Proposed survivor: cyclic \(A,B,D,E\), \(\angle BDC+\angle CAE=180^\circ\), \(X=AE\cap BD\), prove \(O_{ACD}X\perp BE\). The angle supplement is exactly the opposite-angle criterion for \(X,A,C,D\) cyclic. Then the tangent to \((ACDX)\) at \(X\) is parallel to \(BE\) by tangent-chord plus the original cyclic quadrilateral (Reim/antiparallel lemma), so radius \(OX\) is perpendicular to \(BE\). Three lines. Dead.
+
+**Filter implemented:** persistent intersection-on-vertex-circumcircle relations are now computed across scan instances. Any object hit asking for perpendicularity/parallelism of a radius connector \(X O_{\triangle}\) where \(X\) already lies on that triangle's circumcircle is rejected as hidden-cyclicity noise. The correct target in such cases would be the cyclicity itself, not the one-line radius/tangent consequence.
+
+**Meta-lesson:** when repackaging a polygon hit, check whether an angle supplement is literally the opposite-angle cyclic criterion in disguise. This is the polygon analogue of the earlier fan-angle decoy filter.
