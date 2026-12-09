@@ -38,7 +38,9 @@ def rand_chain(rng,n,k):
         if key in out:continue
         out.append(key)
     if len(out)<2:return None
-    return [('eq','AB','BC'),('eq','BC','CD')]+[('ang',x[0],x[1]) for x in out]
+    conds=[('eq','AB','BC'),('eq','BC','CD')]+[('ang',x[0],x[1]) for x in out]
+    if gpu_miner.angle_fan_decoys(conds,n):return None
+    return conds
 
 gpu_miner.rand_gpu_conds=rand_chain
 if __name__=='__main__':

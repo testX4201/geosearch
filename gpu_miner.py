@@ -213,6 +213,33 @@ def vertex_angle_concyc(P,n,inputanglekeys,trivialquads=None):
                 out.add(('vconcyc4',qname))
     return out
 
+def angle_fan_decoys(conds,n):
+    """Vertices appearing only as outer endpoints of angles centered at one common fan vertex.
+
+    Such a vertex does not constrain the polygon shape: its ray can be chosen after the
+    remaining polygon is fixed, and the angle conditions involving it eliminate by addition.
+    """
+    V=VALL[:n]
+    out=[]
+    for v in V:
+        centers=[];seen=False;bad=False
+        for c in conds:
+            typ=c[0]
+            if typ in ('ang','ang2'):
+                for t in c[1:]:
+                    if v not in t:continue
+                    seen=True
+                    if t[1]==v:
+                        bad=True
+                    else:
+                        centers.append(t[1])
+            else:
+                if any(isinstance(x,str) and v in x for x in c[1:]):
+                    seen=True;bad=True
+        if seen and not bad and centers and len(set(centers))==1:
+            out.append(v)
+    return out
+
 def rand_gpu_conds(rng,n,k):
     V=VALL[:n]
     segs=[''.join(s) for s in combinations(V,2)]
@@ -276,6 +303,7 @@ def rand_gpu_conds(rng,n,k):
             for x in c[1:]:
                 if isinstance(x,str): used_vertices.update(x)
         if len(used_vertices)<n: return None
+        if angle_fan_decoys(conds,n): return None
     return conds if len(conds)==k else None
 
 def prodkey4(s1,s2,s3,s4):

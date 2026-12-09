@@ -2345,3 +2345,21 @@ The rebiased m5 fleet (pentagon k=3 workers 40–45, hexagon k=3 workers 46–49
 - Relaunched with strict hull-order, center-coincidence, universal-control, product-tautology, sum-collapse filters.
 - Active lanes: ISL-G1-backbone chain pentagons; non-cyclic mixed nonlinear pentagons/hexagons; tangential pentagons/hexagons; interior-point pentagons; lower-priority cyclic/bicentric coupled lanes.
 - No clean survivor. The strongest candidate in days was the bicentric sum/incenter theorem above, but its proof was too short. The search remains honestly negative.
+
+## 2026-12-10 ~02:15 AEDT — hidden double-equilateral survivor escalated and killed; fan-angle elimination screen added
+
+### KILL — conditional chain-pentagon angle-bisector concurrency
+- Candidate from `g6w91-f39`: convex pentagon `ABCDE`, `AB=BC=CD`, `∠ADC=∠DBE`, `∠ABE=∠CAD`, prove that the internal bisectors of `∠ABC` and `∠BCD` meet on `AD`.
+- Strong numerics: an exact continuous two-degree family was found after solving. mp80 checks on six distinct instances gave all input residuals and the concurrency residual `0` to about `1e-80`; fp64 one-condition relaxations had substantial nonzero target residuals. The hidden structure was unusually pretty: coupled equilateral triangles on `AD` and `BC`, then a rotation-center argument for the angle-bisector concurrency.
+- Nevertheless **dead on two independent grounds**:
+  1. `E` is a pure angle-sum decoy. Since ray `BE` lies inside angle `ABD`, adding the two angle equalities eliminates `E` completely: `∠ABD=∠CAD+∠ADC`. Conversely, for any quadrilateral satisfying that sum, any suitable point `E` on the constructed ray satisfies both `E`-conditions. `E` appears nowhere else and is not materially coupled.
+  2. After eliminating `E`, the theorem collapses to a short quadrilateral equilateral-construction/rotation proof, approximately G1–G2 difficulty, far below benchmark.
+- Kill chain addition: **single-fan-vertex angle-sum elimination**. If a vertex occurs only as an outer endpoint in angle constraints, and every such angle is centered at the same polygon vertex, that vertex can often be removed by adding/subtracting the relevant angles. Implemented as `angle_fan_decoys`; it correctly rejects the killed family.
+
+### Scanner/miner changes
+- Added midpoint targets in `scan3_fast` before this candidate cycle.
+- `angle_fan_decoys` now rejects affected families in the general GPU miner, ISL-chain miner, and interior-point miner. Fleet being relaunched so future workers use the filter.
+- Exact-family validator `/tmp/mp_exact_f39.py` remains useful as a template: once a hidden parameterization is reverse-engineered, verify input and target residuals directly at mp80 rather than fragile nonlinear mp refinement.
+
+### Current status
+No clean survivor. The hidden-equilateral pentagon was the most elegant structure found in the polygon lane so far, but it failed the material-participation and difficulty requirements. Search continues in genuinely coupled non-cyclic/tangency/hidden-object lanes.

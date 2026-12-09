@@ -72,7 +72,9 @@ def rand_inner_conds(rng):
             key=(t,)+tuple(sorted([t1,t2]))
             if key in used:continue
             used.add(key);extra.append((t,t1,t2))
-    return base+extra if len(extra)==target else None
+    conds=base+extra if len(extra)==target else None
+    if conds is not None and gpu_miner.angle_fan_decoys(conds,5):return None
+    return conds
 
 def inner_worker(wid,nfams,seed,batch=512):
     rng=np.random.RandomState(seed+wid*9173);device='cuda' if torch.cuda.is_available() else 'cpu';n=6
