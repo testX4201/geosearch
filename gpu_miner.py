@@ -1440,6 +1440,86 @@ def additive_product_linear_trivial(scanconds,hit,n):
 
 
 
+
+
+def dihedral_permutations(n):
+    V=VALL[:n]
+    for r in range(n):
+        yield {V[i]:V[(i+r)%n] for i in range(n)}
+    for r in range(n):
+        yield {V[i]:V[(r-i)%n] for i in range(n)}
+
+def _dihedral_remap_vertex_string(x,mp):
+    if not isinstance(x,str) or not x or not all(('A'<=ch<='Z') for ch in x):return x
+    return ''.join(mp.get(ch,ch) for ch in x)
+
+def canonical_cond_signature(c):
+    c=tuple(c)
+    if c[0]=='cyc4':return ('cyc4',''.join(sorted(c[1])))
+    if c[0]=='ang':return ('ang',)+tuple(sorted([canonical_angle(c[1]),canonical_angle(c[2])]))
+    if c[0]=='prod':
+        def _pm(x,y):return tuple(sorted([''.join(sorted(x)),''.join(sorted(y))]))
+        return ('prod',tuple(sorted([_pm(c[1],c[2]),_pm(c[3],c[4])])))
+    return tuple(str(x) for x in c)
+
+def remap_condition(c,mp):
+    c=list(c)
+    if c[0] in ('ang','ang2') and len(c)>=3:
+        return tuple([c[0]]+[canonical_angle(_dihedral_remap_vertex_string(str(x),mp)) for x in c[1:]])
+    return tuple(_dihedral_remap_vertex_string(x,mp) if isinstance(x,str) else x for x in c)
+
+def dihedral_problem57_duplicate(conds,hit,n):
+    """Direct or converse dihedral relabeling of Problem 57 (pentagons only)."""
+    if n!=5:return False
+    base=[remap_condition(c,{ch:ch for ch in VALL[:n]}) for c in conds]
+    inp={canonical_cond_signature(c) for c in base}
+    pprod=canonical_cond_signature(('prod','AB','DE','AC','AE'))
+    pcyc=canonical_cond_signature(('cyc4','ACDE'))
+    pang=canonical_cond_signature(('ang','ABC','CAE'))
+    hitang=tuple(sorted([canonical_angle(hit[1]),canonical_angle(hit[2])])) if hit[0]=='vang' else None
+    hitprod=tuple(sorted([tuple(sorted([''.join(sorted(hit[1][0])),''.join(sorted(hit[1][1]))])),tuple(sorted([''.join(sorted(hit[2][0])),''.join(sorted(hit[2][1]))]))])) if hit[0]=='vprod' else None
+    for mp in dihedral_permutations(n):
+        rcyc=canonical_cond_signature(remap_condition(('cyc4','ACDE'),mp))
+        rprod=canonical_cond_signature(remap_condition(('prod','AB','DE','AC','AE'),mp))
+        rang=canonical_cond_signature(remap_condition(('ang','ABC','CAE'),mp))
+        ri={rcyc,rprod}
+        rh_ang=tuple(sorted([canonical_angle(_dihedral_remap_vertex_string('ABC',mp)),canonical_angle(_dihedral_remap_vertex_string('CAE',mp))]))
+        rh_prod=tuple(sorted([tuple(sorted([''.join(sorted(_dihedral_remap_vertex_string('AB',mp))),''.join(sorted(_dihedral_remap_vertex_string('DE',mp)))])),tuple(sorted([''.join(sorted(_dihedral_remap_vertex_string('AC',mp))),''.join(sorted(_dihedral_remap_vertex_string('AE',mp)))]))]))
+        if inp==ri and hitang==rh_ang:return True
+        convinp={rcyc,rang}
+        if inp==convinp and hitprod==rh_prod:return True
+    return False
+
+def cyclic_fan_triangle_anglekeys(conds,basequads,n):
+    """Derived angle equalities from cyclic supplementary angles plus a triangle fan.
+    If angle XAZ and angle AXC are supplementary, with ray AC inside angle XAZ,
+    triangle-angle subtraction gives angle CAZ = angle AXC."""
+    V=VALL[:n];out=set()
+    inputeq={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='ang'}
+    for quad in basequads:
+        for pr in cyc_quad_suppkeys_gpu(quad):
+            for p,q in [(pr[0],pr[1]),(pr[1],pr[0])]:
+                for c in conds:
+                    if c[0]!='ang':continue
+                    for r in (c[1],c[2]):
+                        other=c[2] if r==c[1] else c[1]
+                        if other!=p:continue
+                        # r is supplementary to q. Require q=XAZ, r=AXC, with AC inside angle XAZ.
+                        X,A,Z=q[0],q[1],q[2]
+                        if len({X,A,Z})<3:continue
+                        C=r[1]
+                        if ''.join(sorted(r[0]+r[2]))!=''.join(sorted(A+X)):continue
+                        if len({X,A,Z,C})<4 or any(x not in V for x in (X,A,Z,C)):continue
+                        order=[x for x in V if x!=A]
+                        try:ix,ic,iz=order.index(X),order.index(C),order.index(Z)
+                        except ValueError:continue
+                        def between(i,m,j):
+                            if i<j:return i<m<j
+                            return m>i or m<j
+                        if not (between(ix,ic,iz) or between(iz,ic,ix)):continue
+                        out.add(tuple(sorted([canonical_angle(C+A+Z),canonical_angle(A+X+C)])))
+    return out
+
 def cyclic_halfangle_forced_equalities(conds,n):
     """If a cyclic diagonal chord makes angle upv supplementary to uqv, and an input says
     angle(upv)=2*angle(uqv-side endpoint), then the triangle uqv is forced isosceles."""
@@ -2830,6 +2910,8 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
                 q=c0[1]
                 scanconds.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
                 for ak in sorted(cyc_quad_anglekeys_gpu(q)):scanconds.append(('ang',ak[0],ak[1]))
+        for _ak in sorted(cyclic_fan_triangle_anglekeys(scanconds,basequads,n)):
+            scanconds.append(('ang',_ak[0],_ak[1]))
         scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(scanconds,n)
         chordseqs=cyclic_inscribed_chord_equalities(basequads,scaninputanglekeys,n)
         if chordseqs:
@@ -2873,6 +2955,7 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         if angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n)
         acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(scanconds,h) and not (h[0]=='vang' and (input_implies_angle_equality(scanconds,h[1],h[2]) or fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not area_angle_product_trivial(augconds,h,n) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n) and not multiplicative_linear_eq_trivial(scanconds,h,n) and not additive_product_linear_trivial(scanconds,h,n) and not parallel_alternate_angle_trivial(scanconds,h,n)}
+        vcommon0=set(vcommon)
         vcommon={h for h in vcommon if not side_angle_collinearity_trivial(scanconds,h,n) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n) and not multiplicative_linear_eq_trivial(scanconds,h,n) and not additive_product_linear_trivial(scanconds,h,n) and not parallel_alternate_angle_trivial(scanconds,h,n)}
         ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,scanconds)}
         ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds) and not circumcenter_pencil_trivial(scanconds,h,n) and not circumcenter_chord_collinearity_trivial(h) and not cyclic_center_trivial(h,basequads,scanconds,n) and not orthology_product_rotation_trivial(h,scanconds)}

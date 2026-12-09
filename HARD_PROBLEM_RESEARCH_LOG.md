@@ -2766,3 +2766,24 @@ Implemented in `gpu_miner.py`:
 Both hidden-parallel and hidden-midpoint families are now rejected before scanning in the free and mixed miners.
 
 These kills explain most recent “ndecoy=0” area survivors. Problem 57 remains sole clean survivor.
+
+## 2025-12-10 08:38-08:50 AEDT — dihedral-converse duplicate; tangential-pentagon lane closed
+
+`mxw95-f3` initially looked like a strong independent survivor:
+
+- tangential pentagon `ABCDE`;
+- `A,B,C,E` concyclic;
+- `∠AEC=∠CDE`;
+- forcing `AB·DE=AE·CE` exactly on 6/6 continuous convex solutions.
+
+The kill-test session decisively identified it as a **dihedral converse duplicate of Problem 57**. Under the reversal `(A,B,C,D,E)->(E,D,C,B,A)`, its cyclic quadruple maps to `ACDE`, its angle input maps to the Problem 57 conclusion `∠ABC=∠CAE`, and its product conclusion maps to the Problem 57 input `AB·DE=AC·AE`. Since the converse of Problem 57 was already numerically exact, the candidate is not distinct.
+
+Useful lesson: the bicentric tangent-length signature `bd=1` and the automatic cyclic-supplement/fan angle structure make the same theorem reappear in many superficially different pentagon packages. `mxw95-f43` was another trivial repackaging: cyclic diagonal supplement plus triangle-angle sum gives `∠ABC=∠CAE` in one subtraction.
+
+### New filters implemented
+
+- exact `D5` dihedral direct+converse duplicate detection against Problem 57;
+- cyclic-supplement/triangle-fan derived angle equalities, integrated into input angle closure;
+- the tangential-pentagon single-cyclic lane and pentagon reduced rescan were stopped entirely.
+
+Compute has been reallocated to overlapping/two-distinct-circle tangential hexagons and non-tangential multi-circle pentagon/hexagon lanes. Problem 57 remains sole clean survivor.

@@ -912,6 +912,8 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
                 q=c0[1]
                 scanconds.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
                 for ak in sorted(cyc_quad_anglekeys(q)):scanconds.append(('ang',ak[0],ak[1]))
+        for _ak in sorted(gpu_miner.cyclic_fan_triangle_anglekeys(scanconds,basequads,n)):
+            scanconds.append(('ang',_ak[0],_ak[1]))
         _ik0,_iak0,_ie0,_it0=input_keys_and_filters(scanconds,n)
         for ak in sorted(tangential_bisector_transfer_keys(scanconds,_iak0,n)):
             scanconds.append(('ang',ak[0],ak[1]))
@@ -964,6 +966,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         if sum_difference_collapse(scanconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if gpu_miner.structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
         if gpu_miner.angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
+        vcommon={h for h in vcommon if not gpu_miner.dihedral_problem57_duplicate(conds,h,n)}
         simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and (gpu_miner.input_implies_angle_equality(scanconds,h[1],h[2]) or gpu_miner.fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not gpu_miner.area_angle_product_trivial(scanconds,h,n) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not tangential_side_angle_trivial(conds,h,n) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n) and not tangential_angle_length_trivial(scanconds,h,n) and not gpu_miner.multiplicative_linear_eq_trivial(scanconds,h,n) and not gpu_miner.additive_product_linear_trivial(scanconds,h,n) and not gpu_miner.parallel_alternate_angle_trivial(scanconds,h,n)}
         ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,scanconds)}
         ocommon={h for h in ocommon if not (h[0]=='pencil' and all(x.startswith('g') for x in h[1].split(',')))}
