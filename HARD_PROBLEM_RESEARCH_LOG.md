@@ -2272,3 +2272,19 @@ The rebiased m5 fleet (pentagon k=3 workers 40–45, hexagon k=3 workers 46–49
 - Fleet m6 launched: 8 workers, 150 random families each for pentagon k=3 (4 workers) and hexagon k=3 (2 workers), 120 families each for hexagon k=4 (2 workers), seeds +2000.
 
 **Status:** honestly negative so far. The m5 generation/triage cycle confirms that low-order eq/para/perp random families are dominated by vector-algebra trivialities; v6 tests whether the surviving hypothesis space contains anything non-artifactual.
+
+## 2026-12-09 ~15:05 UTC — hull-order bug invalidate GPU hit list; two circumcenter kill patterns
+
+### Critical correctness fix
+- The supposed strict-convexity test only checked local cross-product signs. Same-sign local turns do **not** imply global convex hull order: self-intersecting/spiralling vertex orderings passed. Example regenerated for `g6w81-f46` had all local turns positive but was not in convex hull order; impossible angle-nesting “hits” resulted. All GPU-mined hits before this timestamp are therefore treated as **invalid/untrusted**, including the small-hit families not individually rebutted.
+- `convex_hull_order` now uses `scipy.spatial.ConvexHull`, requires all vertices extreme, and requires the labels to match the hull cyclically in either orientation. A spot family (`f46`) had 159 converged solutions but **zero** strict-hull solutions after the fix.
+- Fleet relaunched as g7 with the corrected filter. This is exactly why hull-order checking was mandated.
+
+### Test-solve kills confirmed while triaging the invalid-hit pool
+- **Perpendicular-bisector central-angle kill:** simplified family `AD∥BC`, `CD=CE`, `X=AE∩BC`, `O=O_{ADE}` gives `C,E,X,O` concyclic in three lines: `∠CXE=∠DAE` by the parallel; `C,O` both lie on the perpendicular bisector of `DE`; central angle theorem gives `∠COE=∠DAE`. Thus the earlier `CE·BE=AD·CD`, `BE=AD` packaging (which merely forces `CD=CE` algebraically) is dead even if numerically valid.
+- **Equal-radius circumcenter reflection kill:** family `AC=CD`, `BC∥AE`, `∠BAE=∠CED` implies `O_{ABC}O_{CDE}∥AD` by a short chain: parallel gives `∠ABC+∠CED=180°`; sine rule plus `AC=CD` gives equal circumradii; then triangles `ACO_1` and `CDO_2` are SSS-congruent, so `CO_1,CO_2` are isogonal in isosceles triangle `ACD`; equal lengths make the reflection swap `O1,O2`, hence `O1O2∥AD`. Concyclicity of `A,D,O1,O2` then follows because the parallel trapezoid has equal legs. Dead as benchmark difficulty.
+- **Isosceles-intersection circumcenter kill:** if input angles at `A,B` make `X=AD∩BE` satisfy `XA=XB`, then `X` and `O_{ABD}` both lie on the perpendicular bisector of `AB`; one central-angle step gives `B,D,X,O` concyclic. Kills the `g6w81-f55` type.
+
+### Filter additions now active
+- True hull-order validation.
+- Input/trivial angle-equality transitive closure; converse-isosceles equal-side consequences; cyclic-quadruple rejection when trivial equal angles subtend one chord; angle-addition consequences at a vertex; complete-quadrilateral concyclicity tautologies; central-angle/perpendicular-bisector object trivialities; coincident-object suppression in collinearity scans.

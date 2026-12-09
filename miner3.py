@@ -28,15 +28,20 @@ def resid(P,conds):
     return np.array(r)
 
 def convex_hull_order(P,n):
-    """strict convexity with vertices in hull order (consistent orientation)."""
-    signs=[]
-    for i in range(n):
-        a=P[i];b=P[(i+1)%n];c=P[(i+2)%n]
-        signs.append(np.cross(b-a,c-b))
-    signs=np.array(signs)
-    if np.all(signs>1e-9) or np.all(signs<-1e-9):
-        return True
-    return False
+    """True iff all n points are extreme hull vertices in the labelled cyclic order."""
+    try:
+        from scipy.spatial import ConvexHull
+        hull=ConvexHull(P)
+        hv=list(hull.vertices)
+        if len(hv)!=n: return False
+        want=list(range(n))
+        # ConvexHull vertices are CCW; compare cyclically in either orientation
+        for arr in (hv,list(reversed(hv))):
+            for sh in range(n):
+                if arr[sh:]+arr[:sh]==want: return True
+        return False
+    except Exception:
+        return False
 
 def solve_convex(n,conds,rng,tries=6):
     for t in range(tries):
@@ -138,6 +143,8 @@ def scan3(P,n):
             for ch1,ch2 in combinations('ABCDEF',2):
                 if all(ch1 in vs and ch2 in vs for vs in (vs1,vs2,vs3)): pairshare=True
             if pairshare: continue
+        if min(np.linalg.norm(objs[i1][1]-objs[i2][1]),np.linalg.norm(objs[i1][1]-objs[i3][1]),np.linalg.norm(objs[i2][1]-objs[i3][1]))<0.02:
+            continue
         if coll3(objs[i1][1],objs[i2][1],objs[i3][1])<1e-9:
             out.add(('coll3',)+tuple(sorted([n1,n2,n3])))
     for i1,i2 in combinations(range(len(objs)),2):
