@@ -2288,3 +2288,27 @@ The rebiased m5 fleet (pentagon k=3 workers 40–45, hexagon k=3 workers 46–49
 ### Filter additions now active
 - True hull-order validation.
 - Input/trivial angle-equality transitive closure; converse-isosceles equal-side consequences; cyclic-quadruple rejection when trivial equal angles subtend one chord; angle-addition consequences at a vertex; complete-quadrilateral concyclicity tautologies; central-angle/perpendicular-bisector object trivialities; coincident-object suppression in collinearity scans.
+
+## 2026-12-09 ~14:05 UTC — affine-chain survivor killed; SAS/sum triviality filters; concurrency frontier opened
+
+### KILL — affine parallel-chain hexagon (supervisor kill)
+- Numerically clean candidate: convex hexagon `ABCDEF`, `BC∥AD`, `CD∥BE`, `DE∥CF`, `EF∥DA`, `FA∥EB` implies `AB∥CF`.
+- Passed strict hull-order, 8 independent mp80 refinements (input residual ≤5.8e-90; target ≤7.9e-90), and all five one-condition relaxations. Nevertheless **dead as benchmark difficulty**:
+  1. `X=AD∩BE`; `XBCD` is a parallelogram, so `XC=XB+XD` vectorially.
+  2. `XEFA` is a parallelogram, so `XF=XE+XA`.
+  3. Subtracting gives `CF=DE+BA`; since `DE∥CF`, immediately `BA∥CF`.
+- Mandatory consequence: **all pure affine/parallel-only polygon chains are excluded**; they reduce to parallelogram addition, Thales, Pappus, or Desargues.
+
+### Test-solve kills from qualitygen triage
+- **f101 decoy/product kill:** family `CD·DE=BD·BE`, `BC=AB`, `∠AEB=∠ACE` had object hits for `X=AC∩BE`, `O=O_{ACE}` (`XO⊥AB` and `B,C,X,O` concyclic). Relaxing the product condition leaves both hits exact; the product and vertex `D` are pure decoys. The remaining two-condition theorem itself is tangent/pole-polar shallow: `∠AEB=∠ACE` makes `EB` tangent at `E` to circumcircle `ACE` by the tangent-chord converse, while `AB=BC` puts `B` on the perpendicular bisector of `AC`; the perpendicularity is a short polar/perpendicular-bisector chase. Dead.
+- **f49 SAS-similarity kill:** family `BE·BD=DE·AE`, `∠ACE=∠BDC`, `AB=BD`, `∠AEB=∠BDE` implies `AB∥DE`, but the first and fourth inputs alone suffice. They are exactly SAS similarity of triangles `AEB` and `BDE` (`AE/BD=BE/DE` with included angles equal), yielding `∠ABE=∠BED`, hence `AB∥DE` by alternate angles. The other two inputs and vertex `C` are decoys. Dead.
+- **Sum-cancellation kills:** several equality hits were one-line cancellation in a sum condition after substituting an input equality. Examples: `CE=AE` plus `AE+CD=CE+BE` immediately gives `CD=BE`; then `DE·CD=BE·BD` cancels to `DE=BD` (f93). Similarly f100/f146 equality hits are direct cancellation. Dead.
+
+### Filter/scanner upgrades
+- Sum-cancellation filter: input length sums are canonicalized modulo equality classes; equalities arising by cancelling equal summands are suppressed.
+- General SAS-similarity filter: an input angle equality plus product equality of the including sides now registers the other corresponding angle equalities as trivial; converse alternate-angle propagation then suppresses parallel consequences. Verified on f49: `AB∥DE` is now classified input-trivial.
+- Integrated a vectorized line-concurrency scanner (`scan_line_concurrency_fast`, about 4 ms/instance versus 390 ms Python-loop version). It scans polygon side/diagonal lines and lines through a vertex perpendicular to a nonincident segment, with constructed-common-incidence and orthocentric-altitude triple suppression. It correctly detects the known ISL 2017 G1 concurrency (`AC`, `BD`, and the line through `E` perpendicular `BC`) in that exact backbone.
+
+### New frontier
+- Launched a targeted ISL-G1-backbone fleet: pentagons with fixed consecutive-side chain `AB=BC=CD` plus two random nontrivial angle equalities, scanning metric/angle/object/concurrency consequences. This is not to reuse the known G1 statement, but to mutate its conditional pentagon architecture.
+- General mixed nonlinear fleets continue for pentagons/hexagons. Pure parallel-only lanes are permanently stopped.

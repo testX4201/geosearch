@@ -43,6 +43,10 @@ def cpu_resid(P,conds):
             def ss(s):
                 v=segvec_np(P,s);return v@v
             out.append(ss(c[1])*ss(c[2])-ss(c[3])*ss(c[4]))
+        elif c[0]=='sum':
+            def ln(s):
+                v=segvec_np(P,s);return np.sqrt(v@v)
+            out.append(ln(c[1])+ln(c[2])-ln(c[3])-ln(c[4]))
     return np.array(out)
 
 def unpack_torch(z,n,batch):
@@ -83,6 +87,10 @@ def make_resid_torch(conds,n):
                 def ss(s):
                     v=sv(s);return (v*v).sum()
                 rs.append(ss(c[1])*ss(c[2])-ss(c[3])*ss(c[4]))
+            elif c[0]=='sum':
+                def ln(s):
+                    v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
+                rs.append(ln(c[1])+ln(c[2])-ln(c[3])-ln(c[4]))
         return torch.stack(rs)
     return single
 
@@ -200,9 +208,10 @@ def rand_gpu_conds(rng,n,k):
     while len(conds)<k and tries<300:
         tries+=1
         # bias toward angle couplings, retain metric/orthogonality
-        t=['ang','ang','perp','para','eq','prod'][rng.randint(6)]
+        t=['ang','ang','perp','para','eq','prod','sum'][rng.randint(7)]
         if t=='eq' and any(c[0]=='eq' for c in conds): continue
         if t=='prod' and any(c[0]=='prod' for c in conds): continue
+        if t=='sum' and any(c[0]=='sum' for c in conds): continue
         if t in ('eq','para','perp'):
             s1=segs[rng.randint(len(segs))];s2=segs[rng.randint(len(segs))]
             if s1==s2: continue
@@ -218,6 +227,16 @@ def rand_gpu_conds(rng,n,k):
             # reject direct same-chord angle equalities: disguised concyclicity input
             def chord(t): return ''.join(sorted(t[0]+t[2]))
             if chord(t1)==chord(t2): continue
+            # reject direct alternate-angle parallel/isosceles encodings: both angles use
+            # the segment joining their vertices as a ray. These make one-line angle chases.
+            u,v=t1[1],t2[1]
+            if u!=v:
+                uv=canonical_seg(u,v)
+                rr1=[canonical_seg(t1[1],t1[0]),canonical_seg(t1[1],t1[2])]
+                rr2=[canonical_seg(t2[1],t2[0]),canonical_seg(t2[1],t2[2])]
+                if uv in rr1 and uv in rr2: continue
+            # reject explicit two-equal-angles-in-one-triangle inputs (direct isosceles encoding)
+            if len(set(t1+t2))==3 and u!=v: continue
             key=(t,)+tuple(sorted([t1,t2]))
             if key in usedkeys: continue
             usedkeys.add(key);conds.append((t,t1,t2))
@@ -233,6 +252,53 @@ def rand_gpu_conds(rng,n,k):
                 if isinstance(x,str): used_vertices.update(x)
         if len(used_vertices)<n: return None
     return conds if len(conds)==k else None
+
+def prodkey4(s1,s2,s3,s4):
+    a=tuple(sorted([s1,s2]));b=tuple(sorted([s3,s4]))
+    return tuple(sorted([a,b]))
+
+def canon_products(prodkeys,inputkeys):
+    parent={}
+    def find(x):
+        parent.setdefault(x,x)
+        while parent[x]!=x:
+            parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb:
+            if rb<ra: parent[ra]=rb
+            else: parent[rb]=ra
+    for kk in inputkeys:
+        if kk[0]=='eq': union(kk[1],kk[2])
+    def cs(s): return find(s)
+    out=set()
+    for key in prodkeys:
+        p1,p2=key
+        q1=tuple(sorted([cs(p1[0]),cs(p1[1])]))
+        q2=tuple(sorted([cs(p2[0]),cs(p2[1])]))
+        out.add(tuple(sorted([q1,q2])))
+    return out
+
+def vertex_product_relations(P,n,inputprodkeys,inputkeys=None):
+    V=VALL[:n]
+    segs=[''.join(x) for x in combinations(V,2)]
+    L={s:np.linalg.norm(P[V.index(s[0])]-P[V.index(s[1])]) for s in segs}
+    pairkeys=[]
+    for s1,s2 in combinations(segs,2): pairkeys.append(tuple(sorted([s1,s2])))
+    out=set()
+    for p1,p2 in combinations(pairkeys,2):
+        # skip shared-factor cancellation trivialities
+        if set(p1)&set(p2): continue
+        key=tuple(sorted([p1,p2]))
+        ckey=key
+        if inputkeys is not None and canon_products({key},inputkeys)<=inputprodkeys:
+            continue
+        if key in inputprodkeys: continue
+        val=L[p1[0]]*L[p1[1]]-L[p2[0]]*L[p2[1]]
+        if abs(val)<1e-9:
+            out.add(('vprod',p1,p2))
+    return out
 
 def input_keys_and_filters(conds,n):
     inputkeys=set()
@@ -330,6 +396,31 @@ def input_keys_and_filters(conds,n):
                 inputanglekeys.add(tuple(sorted([aa1,aa2])))
                 inputanglekeys.add(tuple(sorted([bb1,bb2])))
 
+    # general SAS-similarity triviality: an input angle equality plus an input product
+    # equality of the including sides makes two vertex triangles similar. Register the
+    # other corresponding angle equalities before transport/converse propagation.
+    def sidekey2(a,b): return tuple(sorted([a,b]))
+    def prod_sides(cp): return sorted([sidekey2(cp[1],cp[2]),sidekey2(cp[3],cp[4])])
+    def angle_at3(tr,idx):
+        v=tr[idx];oo=[tr[(idx+1)%3],tr[(idx+2)%3]]
+        return canonical_angle(oo[0]+v+oo[1])
+    for ca in [c for c in conds if c[0]=='ang']:
+        t1,t2=ca[1],ca[2]
+        x,y=canonical_seg(t1[1],t1[0]),canonical_seg(t1[1],t1[2])
+        u,vv=canonical_seg(t2[1],t2[0]),canonical_seg(t2[1],t2[2])
+        for cp in [c for c in conds if c[0]=='prod']:
+            ps=prod_sides(cp)
+            # case 1: x/u = y/v, equivalently x*v = y*u
+            if ps==sorted([sidekey2(x,vv),sidekey2(y,u)]):
+                tr1=(t1[0],t1[1],t1[2]);tr2=(t2[0],t2[1],t2[2])
+            # case 2: x/v = y/u, equivalently x*u = y*v
+            elif ps==sorted([sidekey2(x,u),sidekey2(y,vv)]):
+                tr1=(t1[0],t1[1],t1[2]);tr2=(t2[2],t2[1],t2[0])
+            else:
+                continue
+            for idx in (0,2):
+                inputanglekeys.add(tuple(sorted([angle_at3(tr1,idx),angle_at3(tr2,idx)])))
+
     # base-angle triviality: equal segments sharing an apex force equal opposite base angles
     eqsegs=sorted(parent.keys())
     for s1,s2 in combinations(eqsegs,2):
@@ -369,8 +460,9 @@ def input_keys_and_filters(conds,n):
             if t2[1]!=v: continue
             ep=set([t1[0],t1[2],t2[0],t2[2]])
             if len(ep)!=4: continue
-            others=[x for x in Vseq if x!=v]
-            # polygon circular order from v; reversal equivalence is handled by trying both orientations
+            vi=Vseq.index(v)
+            others=[Vseq[(vi+1+q)%n] for q in range(n-1)]
+            # true circular ray order around v in a convex polygon; reversal gives the same adjacency algebra
             pos={x:i for i,x in enumerate(others)}
             arr=sorted(ep,key=lambda x:pos[x])
             w,x,y,z=arr
@@ -425,12 +517,67 @@ def input_keys_and_filters(conds,n):
         side1=canonical_seg(t1[0],t1[2]);side2=canonical_seg(t2[0],t2[2])
         inputkeys.add(('eq',)+tuple(sorted([side1,side2])))
 
+    # fixedpoint propagation: converse-angle parallelism can itself transport other angles.
+    # Repeat the small transport/converse closure a few times; the graphs are tiny.
+    for _round in range(4):
+        before=len(inputanglekeys)
+        para_rel2=set(para_rel)
+        perp_rel2=set(perp_rel)
+        for kk in inputkeys:
+            if kk[0]=='para': para_rel2.add(tuple(sorted([kk[1],kk[2]])))
+            elif kk[0]=='perp': perp_rel2.add(tuple(sorted([kk[1],kk[2]])))
+        for t1,t2 in combinations(triples,2):
+            if tuple(sorted([t1,t2])) in inputanglekeys: continue
+            r1,r2=rays(t1);r3,r4=rays(t2)
+            for x,y in [((r1,r2),(r3,r4)),((r1,r2),(r4,r3))]:
+                aa,bb=x;cc,dd=y
+                if ((rel_eq(aa,cc,para_rel2) and rel_eq(bb,dd,para_rel2)) or
+                    (rel_eq(aa,cc,perp_rel2) and rel_eq(bb,dd,perp_rel2))):
+                    inputanglekeys.add(tuple(sorted([t1,t2])))
+        # transitive closure
+        gp={}
+        def gfind2(x):
+            gp.setdefault(x,x)
+            while gp[x]!=x:
+                gp[x]=gp[gp[x]];x=gp[x]
+            return x
+        def gunion2(a,b):
+            ra,rb=gfind2(a),gfind2(b)
+            if ra!=rb: gp[ra]=rb
+        for t1,t2 in list(inputanglekeys): gunion2(t1,t2)
+        for t1,t2 in combinations(triples,2):
+            if gfind2(t1)==gfind2(t2): inputanglekeys.add(tuple(sorted([t1,t2])))
+        # converse parallel again
+        for t1,t2 in list(inputanglekeys):
+            u,v=t1[1],t2[1]
+            if u==v: continue
+            uv=canonical_seg(u,v)
+            r1=raysegs(t1);r2=raysegs(t2)
+            if uv in r1 and uv in r2:
+                out1=r1[0] if r1[1]==uv else r1[1]
+                out2=r2[0] if r2[1]==uv else r2[1]
+                inputkeys.add(('para',)+tuple(sorted([out1,out2])))
+        if len(inputanglekeys)==before: break
+
     trivialquads=set()
     def chord_of(t): return ''.join(sorted(t[0]+t[2]))
     for t1,t2 in inputanglekeys:
         if chord_of(t1)==chord_of(t2):
             verts=sorted(set(t1+t2))
             if len(verts)==4: trivialquads.add(''.join(verts))
+    # final equality classes include converse-isosceles and other inferred equalities
+    eqclasses=[]
+    for kk in inputkeys:
+        if kk[0]!='eq': continue
+        s1,s2=kk[1],kk[2]
+        merged=[]
+        for cls in eqclasses:
+            if s1 in cls or s2 in cls: merged.append(cls)
+        if not merged: eqclasses.append({s1,s2})
+        else:
+            merged[0].add(s1);merged[0].add(s2)
+            for extra in merged[1:]:
+                merged[0]|=extra;eqclasses.remove(extra)
     return inputkeys,inputanglekeys,eqclasses,trivialquads
 
 def isosceles_x_map(inputanglekeys):
@@ -453,6 +600,29 @@ def parse_xobject(name):
     if not name.startswith('X') or len(name)<5: return None
     z=name[1:]
     return [z[:2],z[2:]]
+
+
+def veq_sum_trivial(hit,conds,eqclasses):
+    """Detect length equalities obtained by cancelling input equal lengths in a sum condition."""
+    if hit[0]!='veq': return False
+    def clsid(s):
+        for k,cl in enumerate(eqclasses):
+            if s in cl: return k
+        return -1 if s=='__never__' else 100+ord(s[0])*10+ord(s[1])
+    h1,h2=clsid(hit[1]),clsid(hit[2])
+    from collections import Counter
+    for c in conds:
+        if c[0]!='sum': continue
+        L=Counter([clsid(c[1]),clsid(c[2])]);R=Counter([clsid(c[3]),clsid(c[4])])
+        for x in list(L):
+            m=min(L[x],R[x])
+            L[x]-=m;R[x]-=m
+            if L[x]==0: del L[x]
+            if R[x]==0: del R[x]
+        if sum(L.values())==1 and sum(R.values())==1:
+            a=list(L)[0];b=list(R)[0]
+            if {a,b}=={h1,h2}: return True
+    return False
 
 def object_hit_input_trivial(hit,xmap,inputanglekeys=None):
     """Filter incidences that merely restate X lying on the perpendicular bisector of the base."""
@@ -544,12 +714,14 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
             print(tag,'cyclic-input-trivial',sorted(trivialquads),flush=True);continue
         vworlds=[vertex_relations(P,n,inputkeys,eqclasses) for P in inst]
         vcommon=set.intersection(*vworlds)
-        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads) for P in inst]
+        inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},inputkeys)
+        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,inputkeys) for P in inst]
         acommon=set.intersection(*aworlds)
         oworlds=[scan3(P,n) for P in inst]
         ocommon=set.intersection(*oworlds)
         xmap=isosceles_x_map(inputanglekeys)
         ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,inputanglekeys)}
+        vcommon={h for h in vcommon if not veq_sum_trivial(h,conds,eqclasses)}
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)
             for c in sorted(vcommon)[:10]: print('  VHIT',tag,c,flush=True)

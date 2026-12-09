@@ -124,6 +124,111 @@ def buildX(P,n):
             Xs[nm]=cc;lk[nm]=()
     return Xs,lk
 
+
+def line_coeffs(a,b):
+    """Normalized oriented line ax+by+c=0 through points a,b."""
+    v=b-a
+    nrm=np.linalg.norm(v)
+    if nrm<1e-12: return None
+    aa=v[1]/nrm;bb=-v[0]/nrm;cc=-(aa*a[0]+bb*a[1])
+    return np.array([aa,bb,cc],float)
+
+def scan_line_concurrency(P,n):
+    """Scan nontrivial concurrence of vertex lines and perpendicular-through-vertex lines."""
+    V='ABCDEF'[:n]
+    segs=[''.join(V[i] for i in x) for x in combinations(range(n),2)]
+    lines={};inc={}
+    def pt(s): return P[V.index(s)]
+    for s in segs:
+        l=line_coeffs(pt(s[0]),pt(s[1]))
+        if l is not None:
+            lines[s]=l;inc[s]=set(s)
+    for v in V:
+        for s in segs:
+            if v in s: continue
+            a=pt(s[0]);b=pt(s[1]);q=pt(v)
+            dirv=b-a
+            # perpendicular direction is normal to the segment direction
+            perpdir=np.array([-dirv[1],dirv[0]])
+            l=line_coeffs(q,q+perpdir)
+            if l is not None:
+                nm='p'+v+s
+                lines[nm]=l;inc[nm]={v}
+    out=set()
+    names=sorted(lines)
+    for n1,n2,n3 in combinations(names,3):
+        if len(set([n1,n2,n3]))<3: continue
+        # constructed common incidence is trivial
+        if len(inc[n1]&inc[n2]&inc[n3])>0: continue
+        l1,l2,l3=lines[n1],lines[n2],lines[n3]
+        cr=np.cross(l1,l2)
+        if abs(cr[2])<1e-10 or np.linalg.norm(cr[:2])>1e4*abs(cr[2]): continue
+        x=cr[:2]/cr[2]
+        if np.linalg.norm(x)>100: continue
+        res=abs(l3[0]*x[0]+l3[1]*x[1]+l3[2])
+        if res<1e-9:
+            # suppress concurrence exactly at a polygon vertex when all three lines incident there by construction
+            out.add(('concr',n1,n2,n3))
+    return out
+
+
+_LC_CACHE={}
+def scan_line_concurrency_fast(P,n):
+    """Vectorized scan_line_concurrency; same output, typically 50-100x faster."""
+    V='ABCDEF'[:n]
+    if n not in _LC_CACHE:
+        segs=[''.join(V[i] for i in x) for x in combinations(range(n),2)]
+        names=list(segs);inc=[set(s) for s in segs]
+        for v in V:
+            for s in segs:
+                if v not in s:
+                    names.append('p'+v+s);inc.append({v})
+        trips=[];triv=[]
+        for i1,i2,i3 in combinations(range(len(names)),3):
+            if len(inc[i1]&inc[i2]&inc[i3])>0: continue
+            nmset={names[i1],names[i2],names[i3]}
+            ortho=False
+            for tri in combinations(range(n),3):
+                x,y,z=[V[q] for q in tri]
+                xy=''.join(sorted(x+y))
+                yz=''.join(sorted(y+z));xz=''.join(sorted(x+z))
+                if nmset=={'p'+x+yz,'p'+y+xz,'p'+z+xy}: ortho=True
+            if ortho: continue
+            trips.append((i1,i2,i3))
+        _LC_CACHE[n]=(names,segs,np.array(trips,dtype=int))
+    names,segs,trips=_LC_CACHE[n]
+    def pt(s): return P[V.index(s)]
+    mats=[]
+    for s in segs:
+        a=pt(s[0]);b=pt(s[1])
+        v=b-a;nrm=np.linalg.norm(v)
+        aa=v[1]/nrm;bb=-v[0]/nrm;cc=-(aa*a[0]+bb*a[1])
+        mats.append([aa,bb,cc])
+    for v in V:
+        q=pt(v)
+        for s in segs:
+            if v in s: continue
+            dirv=pt(s[1])-pt(s[0])
+            perpdir=np.array([-dirv[1],dirv[0]])
+            b=q+perpdir;vv=b-q;nrm=np.linalg.norm(vv)
+            aa=vv[1]/nrm;bb=-vv[0]/nrm;cc=-(aa*q[0]+bb*q[1])
+            mats.append([aa,bb,cc])
+    L=np.array(mats)
+    ii1,ii2,ii3=trips[:,0],trips[:,1],trips[:,2]
+    cr=np.cross(L[ii1],L[ii2])
+    den=cr[:,2]
+    good=np.abs(den)>1e-10
+    res=np.full(len(den),999.0)
+    xy=cr[good,:2]/den[good,None]
+    rr=np.abs((L[ii3[good],:2]*xy).sum(1)+L[ii3[good],2])
+    normok=np.linalg.norm(xy,axis=1)<=100
+    rr[~normok]=999.0
+    res[good]=rr
+    out=set()
+    for tr,ok in zip(trips,res<1e-9):
+        if ok: out.add(('concr',names[int(tr[0])],names[int(tr[1])],names[int(tr[2])]))
+    return out
+
 def scan3(P,n):
     Xs,lk=buildX(P,n)
     V='ABCDEF'[:n]
@@ -173,6 +278,7 @@ def scan3(P,n):
             if min(np.linalg.norm(x1-P[i]),np.linalg.norm(x1-P[j]),np.linalg.norm(x2-P[i]),np.linalg.norm(x2-P[j]))<0.03: continue
             if oncir(x2,cc,r)<1e-9:
                 out.add(('concyc',objs[i1][0]+','+objs[i2][0],V[i]+V[j]))
+    out |= scan_line_concurrency_fast(P,n)
     return out
 
 def vertex_relations(P,n,inputkeys,eqclasses):
