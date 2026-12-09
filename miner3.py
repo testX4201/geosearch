@@ -245,6 +245,64 @@ def implication_closure(conds):
                             perppairs.add(key);implied_perp.add(key);changed=True
     return implied_para,implied_perp,perppairs
 
+
+def segvec_coeffs(s1,s2):
+    """Formal coefficients of (P[s1[0]]-P[s1[1]]).(P[s2[0]]-P[s2[1]]) in point-dot monomials."""
+    a,b=s1[0],s1[1]; c,d=s2[0],s2[1]
+    out={}
+    for x,y,co in [(a,c,1),(a,d,-1),(b,c,-1),(b,d,1)]:
+        key=tuple(sorted((x,y)))
+        out[key]=out.get(key,0)+co
+    return {k:v for k,v in out.items() if v}
+
+def perp_linearly_trivial(perp_conds, target, n):
+    """True if target perpendicularity polynomial is a rational linear combination of input ones.
+    Captures the orthocentric tetrahedron / altitude-style one-line vector identities."""
+    if not perp_conds: return False
+    V='ABCDEF'[:n]
+    monos=sorted(set(tuple(sorted((x,y))) for x in V for y in V))
+    col={m:i for i,m in enumerate(monos)}
+    rows=[]
+    for _,s1,s2 in perp_conds:
+        row=[0]*len(monos)
+        for m,c in segvec_coeffs(s1,s2).items(): row[col[m]]=c
+        rows.append(row)
+    trow=[0]*len(monos)
+    for m,c in segvec_coeffs(*target).items(): trow[col[m]]=c
+    try:
+        from sympy import Matrix
+        M=Matrix(rows)
+        return M.rank()==Matrix(rows+[trow]).rank()
+    except Exception:
+        return False
+
+def canonical_seg(a,b):
+    return ''.join(sorted(a+b))
+
+def implied_eqs_bisector(conds, perp_closure):
+    """Equalities forced because an input perpendicular line is the perpendicular bisector of a base.
+    If BA=BC and BD perpendicular AC, every point X on line BD satisfies XA=XC."""
+    imp=set()
+    perps=[tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='perp']
+    for pp in perp_closure:
+        if pp not in perps: perps.append(pp)
+    for c in conds:
+        if c[0]!='eq': continue
+        s1,s2=c[1],c[2]
+        common=set(s1)&set(s2)
+        if len(common)!=1: continue
+        apex=list(common)[0]
+        u=[x for x in s1 if x!=apex][0]
+        v=[x for x in s2 if x!=apex][0]
+        base=canonical_seg(u,v)
+        for pp in perps:
+            if base not in pp: continue
+            other=pp[0] if pp[1]==base else pp[1]
+            if apex not in other: continue
+            for x in other:
+                imp.add(tuple(sorted([canonical_seg(u,x),canonical_seg(v,x)])))
+    return imp
+
 def rand_conds(rng,n,k):
     V='ABCDEF'[:n]
     segs=[''.join(s) for s in combinations(V,2)]
@@ -260,9 +318,11 @@ def rand_conds(rng,n,k):
             if s1==s2: continue
         else:
             if s1==s2 or set(s1)&set(s2): continue
-        key=(t,)+tuple(sorted([s1,s2]))
-        if key in used: continue
-        used.add(key);conds.append((key[0],key[1],key[2]))
+        pairkey=tuple(sorted([s1,s2]))
+        if pairkey in used: continue
+        used.add(pairkey)
+        key=(t,)+pairkey
+        conds.append((key[0],key[1],key[2]))
     return conds if len(conds)==k else None
 
 def worker(wid,n,nfams,k,seed):
@@ -291,6 +351,16 @@ def worker(wid,n,nfams,k,seed):
         ip,ipe,ppclosure=implication_closure(conds)
         for key in ip: inputkeys.add(('para',)+key)
         for key in ipe: inputkeys.add(('perp',)+key)
+        # algebraic one-line perpendicularity consequences (orthocentric/vector identities)
+        allsegs=[''.join(x) for x in combinations('ABCDEF'[:n],2)]
+        perpinputs=[c for c in conds if c[0]=='perp']
+        for si,sj in combinations(allsegs,2):
+            pk=tuple(sorted([si,sj]))
+            if set(si)&set(sj): continue
+            if perp_linearly_trivial(perpinputs,(si,sj),n):
+                inputkeys.add(('perp',)+pk)
+        for ek in implied_eqs_bisector(conds,ipe):
+            inputkeys.add(('eq',)+ek)
         eqclasses=[]
         for c in conds:
             if c[0]=='eq':

@@ -2253,3 +2253,22 @@ Random-family mining: 6 parallel workers sampling random 3-condition families (e
 - ~15 vhit families triaged; ALL die to one of five triviality patterns: (1) eq-transitivity chains, (2) para-transitivity, (3) para-perp substitution, (4) perp-perp parallel triviality, (5) equal-length pairs placing points on perpendicular bisectors (2-line kills with decoys), plus SSS-congruence reflection symmetries and 1-line vector parallelogram propagation.
 - STRUCTURAL OBSTRUCTION: any family with 2+ equal-length conditions chained over shared endpoints decomposes into perpendicular-bisector incidences — such families are hopeless for benchmark difficulty. Miners rebiased to at most one eq per family (23:02, fleet m5*). implication-closure filter added to suppress trivially-implied hits.
 - Triage automation: triage.py classifies hits into kill categories.
+
+## 2026-12-09 ~13:20 UTC — m5 fleet fully triaged: all 61 unclassified hits dead; miner v6 launched
+
+The rebiased m5 fleet (pentagon k=3 workers 40–45, hexagon k=3 workers 46–49, hexagon k=4 workers 50–53) completed. Automated triage left 61 formally unclassified vertex-relation hits; every one was then inspected and killed. No survivor was escalated.
+
+### Newly confirmed kill patterns (now mandatory screens)
+- **Altitude/orthocentric vector identity:** for points A,B,C,E, any two of `AE⊥BC`, `AB⊥CE`, `AC⊥BE` imply the third by a one-line dot-product identity. Likewise in tetrahedron BCDE, any two opposite-edge perpendicularities (`BD⊥CE`, `BC⊥DE`) imply the third (`BE⊥CD`). All eq/para conditions present in those families were pure decoys. Kills `v3w44-f4` (`AB=DE, AE⊥BC, AB⊥CE ⟹ AC⊥BE`), `v3w47-f53` (`AB=BE, AD⊥CF, AF⊥CD ⟹ AC⊥DF`), `v3w50-f58` (`BD⊥CE, BC⊥DE, ... ⟹ BE⊥CD`), `v3w52-f19` (`AD⊥EF, AF⊥DE, ... ⟹ AE⊥DF`) and multiple pentagon analogues.
+- **Perpendicular-bisector transfer:** if `BA=BC` and line `BD⊥AC`, then `BD` is the perpendicular bisector of `AC`; hence every point D on it gives `DA=DC`. Kills `v3w44-f6` (`AD⊥BE, AB=BC, AC⊥BD ⟹ AD=CD`) with `AD⊥BE` a complete decoy. Same pattern kills `v3w41-f23` (`AB=AC` + `AE⊥BC` gives `EB=EC`; reflection then gives `AB⊥CE`), `v3w45-f49`, `v3w53-f3`, and several related hits.
+- **Same-pair cross-type duplication:** families containing both `XY=ZW` and `XY∥ZW` collapse by vector equal-and-parallel propagation (`E−B=D−C` rearranges to `E−D=B−C`). Duplicate segment-pair conditions across different relation types are now forbidden in generation.
+- **Isosceles-trapezoid/parallelogram branch artifact:** `CD=EF` with `CF∥DE` in consecutive quadrilateral CDEF produces diagonal-equality hits such as `CE=DF` only on the isosceles-trapezoid solver branch; a parallelogram branch satisfies the inputs without the conclusion. Kills `v3w49-f5` as a solver-branch artifact unless branch exclusion is explicitly enforced.
+- **Rhombus collapse:** perpendicular-bisector symmetry plus one parallelism often reflects it into the opposite parallelism, forcing a parallelogram with an input equal-side condition — hence a rhombus and transitive equality spray. Kills the `v3w43-f36`/`v3w52-f7` equality clusters.
+
+### Miner v6 changes (13:05 UTC)
+- Duplicate unordered segment pairs are forbidden across all condition types (no simultaneous `eq`+`para` on one pair).
+- Formal dot-polynomial span test: any target perpendicularity linearly dependent on input perpendicularity polynomials is filtered before reporting. This catches all altitude/opposite-edge vector identities exactly.
+- Perpendicular-bisector transfer filter: equalities forced by an apex equidistance plus a perpendicular line through the apex are pre-registered as trivial inputs.
+- Fleet m6 launched: 8 workers, 150 random families each for pentagon k=3 (4 workers) and hexagon k=3 (2 workers), 120 families each for hexagon k=4 (2 workers), seeds +2000.
+
+**Status:** honestly negative so far. The m5 generation/triage cycle confirms that low-order eq/para/perp random families are dominated by vector-algebra trivialities; v6 tests whether the surviving hypothesis space contains anything non-artifactual.
