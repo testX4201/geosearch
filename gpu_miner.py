@@ -1963,6 +1963,26 @@ def additive_product_trivial(conds,hit,inputkeys=None):
     return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(aug,tol=1e-9)
 
 
+def ptol_monomial_key(a,b):
+    return tuple(sorted([canonical_seg(*a),canonical_seg(*b)]))
+
+def cyclic_ptol_repackaging(c,basequads,n):
+    """Detect a Ptolemy relation which differs from ordinary Ptolemy in an already
+    cyclic quadruple by just one monomial on each side. Such an input is only a
+    length-product equality disguised as a three-term Ptolemy relation."""
+    if c[0]!='ptol':return False
+    def terms(cc):
+        return {ptol_monomial_key(cc[1],cc[2]):1,ptol_monomial_key(cc[3],cc[4]):1,ptol_monomial_key(cc[5],cc[6]):-1}
+    tin=terms(c)
+    for q in basequads:
+        cc=('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3])
+        diff={}
+        for m,e in tin.items():diff[m]=diff.get(m,0)+e
+        for m,e in terms(cc).items():diff[m]=diff.get(m,0)-e
+        nz={m:e for m,e in diff.items() if e}
+        if len(nz)<=2:return True
+    return False
+
 def scaled_ptol_multiplicative_trivial(conds,hit,n):
     """Detect a Ptolemy target that is only a termwise common rescaling of an input/cyclic
     Ptolemy equation, where the equality of the three scale factors follows from the

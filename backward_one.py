@@ -100,7 +100,7 @@ def zigzag_inferences(conds,basequads,n=6):
     return gpu_miner.zigzag_incenter_vertex_equalities(af,n)|gpu_miner.tangential_equal_adjacent_side_vertex_angles(conds,n)
 
 def scan_world(inst,n):
- vv=[gpu_miner.vertex_angle_concyc(P,n,set(),set())|gpu_miner.vertex_relations(P,n,set(),set())|gpu_miner.vertex_product_relations(P,n,set(),set())|gpu_miner.vertex_ptol_relations(P,n,set(),set())|gpu_miner.vertex_area_sum_relations(P,n,set(),set(),set()) for P in inst]
+ vv=[gpu_miner.vertex_angle_concyc(P,n,set(),set())|gpu_miner.vertex_relations(P,n,set(),set())|gpu_miner.vertex_product_relations(P,n,set(),set())|gpu_miner.vertex_prod3_relations(P,n,set(),set())|gpu_miner.vertex_ptol_relations(P,n,set(),set())|gpu_miner.vertex_area_sum_relations(P,n,set(),set(),set()) for P in inst]
  return set.intersection(*vv)
 def numerical_symmetry_branch(fs,n):
     """Detect whether all validated forward solutions are exactly invariant under a

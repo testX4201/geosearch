@@ -2855,3 +2855,16 @@ The backward fleet produced two apparently validated inverse candidates on `cyc(
 The underlying equality input is also structurally shallow. In a tangential hexagon, equal adjacent sides `AF=EF` make `△AFE` isosceles; since `FI` bisects `∠AFE`, the incenter lies on the perpendicular bisector of `AE`, so `IA=IE`. But `r=IA\sin(\angle A/2)=IE\sin(\angle E/2)`, forcing the full interior angles at `A` and `E` to be equal. Once `∠BAF=∠DEF` is added, directed line-direction algebra shows that the target angle equality is in the span of the cyclic-quadruple angle relations. Thus the metric content collapses to a short incenter equidistance reduction followed by an angle chase. Both candidates are dead and are not being escalated.
 
 New filters now active: (i) Brianchon-only necessity validation using a free hexagon constrained only by concurrency of `AD,BE,CF`; (ii) zigzag equal-angle incenter-bisector inference; (iii) equal adjacent side lengths in a tangential polygon now infer the corresponding opposite-endpoint interior-angle equality before directed-angle filtering. Fleet lanes currently running: two-circle backward hexagons, five-concyclic-vertex tangential hexagons, and forward mixed multi-condition hexagons.
+
+### Problem 59 promoted; five-perpendicularity cyclic-hexagon lane closed (11:33 AEDT)
+
+The new cyclic-hexagon/auxiliary-point lane produced two mp70-verified candidates. In each, \(ABCDEF\) is a convex cyclic hexagon and five “neighboring-altitude” perpendicularities are imposed through one auxiliary point \(X\).
+
+- **CP1 killed:** missing the perpendicularity at \(B\), with `AB·EF=BE·DE ⇒ AF·BC=BE·CD`. The five perpendicularities themselves force the cubic chord identity `AB·CD·EF=BC·DE·FA` (also found independently by the expanded prod3 scan). Multiplying the input by `CD` gives `AB·CD·EF=BE·CD·DE`; substitution and cancellation yield the target in one line. Dead.
+- **Problem 59 promoted:** missing the perpendicularity at \(D\):
+  > Let \(ABCDEF\) be a convex cyclic hexagon. Suppose there exists \(X\) such that \(XA\perp FB\), \(XB\perp AC\), \(XC\perp BD\), \(XE\perp DF\), and \(XF\perp EA\), and suppose \(AD\cdot EF=BC\cdot DF\). Prove that \(AC\cdot BD=AD\cdot AE\).
+  Supervisor triage found full rank 4/4, a continuous asymmetric 1D branch, strict necessity of every hypothesis, no extraneous convex branches in adversarial starts, no dihedral duplicate, no extra two-term chord-product identities, and no published match.
+
+Important structural facts on any five-perpendicularity branch: the sixth neighboring perpendicularity also holds, alternating arcs sum to \(180^\circ\), alternating triangle areas are equal, the main diagonals \(AD,BE,CF\) concur, and the cubic products `AB·CD·EF=BC·DE·FA` and `AC·CE·EA=BD·DF·FB` hold. Consequently all two-term product implications whose quotient is one of those cubics are one-line substitution artifacts. Several 3-term Ptolemy variants were also discarded because ordinary Ptolemy in the fully cyclic hexagon repackages them as two-term product inputs.
+
+Per supervisor instruction, this entire five-perpendicularity cyclic-hexagon lane is now closed to avoid mining repackagings of Problem 59. Compute is being shifted to genuinely fresh polygon mechanisms.
