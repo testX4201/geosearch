@@ -144,3 +144,32 @@ tgw96-f109-n6 CONDS [('ang', 'BCD', 'DBF'), ('eq', 'AD', 'EF'), ('para', 'CD', '
   OHIT tgw96-f109-n6 ('pencil', 'pCDF,pDCF,pFBE')
 tgw96-f111-n6 underdet 0
 tgw96-f112-n6 barren
+tgw96-f116-n6 barren
+tgw96-f118-n6 barren
+tgw96-f119-n6 CONDS [('sum', 'CD', 'AF', 'DF', 'BC'), ('eq', 'AB', 'DE'), ('area', 'ABD', 'DEF')] VHITS 0 AHITS 1 OHITS 0
+  AHIT tgw96-f119-n6 ('vsum', ('AF', 'BC'), ('CD', 'EF'))
+tgw96-f120-n6 CONDS [('ang2', 'BEF', 'CFD'), ('area', 'ABD', 'BCF'), ('sum', 'CE', 'AC', 'AE', 'EF')] VHITS 0 AHITS 1 OHITS 0
+  AHIT tgw96-f120-n6 ('varea', 'ADE', 'CEF')
+tgw96-f122-n6 CONDS [('prod', 'EF', 'CD', 'DF', 'BE'), ('sum', 'CF', 'BC', 'DE', 'BD'), ('eq', 'AF', 'AB')] VHITS 0 AHITS 3 OHITS 15
+  AHIT tgw96-f122-n6 ('vang', 'ABC', 'AFE')
+  AHIT tgw96-f122-n6 ('vang', 'BFE', 'CBF')
+  AHIT tgw96-f122-n6 ('vsum', ('BC', 'DE'), ('CD', 'EF'))
+  OHIT tgw96-f122-n6 ('coll3', 'OABF', 'OBCF', 'XBCEF')
+  OHIT tgw96-f122-n6 ('coll3', 'OABF', 'OBDF', 'XBCEF')
+  OHIT tgw96-f122-n6 ('coll3', 'OABF', 'OBEF', 'XBCEF')
+  OHIT tgw96-f122-n6 ('coll3', 'OBCF', 'OBDF', 'XBCEF')
+  OHIT tgw96-f122-n6 ('coll3', 'OBCF', 'OBEF', 'XBCEF')
+  OHIT tgw96-f122-n6 ('coll3', 'OBDF', 'OBEF', 'XBCEF')
+  OHIT tgw96-f122-n6 ('concyc', 'XBCEF,OBCF', 'CF')
+  OHIT tgw96-f122-n6 ('concyc', 'XBCEF,OBEF', 'BE')
+  OHIT tgw96-f122-n6 ('para', 'XABEF,XAFBC', 'BF')
+  OHIT tgw96-f122-n6 ('pencil', 'BC,EF,gA')
+tgw96-f123-n6 barren
+tgw96-f124-n6 barren
+tgw96-f125-n6 underdet 0
+tgw96-f126-n6 underdet 0
+tgw96-f127-n6 barren
+tgw96-f130-n6 underdet 0
+tgw96-f131-n6 barren
+tgw96-f132-n6 barren
+tgw96-f134-n6 underdet 0

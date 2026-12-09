@@ -1,0 +1,61 @@
+g6w80-f0-n5 underdet 6
+/home/ubuntu/repos/geosearch/gpu_miner.py:1105: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  return abs(np.cross(b-a,c-a))/2
+g6w80-f1-n5 barren
+g6w80-f2-n5 CONDS [('perp', 'AD', 'BC'), ('prod', 'AE', 'AB', 'BD', 'DE'), ('prod3', 'AC', 'AE', 'BE', 'CD', 'CE', 'DE')] VHITS 0 AHITS 1 OHITS 0
+  AHIT g6w80-f2-n5 ('vprod3', ('AB', 'CD', 'CE'), ('AC', 'BD', 'BE'))
+g6w80-f3-n5 underdet 0
+g6w80-f4-n5 barren
+g6w80-f5-n5 barren
+g6w80-f6-n5 barren
+g6w80-f7-n5 barren
+g6w80-f8-n5 barren
+g6w80-f9-n5 barren
+g6w80-f10-n5 underdet 0
+g6w80-f11-n5 barren
+g6w80-f12-n5 underdet 0
+g6w80-f13-n5 barren
+g6w80-f14-n5 barren
+g6w80-f15-n5 underdet 0
+g6w80-f16-n5 barren
+g6w80-f17-n5 barren
+g6w80-f18-n5 underdet 0
+g6w80-f19-n5 CONDS [('prod3', 'DE', 'BD', 'AC', 'BE', 'AD', 'AE'), ('area', 'ACD', 'BDE'), ('prod', 'CD', 'DE', 'CE', 'AE')] VHITS 0 AHITS 1 OHITS 0
+  AHIT g6w80-f19-n5 ('vprod3', ('AC', 'BD', 'CE'), ('AD', 'BE', 'CD'))
+g6w80-f20-n5 barren
+g6w80-f21-n5 underdet 0
+g6w80-f22-n5 underdet 0
+g6w80-f23-n5 barren
+g6w80-f24-n5 barren
+g6w80-f25-n5 underdet 5
+g6w80-f26-n5 barren
+g6w80-f27-n5 barren
+g6w80-f28-n5 underdet 0
+g6w80-f29-n5 barren
+g6w80-f30-n5 barren
+g6w80-f31-n5 CONDS [('eq', 'BE', 'CD'), ('prod3', 'BE', 'AC', 'AB', 'AE', 'AD', 'BC'), ('prod', 'DE', 'AC', 'BE', 'AD')] VHITS 0 AHITS 1 OHITS 0
+  AHIT g6w80-f31-n5 ('vprod3', ('AB', 'BE', 'CD'), ('AE', 'BC', 'DE'))
+g6w80-f32-n5 barren
+g6w80-f33-n5 barren
+g6w80-f34-n5 barren
+g6w80-f35-n5 CONDS [('prod', 'CD', 'DE', 'BE', 'BC'), ('prod3', 'AC', 'BE', 'AD', 'AB', 'AE', 'DE'), ('area', 'ABE', 'BCD')] VHITS 0 AHITS 1 OHITS 0
+  AHIT g6w80-f35-n5 ('vprod3', ('AB', 'AE', 'BC'), ('AC', 'AD', 'CD'))
+g6w80-f36-n5 barren
+g6w80-f37-n5 barren
+g6w80-f38-n5 CONDS [('prod3', 'DE', 'CD', 'BC', 'BE', 'AE', 'BD'), ('prod', 'CD', 'DE', 'AE', 'BE'), ('sum', 'AD', 'AE', 'AB', 'BE')] VHITS 1 AHITS 2 OHITS 0
+  VHIT g6w80-f38-n5 ('veq', 'BC', 'BD')
+  AHIT g6w80-f38-n5 ('vang', 'BCD', 'BDC')
+  AHIT g6w80-f38-n5 ('vprod3', ('AE', 'BC', 'BE'), ('BD', 'CD', 'DE'))
+g6w80-f39-n5 CONDS [('eq', 'BC', 'DE'), ('sum', 'AB', 'DE', 'BC', 'AD'), ('prod3', 'AE', 'CE', 'BE', 'BC', 'AB', 'DE')] VHITS 0 AHITS 4 OHITS 0
+  AHIT g6w80-f39-n5 ('vang', 'ABD', 'ADB')
+  AHIT g6w80-f39-n5 ('vprod', ('AB', 'BC'), ('AD', 'DE'))
+  AHIT g6w80-f39-n5 ('vprod', ('AB', 'DE'), ('AD', 'BC'))
+  AHIT g6w80-f39-n5 ('vprod3', ('AD', 'BC', 'DE'), ('AE', 'BE', 'CE'))
+g6w80-f40-n5 barren
+g6w80-f41-n5 underdet 0
+g6w80-f42-n5 underdet 0
+g6w80-f43-n5 underdet 0
+g6w80-f44-n5 CONDS [('eq', 'CE', 'BC'), ('prod', 'DE', 'AB', 'CD', 'AC'), ('ang2', 'ACB', 'CED')] VHITS 0 AHITS 2 OHITS 0
+  AHIT g6w80-f44-n5 ('vprod3', ('AB', 'BC', 'DE'), ('AC', 'CD', 'CE'))
+  AHIT g6w80-f44-n5 ('vprod3', ('AB', 'CE', 'DE'), ('AC', 'BC', 'CD'))
+g6w80-f45-n5 barren

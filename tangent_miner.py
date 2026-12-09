@@ -59,6 +59,10 @@ def make_tresid_torch(conds,n):
                 def ln(s):
                     v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
                 rs.append(ln(c[1])*ln(c[2])-ln(c[3])*ln(c[4]))
+            elif c[0]=='prod3':
+                def ln(s):
+                    v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
+                rs.append(ln(c[1])*ln(c[2])*ln(c[3])-ln(c[4])*ln(c[5])*ln(c[6]))
             elif c[0]=='sum':
                 def ln(s):
                     v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
@@ -188,21 +192,24 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         symct=sum(1 for P in inst if symmetry_axis(P,n))
         if symct>=len(inst)-1:print(tag,'symmetric-degenerate',flush=True);continue
         inputkeys,inputanglekeys,eqclasses,trivialquads=input_keys_and_filters(conds,n)
+        impeq,augconds=gpu_miner.implied_equalities_metric(conds,n)
+        scaninputkeys,_,scaneqclasses,_=input_keys_and_filters(augconds,n)
         if trivialquads:print(tag,'cyclic-input-trivial',sorted(trivialquads),flush=True);continue
-        vworlds=[vertex_relations(P,n,inputkeys,eqclasses) for P in inst];vcommon=set.intersection(*vworlds)
-        inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},inputkeys)
-        inputsumkeys={tuple(sorted(gpu_miner.canon_sum_key((tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))),inputkeys))) for c in conds if c[0]=='sum'}
+        vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst];vcommon=set.intersection(*vworlds)
+        inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},scaninputkeys)
+        inputsumkeys={tuple(sorted(gpu_miner.canon_sum_key((tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))),scaninputkeys))) for c in conds if c[0]=='sum'}
         inputareakeys={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='area'}
-        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,inputkeys)|gpu_miner.vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,inputkeys) for P in inst]
+        inputprod3keys={gpu_miner.canon_prod3_key((c[1],c[2],c[3]),(c[4],c[5],c[6]),scaninputkeys) for c in conds if c[0]=='prod3'}
+        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|gpu_miner.vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|gpu_miner.vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys) for P in inst]
         acommon=set.intersection(*aworlds)
         oworlds=[scan3_fast(P,n) for P in inst];ocommon=set.intersection(*oworlds)
         xmap=isosceles_x_map(inputanglekeys)
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
         ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,inputanglekeys) and not line_hit_input_trivial(h,inputkeys,inputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
         ocommon={h for h in ocommon if not tangential_universal(h,n)[0] and not brianchon_angle_transfer(h,inputanglekeys,n)}
-        vcommon={h for h in vcommon if not veq_sum_trivial(h,conds,eqclasses)}
-        if sum_difference_collapse(conds,vcommon,eqclasses):print(tag,'sum-difference-collapse',flush=True);continue
-        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h)}
+        vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(augconds,h,n)}
+        if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
+        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and gpu_miner.input_implies_angle_equality(conds,h[1],h[2])) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not gpu_miner.multiplicative_trivial(augconds,h,n)}
         ocommon={h for h in ocommon if not (gpu_miner.concyc_angle_transfer_equiv(h) in acommon or (gpu_miner.concyc_angle_transfer_equiv(h) and tuple(sorted(gpu_miner.concyc_angle_transfer_equiv(h)[1:])) in inputanglekeys))}
         ocommon={h for h in ocommon if not (h[0]=='pencil' and all(x.startswith('g') for x in h[1].split(',')))}
         if vcommon or acommon or ocommon:

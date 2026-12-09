@@ -1,0 +1,49 @@
+inw98-f0 underdet 0
+inw98-f1 underdet 0
+inw98-f2 underdet 4
+inw98-f3 underdet 0
+inw98-f4 barren
+inw98-f5 barren
+inw98-f6 barren
+inw98-f7 barren
+inw98-f8 barren
+inw98-f9 underdet 0
+inw98-f10 underdet 0
+inw98-f11 underdet 4
+inw98-f12 underdet 2
+inw98-f13 underdet 1
+inw98-f14 barren
+inw98-f15 barren
+inw98-f16 underdet 0
+inw98-f17 underdet 0
+inw98-f18 barren
+inw98-f19 barren
+inw98-f20 underdet 7
+inw98-f21 underdet 0
+inw98-f22 barren
+inw98-f23 underdet 0
+inw98-f24 barren
+inw98-f25 barren
+inw98-f26 barren
+inw98-f27 CONDS [('prod3', 'CD', 'AF', 'BD', 'AC', 'CE', 'DF'), ('area', 'CDE', 'BCF'), ('ang2', 'BCE', 'BCF'), ('ang2', 'ACF', 'DBF')] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw98-f27 ('vang', 'BCF', 'ECF')
+inw98-f28 underdet 0
+inw98-f29 barren
+inw98-f30 barren
+inw98-f31 CONDS [('prod', 'BE', 'EF', 'DF', 'BF'), ('area', 'CDE', 'ABC'), ('area', 'ADF', 'ABC'), ('sum', 'AC', 'AE', 'EF', 'CF'), ('ang2', 'BDE', 'ABE')] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw98-f31 ('varea', 'ADF', 'CDE')
+inw98-f32 barren
+inw98-f33 barren
+inw98-f34 barren
+inw98-f35 underdet 5
+inw98-f36 barren
+inw98-f37 barren
+inw98-f39 barren
+inw98-f40 underdet 5
+inw98-f41 barren
+inw98-f42 underdet 0
+inw98-f43 barren
+inw98-f44 barren
+inw98-f45 underdet 0
+inw98-f46 CONDS [('prod', 'BD', 'BC', 'DF', 'AB'), ('prod3', 'EF', 'AE', 'CD', 'BC', 'BD', 'CF'), ('area', 'BEF', 'ACE'), ('ang2', 'BED', 'DEF')] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw98-f46 ('vang', 'BEF', 'DEF')

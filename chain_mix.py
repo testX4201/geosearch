@@ -51,6 +51,7 @@ def rand_chainmix(rng,n,k):
     if len(extra)<want:return None
     conds=base+extra
     if gpu_miner.angle_fan_decoys(conds,n):return None
+    if gpu_miner.forced_isosceles_trapezoids(conds,n):return None
     usedv=set()
     for c in conds:
         for x in c[1:]:

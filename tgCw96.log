@@ -1,0 +1,25 @@
+tgw96-f1-n6 barren
+tgw96-f3-n6 barren
+tgw96-f4-n6 CONDS [('prod', 'DE', 'CF', 'AE', 'BC'), ('perp', 'CF', 'AB'), ('ang2', 'ADF', 'DBE')] VHITS 0 AHITS 0 OHITS 5
+  OHIT tgw96-f4-n6 ('pencil', 'CF,pABE,pBAD')
+  OHIT tgw96-f4-n6 ('perp', 'XABCF,XADBE', 'AB')
+  OHIT tgw96-f4-n6 ('perp', 'XADBE,XAECF', 'AB')
+  OHIT tgw96-f4-n6 ('perp', 'XADBE,XBDCF', 'AB')
+  OHIT tgw96-f4-n6 ('perp', 'XADBE,XCFDE', 'AB')
+tgw96-f6-n6 barren
+tgw96-f7-n6 underdet 0
+tgw96-f8-n6 barren
+tgw96-f9-n6 barren
+tgw96-f10-n6 barren
+tgw96-f11-n6 underdet 0
+tgw96-f12-n6 barren
+tgw96-f13-n6 barren
+tgw96-f14-n6 barren
+tgw96-f15-n6 underdet 0
+tgw96-f16-n6 CONDS [('eq', 'BE', 'CD'), ('sum', 'AD', 'CD', 'CF', 'BE'), ('prod', 'DF', 'EF', 'AE', 'BC')] VHITS 0 AHITS 2 OHITS 0
+  AHIT tgw96-f16-n6 ('vprod', ('AD', 'BE'), ('CD', 'CF'))
+  AHIT tgw96-f16-n6 ('vprod', ('AD', 'CD'), ('BE', 'CF'))
+tgw96-f17-n6 barren
+tgw96-f18-n6 barren
+tgw96-f19-n6 underdet 0
+tgw96-f20-n6 barren

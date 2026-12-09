@@ -2371,3 +2371,12 @@ No clean survivor. The hidden-equilateral pentagon was the most elegant structur
 * Interior-point family `inw97-f40` was validated exactly at fp64, but killed: the conclusion `∠AEB=∠DEF` follows in one subtraction step from the single input `∠AEF=∠BED`; area, half-angle, and product conditions all relaxed exactly. Added an automated fan-angle-subtraction tautology filter.
 * Chain-mix family `g6w91-f116` was killed before escalation: transitivity gives `AB=CD`, and with input `∠BAD=∠ADC` triangles `BAD`/`CDA` are SAS-congruent, forcing the isosceles trapezoid `BC∥AD` and hence all length/parallel/circumcenter hits in a few lines. Added a forced-isosceles-trapezoid input screen.
 * Added scanning of vertex equal-area and two-segment-sum targets, plus a complete-quadrilateral concyclicity/angle-equality equivalence filter. These increase coverage while suppressing shallow repackagings. Miner fleet restarted with these filters; interior-free generation remains the priority lane.
+
+## 2026-12-10 ~03:10 AEDT — nonlinear prod3 scan added; algebraic tautology screens tightened
+
+* Added three-length product inputs/targets (`prod3`) to probe genuinely nonlinear metric couplings. Initial raw hits immediately exposed multiplicative cancellation artifacts: in tangential families, input two-products multiplied by an input equal length generated trivial `prod3` conclusions. Added a rational exponent-span screen: any `veq`/`vprod`/`vprod3` target in the multiplicative span of input `eq/prod/prod3` relations is rejected.
+* Added closure inference for length equalities implied by monomial exponent arithmetic and cancellation inside two-sum inputs. This kills families such as `AE+BD=BC+CD, BC=BD ⟹ AE·BC=BD·CD` (just `AE=CD` after cancellation) and product systems forcing `CD=DE` before a trivial sum substitution.
+* Killed the transitive half-angle artifact in `tgw95-f6`: two inputs `∠DCE/2=∠AEB` and `∠DCE/2=∠BCE` trivially imply `∠AEB=∠BCE`. Added transitive angle/half-angle closure.
+* Killed recurrent angle-bisector artifacts such as `∠ABF/2=∠ABE ⟹ ∠ABE=∠EBF`; these generated most inner-point and hexagon circumcenter noise. Added an automated bisector-conclusion filter.
+* Killed the area/product angle artifact in `tgw95-f46`: equal areas of `ABE,CDE` plus `AE·BE=CD·DE` gives `∠AEB=∠CDE` in one line from the area formula. Added the corresponding screen.
+* Fleet restarted with nonlinear-weighted generation (plain angles/parallelism rare), prod3 support, metric closure, angle closure, and all tautology filters. No survivor yet.

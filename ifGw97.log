@@ -1,0 +1,25 @@
+inw97-f0 barren
+inw97-f1 CONDS [('ang2', 'ABF', 'ABE'), ('prod', 'EF', 'BC', 'DF', 'AE'), ('sum', 'BD', 'AF', 'AD', 'DE'), ('ang2', 'AEF', 'CEF'), ('ang2', 'DCF', 'ACB')] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw97-f1 ('vang', 'ABE', 'EBF')
+inw97-f2 underdet 0
+inw97-f3 barren
+inw97-f4 barren
+inw97-f5 barren
+inw97-f6 barren
+inw97-f7 underdet 0
+inw97-f8 barren
+inw97-f9 barren
+inw97-f10 underdet 3
+inw97-f11 underdet 0
+inw97-f12 underdet 6
+inw97-f13 barren
+inw97-f14 barren
+inw97-f15 barren
+inw97-f16 barren
+inw97-f17 underdet 0
+inw97-f18 barren
+inw97-f19 barren
+inw97-f20 barren
+inw97-f21 underdet 0
+inw97-f22 barren
+inw97-f23 barren

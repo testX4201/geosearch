@@ -153,3 +153,31 @@ inw98-f106 CONDS [('perp', 'AE', 'CD'), ('ang', 'BCF', 'CAF'), ('ang', 'DBE', 'B
   VHIT inw98-f106 ('veq', 'AF', 'CF')
   AHIT inw98-f106 ('vang', 'ACF', 'BCF')
   AHIT inw98-f106 ('vang', 'ACF', 'CAF')
+inw98-f108 CONDS [('ang', 'BAF', 'DEF'), ('sum', 'AD', 'AB', 'CD', 'AF'), ('ang', 'ADE', 'CBE'), ('perp', 'DE', 'AF'), ('ang2', 'ABE', 'ACF')] VHITS 1 AHITS 0 OHITS 5
+  VHIT inw98-f108 ('vperp', 'AB', 'EF')
+  OHIT inw98-f108 ('linecoin', 'AB,pAEF,pBEF')
+  OHIT inw98-f108 ('linecoin', 'EF,pEAB,pFAB')
+  OHIT inw98-f108 ('pencil', 'EF,pABE,pBAE')
+  OHIT inw98-f108 ('pencil', 'EF,pABF,pBAF')
+  OHIT inw98-f108 ('pencil', 'pADF,pEBF,pFBD')
+inw98-f109 underdet 6
+inw98-f110 underdet 3
+inw98-f111 underdet 1
+inw98-f112 underdet 0
+inw98-f113 underdet 0
+inw98-f114 barren
+inw98-f115 barren
+inw98-f116 underdet 0
+inw98-f117 underdet 1
+inw98-f118 underdet 0
+inw98-f119 barren
+inw98-f120 barren
+inw98-f121 barren
+inw98-f122 CONDS [('area', 'ABE', 'CDE'), ('area', 'BCE', 'AEF'), ('ang2', 'EAF', 'DAE'), ('sum', 'BD', 'EF', 'AF', 'AE'), ('ang', 'CDF', 'ADF')] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw98-f122 ('vang', 'DAE', 'DAF')
+inw98-f123 barren
+inw98-f124 barren
+inw98-f125 CONDS [('area', 'CDF', 'ABE'), ('ang2', 'CAE', 'ACF'), ('area', 'BCF', 'ACD'), ('ang', 'BFD', 'AFE')] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw98-f125 ('vang', 'AFD', 'BFE')
+inw98-f126 underdet 0
+inw98-f127 barren

@@ -116,3 +116,46 @@ inw97-f94 CONDS [('ang2', 'CDE', 'AFD'), ('eq', 'AC', 'BF'), ('ang', 'CBD', 'ADB
   OHIT inw97-f94 ('linecoin', 'pFAD,pFBC')
   OHIT inw97-f94 ('pencil', 'pBCF,pCBF,pFAD')
 inw97-f95 barren
+inw97-f96 barren
+inw97-f97 barren
+inw97-f98 barren
+inw97-f99 CONDS [('sum', 'BC', 'AC', 'CF', 'BD'), ('ang', 'EAF', 'DFE'), ('perp', 'AF', 'DE'), ('ang2', 'ADE', 'CBE'), ('ang', 'AFE', 'BFE')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f99 ('concyc', 'OADE,ODEF', 'AD')
+  OHIT inw97-f99 ('concyc', 'OAEF,ODEF', 'AF')
+  OHIT inw97-f99 ('on', 'ODEF', 'AE')
+inw97-f100 CONDS [('prod', 'AB', 'AF', 'CD', 'BD'), ('eq', 'BD', 'EF'), ('ang2', 'BCE', 'DFE'), ('ang', 'BFD', 'CBF')] VHITS 0 AHITS 0 OHITS 10
+  OHIT inw97-f100 ('coll3', 'OABF', 'OBCF', 'XBCDF')
+  OHIT inw97-f100 ('coll3', 'OABF', 'OBDF', 'XBCDF')
+  OHIT inw97-f100 ('coll3', 'OABF', 'OBEF', 'XBCDF')
+  OHIT inw97-f100 ('coll3', 'OBCF', 'OBEF', 'XBCDF')
+  OHIT inw97-f100 ('coll3', 'OBDF', 'OBEF', 'XBCDF')
+  OHIT inw97-f100 ('concyc', 'XBCDF,OBCF', 'CF')
+  OHIT inw97-f100 ('perp', 'XBCDF,OABF', 'BF')
+  OHIT inw97-f100 ('perp', 'XBCDF,OBCF', 'BF')
+  OHIT inw97-f100 ('perp', 'XBCDF,OBDF', 'BF')
+  OHIT inw97-f100 ('perp', 'XBCDF,OBEF', 'BF')
+inw97-f101 barren
+inw97-f102 barren
+inw97-f103 underdet 0
+inw97-f104 underdet 6
+inw97-f105 barren
+inw97-f106 barren
+inw97-f107 CONDS [('ang', 'ACE', 'BDE'), ('area', 'ACE', 'ADF'), ('ang', 'DBF', 'BFD'), ('perp', 'BE', 'AC')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f107 ('para', 'XAFCE,OBDE', 'CE')
+  OHIT inw97-f107 ('para', 'XBFCE,OBDE', 'CE')
+  OHIT inw97-f107 ('para', 'XCEDF,OBDE', 'CE')
+inw97-f108 underdet 0
+inw97-f109 CONDS [('eq', 'AF', 'AC'), ('ang', 'DCF', 'CFD'), ('ang2', 'ABF', 'CBF'), ('ang', 'BDE', 'DBF')] VHITS 1 AHITS 0 OHITS 103
+  VHIT inw97-f109 ('vperp', 'AD', 'CF')
+  OHIT inw97-f109 ('coll3', 'OABD', 'OBCD', 'XBFDE')
+  OHIT inw97-f109 ('coll3', 'OABD', 'OBDE', 'XBFDE')
+  OHIT inw97-f109 ('coll3', 'OABD', 'OBDF', 'XBFDE')
+  OHIT inw97-f109 ('coll3', 'OACF', 'OBCF', 'XADBC')
+  OHIT inw97-f109 ('coll3', 'OACF', 'OBCF', 'XADCE')
+  OHIT inw97-f109 ('coll3', 'OACF', 'OBCF', 'XADCF')
+  OHIT inw97-f109 ('coll3', 'OACF', 'OBCF', 'XADEF')
+  OHIT inw97-f109 ('coll3', 'OACF', 'OCDF', 'XADBC')
+  OHIT inw97-f109 ('coll3', 'OACF', 'OCDF', 'XADBE')
+  OHIT inw97-f109 ('coll3', 'OACF', 'OCDF', 'XADBF')
+inw97-f110 barren
+inw97-f111 underdet 0

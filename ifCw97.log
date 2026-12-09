@@ -1,0 +1,71 @@
+inw97-f0 underdet 0
+inw97-f1 underdet 1
+inw97-f2 barren
+inw97-f3 CONDS [('ang2', 'BAC', 'BEF'), ('ang2', 'BAC', 'ACD'), ('sum', 'CE', 'AE', 'CD', 'BC'), ('ang2', 'EDF', 'CBD'), ('ang2', 'BDE', 'DAE')] VHITS 0 AHITS 1 OHITS 1
+  AHIT inw97-f3 ('vang', 'ACD', 'BEF')
+  OHIT inw97-f3 ('concyc', 'XABCD,XCDEF', 'BE')
+inw97-f4 underdet 5
+inw97-f5 underdet 0
+inw97-f6 barren
+inw97-f7 underdet 0
+inw97-f8 barren
+inw97-f9 underdet 0
+inw97-f10 barren
+inw97-f12 underdet 0
+inw97-f13 barren
+inw97-f14 CONDS [('ang2', 'BDC', 'CFD'), ('ang2', 'DFE', 'BAF'), ('ang2', 'DFE', 'AFB'), ('ang2', 'DBE', 'BEF')] VHITS 1 AHITS 1 OHITS 0
+  VHIT inw97-f14 ('veq', 'AB', 'BF')
+  AHIT inw97-f14 ('vang', 'AFB', 'BAF')
+inw97-f15 underdet 0
+inw97-f16 barren
+inw97-f17 underdet 1
+inw97-f18 barren
+inw97-f20 barren
+inw97-f21 barren
+inw97-f22 underdet 0
+inw97-f23 barren
+inw97-f24 CONDS [('ang2', 'ABE', 'CFD'), ('area', 'ABC', 'BDE'), ('ang2', 'EDF', 'BDF'), ('prod', 'AB', 'BE', 'AC', 'CF'), ('ang2', 'CBF', 'CBE')] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw97-f24 ('vang', 'CBE', 'EBF')
+inw97-f25 underdet 0
+inw97-f26 barren
+inw97-f27 barren
+inw97-f28 barren
+inw97-f29 barren
+inw97-f30 underdet 0
+inw97-f31 underdet 6
+inw97-f32 barren
+inw97-f33 underdet 0
+inw97-f34 barren
+inw97-f36 underdet 0
+inw97-f37 barren
+inw97-f38 barren
+inw97-f39 barren
+inw97-f40 CONDS [('ang2', 'CDF', 'ADC'), ('perp', 'AE', 'BF'), ('eq', 'BF', 'EF'), ('ang2', 'AFB', 'BAE'), ('ang2', 'CBD', 'ACB')] VHITS 2 AHITS 20 OHITS 119
+  VHIT inw97-f40 ('veq', 'AF', 'BF')
+  VHIT inw97-f40 ('veq', 'AF', 'EF')
+  AHIT inw97-f40 ('vang', 'ABF', 'BAF')
+  AHIT inw97-f40 ('vang', 'ABF', 'BEF')
+  AHIT inw97-f40 ('vang', 'ABF', 'EBF')
+  AHIT inw97-f40 ('vang', 'ADC', 'ADF')
+  AHIT inw97-f40 ('vang', 'AEF', 'EAF')
+  AHIT inw97-f40 ('vang', 'AFB', 'BFE')
+  AHIT inw97-f40 ('vang', 'BAF', 'BEF')
+  AHIT inw97-f40 ('vang', 'BAF', 'EBF')
+  AHIT inw97-f40 ('vprod', ('AB', 'AF'), ('BE', 'BF'))
+  AHIT inw97-f40 ('vprod', ('AB', 'AF'), ('BE', 'EF'))
+  OHIT inw97-f40 ('coll3', 'OABE', 'OACE', 'XACBF')
+  OHIT inw97-f40 ('coll3', 'OABE', 'OACE', 'XADBF')
+  OHIT inw97-f40 ('coll3', 'OABE', 'OACE', 'XAEBF')
+  OHIT inw97-f40 ('coll3', 'OABE', 'OACE', 'XBFCD')
+  OHIT inw97-f40 ('coll3', 'OABE', 'OACE', 'XBFCE')
+  OHIT inw97-f40 ('coll3', 'OABE', 'OACE', 'XBFDE')
+  OHIT inw97-f40 ('coll3', 'OABE', 'OADE', 'XACBF')
+  OHIT inw97-f40 ('coll3', 'OABE', 'OADE', 'XAEBF')
+  OHIT inw97-f40 ('coll3', 'OABE', 'OADE', 'XBFCD')
+  OHIT inw97-f40 ('coll3', 'OABE', 'OADE', 'XBFCE')
+inw97-f42 CONDS [('sum', 'CD', 'AC', 'DF', 'BC'), ('ang2', 'BDC', 'ACD'), ('ang2', 'CFE', 'DAF'), ('ang2', 'AFC', 'AFD')] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw97-f42 ('vang', 'AFD', 'CFD')
+inw97-f43 barren
+inw97-f44 barren
+inw97-f45 barren
+inw97-f46 barren

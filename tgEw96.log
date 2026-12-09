@@ -1,0 +1,12 @@
+tgw96-f0-n6 barren
+tgw96-f1-n6 barren
+tgw96-f2-n6 barren
+tgw96-f3-n6 barren
+tgw96-f5-n6 underdet 0
+tgw96-f6-n6 underdet 0
+tgw96-f7-n6 underdet 0
+tgw96-f8-n6 CONDS [('prod', 'AD', 'EF', 'BF', 'CE'), ('sum', 'BF', 'CD', 'CF', 'BE'), ('eq', 'AC', 'AF')] VHITS 0 AHITS 2 OHITS 0
+  AHIT tgw96-f8-n6 ('vprod3', ('AC', 'AD', 'EF'), ('AF', 'BF', 'CE'))
+  AHIT tgw96-f8-n6 ('vprod3', ('AC', 'BF', 'CE'), ('AD', 'AF', 'EF'))
+tgw96-f9-n6 barren
+tgw96-f10-n6 underdet 1

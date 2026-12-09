@@ -1,0 +1,13 @@
+inw98-f0 underdet 7
+inw98-f1 barren
+inw98-f2 underdet 1
+inw98-f3 underdet 1
+inw98-f4 barren
+inw98-f5 barren
+inw98-f6 underdet 4
+inw98-f7 barren
+inw98-f8 CONDS [('prod', 'DE', 'AC', 'AF', 'AE'), ('ang2', 'BFE', 'AFC'), ('ang2', 'CFD', 'AFC'), ('ang2', 'BAE', 'CBF'), ('ang2', 'ABD', 'ACB')] VHITS 0 AHITS 2 OHITS 0
+  AHIT inw98-f8 ('vang', 'BFD', 'CFE')
+  AHIT inw98-f8 ('vang', 'BFE', 'CFD')
+inw98-f9 barren
+inw98-f10 underdet 7

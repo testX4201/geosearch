@@ -322,3 +322,53 @@ tgw95-f189-n5 CONDS [('ang', 'BAD', 'BDC'), ('para', 'BD', 'AE'), ('sum', 'AD', 
   AHIT tgw95-f189-n5 ('vang', 'ADC', 'BAE')
   OHIT tgw95-f189-n5 ('linecoin', 'pCAE,pCBD')
   OHIT tgw95-f189-n5 ('pencil', 'pBCD,pCAE,pDBC')
+tgw95-f190-n5 underdet 0
+tgw95-f191-n5 underdet 0
+tgw95-f192-n5 barren
+tgw95-f193-n5 underdet 0
+tgw95-f194-n5 barren
+tgw95-f195-n5 barren
+tgw95-f196-n5 underdet 0
+tgw95-f197-n5 CONDS [('sum', 'AC', 'AB', 'BC', 'DE'), ('para', 'BC', 'AE'), ('eq', 'BE', 'AC')] VHITS 1 AHITS 15 OHITS 90
+  VHIT tgw95-f197-n5 ('veq', 'AB', 'CE')
+  AHIT tgw95-f197-n5 ('vang', 'ABC', 'BCE')
+  AHIT tgw95-f197-n5 ('vang', 'ABE', 'ACE')
+  AHIT tgw95-f197-n5 ('vang', 'ACB', 'AEB')
+  AHIT tgw95-f197-n5 ('vang', 'ACB', 'CBE')
+  AHIT tgw95-f197-n5 ('vang', 'AEB', 'CAE')
+  AHIT tgw95-f197-n5 ('vang', 'AEC', 'BAE')
+  AHIT tgw95-f197-n5 ('vang', 'BAC', 'BEC')
+  AHIT tgw95-f197-n5 ('vang', 'CAE', 'CBE')
+  AHIT tgw95-f197-n5 ('vconcyc4', 'ABCE')
+  AHIT tgw95-f197-n5 ('vprod', ('AB', 'AC'), ('BE', 'CE'))
+  OHIT tgw95-f197-n5 ('coll3', 'OABC', 'OADE', 'OBCD')
+  OHIT tgw95-f197-n5 ('coll3', 'OABC', 'OADE', 'XABCE')
+  OHIT tgw95-f197-n5 ('coll3', 'OABC', 'OADE', 'XACBE')
+  OHIT tgw95-f197-n5 ('coll3', 'OABC', 'OBCD', 'XABCE')
+  OHIT tgw95-f197-n5 ('coll3', 'OABC', 'OBCD', 'XACBE')
+  OHIT tgw95-f197-n5 ('coll3', 'OABC', 'XABCE', 'XACBE')
+  OHIT tgw95-f197-n5 ('coll3', 'OABE', 'OADE', 'OBCD')
+  OHIT tgw95-f197-n5 ('coll3', 'OABE', 'OADE', 'XABCE')
+  OHIT tgw95-f197-n5 ('coll3', 'OABE', 'OADE', 'XACBE')
+  OHIT tgw95-f197-n5 ('coll3', 'OABE', 'OBCD', 'XABCE')
+tgw95-f200-n5 underdet 0
+tgw95-f201-n5 underdet 0
+tgw95-f202-n5 barren
+tgw95-f203-n5 barren
+tgw95-f204-n5 barren
+tgw95-f205-n5 underdet 0
+tgw95-f206-n5 underdet 0
+tgw95-f207-n5 cyclic-input-trivial ['BCDE']
+tgw95-f208-n5 underdet 5
+tgw95-f209-n5 CONDS [('para', 'AC', 'DE'), ('eq', 'BC', 'BD'), ('prod', 'AD', 'AC', 'BE', 'DE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT tgw95-f209-n5 ('linecoin', 'pBAC,pBDE')
+  OHIT tgw95-f209-n5 ('pencil', 'pBAC,pDBE,pEBD')
+tgw95-f210-n5 barren
+tgw95-f211-n5 underdet 0
+tgw95-f212-n5 underdet 0
+tgw95-f213-n5 barren
+tgw95-f214-n5 barren
+tgw95-f215-n5 barren
+tgw95-f216-n5 barren
+tgw95-f217-n5 underdet 5
+tgw95-f219-n5 underdet 0

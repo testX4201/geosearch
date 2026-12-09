@@ -33,6 +33,12 @@ def target_res(P,h):
     if typ=='vang':return abs(anglecos(P,h[1])-anglecos(P,h[2]))
     if typ=='vprod':return abs(L(P,h[1][0])*L(P,h[1][1])-L(P,h[2][0])*L(P,h[2][1]))
     if typ=='vsum':return abs(L(P,h[1][0])+L(P,h[1][1])-L(P,h[2][0])-L(P,h[2][1]))
+    if typ=='vprod3':return abs(L(P,h[1][0])*L(P,h[1][1])*L(P,h[1][2])-L(P,h[2][0])*L(P,h[2][1])*L(P,h[2][2]))
+    if typ=='vconcyc4':
+        mat=[]
+        for x in h[1]:
+            p=pt(P,x);mat.append([p[0],p[1],p@p,1.0])
+        return abs(np.linalg.det(np.array(mat)))
     if typ=='varea':
         def ar(t):
             a,b,c=[pt(P,x) for x in t]

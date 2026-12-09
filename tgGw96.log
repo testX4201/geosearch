@@ -1,0 +1,48 @@
+tgw96-f1-n6 CONDS [('sum', 'CE', 'AE', 'AC', 'BF'), ('area', 'ACF', 'BCD'), ('perp', 'BE', 'CF')] VHITS 0 AHITS 0 OHITS 8
+  OHIT tgw96-f1-n6 ('perp', 'XABCF,XADBE', 'BE')
+  OHIT tgw96-f1-n6 ('perp', 'XACBE,XADCF', 'CF')
+  OHIT tgw96-f1-n6 ('perp', 'XADBE,XAECF', 'BE')
+  OHIT tgw96-f1-n6 ('perp', 'XADBE,XBDCF', 'BE')
+  OHIT tgw96-f1-n6 ('perp', 'XADBE,XCFDE', 'BE')
+  OHIT tgw96-f1-n6 ('perp', 'XADCF,XAFBE', 'CF')
+  OHIT tgw96-f1-n6 ('perp', 'XADCF,XBECD', 'CF')
+  OHIT tgw96-f1-n6 ('perp', 'XADCF,XBEDF', 'CF')
+tgw96-f2-n6 underdet 1
+tgw96-f3-n6 underdet 3
+tgw96-f4-n6 barren
+tgw96-f5-n6 CONDS [('perp', 'AE', 'CF'), ('sum', 'AB', 'AC', 'EF', 'CD'), ('prod', 'BF', 'AB', 'BE', 'CE')] VHITS 0 AHITS 0 OHITS 5
+  OHIT tgw96-f5-n6 ('pencil', 'CF,pABE,pEAD')
+  OHIT tgw96-f5-n6 ('perp', 'XABCF,XADBE', 'AE')
+  OHIT tgw96-f5-n6 ('perp', 'XADBE,XAECF', 'AE')
+  OHIT tgw96-f5-n6 ('perp', 'XADBE,XBDCF', 'AE')
+  OHIT tgw96-f5-n6 ('perp', 'XADBE,XCFDE', 'AE')
+tgw96-f6-n6 CONDS [('sum', 'BF', 'AC', 'CF', 'BE'), ('perp', 'AD', 'CE'), ('area', 'BCF', 'ABE')] VHITS 0 AHITS 0 OHITS 4
+  OHIT tgw96-f6-n6 ('pencil', 'AD,pCBE,pECF')
+  OHIT tgw96-f6-n6 ('perp', 'XADBF,XBECF', 'CE')
+  OHIT tgw96-f6-n6 ('perp', 'XADCE,XBECF', 'CE')
+  OHIT tgw96-f6-n6 ('perp', 'XADEF,XBECF', 'CE')
+tgw96-f7-n6 barren
+tgw96-f8-n6 barren
+tgw96-f9-n6 barren
+tgw96-f10-n6 barren
+tgw96-f11-n6 CONDS [('ang2', 'CAD', 'DCF'), ('ang2', 'DEF', 'CED'), ('perp', 'AD', 'BC')] VHITS 0 AHITS 2 OHITS 11
+  AHIT tgw96-f11-n6 ('vang', 'BCE', 'DCE')
+  AHIT tgw96-f11-n6 ('vang', 'CED', 'CEF')
+  OHIT tgw96-f11-n6 ('linecoin', 'CE,gC,gE')
+  OHIT tgw96-f11-n6 ('pencil', 'AD,pBCF,pCBE')
+  OHIT tgw96-f11-n6 ('pencil', 'BC,EF,pDCE')
+  OHIT tgw96-f11-n6 ('pencil', 'CE,gA,gB,gD,gF')
+  OHIT tgw96-f11-n6 ('pencil', 'pCEF,pDCE,pEBC')
+  OHIT tgw96-f11-n6 ('perp', 'XADBC,XBECF', 'BC')
+  OHIT tgw96-f11-n6 ('perp', 'XADBF,XBECF', 'BC')
+  OHIT tgw96-f11-n6 ('perp', 'XADCE,XBCEF', 'CD')
+  OHIT tgw96-f11-n6 ('perp', 'XADCE,XBECF', 'BC')
+  OHIT tgw96-f11-n6 ('perp', 'XADEF,XBECF', 'BC')
+tgw96-f12-n6 underdet 0
+tgw96-f13-n6 barren
+tgw96-f14-n6 barren
+tgw96-f15-n6 barren
+tgw96-f16-n6 barren
+tgw96-f17-n6 underdet 0
+tgw96-f19-n6 barren
+tgw96-f20-n6 barren

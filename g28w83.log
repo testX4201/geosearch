@@ -1,0 +1,101 @@
+/home/ubuntu/repos/geosearch/gpu_miner.py:1133: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  return abs(np.cross(b-a,c-a))/2
+g6w83-f0-n6 barren
+g6w83-f1-n6 barren
+g6w83-f2-n6 barren
+/home/ubuntu/repos/geosearch/gpu_miner.py:35: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  out.append(np.cross(v1,v2) if c[0]=='para' else v1@v2)
+g6w83-f3-n6 CONDS [('prod3', 'DE', 'BC', 'DF', 'AF', 'BD', 'AE'), ('sum', 'EF', 'DF', 'CE', 'BD'), ('prod', 'BE', 'BD', 'AD', 'DE'), ('para', 'DF', 'AB')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w83-f3-n6 ('linecoin', 'pCAB,pCDF')
+  OHIT g6w83-f3-n6 ('linecoin', 'pEAB,pEDF')
+  OHIT g6w83-f3-n6 ('pencil', 'pCAB,pDCF,pFCD')
+  OHIT g6w83-f3-n6 ('pencil', 'pDEF,pEAB,pFDE')
+g6w83-f4-n6 underdet 0
+g6w83-f5-n6 CONDS [('prod', 'AC', 'AF', 'BC', 'EF'), ('para', 'AB', 'DF'), ('ang2', 'CBE', 'AEF'), ('prod3', 'AE', 'AF', 'DF', 'CE', 'EF', 'AD')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w83-f5-n6 ('linecoin', 'pCAB,pCDF')
+  OHIT g6w83-f5-n6 ('linecoin', 'pEAB,pEDF')
+  OHIT g6w83-f5-n6 ('pencil', 'pCAB,pDCF,pFCD')
+  OHIT g6w83-f5-n6 ('pencil', 'pDEF,pEAB,pFDE')
+g6w83-f6-n6 underdet 0
+g6w83-f7-n6 barren
+g6w83-f8-n6 underdet 2
+g6w83-f9-n6 underdet 0
+g6w83-f10-n6 CONDS [('eq', 'AB', 'CD'), ('ang2', 'BAF', 'BAD'), ('prod3', 'EF', 'AF', 'CD', 'AD', 'AB', 'DF'), ('sum', 'BE', 'CD', 'AB', 'AF')] VHITS 0 AHITS 6 OHITS 1
+  AHIT g6w83-f10-n6 ('vang', 'BAD', 'DAF')
+  AHIT g6w83-f10-n6 ('vprod', ('AB', 'AF'), ('BE', 'CD'))
+  AHIT g6w83-f10-n6 ('vprod', ('AB', 'BE'), ('AF', 'CD'))
+  AHIT g6w83-f10-n6 ('vprod', ('AD', 'DF'), ('BE', 'EF'))
+  AHIT g6w83-f10-n6 ('vprod3', ('AB', 'AD', 'DF'), ('BE', 'CD', 'EF'))
+  AHIT g6w83-f10-n6 ('vprod3', ('AB', 'BE', 'EF'), ('AD', 'CD', 'DF'))
+  OHIT g6w83-f10-n6 ('linecoin', 'AD,gA')
+g6w83-f11-n6 underdet 0
+g6w83-f12-n6 barren
+g6w83-f13-n6 underdet 1
+g6w83-f14-n6 barren
+g6w83-f15-n6 barren
+g6w83-f16-n6 barren
+g6w83-f17-n6 barren
+g6w83-f18-n6 barren
+g6w83-f19-n6 barren
+g6w83-f20-n6 barren
+g6w83-f21-n6 underdet 0
+g6w83-f22-n6 underdet 0
+g6w83-f23-n6 underdet 0
+g6w83-f24-n6 barren
+g6w83-f25-n6 CONDS [('sum', 'CE', 'AB', 'BF', 'EF'), ('prod', 'BF', 'BD', 'AB', 'EF'), ('prod3', 'BF', 'DF', 'AF', 'AE', 'AC', 'CE'), ('para', 'EF', 'BC')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w83-f25-n6 ('linecoin', 'pABC,pAEF')
+  OHIT g6w83-f25-n6 ('linecoin', 'pDBC,pDEF')
+  OHIT g6w83-f25-n6 ('pencil', 'pABC,pEAF,pFAE')
+  OHIT g6w83-f25-n6 ('pencil', 'pDBC,pEDF,pFDE')
+g6w83-f26-n6 CONDS [('para', 'DE', 'BF'), ('prod', 'CF', 'DE', 'AF', 'CD'), ('ang2', 'EAF', 'ABF'), ('area', 'BEF', 'ADF')] VHITS 1 AHITS 3 OHITS 8
+  VHIT g6w83-f26-n6 ('vpara', 'AB', 'DF')
+  AHIT g6w83-f26-n6 ('vang', 'ABF', 'BFD')
+  AHIT g6w83-f26-n6 ('vang', 'ABF', 'EDF')
+  AHIT g6w83-f26-n6 ('vang', 'ADF', 'BAD')
+  OHIT g6w83-f26-n6 ('linecoin', 'pABF,pADE')
+  OHIT g6w83-f26-n6 ('linecoin', 'pCAB,pCDF')
+  OHIT g6w83-f26-n6 ('linecoin', 'pCBF,pCDE')
+  OHIT g6w83-f26-n6 ('linecoin', 'pEAB,pEDF')
+  OHIT g6w83-f26-n6 ('para', 'XADBF,XBEDF', 'AE')
+  OHIT g6w83-f26-n6 ('pencil', 'pABF,pDAE,pEAD')
+  OHIT g6w83-f26-n6 ('pencil', 'pCAB,pDCF,pFCD')
+  OHIT g6w83-f26-n6 ('pencil', 'pDEF,pEAB,pFDE')
+g6w83-f27-n6 underdet 0
+g6w83-f28-n6 CONDS [('prod', 'AC', 'CE', 'CF', 'CD'), ('eq', 'BC', 'AC'), ('ang2', 'BEC', 'DCF'), ('para', 'BC', 'DE')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w83-f28-n6 ('linecoin', 'pABC,pADE')
+  OHIT g6w83-f28-n6 ('linecoin', 'pFBC,pFDE')
+  OHIT g6w83-f28-n6 ('pencil', 'pABC,pDAE,pEAD')
+  OHIT g6w83-f28-n6 ('pencil', 'pDEF,pEDF,pFBC')
+g6w83-f29-n6 barren
+g6w83-f30-n6 underdet 7
+g6w83-f31-n6 barren
+g6w83-f32-n6 underdet 1
+g6w83-f33-n6 underdet 4
+g6w83-f34-n6 barren
+g6w83-f35-n6 underdet 0
+g6w83-f36-n6 underdet 1
+g6w83-f37-n6 underdet 0
+g6w83-f38-n6 barren
+g6w83-f39-n6 underdet 3
+g6w83-f40-n6 barren
+g6w83-f41-n6 barren
+g6w83-f42-n6 underdet 5
+g6w83-f43-n6 barren
+g6w83-f44-n6 underdet 5
+g6w83-f45-n6 barren
+g6w83-f46-n6 underdet 2
+g6w83-f47-n6 barren
+g6w83-f48-n6 barren
+g6w83-f49-n6 underdet 0
+g6w83-f50-n6 barren
+g6w83-f51-n6 CONDS [('sum', 'DE', 'EF', 'CE', 'BC'), ('prod', 'BF', 'DE', 'AE', 'BC'), ('area', 'CEF', 'ABE'), ('area', 'CEF', 'ADE')] VHITS 1 AHITS 2 OHITS 4
+  VHIT g6w83-f51-n6 ('vpara', 'AE', 'BD')
+  AHIT g6w83-f51-n6 ('vang', 'ADB', 'DAE')
+  AHIT g6w83-f51-n6 ('vang', 'AEB', 'DBE')
+  OHIT g6w83-f51-n6 ('linecoin', 'pCAE,pCBD')
+  OHIT g6w83-f51-n6 ('linecoin', 'pFAE,pFBD')
+  OHIT g6w83-f51-n6 ('pencil', 'pBCD,pCAE,pDBC')
+  OHIT g6w83-f51-n6 ('pencil', 'pBDF,pDBF,pFAE')
+g6w83-f52-n6 barren
+g6w83-f53-n6 barren
+g6w83-f54-n6 underdet 0

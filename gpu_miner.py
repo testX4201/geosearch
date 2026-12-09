@@ -55,6 +55,10 @@ def cpu_resid(P,conds):
             def ss(s):
                 v=segvec_np(P,s);return v@v
             out.append(ss(c[1])*ss(c[2])-ss(c[3])*ss(c[4]))
+        elif c[0]=='prod3':
+            def ln(s):
+                v=segvec_np(P,s);return np.sqrt(v@v)
+            out.append(ln(c[1])*ln(c[2])*ln(c[3])-ln(c[4])*ln(c[5])*ln(c[6]))
         elif c[0]=='sum':
             def ln(s):
                 v=segvec_np(P,s);return np.sqrt(v@v)
@@ -105,6 +109,10 @@ def make_resid_torch(conds,n):
                 def ss(s):
                     v=sv(s);return (v*v).sum()
                 rs.append(ss(c[1])*ss(c[2])-ss(c[3])*ss(c[4]))
+            elif c[0]=='prod3':
+                def ln(s):
+                    v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
+                rs.append(ln(c[1])*ln(c[2])*ln(c[3])-ln(c[4])*ln(c[5])*ln(c[6]))
             elif c[0]=='sum':
                 def ln(s):
                     v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
@@ -252,8 +260,17 @@ def rand_gpu_conds(rng,n,k):
     tries=0
     while len(conds)<k and tries<300:
         tries+=1
-        # bias toward angle couplings, retain metric/orthogonality
-        t=['ang','ang','ang2','area','perp','para','eq','prod','sum'][rng.randint(9)]
+        # nonlinear metric/circular couplings dominate; plain angle/parallel inputs are rare
+        u=rng.rand()
+        if u<0.03:t='ang'
+        elif u<0.24:t='ang2'
+        elif u<0.40:t='area'
+        elif u<0.57:t='prod'
+        elif u<0.68:t='prod3'
+        elif u<0.82:t='sum'
+        elif u<0.90:t='perp'
+        elif u<0.97:t='eq'
+        else:t='para'
         if t=='eq' and any(c[0]=='eq' for c in conds): continue
         if t=='prod' and any(c[0]=='prod' for c in conds): continue
         if t=='sum' and any(c[0]=='sum' for c in conds): continue
@@ -292,6 +309,14 @@ def rand_gpu_conds(rng,n,k):
             key=(t,)+tuple(sorted([t1,t2]))
             if key in usedkeys: continue
             usedkeys.add(key);conds.append((t,t1,t2))
+        elif t=='prod3':
+            ss=rng.choice(len(segs),size=6,replace=False)
+            ss=[segs[int(x)] for x in ss]
+            # exact alternating cyclic-hexagon Ceva pattern is a known one-step theorem; reject it
+            if n==6 and tuple(ss) in [('AB','CD','EF','BC','DE','FA'),('BC','DE','FA','AB','CD','EF')]:continue
+            key=(t,)+tuple(ss)
+            if key in usedkeys:continue
+            usedkeys.add(key);conds.append(key)
         else:
             ss=rng.choice(len(segs),size=4,replace=False)
             s1,s2,s3,s4=[segs[int(x)] for x in ss]
@@ -304,6 +329,7 @@ def rand_gpu_conds(rng,n,k):
                 if isinstance(x,str): used_vertices.update(x)
         if len(used_vertices)<n: return None
         if angle_fan_decoys(conds,n): return None
+        if forced_isosceles_trapezoids(conds,n): return None
     return conds if len(conds)==k else None
 
 def prodkey4(s1,s2,s3,s4):
@@ -805,6 +831,73 @@ def veq_sum_trivial(hit,conds,eqclasses):
             if {a,b}=={h1,h2}: return True
     return False
 
+def area_product_angle_trivial(conds,hit):
+    """Equal areas plus equality of the enclosing side-products immediately gives equal included angles."""
+    if hit[0]!='vang':return False
+    x,y=hit[1],hit[2]
+    need1=(canonical_seg(x[0],x[1]),canonical_seg(x[1],x[2]))
+    need2=(canonical_seg(y[0],y[1]),canonical_seg(y[1],y[2]))
+    for ca in conds:
+        if ca[0]!='area':continue
+        t1,t2=ca[1],ca[2]
+        for xx,yy,tt1,tt2 in [(x,y,t1,t2),(y,x,t1,t2),(x,y,t2,t1),(y,x,t2,t1)]:
+            if set(xx)!=set(tt1) or set(yy)!=set(tt2):continue
+            n1=(canonical_seg(xx[0],xx[1]),canonical_seg(xx[1],xx[2]))
+            n2=(canonical_seg(yy[0],yy[1]),canonical_seg(yy[1],yy[2]))
+            for cp in conds:
+                if cp[0]!='prod':continue
+                left=set([canonical_seg(*cp[1]),canonical_seg(*cp[2])]);right=set([canonical_seg(*cp[3]),canonical_seg(*cp[4])])
+                if left==set(n1) and right==set(n2):return True
+    return False
+
+
+def ang2_bisector_trivial(conds,hit):
+    """If an input says one ray halves an angle at B, equality of the two bisector parts is tautological."""
+    if hit[0]!='vang':return False
+    x,y=hit[1],hit[2]
+    for c in conds:
+        if c[0]!='ang2':continue
+        big,small=c[1],c[2]
+        if len(big)!=3 or len(small)!=3 or big[1]!=small[1]:continue
+        b=big[1]
+        shared=[r for r in (big[0],big[2]) if r in (small[0],small[2])]
+        if len(shared)!=1:continue
+        a=shared[0]
+        mid=(small[0]+small[2]).replace(a,'')
+        outer=(big[0]+big[2]).replace(a,'')
+        if not mid or not outer:continue
+        pair=(canonical_angle(a+b+mid),canonical_angle(mid+b+outer))
+        if tuple(sorted([x,y]))==tuple(sorted(pair)):return True
+    return False
+
+
+def input_implies_angle_equality(conds,x,y):
+    """Transitive closure of plain angle equalities and shared half-angle inputs."""
+    if x==y:return True
+    parent={}
+    def find(z):
+        parent.setdefault(z,z)
+        while parent[z]!=z:
+            parent[z]=parent[parent[z]];z=parent[z]
+        return z
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb:parent[ra]=rb
+    for c in conds:
+        if c[0]=='ang':union((c[1],1),(c[2],1))
+        elif c[0]=='ang2':union((c[1],2),(c[2],1))  # second equals half of first
+    # propagate: equal full angles have equal halves; equal halves have equal full angles
+    changed=True
+    while changed:
+        changed=False
+        angles={z[0] for z in parent}
+        for a,b in combinations(sorted(angles),2):
+            for wa,wb in [(1,1),(2,2)]:
+                if find((a,wa))==find((b,wb)) and find((a,3-wa))!=find((b,3-wb)):
+                    union((a,3-wa),(b,3-wb));changed=True
+    return find((x,1))==find((y,1))
+
+
 def angle_subtraction_trivial(conds,hit):
     """Detect one-line fan-angle subtraction: if angles (a,c)=(b,d) at one vertex
     are input, then endpoint-pair rearrangements like (a,b)=(c,d) are tautological."""
@@ -1006,6 +1099,125 @@ def line_hit_input_trivial(hit,inputkeys,inputanglekeys=None,n=5):
             if {'p'+x+yz,'p'+y+xz,'p'+z+xy}.issubset(st):return True
     return False
 
+def implied_equalities_metric(conds,n):
+    """Closure of segment equalities forced by monomial exponent arithmetic and cancellation in sum inputs."""
+    V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)];ix={s:i for i,s in enumerate(segs)}
+    base=list(conds);inferred=set()
+    def cls_key(extra):
+        parent={s:s for s in segs}
+        def find(x):
+            while parent[x]!=x:parent[x]=parent[parent[x]];x=parent[x]
+            return x
+        def union(a,b):
+            ra,rb=find(a),find(b)
+            if ra!=rb:parent[rb]=ra
+        for c in base+extra:
+            if c[0]=='eq' and c[1] in parent and c[2] in parent:union(c[1],c[2])
+        return parent,find
+    changed=True
+    while changed:
+        changed=False
+        # monomial exponent consequences
+        for a,b in combinations(segs,2):
+            key=tuple(sorted([a,b]))
+            if any(c[0]=='eq' and tuple(sorted([c[1],c[2]]))==key for c in base):continue
+            if multiplicative_trivial(base,('veq',key[0],key[1]),n):
+                base.append(('eq',key[0],key[1]));inferred.add(key);changed=True
+                break
+        if changed:continue
+        # additive cancellation inside sum conditions
+        parent,find=cls_key([])
+        from collections import Counter
+        for c in conds:
+            if c[0]!='sum':continue
+            L=Counter([find(c[1]),find(c[2])]);R=Counter([find(c[3]),find(c[4])])
+            for x in list(set(L)|set(R)):
+                m=min(L[x],R[x]);L[x]-=m;R[x]-=m
+                if L[x]==0:del L[x]
+                if R[x]==0:del R[x]
+            if sum(L.values())==1 and sum(R.values())==1:
+                aa=list(L.elements())[0];bb=list(R.elements())[0]
+                if aa!=bb:
+                    key=tuple(sorted([aa,bb]))
+                    if not any(c2[0]=='eq' and tuple(sorted([c2[1],c2[2]]))==key for c2 in base):
+                        base.append(('eq',key[0],key[1]));inferred.add(key);changed=True
+                        break
+    return sorted(inferred),base
+
+
+def multiplicative_trivial(conds,hit,n):
+    """Detect length products/equalities in the rational multiplicative span of input eq/prod/prod3 relations."""
+    if hit[0] not in ('veq','vprod','vprod3'):return False
+    V=VALL[:n]
+    segs=[''.join(x) for x in combinations(V,2)]
+    ix={s:i for i,s in enumerate(segs)}
+    def vec(terms):
+        v=[0]*len(segs)
+        for s,e in terms:
+            if s in ix:v[ix[s]]+=e
+        return v
+    rels=[]
+    for c in conds:
+        if c[0]=='eq':rels.append(vec([(c[1],1),(c[2],-1)]))
+        elif c[0]=='prod':rels.append(vec([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)]))
+        elif c[0]=='prod3':rels.append(vec([(c[1],1),(c[2],1),(c[3],1),(c[4],-1),(c[5],-1),(c[6],-1)]))
+    if hit[0]=='veq':tv=vec([(hit[1],1),(hit[2],-1)])
+    elif hit[0]=='vprod':tv=vec([(hit[1][0],1),(hit[1][1],1),(hit[2][0],-1),(hit[2][1],-1)])
+    else:tv=vec([(hit[1][0],1),(hit[1][1],1),(hit[1][2],1),(hit[2][0],-1),(hit[2][1],-1),(hit[2][2],-1)])
+    if not any(tv):return True
+    try:
+        if not rels:return False
+        R=np.array(rels,dtype=float).T
+        aug=np.column_stack([R,np.array(tv,dtype=float)])
+        return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(aug,tol=1e-9)
+    except Exception:return False
+
+
+def canon_seg_reps(inputkeys):
+    parent={}
+    def find(x):
+        parent.setdefault(x,x)
+        while parent[x]!=x:
+            parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb:
+            if rb<ra:parent[ra]=rb
+            else:parent[rb]=ra
+    for kk in inputkeys:
+        if kk[0]=='eq':union(kk[1],kk[2])
+    return lambda s:(find(s) if s in parent else s)
+
+def canon_prod3_key(trip1,trip2,inputkeys):
+    rep=canon_seg_reps(inputkeys)
+    a=tuple(sorted(rep(x) for x in trip1));b=tuple(sorted(rep(x) for x in trip2))
+    return tuple(sorted([a,b]))
+
+def vertex_prod3_relations(P,n,inputprod3keys,inputkeys=None):
+    """Scan equal products of three segment lengths (nonlinear metric conclusions)."""
+    if inputkeys is None:inputkeys=set()
+    V=VALL[:n]
+    segs=[''.join(x) for x in combinations(V,2)]
+    L={s:np.linalg.norm(P[V.index(s[0])]-P[V.index(s[1])]) for s in segs}
+    out=set()
+    if len(segs)<6:return out
+    for ss in combinations(segs,6):
+        # partition six distinct segments into unordered triples; fix first segment in left triple
+        rest=list(ss[1:])
+        for other2 in combinations(rest,2):
+            left=(ss[0],)+tuple(other2)
+            right=tuple(x for x in ss if x not in left)
+            key=canon_prod3_key(left,right,inputkeys)
+            if key[0]==key[1]:continue
+            if key in inputprod3keys:continue
+            val=L[left[0]]*L[left[1]]*L[left[2]]-L[right[0]]*L[right[1]]*L[right[2]]
+            scale=max(1.0,abs(L[left[0]]*L[left[1]]*L[left[2]]))
+            if abs(val)<1e-9*scale:
+                out.add(('vprod3',tuple(sorted(left)),tuple(sorted(right))))
+    return out
+
+
 def canon_sum_key(pairs,inputkeys):
     parent={}
     def find(x):
@@ -1098,23 +1310,27 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
             print(tag,'cyclic-input-trivial',sorted(trivialquads),flush=True);continue
         if forced_isosceles_trapezoids(conds,n):
             print(tag,'forced-isosceles-trapezoid',forced_isosceles_trapezoids(conds,n),flush=True);continue
-        vworlds=[vertex_relations(P,n,inputkeys,eqclasses) for P in inst]
+        impeq,augconds=implied_equalities_metric(conds,n)
+        scaninputkeys,_,scaneqclasses,_=input_keys_and_filters(augconds,n)
+        vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst]
         vcommon=set.intersection(*vworlds)
-        inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},inputkeys)
-        inputsumkeys={canon_sum_key((tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))),inputkeys) for c in conds if c[0]=='sum'}
+        inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},scaninputkeys)
+        inputsumkeys={canon_sum_key((tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))),scaninputkeys) for c in conds if c[0]=='sum'}
         inputsumkeys={tuple(sorted(x)) for x in inputsumkeys}
         inputareakeys={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='area'}
-        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,inputkeys)|vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,inputkeys) for P in inst]
+        inputprod3keys={canon_prod3_key((c[1],c[2],c[3]),(c[4],c[5],c[6]),scaninputkeys) for c in conds if c[0]=='prod3'}
+        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys) for P in inst]
         acommon=set.intersection(*aworlds)
         oworlds=[scan3_fast(P,n) for P in inst]
         ocommon=set.intersection(*oworlds)
         xmap=isosceles_x_map(inputanglekeys)
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
         ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,inputanglekeys) and not line_hit_input_trivial(h,inputkeys,inputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
-        vcommon={h for h in vcommon if not veq_sum_trivial(h,conds,eqclasses)}
-        if sum_difference_collapse(conds,vcommon,eqclasses):print(tag,'sum-difference-collapse',flush=True);continue
+        vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses)}
+        if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n)
-        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h)}
+        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and input_implies_angle_equality(conds,h[1],h[2])) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not multiplicative_trivial(augconds,h,n)}
+        vcommon={h for h in vcommon if not multiplicative_trivial(augconds,h,n)}
         ocommon={h for h in ocommon if not (concyc_angle_transfer_equiv(h) in acommon or (concyc_angle_transfer_equiv(h) and tuple(sorted(concyc_angle_transfer_equiv(h)[1:])) in inputanglekeys))}
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)
