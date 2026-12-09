@@ -572,8 +572,12 @@ def input_keys_and_filters(conds,n,skip_centers=frozenset()):
     def aunion(a,b):
         ra,rb=afind(a),afind(b)
         if ra!=rb: aparent[ra]=rb
+    halfgroups={}
     for c in conds:
         if c[0]=='ang': aunion(c[1],c[2])
+        elif c[0]=='ang2':halfgroups.setdefault(c[2],[]).append(c[1])
+    for zz in halfgroups.values():
+        for x,y in combinations(zz,2):aunion(x,y)
     V=VALL[:n]
     triples=[]
     for b in V:
@@ -1587,11 +1591,38 @@ def linear_product_forced_length_equalities(conds,n):
     return out
 
 
+
+def swapped_ptol_forced_equalities(conds,n):
+    """Detect the positive-length factor collapse from two Ptolemy-type equations:
+    T+XZ-YW=0 and T+YZ-XW=0 imply (X-Y)(Z+W)=0, hence X=Y."""
+    V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)]
+    def mon(a,b):return tuple(sorted([canonical_seg(*a),canonical_seg(*b)]))
+    eqs=[]
+    for c in conds:
+        if c[0]!='ptol':continue
+        d={mon(c[1],c[2]):1,mon(c[3],c[4]):1,mon(c[5],c[6]):-1}
+        eqs.append(d)
+    out=set()
+    for e1,e2 in combinations(eqs,2):
+        common=[m for m in e1 if m in e2 and e1[m]==e2[m]]
+        for T in common:
+            r1={m:sg for m,sg in e1.items() if m!=T}
+            r2={m:sg for m,sg in e2.items() if m!=T}
+            if len(r1)!=2 or len(r2)!=2:continue
+            for x,y in combinations(segs,2):
+                for z,w in permutations(segs,2):
+                    a={mon(x,z):1,mon(y,w):-1}
+                    b={mon(y,z):1,mon(x,w):-1}
+                    if (r1==a and r2==b) or (r1==b and r2==a):
+                        out.add(tuple(sorted([x,y])))
+    return out
+
+
 def implied_equalities_metric(conds,n):
     """Closure of segment equalities forced by monomial exponent arithmetic and cancellation in sum inputs."""
     V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)];ix={s:i for i,s in enumerate(segs)}
     base=list(conds);inferred=set()
-    for x,y in sorted(linear_product_forced_length_equalities(conds,n)|cyclic_halfangle_forced_equalities(conds,n)):
+    for x,y in sorted(linear_product_forced_length_equalities(conds,n)|cyclic_halfangle_forced_equalities(conds,n)|swapped_ptol_forced_equalities(conds,n)):
         if not any(c[0]=='eq' and tuple(sorted([c[1],c[2]]))==(x,y) for c in base):
             base.append(('eq',x,y));inferred.add((x,y))
     def cls_key(extra):
@@ -1752,6 +1783,52 @@ def additive_product_trivial(conds,hit,inputkeys=None):
     if not np.any(tv):return True
     aug=np.column_stack([R,tv])
     return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(aug,tol=1e-9)
+
+
+def scaled_ptol_multiplicative_trivial(conds,hit,n):
+    """Detect a Ptolemy target that is only a termwise common rescaling of an input/cyclic
+    Ptolemy equation, where the equality of the three scale factors follows from the
+    multiplicative span of input eq/prod/prod3 relations."""
+    if hit[0]!='vptol':return False
+    import sympy as sp
+    V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)];ix={s:i for i,s in enumerate(segs)}
+    def sv(s):
+        v=[0]*len(segs)
+        if s in ix:v[ix[s]]+=1
+        return v
+    def mv(a,b):
+        va=sv(canonical_seg(*a));vb=sv(canonical_seg(*b))
+        return [x+y for x,y in zip(va,vb)]
+    def subv(u,v):return [x-y for x,y in zip(u,v)]
+    rels=[]
+    for c in conds:
+        if c[0]=='eq':rels.append(subv(sv(canonical_seg(*c[1])),sv(canonical_seg(*c[2]))))
+        elif c[0]=='prod':rels.append(subv(mv(c[1],c[2]),mv(c[3],c[4])))
+        elif c[0]=='prod3':
+            lhs=[x+y+z for x,y,z in zip(sv(canonical_seg(*c[1])),sv(canonical_seg(*c[2])),sv(canonical_seg(*c[3])))]
+            rhs=[x+y+z for x,y,z in zip(sv(canonical_seg(*c[4])),sv(canonical_seg(*c[5])),sv(canonical_seg(*c[6])))]
+            rels.append(subv(lhs,rhs))
+    if not rels:return False
+    R=sp.Matrix(rels).T;base=R.rank()
+    def inspan(v):return R.vstack if False else (sp.Matrix.hstack(R,sp.Matrix(v)).rank()==base)
+    def ptparts_posneg(c):return [mv(c[1],c[2]),mv(c[3],c[4])],mv(c[5],c[6])
+    bases=[]
+    for c in conds:
+        if c[0]=='ptol':bases.append(ptparts_posneg(c))
+    tp=[mv(hit[1][0],hit[1][1]),mv(hit[2][0],hit[2][1])];tq=mv(hit[3][0],hit[3][1])
+    for bp,bq in bases:
+        for order in [(0,1),(1,0)]:
+            diffs=[]
+            for ti,bi in [(0,order[0]),(1,order[1])]:
+                diffs.append(subv(tp[ti],bp[bi]))
+            diffs.append(subv(tq,bq))
+            ok=True
+            for i,j in [(0,1),(0,2)]:
+                dd=subv(diffs[i],diffs[j])
+                if not inspan(dd):ok=False;break
+            if ok:return True
+    return False
+
 
 def additive_sum_trivial(conds,hit,inputkeys=None):
     """Detect two-term length-sum targets in the linear span of input length equalities and sums."""
@@ -2970,9 +3047,9 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         if structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
         if angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n)
-        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(scanconds,h) and not (h[0]=='vang' and (input_implies_angle_equality(scanconds,h[1],h[2]) or fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not area_angle_product_trivial(augconds,h,n) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n) and not multiplicative_linear_eq_trivial(scanconds,h,n) and not additive_product_linear_trivial(scanconds,h,n) and not parallel_alternate_angle_trivial(scanconds,h,n)}
+        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(scanconds,h) and not (h[0]=='vang' and (input_implies_angle_equality(scanconds,h[1],h[2]) or fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not area_angle_product_trivial(augconds,h,n) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n) and not multiplicative_linear_eq_trivial(scanconds,h,n) and not (additive_product_linear_trivial(scanconds,h,n) or scaled_ptol_multiplicative_trivial(scanconds,h,n)) and not parallel_alternate_angle_trivial(scanconds,h,n)}
         vcommon0=set(vcommon)
-        vcommon={h for h in vcommon if not side_angle_collinearity_trivial(scanconds,h,n) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n) and not multiplicative_linear_eq_trivial(scanconds,h,n) and not additive_product_linear_trivial(scanconds,h,n) and not parallel_alternate_angle_trivial(scanconds,h,n)}
+        vcommon={h for h in vcommon if not side_angle_collinearity_trivial(scanconds,h,n) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n) and not multiplicative_linear_eq_trivial(scanconds,h,n) and not (additive_product_linear_trivial(scanconds,h,n) or scaled_ptol_multiplicative_trivial(scanconds,h,n)) and not parallel_alternate_angle_trivial(scanconds,h,n)}
         ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,scanconds)}
         ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds) and not circumcenter_pencil_trivial(scanconds,h,n) and not circumcenter_chord_collinearity_trivial(h) and not cyclic_center_trivial(h,basequads,scanconds,n) and not orthology_product_rotation_trivial(h,scanconds)}
         if len(ocommon)>100:print(tag,'object-explosion',len(ocommon),flush=True);continue

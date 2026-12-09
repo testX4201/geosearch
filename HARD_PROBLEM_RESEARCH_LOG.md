@@ -2791,3 +2791,15 @@ Compute has been reallocated to overlapping/two-distinct-circle tangential hexag
 ### Brianchon-radical-axis hexagon artifact (08:52 AEDT)
 
 A suspicious universal family was independently validated: for a tangential hexagon `ABCDEF` with `B,C,E,F` concyclic, both `O_ABE O_ACF ⟂ AD` and `O_BDE O_CDF ⟂ AD` held at `~1e-16` across 30 independent continuous solutions. Nevertheless it is dead by a four-line Brianchon/radical-axis argument: if `AD,BE,CF` concur at `P`, cyclicity of `BCEF` gives `PB·PE=PC·PF`; these are the powers of `P` with respect to `(ABE)` and `(ACF)`, so `AP=AD` is their radical axis. A generalized endpoint-pair detector for cyclic `BCEF`, `ACDF`, and `ABDE` was encoded. This is not a survivor, despite its initially impressive numerical universality.
+
+### Backward-inverse hexagon triage and new metric-substitution artifacts (09:18-09:24 AEDT)
+
+The inverse tangential-hexagon scanner is now productive, but its first validated candidates were overwhelmingly trivial and are not survivors:
+
+- `cyc(ABDF)+cyc(CDEF)+∠BAE=∠DBE ⇒ ∠AEB=∠AFD` is a two-line directed-angle rearrangement: the input rearranges to directed equality of `∠ABD` and `∠AEB`, while `ABDF` cyclic gives the directed equality of `∠ABD` and `∠AFD`. Numerically the unoriented angles were supplementary (`164.77°` vs `15.23°`), exactly as expected.
+- Several apparent `sum`/`prod3` candidates were exact commutations or common-factor multiplications of the imposed target (for example `AC+EF=BC+CE` versus its commuted target, and `AB·CD=CE·EF` versus the same equality multiplied by `AE`). Canonical target normalization and cancellation prefilters have been added.
+- Free-pentagon hit `g6w73-f247` (`cyc ABCD`, `BE=BC`, a Ptolemy input, half-angle input ⇒ `AB=AC`) was killed algebraically: the input Ptolemy and true cyclic Ptolemy share `AD·BC`; subtraction gives `(AC-AB)(CD+BD)=0`. A general swapped-Ptolemy factor detector is now encoded.
+- Free-pentagon hit `g6w73-f332` was killed as a termwise common-rescaling substitution: `AB·BC=BE·CE` cancels in the two triple-product inputs to force proportional triangles/segments, after which ordinary cyclic Ptolemy scales directly into the target. A multiplicative-span detector for common-rescaled Ptolemy targets is now encoded.
+- `g6w73-f299` was killed manually as a hidden parallel: the repeated half-angle inputs imply `∠AEB=∠CAD`; cyclicity of `ABCE` transfers this to `∠ACB=∠CAD`, hence `BC∥AD`, making `∠ADB=∠CBD` immediate.
+
+The backward lane itself is sound and useful: it quickly exposes necessary-but-insufficient relations (`bwreject`) and now validates sufficiency before printing candidates. Current compute continues on randomized target/pair backward hexagons plus the purified mixed/free fleets.
