@@ -6,7 +6,7 @@ import lanevalidate
 import gpu_miner
 from poly_triager import target_res
 
-PRIO={'xoncirc':0,'vconcyc4':0,'vcoll':1,'concyc':2,'linecoin':3,'pencil':4,'mid':5,'vmid':6,'vareasum':7,'vptol':8,'vprod3':9,'vprod':10,'vsum':11,'varea':12,'veq':13,'vperp':14,'on':15,'perp':16,'para':17,'coll3':18,'vang':1,'vpara':2}
+PRIO={'xoncirc':0,'vconcyc4':0,'tconcyc':0,'tcoll':1,'vcoll':1,'concyc':2,'linecoin':3,'pencil':4,'mid':5,'vmid':6,'vareasum':7,'vptol':8,'vprod3':9,'vprod':10,'vsum':11,'varea':12,'veq':13,'vperp':14,'on':15,'perp':16,'para':17,'coll3':18,'vang':1,'vpara':2}
 DONE=set()
 OUT='validation_results.jsonl'
 SHARD=int(os.environ.get('HV_SHARD','0'));NSHARDS=int(os.environ.get('HV_NS','1'))

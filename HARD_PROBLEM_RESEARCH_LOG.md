@@ -2585,3 +2585,14 @@ The first sound-closure hits appeared and all died to short arguments:
 5. **Tangential hexagon pencil `BE,pCAD,pDCF` and associated perpendicular connectors** (`BE⊥CD` input): `AD,BE,CF` concur by Brianchon. The two perpendiculars are altitudes of the triangle formed by `AD,CF,CD`; because `BE` is the line through the Brianchon point perpendicular to `CD`, the pencil is a three-line Brianchon+orthocenter fact. The connector perpendiculars are even more direct once the Brianchon point is known to lie on `BE`. Killed; encoded both shared-line connector and Brianchon orthocenter filters.
 
 No clean survivor. Fleet restarted with sound cyclic closure and these artifact filters.
+
+### 10:40-11:10 AEDT — first sound survivors test-solved; both die to short perpendicular-bisector/center-collinearity proofs
+
+Two numerically robust free-polygon families were genuinely resistant to the existing prefilters but not to manual solving:
+
+1. **Pentagon `ABCE` cyclic, `∠ABD=∠ACB`, `AB=BE`** (product condition numerically decoy). Since equal chords `AB=BE` in the same circle give `∠ACB=∠BAE`, the input yields `∠ABD=∠BAE`. For `X=AE∩BD`, triangle `ABX` is isosceles (`XA=XB`); every relevant circumcenter `O` of the cyclic quadruple also has `OA=OB`. Hence `XO` is the perpendicular bisector of `AB`, explaining all `XO⊥AB` and concyclic-center hits in three lines. Killed.
+2. **Pentagon `ABCD` cyclic, `AD=BD`, `∠AEC=½∠ACB`**, target `O_{ABCD},O_{ACE},A,D` concyclic. This passed fp64 diversity and per-condition necessity and initially looked promising. It nevertheless has a five-line center-collinearity proof. Write `x=∠ACB`. Cyclicity gives `∠ADB=x`; `AD=BD` then gives `∠DBA=90°-x/2`, so `∠DCA=90°-x/2`. If `Q=O_{ACE}`, then `∠AQC=2∠AEC=x`, hence isosceles `AQC` gives `∠QCA=90°-x/2`; therefore `C,Q,D` are collinear. Thus `∠AQD=x`, while the original circumcenter `O` has `∠AOD=180°-x`, so `A,Q,D,O` are concyclic. Killed. The even simpler hidden target `O_{ACE}∈CD` was present in raw scans but had been masked by decoy-conditioned filtering.
+
+Meta-lesson: decoy conditions can make a true reduced theorem look input-trivial and cause overfiltering. Validation/minimization must be considered before discarding families, not only after. A one-step Ptolemy product-subtraction linear-algebra filter was also added (`CD·AB+BD·AE=BE·AD` minus cyclic Ptolemy gives `CD=DE` immediately).
+
+No clean survivor.

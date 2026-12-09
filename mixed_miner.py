@@ -234,6 +234,63 @@ def circumcenter_connector_direction_trivial(hit,basequads,conds,n):
         if hit[0]=='perp' and c[0]=='para' and {canonical_seg(*c[1]),canonical_seg(*c[2])}=={uv,seg}:return True
     return False
 
+def touchpoint_dict(P,n):
+    """Side touchpoints of the unit-incircle tangential polygon, as feet from I=(0,0)."""
+    V=VALL[:n];out={}
+    for i in range(n):
+        a=P[i];b=P[(i+1)%n];ab=b-a;den=ab@ab
+        if den>1e-12:out['t'+V[i]+V[(i+1)%n]]=a-ab*((a@ab)/den)
+    return out
+
+def scan_tangent_touchpoints(P,n):
+    """Scan a deliberately narrow contact-chord grammar: connectors of pairs of side
+    touchpoints against polygon chords, their collinearities with vertices, and mixed
+    touchpoint/vertex concyclicity."""
+    from miner3 import coll3,circle3
+    V=VALL[:n];T=touchpoint_dict(P,n);out=set()
+    names=list(T)
+    segs=[''.join(V[i] for i in x) for x in combinations(range(n),2)]
+    def pt(ch):return P[V.index(ch)]
+    parent={nm:{nm[1],nm[2]} for nm in names}
+    for n1,n2 in combinations(names,2):
+        x1,x2=T[n1],T[n2]
+        if np.linalg.norm(x2-x1)<0.025:continue
+        u=x2-x1
+        for sg in segs:
+            # connectors lying in a parent side are coordinate tautologies; otherwise scan all chords
+            if set(sg)<=parent[n1] or set(sg)<=parent[n2]:continue
+            w=pt(sg[1])-pt(sg[0])
+            if np.linalg.norm(w)<0.04:continue
+            if abs(np.cross(u,w))<1e-9:out.add(('para',n1+','+n2,sg))
+            elif abs(u@w)<1e-9:out.add(('perp',n1+','+n2,sg))
+        for v in V:
+            if v in parent[n1] or v in parent[n2]:continue
+            if abs(coll3(x1,x2,pt(v)))<1e-9:out.add(('tcoll',n1+','+n2,v))
+        for i,j in combinations(range(n),2):
+            # mixed circle through two touchpoints and two polygon vertices
+            if min(np.linalg.norm(x1-P[i]),np.linalg.norm(x1-P[j]),np.linalg.norm(x2-P[i]),np.linalg.norm(x2-P[j]))<0.025:continue
+            cc,r=circle3(x1,x2,P[i])
+            if cc is None or r<0.03 or r>200:continue
+            if abs(np.linalg.norm(P[j]-cc)-r)<1e-9*max(1.0,r):
+                out.add(('tconcyc',n1+','+n2,V[i]+V[j]))
+    return out
+
+_TOUCHUNIV={}
+def random_tangential_universal_touch(n,seed=991,count=5):
+    if n in _TOUCHUNIV:return _TOUCHUNIV[n]
+    rng=np.random.RandomState(seed+n);worlds=[]
+    tries=0
+    while len(worlds)<count and tries<100:
+        tries+=1
+        z=rng.normal(0,0.8,n-1)
+        P=tpoints_np(z,n)
+        if P is None or not convex_hull_order(P,n) or degenerate(P,n):continue
+        worlds.append(scan_tangent_touchpoints(P,n))
+    ans=set.intersection(*worlds) if worlds else set()
+    _TOUCHUNIV[n]=ans
+    return ans
+
+
 def scan_mixed_incenter(P,n,conds):
     from miner3 import circle3
     extra={}
@@ -699,7 +756,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         inputareasumkeys={gpu_miner.canon_areasum_key((c[1],c[2]),(c[3],c[4])) for c in conds if c[0]=='areasum'}
         aworlds=[vertex_angle_concyc(P,n,scaninputanglekeys,scantrivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|gpu_miner.vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|gpu_miner.vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|gpu_miner.vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys)|gpu_miner.vertex_areasum_relations(P,n,inputareasumkeys) for P in inst]
         acommon=set.intersection(*aworlds)
-        oworlds=[scan3_fast(P,n)|scan_mixed_incenter(P,n,conds) for P in inst];ocommon=set.intersection(*oworlds)
+        oworlds=[scan3_fast(P,n)|scan_mixed_incenter(P,n,conds)|scan_tangent_touchpoints(P,n) for P in inst];ocommon=set.intersection(*oworlds)
         xmap=isosceles_x_map(scaninputanglekeys)
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
         xoncirc=gpu_miner.persistent_x_on_vertex_circles(inst,n)
@@ -709,17 +766,19 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         anglefind,angsuppkeys=gpu_miner.angle_eq_supp_closure(scaninputanglekeys,suppseeds)
         ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not incenter_bisector_input_trivial(h,scaninputanglekeys,n,scanconds) and not gpu_miner.radius_after_hidden_cyclicity_trivial(h,xoncirc) and not gpu_miner.xoncirc_angle_chase_trivial(h,anglefind,angsuppkeys,basequads) and not gpu_miner.vertex_concyc_angle_chase_trivial(h,anglefind,angsuppkeys) and not gpu_miner.ang2_perp_bisector_linecoin_trivial(scanconds,h,anglefind,angsuppkeys) and not bisector_linecoin_input_trivial(h,scanconds,scaninputanglekeys,n) and not gpu_miner.connector_direction_input_trivial(h,scanconds,n,brianchon=(n==6)) and not brianchon_orthocenter_pencil_trivial(h,scanconds,n)}
         ocommon={h for h in ocommon if not tangential_universal(h,n)[0] and not brianchon_angle_transfer(h,scaninputanglekeys,n)}
-        vcommon={h for h in vcommon if not gpu_miner.side_angle_collinearity_trivial(scanconds,h,n) and not gpu_miner.supplementary_chord_concyc_trivial(scanconds,h,n) and not gpu_miner.hidden_parallel_scan_trivial(scanconds,h,n) and not veq_sum_trivial(h,scanconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n) and not tangential_angle_length_trivial(scanconds,h,n)}
+        vcommon={h for h in vcommon if not gpu_miner.side_angle_collinearity_trivial(scanconds,h,n) and not gpu_miner.supplementary_chord_concyc_trivial(scanconds,h,n) and not gpu_miner.hidden_parallel_scan_trivial(scanconds,h,n) and not veq_sum_trivial(h,scanconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n) and not tangential_angle_length_trivial(scanconds,h,n) and not gpu_miner.multiplicative_linear_eq_trivial(scanconds,h,n)}
         if sum_difference_collapse(scanconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if gpu_miner.structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
         if gpu_miner.angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
-        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and (gpu_miner.input_implies_angle_equality(scanconds,h[1],h[2]) or gpu_miner.fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not gpu_miner.area_angle_product_trivial(scanconds,h,n) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not tangential_side_angle_trivial(conds,h,n) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n) and not tangential_angle_length_trivial(scanconds,h,n)}
+        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and (gpu_miner.input_implies_angle_equality(scanconds,h[1],h[2]) or gpu_miner.fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not gpu_miner.area_angle_product_trivial(scanconds,h,n) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not tangential_side_angle_trivial(conds,h,n) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n) and not tangential_angle_length_trivial(scanconds,h,n) and not gpu_miner.multiplicative_linear_eq_trivial(scanconds,h,n)}
         ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,scanconds)}
         ocommon={h for h in ocommon if not (h[0]=='pencil' and all(x.startswith('g') for x in h[1].split(',')))}
         ocommon={h for h in ocommon if not gpu_miner.linecoin_bisector_input(h,conds) and not gpu_miner.circumcenter_pencil_trivial(scanconds,h,n) and not gpu_miner.circumcenter_chord_collinearity_trivial(h)}
         ocommon={h for h in ocommon if not mixed_center_trivial(h,basequads,n) and not circumcenter_connector_direction_trivial(h,basequads,scanconds,n)}
         univI=random_tangential_universal_i(n)
         ocommon={h for h in ocommon if not ('I' in str(h) and h in univI)}
+        univT=random_tangential_universal_touch(n)
+        ocommon={h for h in ocommon if h not in univT}
         if len(ocommon)>100:print(tag,'object-explosion',len(ocommon),flush=True);continue
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)

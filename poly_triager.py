@@ -30,6 +30,13 @@ def scan_objects(P):
     objs=buildX(P,len(P))[0].copy()
     objs['I']=np.zeros(2)  # tangential-lane incenter; unused by generic hits
     V=VALL[:len(P)]
+    # tangential-lane side touchpoints: feet from the unit-incircle center I=(0,0) to sides
+    for i in range(len(P)):
+        a=P[i];b=P[(i+1)%len(P)]
+        ab=b-a;den=ab@ab
+        if den>1e-12:
+            t=a-ab*((a@ab)/den)
+            objs['t'+V[i]+V[(i+1)%len(P)]]=t
     # mixed-lane cyclic-quadruple circumcenters OABCD etc (center through first three,
     # which equals the fourth's circumcenter when the input cyc4 condition holds)
     for ids in combinations(range(len(P)),4):
@@ -72,6 +79,18 @@ def target_res(P,h):
             a,b,c=[pt(P,x) for x in t]
             return abs(np.cross(b-a,c-a))/2
         return abs(ar(h[1])-ar(h[2]))
+    if typ=='tcoll':
+        objs=scan_objects(P)
+        try:x1=objs[h[1].split(',')[0]];x2=objs[h[1].split(',')[1]]
+        except Exception:return 999.0
+        return abs(coll3(x1,x2,pt(P,h[2])))
+    if typ=='tconcyc':
+        objs=scan_objects(P)
+        try:x1=objs[h[1].split(',')[0]];x2=objs[h[1].split(',')[1]]
+        except Exception:return 999.0
+        cc,r=circle3(x1,x2,pt(P,h[2][0]))
+        if cc is None:return 999.0
+        return abs(np.linalg.norm(pt(P,h[2][1])-cc)-r)
     if typ=='concr':
         ls=[line_named(P,x) for x in h[1:]]
         if any(x is None for x in ls):return 999.0

@@ -2331,6 +2331,41 @@ def connector_direction_input_trivial(hit,conds,n,brianchon=False):
     return False
 
 
+def multiplicative_linear_eq_trivial(scanconds,hit,n):
+    """Linear algebra over product monomials: if ZX-ZY is in the span of input/Ptolemy
+    product equations, cancelling nonzero Z proves X=Y. Detects one-step Ptolemy subtraction."""
+    if hit[0]!='veq':return False
+    import sympy as sp
+    V=VALL[:n];segs=[''.join(V[i] for i in x) for x in combinations(range(n),2)]
+    def mon(a,b):return tuple(sorted([canonical_seg(*a),canonical_seg(*b)]))
+    mons=set();raw=[]
+    for c in scanconds:
+        terms=[]
+        if c[0]=='ptol':terms=[(1,c[1],c[2]),(1,c[3],c[4]),(-1,c[5],c[6])]
+        elif c[0]=='prod':terms=[(1,c[1],c[2]),(-1,c[3],c[4])]
+        else:continue
+        row={}
+        for sg,a,b in terms:
+            m=mon(a,b);mons.add(m);row[m]=row.get(m,0)+sg
+        raw.append(row)
+    if not raw:return False
+    mons=sorted(mons);ix={m:i for i,m in enumerate(mons)}
+    M=sp.Matrix([[r.get(m,0) for m in mons] for r in raw])
+    base=M.rank()
+    x,y=canonical_seg(*hit[1]),canonical_seg(*hit[2])
+    for z in segs:
+        if z==x and z==y:continue
+        vec=[0]*len(mons)
+        for sg,m in [(1,mon(z,x)),(-1,mon(z,y))]:
+            if m not in ix:
+                ix[m]=len(mons);mons.append(m);vec.append(0);M=M.col_join(sp.zeros(1,1)) if False else M
+            vec[ix[m]]+=sg
+        # missing monomials cannot be consequences without introducing new variables, so skip if absent originally
+        if len(vec)!=M.cols:continue
+        if M.vstack(M,sp.Matrix([vec])).rank()==base:return True
+    return False
+
+
 def cyclic_inscribed_chord_equalities(cycquads,inputanglekeys,n):
     """Equal Euclidean inscribed angles in one cyclic quadruple subtend equal chords.
     This is rigorous even across supplementary arcs because chord length is 2R sin(angle)."""
@@ -2475,8 +2510,8 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         if structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
         if angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n)
-        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(scanconds,h) and not (h[0]=='vang' and (input_implies_angle_equality(scanconds,h[1],h[2]) or fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not area_angle_product_trivial(augconds,h,n) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n)}
-        vcommon={h for h in vcommon if not side_angle_collinearity_trivial(scanconds,h,n) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n)}
+        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(scanconds,h) and not (h[0]=='vang' and (input_implies_angle_equality(scanconds,h[1],h[2]) or fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not area_angle_product_trivial(augconds,h,n) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n) and not multiplicative_linear_eq_trivial(scanconds,h,n)}
+        vcommon={h for h in vcommon if not side_angle_collinearity_trivial(scanconds,h,n) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n) and not multiplicative_linear_eq_trivial(scanconds,h,n)}
         ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,scanconds)}
         ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds) and not circumcenter_pencil_trivial(scanconds,h,n) and not circumcenter_chord_collinearity_trivial(h) and not cyclic_center_trivial(h,basequads,scanconds,n)}
         if len(ocommon)>100:print(tag,'object-explosion',len(ocommon),flush=True);continue
