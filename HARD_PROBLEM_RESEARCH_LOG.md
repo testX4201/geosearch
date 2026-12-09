@@ -2787,3 +2787,7 @@ Useful lesson: the bicentric tangent-length signature `bd=1` and the automatic c
 - the tangential-pentagon single-cyclic lane and pentagon reduced rescan were stopped entirely.
 
 Compute has been reallocated to overlapping/two-distinct-circle tangential hexagons and non-tangential multi-circle pentagon/hexagon lanes. Problem 57 remains sole clean survivor.
+
+### Brianchon-radical-axis hexagon artifact (08:52 AEDT)
+
+A suspicious universal family was independently validated: for a tangential hexagon `ABCDEF` with `B,C,E,F` concyclic, both `O_ABE O_ACF ⟂ AD` and `O_BDE O_CDF ⟂ AD` held at `~1e-16` across 30 independent continuous solutions. Nevertheless it is dead by a four-line Brianchon/radical-axis argument: if `AD,BE,CF` concur at `P`, cyclicity of `BCEF` gives `PB·PE=PC·PF`; these are the powers of `P` with respect to `(ABE)` and `(ACF)`, so `AP=AD` is their radical axis. A generalized endpoint-pair detector for cyclic `BCEF`, `ACDF`, and `ABDE` was encoded. This is not a survivor, despite its initially impressive numerical universality.

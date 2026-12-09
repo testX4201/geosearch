@@ -461,6 +461,29 @@ def expected_cyclic_closure(basequads):
     return out
 
 
+
+def brianchon_radical_perp_trivial(hit,conds,n):
+    """Brianchon radical-axis perpendicular artifact. If the endpoints of two main
+    diagonals are cyclic, their Brianchon intersection has equal power in any two circles
+    through those endpoint pairs; when the circles share an endpoint of the third main
+    diagonal, that diagonal is their radical axis."""
+    if hit[0]!='perp' or ',' not in str(hit[1]) or n!=6:return False
+    line=hit[2];mains=['AD','BE','CF']
+    if line not in mains:return False
+    others=[x for x in mains if x!=line]
+    need=''.join(sorted(''.join(others)))
+    if not any(c[0]=='cyc4' and ''.join(sorted(c[1]))==need for c in conds):return False
+    objs=str(hit[1]).split(',')
+    if len(objs)!=2 or any(not x.startswith('O') or len(x)!=4 for x in objs):return False
+    sets=[set(x[1:]) for x in objs]
+    shared=sets[0]&sets[1]
+    lineverts=set(line)
+    if len(shared)!=1 or not (shared&lineverts):return False
+    ends=[set(x) for x in others]
+    for ii in range(2):
+        if ends[0]<=sets[ii] and ends[1]<=sets[1-ii]:return True
+    return False
+
 def brianchon_angle_transfer(hit,inputanglekeys,n):
     """Tangential-hexagon Brianchon tautology: main diagonal intersections are one point.
     Concyclicity then often restates an input angle equality after replacing X by the third diagonal."""
@@ -907,11 +930,9 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         basequads=expected_cyclic_closure({"".join(sorted(c[1])) for c in conds if c[0]=="cyc4"})
         impeq,augconds=gpu_miner.implied_equalities_metric(conds,n)
         scanconds=list(augconds)
-        for c0 in conds:
-            if c0[0]=='cyc4':
-                q=c0[1]
-                scanconds.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
-                for ak in sorted(cyc_quad_anglekeys(q)):scanconds.append(('ang',ak[0],ak[1]))
+        for q in sorted(basequads):
+            scanconds.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
+            for ak in sorted(cyc_quad_anglekeys(q)):scanconds.append(('ang',ak[0],ak[1]))
         for _ak in sorted(gpu_miner.cyclic_fan_triangle_anglekeys(scanconds,basequads,n)):
             scanconds.append(('ang',_ak[0],_ak[1]))
         _ik0,_iak0,_ie0,_it0=input_keys_and_filters(scanconds,n)
@@ -960,7 +981,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         for c0 in conds:
             if c0[0]=='cyc4':suppseeds |= gpu_miner.cyc_quad_suppkeys_gpu(c0[1])
         anglefind,angsuppkeys=gpu_miner.angle_eq_supp_closure(scaninputanglekeys,suppseeds)
-        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not incenter_bisector_input_trivial(h,scaninputanglekeys,n,scanconds) and not gpu_miner.radius_after_hidden_cyclicity_trivial(h,xoncirc) and not gpu_miner.xoncirc_angle_chase_trivial(h,anglefind,angsuppkeys,basequads) and not gpu_miner.vertex_concyc_angle_chase_trivial(h,anglefind,angsuppkeys) and not gpu_miner.ang2_perp_bisector_linecoin_trivial(scanconds,h,anglefind,angsuppkeys) and not bisector_linecoin_input_trivial(h,scanconds,scaninputanglekeys,n) and not gpu_miner.connector_direction_input_trivial(h,scanconds,n,brianchon=(n==6)) and not brianchon_orthocenter_pencil_trivial(h,scanconds,n) and not gpu_miner.tangent_reim_concyc_trivial(h,scaninputanglekeys,basequads,n) and not tangential_forced_bisector_object_trivial(h,scanconds,scaninputanglekeys,n) and not bisector_reflection_connector_trivial(h,scanconds,scaninputanglekeys,n) and not tangential_xeq_object_trivial(h,scanconds,n) and not contact_chord_parallel_halfangle_trivial(scanconds,h,n) and not gpu_miner.orthology_product_rotation_trivial(h,scanconds) and not tangential_kite_bisector_pencil_trivial(h,scanconds,scaninputanglekeys,n)}
+        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not incenter_bisector_input_trivial(h,scaninputanglekeys,n,scanconds) and not gpu_miner.radius_after_hidden_cyclicity_trivial(h,xoncirc) and not gpu_miner.xoncirc_angle_chase_trivial(h,anglefind,angsuppkeys,basequads) and not gpu_miner.vertex_concyc_angle_chase_trivial(h,anglefind,angsuppkeys) and not gpu_miner.ang2_perp_bisector_linecoin_trivial(scanconds,h,anglefind,angsuppkeys) and not bisector_linecoin_input_trivial(h,scanconds,scaninputanglekeys,n) and not gpu_miner.connector_direction_input_trivial(h,scanconds,n,brianchon=(n==6)) and not brianchon_orthocenter_pencil_trivial(h,scanconds,n) and not brianchon_radical_perp_trivial(h,conds,n) and not gpu_miner.tangent_reim_concyc_trivial(h,scaninputanglekeys,basequads,n) and not tangential_forced_bisector_object_trivial(h,scanconds,scaninputanglekeys,n) and not bisector_reflection_connector_trivial(h,scanconds,scaninputanglekeys,n) and not tangential_xeq_object_trivial(h,scanconds,n) and not contact_chord_parallel_halfangle_trivial(scanconds,h,n) and not gpu_miner.orthology_product_rotation_trivial(h,scanconds) and not tangential_kite_bisector_pencil_trivial(h,scanconds,scaninputanglekeys,n)}
         ocommon={h for h in ocommon if not tangential_universal(h,n)[0] and not brianchon_angle_transfer(h,scaninputanglekeys,n)}
         vcommon={h for h in vcommon if not gpu_miner.side_angle_collinearity_trivial(scanconds,h,n) and not gpu_miner.supplementary_chord_concyc_trivial(scanconds,h,n) and not gpu_miner.hidden_parallel_scan_trivial(scanconds,h,n) and not veq_sum_trivial(h,scanconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n) and not tangential_angle_length_trivial(scanconds,h,n) and not gpu_miner.multiplicative_linear_eq_trivial(scanconds,h,n) and not gpu_miner.additive_product_linear_trivial(scanconds,h,n) and not gpu_miner.parallel_alternate_angle_trivial(scanconds,h,n)}
         if sum_difference_collapse(scanconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue

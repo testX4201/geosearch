@@ -1442,6 +1442,24 @@ def additive_product_linear_trivial(scanconds,hit,n):
 
 
 
+
+def expected_cyclic_closure_gpu(basequads):
+    qs=[set(q) for q in basequads];comp=[]
+    for q in qs:
+        hit=[]
+        for i,u in enumerate(comp):
+            if len(q&u)>=3:hit.append(i)
+        if not hit:comp.append(set(q))
+        else:
+            u=set(q)
+            for i in reversed(hit):u |= comp.pop(i)
+            comp.append(u)
+    out=set()
+    for u in comp:
+        if len(u)>=4:
+            for z in combinations(sorted(u),4):out.add(''.join(z))
+    return out
+
 def dihedral_permutations(n):
     V=VALL[:n]
     for r in range(n):
@@ -2903,13 +2921,11 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         if eqtris:print(tag,'forced-equilateral',eqtris,flush=True);continue
         if equal_side_chain_trivial(augconds,n):print(tag,'equal-side-chain-collapse',flush=True);continue
         if equichain_product_trivial(augconds,n):print(tag,'equichain-product-collapse',flush=True);continue
-        basequads={''.join(sorted(c[1])) for c in conds if c[0]=='cyc4'}
+        basequads=expected_cyclic_closure_gpu({''.join(sorted(c[1])) for c in conds if c[0]=='cyc4'})
         scanconds=list(augconds)
-        for c0 in conds:
-            if c0[0]=='cyc4':
-                q=c0[1]
-                scanconds.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
-                for ak in sorted(cyc_quad_anglekeys_gpu(q)):scanconds.append(('ang',ak[0],ak[1]))
+        for q in sorted(basequads):
+            scanconds.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
+            for ak in sorted(cyc_quad_anglekeys_gpu(q)):scanconds.append(('ang',ak[0],ak[1]))
         for _ak in sorted(cyclic_fan_triangle_anglekeys(scanconds,basequads,n)):
             scanconds.append(('ang',_ak[0],_ak[1]))
         scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(scanconds,n)
