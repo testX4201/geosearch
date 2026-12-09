@@ -86,6 +86,16 @@ def two_center_fan_trivial(scanconds,h):
             if tuple(sorted([i1,i2])) in derived:return True
     return False
 
+def zigzag_inferences(conds,basequads,n=6):
+    """Vertex-angle equalities forced by the incenter perpendicular-bisector mechanism."""
+    keys={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='ang'}
+    supp=set()
+    for q in basequads:
+        for ak in gpu_miner.cyc_quad_anglekeys_gpu(q):keys.add(tuple(sorted(ak)))
+        supp |= gpu_miner.cyc_quad_suppkeys_gpu(q)
+    af,_=gpu_miner.angle_eq_supp_closure(keys,supp)
+    return gpu_miner.zigzag_incenter_vertex_equalities(af,n)|gpu_miner.tangential_equal_adjacent_side_vertex_angles(conds,n)
+
 def scan_world(inst,n):
  vv=[gpu_miner.vertex_angle_concyc(P,n,set(),set())|gpu_miner.vertex_relations(P,n,set(),set())|gpu_miner.vertex_product_relations(P,n,set(),set())|gpu_miner.vertex_ptol_relations(P,n,set(),set())|gpu_miner.vertex_area_sum_relations(P,n,set(),set(),set()) for P in inst]
  return set.intersection(*vv)
@@ -180,6 +190,10 @@ for step in range(100000):
  suppseeds=set()
  for q in sorted(basequads):suppseeds |= gpu_miner.cyc_quad_suppkeys_gpu(q)
  anglefind,angsuppkeys=gpu_miner.angle_eq_supp_closure({tuple(sorted([c[1],c[2]])) for c in scanconds if c[0]=='ang'},suppseeds)
+ _zig=gpu_miner.zigzag_incenter_vertex_equalities(anglefind,6)|gpu_miner.tangential_equal_adjacent_side_vertex_angles(scanconds,6)
+ if _zig:
+  for _ak in sorted(_zig):scanconds.append(('ang',_ak[0],_ak[1]))
+  anglefind,angsuppkeys=gpu_miner.angle_eq_supp_closure({tuple(sorted([c[1],c[2]])) for c in scanconds if c[0]=='ang'},suppseeds)
  goods=[]
  for h in sorted(common,key=repr):
   if same_target(h,t):continue
@@ -203,7 +217,9 @@ for step in range(100000):
  def validate_forward(fwd,desc):
   th=as_hit(t)
   if gpu_miner.reflection_symmetry_dimension_trap(fwd,th,6):return False
-  if gpu_miner.directed_angle_chase_trivial(fwd,basequads,th,6):return False
+  _aug=list(fwd)
+  for _ak in sorted(zigzag_inferences(fwd,basequads,6)):_aug.append(('ang',_ak[0],_ak[1]))
+  if gpu_miner.directed_angle_chase_trivial(_aug,basequads,th,6):return False
   key=tuple(map(str,fwd))
   if key in tried:return False
   tried.add(key)
@@ -216,6 +232,19 @@ for step in range(100000):
    print('  bwreject',desc,'res',round(max(res),4),flush=True);return False
   if numerical_symmetry_branch(fs,6):
    print('  bwsymbranch',desc,'target',t,flush=True);return False
+  # Brianchon-only necessity screen: replace the metric incircle by bare concurrence
+  # of the three main diagonals in an otherwise free hexagon. If the target still holds
+  # on independent branches, tangentiality is only being used through Brianchon.
+  try:
+   bvals=[]
+   bc=[('conc3','AD','BE','CF')]+list(fwd)
+   for sd in range(2):
+    try:zz=lanevalidate.solve_generic(bc,6,seed=9600+41*sd+step,batch=512,need=2)
+    except Exception:continue
+    bvals += [eval_target(P,t) for P in zz]
+   if len(bvals)>=3 and max(bvals)<2e-7:
+    print('  bwbrianchononly',desc,'target',t,flush=True);return False
+  except Exception:pass
   decoy=False;relaxinfo=[]
   for kk in range(len(fwd)):
    sub=[x for jj,x in enumerate(fwd) if jj!=kk];vals=[]

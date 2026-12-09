@@ -26,8 +26,15 @@ def segvec_np(P,s):
 def cpu_resid(P,conds):
     V=VALL[:P.shape[0]]
     out=[]
+    def _hline(a,b):
+        pa=P[V.index(a)];pb=P[V.index(b)]
+        return np.cross(np.r_[pa,1.0],np.r_[pb,1.0])
     for c in conds:
-        if c[0]=='eq':
+        if c[0]=='conc3':
+            l1=_hline(c[1][0],c[1][1]);l2=_hline(c[2][0],c[2][1]);l3=_hline(c[3][0],c[3][1])
+            x=np.cross(l1,l2)
+            out.append(float((x@l3)/(abs(x[2])+1e-9)))
+        elif c[0]=='eq':
             v1=segvec_np(P,c[1]);v2=segvec_np(P,c[2])
             out.append(v1@v1-v2@v2)
         elif c[0] in ('para','perp'):
@@ -102,8 +109,16 @@ def make_resid_torch(conds,n):
         P=torch.stack(rows)
         rs=[]
         def sv(s): return P[idx[s[0]]]-P[idx[s[1]]]
+        def hline(a,b):
+            pa=P[idx[a]];pb=P[idx[b]]
+            ha=torch.stack([pa[0],pa[1],one]);hb=torch.stack([pb[0],pb[1],one])
+            return torch.cross(ha,hb)
         for c in conds:
-            if c[0]=='eq':
+            if c[0]=='conc3':
+                l1=hline(c[1][0],c[1][1]);l2=hline(c[2][0],c[2][1]);l3=hline(c[3][0],c[3][1])
+                xx=torch.cross(l1,l2)
+                rs.append((xx*l3).sum()/(torch.abs(xx[2])+1e-12))
+            elif c[0]=='eq':
                 v1=sv(c[1]);v2=sv(c[2]);rs.append((v1*v1).sum()-(v2*v2).sum())
             elif c[0]=='para':
                 v1=sv(c[1]);v2=sv(c[2]);rs.append(v1[0]*v2[1]-v1[1]*v2[0])
@@ -1535,6 +1550,52 @@ def remap_hit_for_symmetry(h,mp):
         return ('vprod',rp(h[1]),rp(h[2]))
     return h
 
+
+
+def tangential_equal_adjacent_side_vertex_angles(conds,n):
+    """In a tangential polygon, equal adjacent side lengths meeting at V force equal
+    whole interior angles at the two opposite endpoints: the center is equidistant
+    from those endpoints, and r = IV sin(angle(V)/2) at every vertex."""
+    V=VALL[:n];pos={v:i for i,v in enumerate(V)}
+    def edge(a,b):return (pos[a]-pos[b])%n in (1,n-1)
+    def interior(v):return canonical_angle(V[(pos[v]-1)%n]+v+V[(pos[v]+1)%n])
+    out=set()
+    for c in conds:
+        if c[0]!='eq':continue
+        s1,s2=c[1],c[2]
+        for v in set(s1)&set(s2):
+            a=(set(s1)-{v}).pop();b=(set(s2)-{v}).pop()
+            if edge(a,v) and edge(v,b):
+                aa,bb=interior(a),interior(b)
+                if aa!=bb:out.add(tuple(sorted([aa,bb])))
+    return out
+
+def zigzag_incenter_vertex_equalities(anglefind,n):
+    """Infer opposite vertex-angle equalities from a zigzag angle equality
+    angle abc = angle bcd where ab and cd are sides of a tangential polygon.
+    The intersection of those side lines forms an isosceles triangle with base bc;
+    the incenter lies on the perpendicular bisector of bc, so IB=IC and the whole
+    interior angles at b and c are equal."""
+    V=VALL[:n];pos={v:i for i,v in enumerate(V)}
+    angs=sorted({canonical_angle(''.join(x)) for x in permutations(V,3) if len(set(x))==3})
+    def sideline(a,b):
+        if a not in pos or b not in pos:return False
+        d=(pos[a]-pos[b])%n
+        return d in (1,n-1)
+    out=set()
+    for a1,a2 in combinations(angs,2):
+        if anglefind(a1)!=anglefind(a2):continue
+        b,c=a1[1],a2[1]
+        if b==c:continue
+        e1={a1[0],a1[2]};e2={a2[0],a2[2]}
+        if c not in e1 or b not in e2:continue
+        aa=(e1-{c}).pop();dd=(e2-{b}).pop()
+        if not sideline(aa,b) or not sideline(c,dd):continue
+        ib=V[(pos[b]-1)%n];jb=V[(pos[b]+1)%n]
+        ic=V[(pos[c]-1)%n];jc=V[(pos[c]+1)%n]
+        va=canonical_angle(ib+b+jb);vc=canonical_angle(ic+c+jc)
+        if va!=vc:out.add(tuple(sorted([va,vc])))
+    return out
 
 def directed_angle_chase_trivial(inputconds,basequads,hit,n):
     """Linear algebra on line directions for pure angle-chase artifacts.
