@@ -130,4 +130,4 @@ def inner_worker(wid,nfams,seed,batch=512):
             for c in sorted(acommon)[:10]:print('  AHIT',tag,c,flush=True)
             for c in sorted(ocommon)[:10]:print('  OHIT',tag,c,flush=True)
         else:print(tag,'barren',flush=True)
-if __name__=='__main__':inner_worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]))
+if __name__=='__main__':inner_worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]) if len(sys.argv)>4 else 512)

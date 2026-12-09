@@ -2394,3 +2394,8 @@ No clean survivor. The hidden-equilateral pentagon was the most elegant structur
 * Added `ptol` inputs/targets of shape `XY·ZW+UV·ST=AB·CD`, rejecting the exact classical quadrilateral Ptolemy pattern as a one-step converse. First scan results were almost all substitution artifacts: e.g. `AB=CE` plus `AE·AB=BE·CE` forces `AE=BE`, after which a target `ptol` is just an input `ptol` with segments substituted. Canonicalized additive-product keys modulo the inferred equality closure, killing these wholesale.
 * Killed direct area-transitivity artifacts such as two input area equalities sharing a triangle forcing the third equality. Added transitive area closure.
 * First raw ptol families often fail to solve or are barren; this grammar is much more restrictive than the previous two-product grammar. The filtered fleet is now running with canonical ptol scanning. No survivor.
+
+## 2026-12-10 ~03:35 AEDT — major throughput bug fixed
+
+* Found a command-line arity mistake: the intended batch sizes were being passed as family counts, so every worker was still solving only the default 768 seeds per family. Benchmarked the T4 LM solver: throughput rises from ~2k rows/s at batch 768 to ~17k rows/s at batch 12288. Workers relaunched with correct 6k–8k batches.
+* Vectorized the `prod3` target scan with cached pair partitions: about 0.46s to 0.008s per instance for hexagons. This removes the main CPU scanning bottleneck and makes large-batch solving useful.

@@ -65,4 +65,4 @@ def rand_free_inner(rng):
 
 inner_miner.rand_inner_conds=lambda rng:rand_free_inner(rng)
 if __name__=='__main__':
-    inner_miner.inner_worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]))
+    inner_miner.inner_worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]) if len(sys.argv)>4 else 512)

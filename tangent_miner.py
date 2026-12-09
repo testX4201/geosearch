@@ -244,4 +244,4 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         else:print(tag,'barren',flush=True)
 
 if __name__=='__main__':
-    tangential_worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]))
+    tangential_worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]),int(sys.argv[6]) if len(sys.argv)>6 else 768)

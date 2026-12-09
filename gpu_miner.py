@@ -1278,82 +1278,38 @@ def canon_prod3_key(trip1,trip2,inputkeys):
     a=tuple(sorted(rep(x) for x in trip1));b=tuple(sorted(rep(x) for x in trip2))
     return tuple(sorted([a,b]))
 
-def vertex_prod3_relations(P,n,inputprod3keys,inputkeys=None):
-    """Scan equal products of three segment lengths (nonlinear metric conclusions)."""
-    if inputkeys is None:inputkeys=set()
-    V=VALL[:n]
-    segs=[''.join(x) for x in combinations(V,2)]
-    L={s:np.linalg.norm(P[V.index(s[0])]-P[V.index(s[1])]) for s in segs}
-    out=set()
-    if len(segs)<6:return out
-    for ss in combinations(segs,6):
-        # partition six distinct segments into unordered triples; fix first segment in left triple
-        rest=list(ss[1:])
-        for other2 in combinations(rest,2):
-            left=(ss[0],)+tuple(other2)
-            right=tuple(x for x in ss if x not in left)
-            key=canon_prod3_key(left,right,inputkeys)
-            if key[0]==key[1]:continue
-            if key in inputprod3keys:continue
-            val=L[left[0]]*L[left[1]]*L[left[2]]-L[right[0]]*L[right[1]]*L[right[2]]
-            scale=max(1.0,abs(L[left[0]]*L[left[1]]*L[left[2]]))
-            if abs(val)<1e-9*scale:
-                out.add(('vprod3',tuple(sorted(left)),tuple(sorted(right))))
-    return out
-
-
-def canon_ptol_key(p1,p2,p3,inputkeys=None):
-    if inputkeys is not None:
-        rep=canon_seg_reps(inputkeys)
-    else:rep=lambda x:x
-    a=tuple(sorted(rep(x) for x in p1));b=tuple(sorted(rep(x) for x in p2));c=tuple(sorted(rep(x) for x in p3))
-    # positive terms p1,p2 are interchangeable; result p3 is distinguished
-    return (tuple(sorted([a,b])),c)
-
-_PTOL_CACHE={}
-def _ptol_entries(n):
-    if n in _PTOL_CACHE:return _PTOL_CACHE[n]
+_PROD3_CACHE={}
+def _prod3_entries(n):
+    if n in _PROD3_CACHE:return _PROD3_CACHE[n]
     V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)];ix={s:i for i,s in enumerate(segs)}
     entries=[]
     for ss in combinations(segs,6):
-        # enumerate unordered pair partitions once, then designate each pair as result
-        pairparts=set()
-        rest0=list(range(1,6))
-        for j in rest0:
-            rem=[x for x in rest0 if x!=j]
-            for k,l in combinations(rem,2):
-                last=[x for x in rem if x not in (k,l)]
-                pairs=tuple(sorted([tuple(sorted([0,j])),tuple(sorted([k,l])),tuple(sorted([last[0],last[1]]))]))
-                pairparts.add(pairs)
-        for pairs in pairparts:
-            for ri in range(3):
-                res=pairs[ri];pos=[pairs[q] for q in range(3) if q!=ri]
-                names=(tuple(sorted([ss[pos[0][0]],ss[pos[0][1]]])),tuple(sorted([ss[pos[1][0]],ss[pos[1][1]]])),tuple(sorted([ss[res[0]],ss[res[1]]])))
-                key=canon_ptol_key(names[0],names[1],names[2])
-                flat=(names[0][0],names[0][1],names[1][0],names[1][1],names[2][0],names[2][1])
-                classical=classical_ptolemy_pattern(flat,n)
-                inds=((ix[names[0][0]],ix[names[0][1]]),(ix[names[1][0]],ix[names[1][1]]),(ix[names[2][0]],ix[names[2][1]]))
-                entries.append((names,key,classical,inds))
-    arr=np.array([x[3] for x in entries],dtype=int)
-    _PTOL_CACHE[n]=(entries,arr)
+        # partition into unordered triples; fix ss[0] on the left to avoid side duplication
+        for other2 in combinations(range(1,6),2):
+            li=(0,)+tuple(other2);ri=tuple(x for x in range(1,6) if x not in other2)
+            left=tuple(sorted(ss[q] for q in li));right=tuple(sorted(ss[q] for q in ri))
+            inds=(tuple(ix[x] for x in left),tuple(ix[x] for x in right))
+            entries.append(((left,right),inds))
+    arr=np.array([x[1] for x in entries],dtype=int)
+    _PROD3_CACHE[n]=(entries,arr)
     return entries,arr
 
-def vertex_ptol_relations(P,n,inputptolkeys,inputkeys=None):
-    """Scan additive two-product equals product relations among six distinct segments."""
+def vertex_prod3_relations(P,n,inputprod3keys,inputkeys=None):
+    """Scan equal products of three segment lengths (nonlinear metric conclusions)."""
+    if inputkeys is None:inputkeys=set()
     V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)]
     Larr=np.array([np.linalg.norm(P[V.index(s[0])]-P[V.index(s[1])]) for s in segs])
-    entries,arr=_ptol_entries(n)
+    entries,arr=_prod3_entries(n)
     if not len(arr):return set()
-    prod=Larr[arr[:,:,0]]*Larr[arr[:,:,1]]
-    val=prod[:,0]+prod[:,1]-prod[:,2]
-    scale=np.maximum(1.0,np.abs(prod[:,2]))
-    good=np.where(np.abs(val)<1e-9*scale)[0]
+    prod=Larr[arr[:,0,:]].prod(1)-Larr[arr[:,1,:]].prod(1)
+    scale=np.maximum(1.0,np.abs(Larr[arr[:,0,:]].prod(1)))
+    good=np.where(np.abs(prod)<1e-9*scale)[0]
     out=set()
     for ii in good:
-        names,key,classical,inds=entries[int(ii)]
-        dynkey=canon_ptol_key(names[0],names[1],names[2],inputkeys)
-        if classical or dynkey in inputptolkeys:continue
-        out.add(('vptol',)+names)
+        left,right=entries[int(ii)][0]
+        key=canon_prod3_key(left,right,inputkeys)
+        if key[0]==key[1] or key in inputprod3keys:continue
+        out.add(('vprod3',left,right))
     return out
 
 
@@ -1490,4 +1446,4 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
             print(tag,'barren',flush=True)
 
 if __name__=='__main__':
-    gpu_worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]))
+    gpu_worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]),int(sys.argv[6]) if len(sys.argv)>6 else 768)

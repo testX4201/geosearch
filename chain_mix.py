@@ -61,4 +61,4 @@ def rand_chainmix(rng,n,k):
 
 gpu_miner.rand_gpu_conds=rand_chainmix
 if __name__=='__main__':
-    gpu_miner.gpu_worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]))
+    gpu_miner.gpu_worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]),int(sys.argv[6]) if len(sys.argv)>6 else 768)

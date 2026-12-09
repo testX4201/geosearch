@@ -1,0 +1,2 @@
+/home/ubuntu/repos/geosearch/gpu_miner.py:1341: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  return abs(np.cross(b-a,c-a))/2
