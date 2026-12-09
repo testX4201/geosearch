@@ -2173,6 +2173,20 @@ def cyclic_center_trivial(hit,basequads,conds,n):
     return False
 
 
+def cyclic_inscribed_chord_equalities(cycquads,inputanglekeys,n):
+    """Equal Euclidean inscribed angles in one cyclic quadruple subtend equal chords.
+    This is rigorous even across supplementary arcs because chord length is 2R sin(angle)."""
+    out=set()
+    for a1,a2 in inputanglekeys:
+        for q in cycquads:
+            qs=set(q)
+            if len(set(a1)|set(a2))<4:continue
+            if not (set(a1)<=qs and set(a2)<=qs):continue
+            c1=canonical_seg(a1[0],a1[2]);c2=canonical_seg(a2[0],a2[2])
+            if c1!=c2:out.add(tuple(sorted([c1,c2])))
+    return out
+
+
 def persistent_x_on_vertex_circles(inst,n):
     """Constructed intersections lying on circumcircles of vertex triples in every instance."""
     if not inst:return set()
@@ -2268,6 +2282,10 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
                 scanconds.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
                 for ak in sorted(cyc_quad_anglekeys_gpu(q)):scanconds.append(('ang',ak[0],ak[1]))
         scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(scanconds,n)
+        chordseqs=cyclic_inscribed_chord_equalities(basequads,scaninputanglekeys,n)
+        if chordseqs:
+            for ep in sorted(chordseqs):scanconds.append(('eq',ep[0],ep[1]))
+            scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(scanconds,n)
         if scantrivialquads-basequads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads-basequads),flush=True);continue
         vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst]
         vcommon=set.intersection(*vworlds)

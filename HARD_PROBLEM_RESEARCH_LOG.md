@@ -2557,3 +2557,8 @@ These were significant structural artifacts: in tangential lanes, angle-bisector
 **Filter implemented:** persistent intersection-on-vertex-circumcircle relations are now computed across scan instances. Any object hit asking for perpendicularity/parallelism of a radius connector \(X O_{\triangle}\) where \(X\) already lies on that triangle's circumcircle is rejected as hidden-cyclicity noise. The correct target in such cases would be the cyclicity itself, not the one-line radius/tangent consequence.
 
 **Meta-lesson:** when repackaging a polygon hit, check whether an angle supplement is literally the opposite-angle cyclic criterion in disguise. This is the polygon analogue of the earlier fan-angle decoy filter.
+
+### 09:25-09:45 AEDT — cyclic chord-equality closure; hidden cyclicity becomes a scanned target
+
+- **Kill pattern: equal inscribed angles imply equal chords.** `g6w73-f14`: in cyclic `ABCD`, input `∠ABD=∠CAD` immediately gives chords `AD=CD`; then `BD` bisects `∠ABC` in two lines. `g6w73-f17`: in cyclic `BCDE`, `∠BEC=∠BDE` gives `BC=BE`, so `BD` bisects `∠CDE`. Both dead. Added closure inferring segment equalities from equal inscribed angles in explicit cyclic quadruples.
+- **Scanner upgrade:** constructed line intersections are now tested for lying on circumcircles of vertex triples (`xoncirc`). This turns hidden-cyclicity structure into a first-class scan target rather than allowing it to masquerade as radius perpendicularity. Validation support and priority were added. These hits will still require the usual input-triviality and short-angle-chase kills.

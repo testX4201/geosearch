@@ -600,6 +600,11 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         if gpu_miner.equichain_product_trivial(augconds,n):print(tag,'equichain-product-collapse',flush=True);continue
         scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(scanconds,n)
         scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=augment_cyc_filters(augconds,scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads)
+        chordseqs=gpu_miner.cyclic_inscribed_chord_equalities(basequads,scaninputanglekeys,n)
+        if chordseqs:
+            for ep in sorted(chordseqs):scanconds.append(('eq',ep[0],ep[1]))
+            scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(scanconds,n)
+            scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=augment_cyc_filters(augconds,scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads)
         if scantrivialquads-basequads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads-basequads),flush=True);continue
         if trivialquads-basequads:print(tag,'cyclic-input-trivial',sorted(trivialquads-basequads),flush=True);continue
         vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst];vcommon=set.intersection(*vworlds)

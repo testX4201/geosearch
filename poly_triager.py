@@ -113,6 +113,13 @@ def target_res(P,h):
         except Exception:return 999.0
         a=pt(P,h[2][0]);b=pt(P,h[2][1])
         return abs(coll3(a,b,x))
+    if typ=='xoncirc':
+        objs=scan_objects(P)
+        try:x=objs[h[1]]
+        except Exception:return 999.0
+        cc,r=circle3(pt(P,h[2][0]),pt(P,h[2][1]),pt(P,h[2][2]))
+        if cc is None:return 999.0
+        return abs(np.linalg.norm(x-cc)-r)
     if typ=='concyc':
         objs=scan_objects(P)
         try:x1=objs[h[1].split(',')[0]];x2=objs[h[1].split(',')[1]]

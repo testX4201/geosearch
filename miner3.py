@@ -468,6 +468,15 @@ def scan3_fast(P,n):
                     for ln in lpar:
                         if ''.join(V[q] for q in sorted(ln))==sg:constructed=True
                 if not constructed:out.add(('on',nm,sg))
+    # hidden cyclicity: constructed intersections lying on circumcircles of vertex triples
+    for nm,x in objs:
+        if not nm.startswith('X'):continue
+        for i,j,k in combinations(range(n),3):
+            if min(np.linalg.norm(x-P[i]),np.linalg.norm(x-P[j]),np.linalg.norm(x-P[k]))<0.03:continue
+            cc,r=circle3(P[i],P[j],P[k])
+            if cc is None or r<0.03 or r>200:continue
+            if abs(np.linalg.norm(x-cc)-r)<1e-9*max(1.0,r):
+                out.add(('xoncirc',nm,V[i]+V[j]+V[k]))
     # concyclicity: build each vertex-pair/object circle once, then test all objects vectorized
     for i1 in range(len(objs)):
         x1=objs[i1][1]
