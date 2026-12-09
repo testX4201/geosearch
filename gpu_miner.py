@@ -1462,6 +1462,12 @@ def expected_cyclic_closure_gpu(basequads):
     for u in comp:
         if len(u)>=4:
             for z in combinations(sorted(u),4):out.add(''.join(z))
+    # In a tangential hexagon Brianchon makes AD, BE, CF concurrent. If two of the
+    # endpoint-pair circles (ABDE, ACDF, BCEF) are present, equal power at that
+    # concurrency forces the third endpoint-pair circle as well.
+    opp={'ABDE','ACDF','BCEF'}
+    present={q for q in basequads if ''.join(sorted(q)) in opp}
+    if len(present)>=2:out |= opp
     return out
 
 def dihedral_permutations(n):

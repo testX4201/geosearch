@@ -87,6 +87,23 @@ def two_center_fan_trivial(scanconds,h):
 def scan_world(inst,n):
  vv=[gpu_miner.vertex_angle_concyc(P,n,set(),set())|gpu_miner.vertex_relations(P,n,set(),set())|gpu_miner.vertex_product_relations(P,n,set(),set())|gpu_miner.vertex_ptol_relations(P,n,set(),set())|gpu_miner.vertex_area_sum_relations(P,n,set(),set(),set()) for P in inst]
  return set.intersection(*vv)
+def numerical_symmetry_branch(fs,n):
+    """Detect whether all validated forward solutions are exactly invariant under a
+    nonidentity dihedral reflection/rotation, by comparing every connector length."""
+    if len(fs)<2:return False
+    V=VALL[:n];segs=[x for x in __import__('itertools').combinations(V,2)]
+    idx={v:i for i,v in enumerate(V)}
+    for mp in gpu_miner.dihedral_permutations(n):
+        if all(mp[v]==v for v in mp):continue
+        worst=0.0
+        for P in fs:
+            for a,b in segs:
+                aa=mp[a];bb=mp[b]
+                x=float(np.linalg.norm(P[idx[a]]-P[idx[b]]));y=float(np.linalg.norm(P[idx[aa]]-P[idx[bb]]))
+                worst=max(worst,abs(x-y)/max(1e-9,x,y))
+        if worst<1e-7:return True
+    return False
+
 def as_hit(t):
  if t[0]=='ang':return ('vang',t[1],t[2])
  if t[0]=='prod':return ('vprod',(t[1],t[2]),(t[3],t[4]))
@@ -181,6 +198,8 @@ for step in range(100000):
   if len(fs)<4:continue
   res=[eval_target(P,t) for P in fs]
   if max(res)<2e-7:
+   if numerical_symmetry_branch(fs,6):
+    print('  bwsymbranch',ci,'target',t,flush=True);continue
    decoy=False;relaxinfo=[]
    for kk in range(len(fwd)):
     sub=[x for jj,x in enumerate(fwd) if jj!=kk];vals=[]
