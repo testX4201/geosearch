@@ -2606,3 +2606,31 @@ No clean survivor.
 - **Tangential pentagon product chain:** `AD·CE=BC·BE` and `AD·CE·CD=DE·BE·AB` imply `BC·CD=DE·AB` after cancellation; substituting in the target Ptolemy sum turns it exactly into cyclic Ptolemy for `ABDE`. Killed. Added exact log-linear algebra for pure product conditions and injection of inferred degree-two product equalities into the scan closure.
 
 No clean survivor.
+
+## 2025-12-10 06:45-07:15 AEDT — first high-precision survivor: tangential-pentagon product/tangency theorem
+
+**Status: first genuine survivor, promoted by the kill-test session as Problem 57.** Reduced mixed-scan family `mxw95-f5` exposed the clean two-metric-condition core
+
+> Convex tangential pentagon \(ABCDE\), with \(A,C,D,E\) concyclic and
+> \[
+> AB\cdot DE=AC\cdot AE.
+> \]
+> Then \(\angle ABC=\angle CAE\), equivalently \(AE\) is tangent at \(A\) to \((ABC)\).
+
+Independent fp64 validation: four strict convex hull-order solutions gave residuals \(0\)–\(5.6\times10^{-16}\) for both the angle equality and the equivalent intersection cyclicity. Dropping either `cyc4(ACDE)` or the product gave large angle residuals (roughly \(0.02\)–\(1.14\)). The kill-test session independently reported 80-digit verification on five asymmetric convex instances, full local Jacobian rank, no extraneous convex branches in a 100-start adversarial hunt, necessity of all hypotheses, no published-match hit, and no short similarity/incircle-concyclicity/inversion kill.
+
+Useful equivalent formulations discovered during triage:
+
+- If \(X=AB\cap DE\), then \(X,B,C,D\) are concyclic; this is equivalent to the angle conclusion by a direct cyclic-angle chase.
+- In tangent lengths \(x_A,\ldots,x_E\) for inradius \(1\), the conclusion is exactly \(x_Bx_D=1\).
+- Equivalently the half contact angles \(u_B,u_D\) satisfy \(u_B+u_D=90^\circ\), or the corresponding contact central arcs are supplementary.
+- `mxw95-f7` initially looked like a second survivor (`BCDE` cyclic, \(CD\cdot AE=DE\cdot BE\), forcing \(\angle BAE=\angle BED\)), but relabeling shows it is exactly the same theorem with the omitted vertex in a different position. It is confirmation/generalized evidence, not a distinct result.
+
+Packaging note: the most concise olympiad-style conclusion is the tangent assertion “prove \(AE\) is tangent at \(A\) to \((ABC)\).” A complete synthetic proof is still open, which is currently a positive difficulty signal rather than a defect; do not oversell until a presentable proof exists.
+
+### Additional artifact filters encoded before this scan round
+
+- Tangential tangent-length linear algebra now kills forced equal tangent lengths \(x_u=x_v\): the corresponding outer touchpoint connector is parallel to \(uv\), the four contact/vertex points form an isosceles-trapezoid cyclic artifact, and \(I\)/relevant circumcenters lie on the perpendicular bisector of \(uv\).
+- Free-polygon scan now has a circumcenter–isosceles connector filter: if base-angle equality along the two parent lines of \(X\) forces \(X\) onto the perpendicular bisector of chord \(uv\), then \(XO\perp uv\) for every circumcenter \(O\) of a triangle through \(u,v\) is trivial.
+
+Fleet v10 plus reduced rescans is running with these filters. No distinct second survivor yet.

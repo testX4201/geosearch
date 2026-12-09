@@ -517,6 +517,85 @@ def tangential_bisector_transfer_keys(conds,inputanglekeys,n):
     return out
 
 
+def tangential_xeq_object_trivial(hit,scanconds,n):
+    """Consequences of forced equality x_u=x_v of tangent lengths.
+    Then I is on the perpendicular bisector of uv; for adjacent u,v the outer touchpoint
+    connector t(prev(u)u),t(v next(v)) is parallel to uv by an isosceles-trapezoid chase."""
+    xs=tangential_forced_x_equalities(scanconds,n)
+    if not xs:return False
+    V=VALL[:n]
+    for uv in xs:
+        u,v=uv[0],uv[1]
+        # touchpoint connector parallel artifact for consecutive polygon vertices u,v
+        if abs(V.index(u)-V.index(v)) in (1,n-1):
+            # orient u before v cyclically
+            if (V.index(v)-V.index(u))%n!=1:u,v=v,u
+            iu,iv=V.index(u),V.index(v)
+            t1='t'+V[(iu-1)%n]+u;t2='t'+v+V[(iv+1)%n]
+            pair=','.join(sorted([t1,t2]))
+            if hit[0]=='para' and hit[1]==pair and ''.join(sorted(hit[2]))==''.join(sorted(uv)):return True
+            if hit[0]=='tconcyc' and hit[1]==pair and ''.join(sorted(hit[2]))==''.join(sorted(uv)):return True
+        # I/circumcenter perpendicular-bisector artifact
+        if hit[0]=='perp' and ',' in str(hit[1]) and ''.join(sorted(hit[2]))==''.join(sorted(uv)):
+            objs=hit[1].split(',')
+            def onpb(nm):
+                if nm=='I':return True
+                if nm.startswith('O') and u in nm[1:] and v in nm[1:]:return True
+                return False
+            if all(onpb(x) for x in objs):return True
+    return False
+
+
+def bisector_reflection_connector_trivial(hit,conds,inputanglekeys,n):
+    """Reflection across a forced vertex-vertex angle bisector uv swaps the two hull sides at u
+    and the two at v. Hence intersections of corresponding swapped side pairs are mirror images
+    and their connector is perpendicular to uv."""
+    if hit[0]!='perp' or ',' not in str(hit[1]):return False
+    try:o1,o2=hit[1].split(',',1)
+    except:return False
+    if not (o1.startswith('X') and o2.startswith('X')):return False
+    l1=gpu_miner.parse_xobject(o1);l2=gpu_miner.parse_xobject(o2)
+    if not l1 or not l2:return False
+    V=VALL[:n];target=''.join(sorted(hit[2]))
+    for ln in explicit_bisector_lines_mixed(conds,inputanglekeys,n):
+        if ln!=target:continue
+        u,v=ln[0],ln[1]
+        def neighs(z):
+            i=V.index(z);return {V[(i-1)%n],V[(i+1)%n]}
+        nu,nv=neighs(u),neighs(v)
+        # each object must use one side incident to u and one incident to v, occupying opposite mirror branches
+        def branch(lines):
+            su=[x for x in lines if u in x and len(set(x)&nu)==1]
+            sv=[x for x in lines if v in x and len(set(x)&nv)==1]
+            if len(su)!=1 or len(sv)!=1:return None
+            return (nu-set(su[0])-{u} if False else (set(su[0])-{u}).pop(),(set(sv[0])-{v}).pop())
+        b1=branch(l1);b2=branch(l2)
+        if b1 and b2 and b1[0]!=b2[0] and b1[1]!=b2[1]:return True
+    return False
+
+
+def tangential_forced_bisector_object_trivial(hit,conds,inputanglekeys,n):
+    """If a vertex-vertex line is input-forced as an internal bisector in a tangential polygon,
+    it passes through the incenter and is a bisector at both endpoints. Hence concurrent
+    angle-bisector pencils and symmetry perpendiculars of adjacent touchpoint chords are tautological."""
+    lines=explicit_bisector_lines_mixed(conds,inputanglekeys,n)
+    if not lines:return False
+    if hit[0]=='pencil':
+        parts=set(hit[1].split(','))
+        for ln in lines:
+            if ln in parts and sum(x.startswith('g') for x in parts)>=1:return True
+    if hit[0]=='perp' and ',' in str(hit[1]):
+        a,b=hit[1].split(',',1)
+        if a.startswith('t') and b.startswith('t') and len(a)>=3 and len(b)>=3:
+            shared=set(a[1:])&set(b[1:])
+            if len(shared)==1:
+                v=next(iter(shared))
+                tgt=''.join(sorted(hit[2]))
+                for ln in lines:
+                    if v in ln and tgt==ln:return True
+    return False
+
+
 def brianchon_orthocenter_pencil_trivial(hit,scanconds,n):
     """Tangential-hexagon Brianchon orthocenter collapse. If AD,BE,CF concur at X,
     perpendiculars from endpoints C,D to the opposite Brianchon lines meet at the orthocenter
@@ -771,13 +850,13 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         for c0 in conds:
             if c0[0]=='cyc4':suppseeds |= gpu_miner.cyc_quad_suppkeys_gpu(c0[1])
         anglefind,angsuppkeys=gpu_miner.angle_eq_supp_closure(scaninputanglekeys,suppseeds)
-        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not incenter_bisector_input_trivial(h,scaninputanglekeys,n,scanconds) and not gpu_miner.radius_after_hidden_cyclicity_trivial(h,xoncirc) and not gpu_miner.xoncirc_angle_chase_trivial(h,anglefind,angsuppkeys,basequads) and not gpu_miner.vertex_concyc_angle_chase_trivial(h,anglefind,angsuppkeys) and not gpu_miner.ang2_perp_bisector_linecoin_trivial(scanconds,h,anglefind,angsuppkeys) and not bisector_linecoin_input_trivial(h,scanconds,scaninputanglekeys,n) and not gpu_miner.connector_direction_input_trivial(h,scanconds,n,brianchon=(n==6)) and not brianchon_orthocenter_pencil_trivial(h,scanconds,n)}
+        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not incenter_bisector_input_trivial(h,scaninputanglekeys,n,scanconds) and not gpu_miner.radius_after_hidden_cyclicity_trivial(h,xoncirc) and not gpu_miner.xoncirc_angle_chase_trivial(h,anglefind,angsuppkeys,basequads) and not gpu_miner.vertex_concyc_angle_chase_trivial(h,anglefind,angsuppkeys) and not gpu_miner.ang2_perp_bisector_linecoin_trivial(scanconds,h,anglefind,angsuppkeys) and not bisector_linecoin_input_trivial(h,scanconds,scaninputanglekeys,n) and not gpu_miner.connector_direction_input_trivial(h,scanconds,n,brianchon=(n==6)) and not brianchon_orthocenter_pencil_trivial(h,scanconds,n) and not gpu_miner.tangent_reim_concyc_trivial(h,scaninputanglekeys,basequads,n) and not tangential_forced_bisector_object_trivial(h,scanconds,scaninputanglekeys,n) and not bisector_reflection_connector_trivial(h,scanconds,scaninputanglekeys,n) and not tangential_xeq_object_trivial(h,scanconds,n)}
         ocommon={h for h in ocommon if not tangential_universal(h,n)[0] and not brianchon_angle_transfer(h,scaninputanglekeys,n)}
-        vcommon={h for h in vcommon if not gpu_miner.side_angle_collinearity_trivial(scanconds,h,n) and not gpu_miner.supplementary_chord_concyc_trivial(scanconds,h,n) and not gpu_miner.hidden_parallel_scan_trivial(scanconds,h,n) and not veq_sum_trivial(h,scanconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n) and not tangential_angle_length_trivial(scanconds,h,n) and not gpu_miner.multiplicative_linear_eq_trivial(scanconds,h,n)}
+        vcommon={h for h in vcommon if not gpu_miner.side_angle_collinearity_trivial(scanconds,h,n) and not gpu_miner.supplementary_chord_concyc_trivial(scanconds,h,n) and not gpu_miner.hidden_parallel_scan_trivial(scanconds,h,n) and not veq_sum_trivial(h,scanconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n) and not tangential_angle_length_trivial(scanconds,h,n) and not gpu_miner.multiplicative_linear_eq_trivial(scanconds,h,n) and not gpu_miner.parallel_alternate_angle_trivial(scanconds,h,n)}
         if sum_difference_collapse(scanconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if gpu_miner.structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
         if gpu_miner.angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
-        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and (gpu_miner.input_implies_angle_equality(scanconds,h[1],h[2]) or gpu_miner.fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not gpu_miner.area_angle_product_trivial(scanconds,h,n) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not tangential_side_angle_trivial(conds,h,n) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n) and not tangential_angle_length_trivial(scanconds,h,n) and not gpu_miner.multiplicative_linear_eq_trivial(scanconds,h,n)}
+        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and (gpu_miner.input_implies_angle_equality(scanconds,h[1],h[2]) or gpu_miner.fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not gpu_miner.area_angle_product_trivial(scanconds,h,n) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not tangential_side_angle_trivial(conds,h,n) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n) and not tangential_angle_length_trivial(scanconds,h,n) and not gpu_miner.multiplicative_linear_eq_trivial(scanconds,h,n) and not gpu_miner.parallel_alternate_angle_trivial(scanconds,h,n)}
         ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,scanconds)}
         ocommon={h for h in ocommon if not (h[0]=='pencil' and all(x.startswith('g') for x in h[1].split(',')))}
         ocommon={h for h in ocommon if not gpu_miner.linecoin_bisector_input(h,conds) and not gpu_miner.circumcenter_pencil_trivial(scanconds,h,n) and not gpu_miner.circumcenter_chord_collinearity_trivial(h)}

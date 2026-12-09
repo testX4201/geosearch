@@ -2313,11 +2313,14 @@ def connector_forced_vertex_line(pair,brianchon=False):
     common=sa&sb
     if common:return sorted(common)[0]
     if brianchon:
-        # Brianchon: AD, BE, CF concur in a tangential hexagon.
+        # Brianchon: AD, BE, CF concur in a tangential hexagon. Every pairwise
+        # intersection of two of these lines is the same point, so it lies on the third too.
+        mains={'AD','BE','CF'}
         for x,lines in [(a,sa),(b,sb)]:
-            if lines=={'AD','CF'}:
+            if len(lines)==2 and lines<=mains:
                 other=sb if x==a else sa
-                if 'BE' in other:return 'BE'
+                common2=other&mains
+                if common2:return sorted(common2)[0]
     return None
 
 def connector_direction_input_trivial(hit,conds,n,brianchon=False):
@@ -2416,6 +2419,132 @@ def cyclic_equal_chord_anglekeys(cycquads,inputkeys,n):
                     a1=canonical_angle(a+v+b);a2=canonical_angle(c+v+d)
                     if a1!=a2:out.add(tuple(sorted([a1,a2])))
     return out
+
+
+def input_tangent_lines(inputanglekeys,basequads,n):
+    """Detect vertex lines forced tangent to an explicit cyclic circle by tangent-chord
+    angle equality. Because the tangent is treated as an unoriented line, either alternate
+    segment angle may be used safely for this artifact filter."""
+    V=VALL[:n];out=set()
+    for q0 in basequads:
+        q=list(q0)
+        for b in q:
+            for u in q:
+                if u==b:continue
+                chordverts=[w for w in q if w not in (b,u)]
+                for d in V:
+                    if d in (b,u):continue
+                    # tangent candidate bd, tested through angle dbu/u bd at b
+                    ta=canonical_angle(d+b+u)
+                    for w in chordverts:
+                        ia=canonical_angle(u+w+b) if False else canonical_angle(b+w+u)
+                        # inscribed angle subtending chord bu at w has endpoints b,u
+                        ia=canonical_angle(b+w+u)
+                        if tuple(sorted([ta,ia])) in inputanglekeys:
+                            out.add((canonical_seg(b,d),b,''.join(sorted(q))))
+    return out
+
+def tangent_reim_concyc_trivial(hit,inputanglekeys,basequads,n):
+    """Reim/tangent complete-quadrilateral collapse: X,Y lie on a tangent to a cyclic circle,
+    their other parent lines are two chained chords PR and RS, and the claimed circle is X,Y,P,S."""
+    if hit[0]!='concyc':return False
+    try:o1,o2=hit[1].split(',')
+    except Exception:return False
+    if not (o1.startswith('X') and o2.startswith('X')):return False
+    l1=parse_xobject(o1);l2=parse_xobject(o2)
+    if not l1 or not l2:return False
+    common=set(l1)&set(l2)
+    if len(common)!=1:return False
+    tangents=input_tangent_lines(inputanglekeys,basequads,n)
+    if not any(t[0] in common for t in tangents):return False
+    other1=(set(l1)-common);other2=(set(l2)-common)
+    if len(other1)!=1 or len(other2)!=1:return False
+    c1=next(iter(other1));c2=next(iter(other2))
+    shared=set(c1)&set(c2)
+    if len(shared)!=1:return False
+    r=next(iter(shared));p=(set(c1)-{r}).pop();s=(set(c2)-{r}).pop()
+    if ''.join(sorted(hit[2]))!=''.join(sorted(p+s)):return False
+    # all three chain vertices must lie on the tangent circle matched above
+    for ln,b,q in tangents:
+        if ln in common and set([p,r,s])<=set(q):return True
+    return False
+
+
+def parallel_alternate_angle_trivial(scanconds,hit,n):
+    """Sound static alternate-interior-angle converse in convex hull order. For a transversal
+    pq, endpoints of the two target lines lying in opposite boundary chains give a genuine
+    Z-angle pair; input-implied equality then forces parallelism."""
+    if hit[0]!='vpara':return False
+    V=VALL[:n];l1=''.join(sorted(hit[1]));l2=''.join(sorted(hit[2]))
+    if len(set(l1+l2))<4:return False
+    def split_chain(p,q):
+        ip,iq=V.index(p),V.index(q);chain1=[];cur=(ip+1)%n
+        while cur!=iq:chain1.append(V[cur]);cur=(cur+1)%n
+        chain2=[];cur=(iq+1)%n
+        while cur!=ip:chain2.append(V[cur]);cur=(cur+1)%n
+        return set(chain1),set(chain2)
+    for a,b in [l1,l2]:pass
+    u,v=l1[0],l1[1];x,y=l2[0],l2[1]
+    for p,o1 in [(u,v),(v,u)]:
+        for q,o2 in [(x,y),(y,x)]:
+            if p==q or len({p,q,o1,o2})<4:continue
+            c1,c2=split_chain(p,q)
+            if not ((o1 in c1 and o2 in c2) or (o1 in c2 and o2 in c1)):continue
+            ang1=canonical_angle(o1+p+q);ang2=canonical_angle(p+q+o2)
+            if input_implies_angle_equality(scanconds,ang1,ang2):return True
+    return False
+
+
+def cyclic_diagonal_midpoint_trivial(hit,scanconds,basequads):
+    """In a cyclic quadruple q0q1q2q3 with X=q0q2∩q1q3,
+    q0X/Xq2=(q0q1·q0q3)/(q2q1·q2q3) by sine-rule intersecting cevians.
+    Hence an input equality of those products makes X the midpoint trivially."""
+    if hit[0]!='mid':return False
+    pr=parse_xobject(hit[1])
+    if not pr:return False
+    lines={''.join(sorted(x)) for x in pr};target=''.join(sorted(hit[2]))
+    if target not in lines:return False
+    def mon(x,y):return tuple(sorted([canonical_seg(x,y) if len(x)==1 and len(y)==1 else x,y])) if False else tuple(sorted([x,y]))
+    prods=set()
+    for c in scanconds:
+        if c[0]=='prod':
+            prods.add(tuple(sorted([tuple(sorted([canonical_seg(*c[1]),canonical_seg(*c[2])])),tuple(sorted([canonical_seg(*c[3]),canonical_seg(*c[4])]))])))
+    for q0 in basequads:
+        q=list(q0)
+        if len(q)!=4:continue
+        diags=[tuple(sorted([q[0]+q[2]])),tuple(sorted([q[1]+q[3]]))]
+        d1=''.join(diags[0]);d2=''.join(diags[1])
+        if lines!={d1,d2} or target!=d1:continue
+        a,c=q[0],q[2];b,e=q[1],q[3]
+        mnum=tuple(sorted([canonical_seg(a,b),canonical_seg(a,e)]))
+        mden=tuple(sorted([canonical_seg(c,b),canonical_seg(c,e)]))
+        if tuple(sorted([mnum,mden])) in prods:return True
+    return False
+
+
+def circumcenter_isosceles_connector_trivial(hit,scanconds,basequads,n):
+    """If X is forced onto the perpendicular bisector of uv by equality of the two base
+    angles of triangle Xuv (read along its parent lines), then XO is perpendicular to uv
+    for every circumcenter O of a triangle through u,v."""
+    if hit[0]!='perp' or ',' not in str(hit[1]):return False
+    try:xnm,onm=hit[1].split(',',1)
+    except:return False
+    if ',' in onm:return False
+    if not xnm.startswith('X') or not onm.startswith('O'):return False
+    uv=''.join(sorted(hit[2]));u,v=uv[0],uv[1]
+    eff=cyclic_center_effective(onm,basequads) or set(onm[1:])
+    if u not in eff or v not in eff:return False
+    pr=parse_xobject(xnm)
+    if not pr:return False
+    lines=pr
+    lu=[ln for ln in lines if u in ln];lv=[ln for ln in lines if v in ln]
+    if len(lu)!=1 or len(lv)!=1 or lu[0]==lv[0]:return False
+    lu,lv=lu[0],lv[0]
+    au=(set(lu)-{u}).pop();bv=(set(lv)-{v}).pop()
+    # angles at u and v of triangle Xuv, with X replaced along its parent lines
+    a1=canonical_angle(au+u+v);a2=canonical_angle(u+v+bv)
+    if input_implies_angle_equality(scanconds,a1,a2):return True
+    return False
 
 
 def cyclic_inscribed_chord_equalities(cycquads,inputanglekeys,n):
@@ -2562,14 +2691,14 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         for c0 in conds:
             if c0[0]=='cyc4':suppseeds |= cyc_quad_suppkeys_gpu(c0[1])
         anglefind,angsuppkeys=angle_eq_supp_closure(scaninputanglekeys,suppseeds)
-        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not radius_after_hidden_cyclicity_trivial(h,xoncirc) and not xoncirc_angle_chase_trivial(h,anglefind,angsuppkeys,basequads) and not vertex_concyc_angle_chase_trivial(h,anglefind,angsuppkeys) and not ang2_perp_bisector_linecoin_trivial(scanconds,h,anglefind,angsuppkeys) and not connector_direction_input_trivial(h,scanconds,n)}
+        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not radius_after_hidden_cyclicity_trivial(h,xoncirc) and not xoncirc_angle_chase_trivial(h,anglefind,angsuppkeys,basequads) and not vertex_concyc_angle_chase_trivial(h,anglefind,angsuppkeys) and not ang2_perp_bisector_linecoin_trivial(scanconds,h,anglefind,angsuppkeys) and not connector_direction_input_trivial(h,scanconds,n) and not tangent_reim_concyc_trivial(h,scaninputanglekeys,basequads,n) and not cyclic_diagonal_midpoint_trivial(h,scanconds,basequads) and not circumcenter_isosceles_connector_trivial(h,scanconds,basequads,n)}
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
         if angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n)
-        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(scanconds,h) and not (h[0]=='vang' and (input_implies_angle_equality(scanconds,h[1],h[2]) or fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not area_angle_product_trivial(augconds,h,n) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n) and not multiplicative_linear_eq_trivial(scanconds,h,n)}
-        vcommon={h for h in vcommon if not side_angle_collinearity_trivial(scanconds,h,n) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n) and not multiplicative_linear_eq_trivial(scanconds,h,n)}
+        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(scanconds,h) and not (h[0]=='vang' and (input_implies_angle_equality(scanconds,h[1],h[2]) or fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not area_angle_product_trivial(augconds,h,n) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n) and not multiplicative_linear_eq_trivial(scanconds,h,n) and not parallel_alternate_angle_trivial(scanconds,h,n)}
+        vcommon={h for h in vcommon if not side_angle_collinearity_trivial(scanconds,h,n) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n) and not multiplicative_linear_eq_trivial(scanconds,h,n) and not parallel_alternate_angle_trivial(scanconds,h,n)}
         ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,scanconds)}
         ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds) and not circumcenter_pencil_trivial(scanconds,h,n) and not circumcenter_chord_collinearity_trivial(h) and not cyclic_center_trivial(h,basequads,scanconds,n)}
         if len(ocommon)>100:print(tag,'object-explosion',len(ocommon),flush=True);continue
