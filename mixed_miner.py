@@ -76,6 +76,10 @@ def make_tresid_torch(conds,n):
                 def ln(s):
                     v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
                 rs.append(ln(c[1])*ln(c[2])+ln(c[3])*ln(c[4])-ln(c[5])*ln(c[6]))
+            elif c[0]=='tdiag':
+                a=P[V.index(c[1][0])];b=P[V.index(c[1][1])]
+                cr=a[0]*b[1]-a[1]*b[0];vv=b-a
+                rs.append(torch.abs(cr)/torch.sqrt((vv*vv).sum()+1e-30)-1.0)
             elif c[0]=='sum':
                 def ln(s):
                     v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
@@ -265,14 +269,12 @@ def cyclic_opposite_res(P,quad):
     return 0.0
 
 def cyc_quad_anglekeys(quad):
-    """Input-trivial same-side chord angle equalities in a cyclically ordered quadruple."""
+    """Input-trivial same-chord angle equalities in a cyclically ordered quadruple."""
     q=list(quad);out=set()
-    for i in range(4):
-        a,b=q[i],q[(i+1)%4]
+    for a,b in combinations(q,2):
         oth=[x for x in q if x not in (a,b)]
-        if len(oth)==2:
-            aa=canonical_angle(a+oth[0]+b);bb=canonical_angle(a+oth[1]+b)
-            if aa!=bb:out.add(tuple(sorted([aa,bb])))
+        aa=canonical_angle(a+oth[0]+b);bb=canonical_angle(a+oth[1]+b)
+        if aa!=bb:out.add(tuple(sorted([aa,bb])))
     return out
 
 def augment_cyc_filters(conds,inputkeys,inputanglekeys,eqclasses,trivialquads):
@@ -339,9 +341,14 @@ _orig_cpu_tresid_z=cpu_tresid_z
 def cpu_tresid_z(z,conds,n):
     P=tpoints_np(z,n)
     if P is None:return np.ones(len(conds))*100
-    base=[c for c in conds if c[0]!='cyc4']
+    base=[c for c in conds if c[0] not in ('cyc4','tdiag')]
     rr=list(gpu_miner.cpu_resid(P,base)) if base else []
     V=VALL[:n]
+    for c in conds:
+        if c[0]=='tdiag':
+            a=P[V.index(c[1][0])];b=P[V.index(c[1][1])]
+            cr=a[0]*b[1]-a[1]*b[0];vv=b-a
+            rr.append(abs(cr)/np.sqrt((vv@vv)+1e-30)-1.0)
     def acosang(t):
         b=V.index(t[1]);v1=P[V.index(t[0])]-P[b];v2=P[V.index(t[2])]-P[b]
         return (v1@v2)/np.sqrt((v1@v1)*(v2@v2))
@@ -579,7 +586,9 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         scanconds=list(augconds)
         for c0 in conds:
             if c0[0]=='cyc4':
-                for ak in sorted(cyc_quad_anglekeys(c0[1])):scanconds.append(('ang',ak[0],ak[1]))
+                q=c0[1]
+                scanconds.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
+                for ak in sorted(cyc_quad_anglekeys(q)):scanconds.append(('ang',ak[0],ak[1]))
         _ik0,_iak0,_ie0,_it0=input_keys_and_filters(scanconds,n)
         for ak in sorted(tangential_bisector_transfer_keys(scanconds,_iak0,n)):
             scanconds.append(('ang',ak[0],ak[1]))

@@ -68,6 +68,13 @@ def cpu_resid(P,conds):
             def ln(s):
                 v=segvec_np(P,s);return np.sqrt(v@v)
             out.append(ln(c[1])*ln(c[2])+ln(c[3])*ln(c[4])-ln(c[5])*ln(c[6]))
+        elif c[0]=='cyc4':
+            def acosang(t):
+                b=V.index(t[1])
+                v1=P[V.index(t[0])]-P[b];v2=P[V.index(t[2])]-P[b]
+                return (v1@v2)/np.sqrt((v1@v1)*(v2@v2))
+            q=c[1]
+            out.append(acosang(q[0]+q[1]+q[2])+acosang(q[2]+q[3]+q[0]))
         elif c[0]=='sum':
             def ln(s):
                 v=segvec_np(P,s);return np.sqrt(v@v)
@@ -131,6 +138,13 @@ def make_resid_torch(conds,n):
                 def ln(s):
                     v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
                 rs.append(ln(c[1])*ln(c[2])+ln(c[3])*ln(c[4])-ln(c[5])*ln(c[6]))
+            elif c[0]=='cyc4':
+                def cyc_acosang(t):
+                    b=idx[t[1]]
+                    v1=P[idx[t[0]]]-P[b];v2=P[idx[t[2]]]-P[b]
+                    return (v1*v2).sum()/torch.sqrt(((v1*v1).sum())*((v2*v2).sum())+1e-30)
+                q=c[1]
+                rs.append(cyc_acosang(q[0]+q[1]+q[2])+cyc_acosang(q[2]+q[3]+q[0]))
             elif c[0]=='sum':
                 def ln(s):
                     v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
@@ -478,6 +492,15 @@ def vprod_similarity_trivial(hit,simaps):
             need=sorted([sk(x,my),sk(y,mx)])
             if hp==need:return True
     return False
+
+def cyc_quad_anglekeys_gpu(quad):
+    q=list(quad);out=set()
+    for a,b in combinations(q,2):
+        oth=[x for x in q if x not in (a,b)]
+        aa=canonical_angle(a+oth[0]+b);bb=canonical_angle(a+oth[1]+b)
+        if aa!=bb:out.add(tuple(sorted([aa,bb])))
+    return out
+
 
 def input_keys_and_filters(conds,n,skip_centers=frozenset()):
     inputkeys=set()
@@ -2113,6 +2136,43 @@ def concyc_trivial_by_angle_closure(hit,acommon,inputanglekeys,conds):
     return input_implies_angle_equality(conds,eqv[1],eqv[2])
 
 
+def cyclic_center_effective(nm,basequads):
+    if not nm.startswith('O') or len(nm)<4:return None
+    vs=set(nm[1:])
+    for q in basequads:
+        qs=set(q)
+        if len(vs)==3 and vs<qs:return qs
+    return vs
+
+def cyclic_center_trivial(hit,basequads,conds,n):
+    """Circumcenter artifacts caused by explicit cyclic quadruples. Subtriangle centers of a
+    cyclic quadruple all equal the quadruple center, and centers whose effective equidistant
+    vertex sets share a chord lie on that chord's perpendicular bisector."""
+    if not basequads:return False
+    fields=[]
+    if len(hit)>1:fields += str(hit[1]).split(',')
+    if hit[0]=='coll3':fields += list(hit[1:])
+    effs=[cyclic_center_effective(x,basequads) for x in fields]
+    vals=[x for x in effs if x is not None]
+    for a,b in combinations(range(len(vals)),2):
+        if vals[a]==vals[b]:return True
+    if hit[0]=='coll3':
+        es=[cyclic_center_effective(x,basequads) for x in hit[1:]]
+        if len(es)==3 and all(x is not None for x in es) and len(es[0]&es[1]&es[2])>=2:return True
+    if hit[0] in ('perp','para') and len(hit)>2 and ',' in str(hit[1]):
+        n1,n2=str(hit[1]).split(',')[:2]
+        e1=cyclic_center_effective(n1,basequads);e2=cyclic_center_effective(n2,basequads)
+        if e1 is not None and e2 is not None:
+            common=e1&e2
+            if len(common)>=2:
+                uv=canonical_seg(*sorted(common)[:2]);seg=canonical_seg(*hit[2])
+                if hit[0]=='perp' and uv==seg:return True
+                for c in conds:
+                    if hit[0]=='para' and c[0]=='perp' and {canonical_seg(*c[1]),canonical_seg(*c[2])}=={uv,seg}:return True
+                    if hit[0]=='perp' and c[0]=='para' and {canonical_seg(*c[1]),canonical_seg(*c[2])}=={uv,seg}:return True
+    return False
+
+
 def gpu_worker(wid,n,nfams,k,seed,batch=768):
     rng=np.random.RandomState(seed+wid*9173)
     device='cuda' if torch.cuda.is_available() else 'cpu'
@@ -2169,8 +2229,15 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         if eqtris:print(tag,'forced-equilateral',eqtris,flush=True);continue
         if equal_side_chain_trivial(augconds,n):print(tag,'equal-side-chain-collapse',flush=True);continue
         if equichain_product_trivial(augconds,n):print(tag,'equichain-product-collapse',flush=True);continue
-        scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(augconds,n)
-        if scantrivialquads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads),flush=True);continue
+        basequads={''.join(sorted(c[1])) for c in conds if c[0]=='cyc4'}
+        scanconds=list(augconds)
+        for c0 in conds:
+            if c0[0]=='cyc4':
+                q=c0[1]
+                scanconds.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
+                for ak in sorted(cyc_quad_anglekeys_gpu(q)):scanconds.append(('ang',ak[0],ak[1]))
+        scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(scanconds,n)
+        if scantrivialquads-basequads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads-basequads),flush=True);continue
         vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst]
         vcommon=set.intersection(*vworlds)
         inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},scaninputkeys)
@@ -2180,6 +2247,10 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         inputprod3keys={canon_prod3_key((c[1],c[2],c[3]),(c[4],c[5],c[6]),scaninputkeys) for c in conds if c[0]=='prod3'}
         inputareasumkeys={canon_areasum_key((c[1],c[2]),(c[3],c[4])) for c in conds if c[0]=='areasum'}
         inputptolkeys={canon_ptol_key((c[1],c[2]),(c[3],c[4]),(c[5],c[6]),scaninputkeys) for c in conds if c[0]=='ptol'}
+        for c in conds:
+            if c[0]=='cyc4':
+                q=c[1]
+                inputptolkeys.add(canon_ptol_key((q[0]+q[1],q[2]+q[3]),(q[1]+q[2],q[0]+q[3]),(q[0]+q[2],q[1]+q[3]),scaninputkeys))
         aworlds=[vertex_angle_concyc(P,n,scaninputanglekeys,scantrivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys)|vertex_areasum_relations(P,n,inputareasumkeys) for P in inst]
         acommon=set.intersection(*aworlds)
         oworlds=[scan3_fast(P,n) for P in inst]
@@ -2192,10 +2263,10 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         if structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
         if angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n)
-        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and (input_implies_angle_equality(conds,h[1],h[2]) or fan_angle_linear_trivial(conds,h[1],h[2],n))) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not area_angle_product_trivial(augconds,h,n) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(augconds,h,n) and not supplementary_chord_concyc_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
-        vcommon={h for h in vcommon if not side_angle_collinearity_trivial(augconds,h,n) and not multiplicative_trivial(augconds,h,n) and not supplementary_chord_concyc_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
-        ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,augconds)}
-        ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds) and not circumcenter_pencil_trivial(augconds,h,n) and not circumcenter_chord_collinearity_trivial(h)}
+        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(scanconds,h) and not (h[0]=='vang' and (input_implies_angle_equality(scanconds,h[1],h[2]) or fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not area_angle_product_trivial(augconds,h,n) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n)}
+        vcommon={h for h in vcommon if not side_angle_collinearity_trivial(scanconds,h,n) and not multiplicative_trivial(scanconds,h,n) and not supplementary_chord_concyc_trivial(scanconds,h,n) and not hidden_parallel_scan_trivial(scanconds,h,n) and not additive_product_trivial(scanconds,h,scaninputkeys) and not additive_sum_trivial(scanconds,h,scaninputkeys) and not additive_area_trivial(scanconds,h,n)}
+        ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,scanconds)}
+        ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds) and not circumcenter_pencil_trivial(scanconds,h,n) and not circumcenter_chord_collinearity_trivial(h) and not cyclic_center_trivial(h,basequads,scanconds,n)}
         if len(ocommon)>100:print(tag,'object-explosion',len(ocommon),flush=True);continue
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)
