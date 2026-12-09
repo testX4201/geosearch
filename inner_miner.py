@@ -120,6 +120,7 @@ def inner_worker(wid,nfams,seed,batch=512):
         if axes:print(tag,'forced-reflection-axis',axes,flush=True);continue
         eqtris=gpu_miner.forced_equilateral_triangles(augconds,n)
         if eqtris:print(tag,'forced-equilateral',eqtris,flush=True);continue
+        if gpu_miner.equichain_product_trivial(augconds,n):print(tag,'equichain-product-collapse',flush=True);continue
         scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(augconds,n,skip_centers={'F'})
         if scantrivialquads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads),flush=True);continue
         vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst];vcommon=set.intersection(*vworlds)
@@ -144,7 +145,7 @@ def inner_worker(wid,nfams,seed,batch=512):
         # require at least one reported hit involving the interior point F, otherwise P is decorative here
         def usesF(h):return 'F' in str(h)
         vcommon={h for h in vcommon if usesF(h)};acommon={h for h in acommon if usesF(h)};ocommon={h for h in ocommon if usesF(h)}
-        ocommon={h for h in ocommon if not gpu_miner.linecoin_bisector_input(h,conds)}
+        ocommon={h for h in ocommon if not gpu_miner.linecoin_bisector_input(h,conds) and not gpu_miner.circumcenter_pencil_trivial(augconds,h,n)}
         if len(ocommon)>100:print(tag,'object-explosion',len(ocommon),flush=True);continue
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)

@@ -2473,3 +2473,14 @@ Since `BC=CD`, the result follows. Four lines of sine rule; dead under the absol
 **General affine syzygy screen.** `g51w80-f5` (`areasum ACE+ABC=ACD+BDE`, `area CDE=ABE`, length-sum decoy) output `AB∥CD`. Shoelace linear algebra shows the first two inputs combine exactly to `AB×CD=0`; focused fp64 validation confirmed the length-sum condition was a total decoy. Added exact coefficient-matrix linear-span screening for parallelism forced purely by input area forms.
 
 Additional structural upgrades: rigorous fan-angle linear algebra (including subtraction/bisector consequences at hull vertices), augmented scan keys everywhere, object-explosion threshold, randomized equal-length chain backbones rather than fixed `AB=BC=CD`, and structured backward-invention lanes around the G5 reflection mechanism. Fleet restarted as generation V. No clean survivor.
+
+## 2026-12-10 06:20-06:55 AEDT — circumcenter-pencil artifact and equilateral-chain test-solve kill
+
+**Artifact: hidden circumcenter pencils in anchored interior lanes.** Repeated hits such as `pencil(gD,pAEF,pBCF)` are tautological whenever `AF=AE`, `BF=BC`, and `CD=DE`: `pAEF` is the perpendicular bisector of `EF`, `pBCF` is the perpendicular bisector of `CF`, and in isosceles triangle `CDE` the vertex bisector `gD` is the perpendicular bisector of `CE`. Their concurrence is just the circumcenter of triangle `CEF`. Added `circumcenter_pencil_trivial`, including isosceles angle-bisector representations, and validator prescreening so old logs do not consume validation time.
+
+**Kill: `g6w90-f71` equilateral-chain pentagon — 5-line spiral-similarity/reflection proof.** Family:
+`AB=BC=CD`, `AE·BC=AB·CD`, `CD·DE=AC·BE`, target `∠ACE=∠BDE`. The first product cancels to `AE=AB`, so `E-A-B-C-D` is a four-link equilateral chain; scale the common length to 1, leaving `DE=AC·BE`. Construct `Q` with `△EBQ∼△ABC` (`BQ=BE`, `∠EBQ=∠ABC`). Then `EQ=AC·BE=DE`; SAS also gives `△BAE≅△BCQ`, hence `CQ=AE=CD`. On the strict convex branch `Q` is the reflection of `D` across `CE`, so `∠CQE=∠CDE`. Since `CB=CD=CQ`, a two-line isosceles angle computation gives `∠CQB-∠CDB=∠BCE`; substituting `∠CQB=∠CQE+∠BQE=∠CDE+∠ACB` yields `∠ACE=∠BDE`. This is G2/G3-level once the single construction is seen, so the candidate is dead despite fp64 `ndecoy=0` necessity validation.
+
+**Filter added:** `equichain_product_trivial` detects a pentagonal four-link equilateral chain plus the matching endgap = product-of-two-diagonals condition. Generation/scan/validation now reject this artifact shape. (Hexagons are not blanket-rejected because an extra vertex can materially couple.)
+
+Mining continues in nonlinear coupled-tangency/hidden-object lanes. No clean survivor.

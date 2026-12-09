@@ -65,6 +65,7 @@ def rand_chainmix(rng,n,k):
             used.add(key);extra.append((t,t1,t2))
     if len(extra)<want:return None
     conds=base+extra
+    if gpu_miner.equichain_product_trivial(conds,n):return None
     if gpu_miner.angle_fan_decoys(conds,n):return None
     if gpu_miner.forced_isosceles_trapezoids(conds,n):return None
     usedv=set()

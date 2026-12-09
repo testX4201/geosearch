@@ -3,6 +3,7 @@ import ast,glob,hashlib,json,os,re,sys,time,traceback
 sys.path.insert(0,'/home/ubuntu/repos/geosearch')
 import numpy as np
 import lanevalidate
+import gpu_miner
 from poly_triager import target_res
 
 PRIO={'vconcyc4':0,'vcoll':1,'concyc':2,'linecoin':3,'pencil':4,'mid':5,'vmid':6,'vareasum':7,'vptol':8,'vprod3':9,'vprod':10,'vsum':11,'varea':12,'veq':13,'vperp':14,'on':15,'perp':16,'para':17,'coll3':18,'vang':1,'vpara':2}
@@ -13,6 +14,21 @@ if os.path.exists(OUT):
         try:
             r=json.loads(line);DONE.add(r['key'])
         except Exception:pass
+
+def prescreen_trivial(conds,n,h,lane):
+    try:
+        skip={'F'} if lane=='in' else frozenset()
+        im,aug=gpu_miner.implied_equalities_metric(conds,n)
+        if h[0]=='vang' and (gpu_miner.input_implies_angle_equality(aug,h[1],h[2]) or gpu_miner.fan_angle_linear_trivial(aug,h[1],h[2],n,skip_centers=skip)):return 'angle-closure'
+        if gpu_miner.circumcenter_pencil_trivial(aug,h,n):return 'circumcenter-pencil'
+        if gpu_miner.supplementary_chord_concyc_trivial(aug,h,n):return 'supplementary-chord'
+        if gpu_miner.area_angle_product_trivial(aug,h,n):return 'sine-area-product'
+        if gpu_miner.hidden_parallel_scan_trivial(aug,h,n):return 'hidden-parallel'
+        if gpu_miner.side_angle_collinearity_trivial(aug,h,n):return 'side-angle-coll'
+        if gpu_miner.equichain_product_trivial(aug,n):return 'equichain-product'
+    except Exception:
+        return None
+    return None
 
 def parse_file(path):
     rows=[]
@@ -35,6 +51,8 @@ def parse_file(path):
             j+=1
         simple=[h for h in hits if h and h[0] in PRIO and PRIO[h[0]]<50]
         simple.sort(key=lambda h:PRIO[h[0]])
+        nn=6 if lane=='in' or tag.endswith('-n6') else 5
+        simple=[h for h in simple if not prescreen_trivial(conds,nn,h,lane)]
         if simple:rows.append((lane,tag,conds,simple[:2]))
         i=j
     return rows

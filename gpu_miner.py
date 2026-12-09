@@ -876,6 +876,94 @@ def input_implies_area_equality(conds,x,y):
     return find(''.join(sorted(x)))==find(''.join(sorted(y))) and ''.join(sorted(x)) in parent
 
 
+def _eqparent(conds,n):
+    V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)]
+    parent={s:s for s in segs}
+    def find(x):
+        while parent[x]!=x:parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb:parent[rb]=ra
+    for c in conds:
+        if c[0]=='eq' and c[1] in parent and c[2] in parent:union(canonical_seg(*c[1]),canonical_seg(*c[2]))
+    return parent,find
+
+def equichain_product_trivial(conds,n):
+    """Pentagonal four-link equilateral chain plus the matching endgap=product-of-diagonals
+    condition collapses by one spiral-similarity construction and reflection across the
+    middle diagonal (supervisor kill of g6w90-f71). Only reject the exact pentagon shape:
+    in hexagons an extra vertex may couple nontrivially."""
+    if n!=5:return False
+    try:
+        _,conds=implied_equalities_metric(conds,n)
+    except Exception:
+        pass
+    parent,find=_eqparent(conds,n)
+    classes={}
+    for sg in parent:
+        classes.setdefault(find(sg),[]).append(sg)
+    V=VALL[:n]
+    def prod_sides(c):
+        if c[0]!='prod':return None
+        try:ss=[canonical_seg(*c[i]) for i in range(1,5)]
+        except Exception:return None
+        return [frozenset(ss[:2]),frozenset(ss[2:])]
+    for cls in classes.values():
+        adj={v:set() for v in V}
+        for sg in cls:
+            a,b=sg[0],sg[1];adj[a].add(b);adj[b].add(a)
+        paths=[]
+        def dfs(path):
+            if len(path)==5:
+                paths.append(tuple(path));return
+            for w in adj[path[-1]]:
+                if w not in path:dfs(path+[w])
+        for st in V:dfs([st])
+        for x in paths:
+            endg=canonical_seg(x[4],x[0]);diag1=canonical_seg(x[1],x[3]);diag2=canonical_seg(x[2],x[0])
+            links={canonical_seg(x[i],x[i+1]) for i in range(4)}
+            for c in conds:
+                sides=prod_sides(c)
+                if not sides:continue
+                for a,b in [sides,sides[::-1]]:
+                    if len(a)==2 and len(b)==2 and endg in a and len(a-{endg})==1 and next(iter(a-{endg})) in links and b==frozenset([diag1,diag2]):
+                        return True
+    return False
+
+
+def circumcenter_pencil_trivial(conds,hit,n):
+    """Concurrence of the perpendicular bisectors of the three sides of one triangle is its
+    circumcenter. Detect this when input equalities make perpendicular-through-point lines
+    (or an isosceles angle bisector) into those perpendicular bisectors."""
+    if hit[0]!='pencil':return False
+    names=hit[1].split(',')
+    if len(names)!=3:return False
+    parent,find=_eqparent(conds,n)
+    def eq(s1,s2):return find(canonical_seg(*s1))==find(canonical_seg(*s2))
+    bisected=[]
+    V=VALL[:n]
+    for nm in names:
+        side=None
+        if len(nm)>=4 and nm[0]=='p':
+            x=nm[1];yz=nm[2:4]
+            if x in V and len(yz)==2 and all(q in V for q in yz):
+                y,z=yz[0],yz[1]
+                if eq(x+y,x+z):side=canonical_seg(y,z)
+        elif len(nm)==2 and nm[0]=='g':
+            v=nm[1]
+            if v in V:
+                i=V.index(v);u=V[(i-1)%n];w=V[(i+1)%n]
+                if eq(v+u,v+w):side=canonical_seg(u,w)
+        if side is None:return False
+        bisected.append(side)
+    if len(set(bisected))!=3:return False
+    verts=set(''.join(bisected))
+    if len(verts)!=3:return False
+    need={canonical_seg(*x) for x in combinations(sorted(verts),2)}
+    return set(bisected)==need
+
+
 def linecoin_bisector_input(hit,conds):
     """A segment named as coincident with an internal bisector when an ang2 input says exactly that."""
     if hit[0]!='linecoin':return False
@@ -2053,6 +2141,7 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         if axes:print(tag,'forced-reflection-axis',axes,flush=True);continue
         eqtris=forced_equilateral_triangles(augconds,n)
         if eqtris:print(tag,'forced-equilateral',eqtris,flush=True);continue
+        if equichain_product_trivial(augconds,n):print(tag,'equichain-product-collapse',flush=True);continue
         scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(augconds,n)
         if scantrivialquads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads),flush=True);continue
         vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst]
@@ -2079,7 +2168,7 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and (input_implies_angle_equality(conds,h[1],h[2]) or fan_angle_linear_trivial(conds,h[1],h[2],n))) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not area_angle_product_trivial(augconds,h,n) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(augconds,h,n) and not supplementary_chord_concyc_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
         vcommon={h for h in vcommon if not side_angle_collinearity_trivial(augconds,h,n) and not multiplicative_trivial(augconds,h,n) and not supplementary_chord_concyc_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
         ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,augconds)}
-        ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds)}
+        ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds) and not circumcenter_pencil_trivial(augconds,h,n)}
         if len(ocommon)>100:print(tag,'object-explosion',len(ocommon),flush=True);continue
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)
