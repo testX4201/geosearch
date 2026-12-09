@@ -5,7 +5,7 @@ import numpy as np
 import lanevalidate
 from poly_triager import target_res
 
-PRIO={'vconcyc4':0,'vcoll':1,'concyc':2,'linecoin':3,'pencil':4,'mid':5,'vmid':6,'vareasum':7,'vptol':8,'vprod3':9,'vprod':10,'vsum':11,'varea':12,'veq':13,'vperp':14,'on':15,'perp':16,'para':17,'coll3':18,'vang':90,'vpara':91}
+PRIO={'vconcyc4':0,'vcoll':1,'concyc':2,'linecoin':3,'pencil':4,'mid':5,'vmid':6,'vareasum':7,'vptol':8,'vprod3':9,'vprod':10,'vsum':11,'varea':12,'veq':13,'vperp':14,'on':15,'perp':16,'para':17,'coll3':18,'vang':1,'vpara':2}
 DONE=set()
 OUT='validation_results.jsonl'
 if os.path.exists(OUT):
@@ -65,7 +65,7 @@ def main():
     seenfam=set()
     while True:
         rows=[]
-        for path in glob.glob('cmQ*.log')+glob.glob('g49*.log')+glob.glob('tgA*.log')+glob.glob('ifZ*.log')+glob.glob('inQ*.log'):
+        for path in glob.glob('cmT*.log')+glob.glob('g52*.log')+glob.glob('tgD*.log')+glob.glob('ifC*.log')+glob.glob('inT*.log')+glob.glob('cmU*.log')+glob.glob('g53*.log')+glob.glob('tgE*.log')+glob.glob('ifD*.log')+glob.glob('inU*.log')+glob.glob('cmV*.log')+glob.glob('g54*.log')+glob.glob('tgF*.log')+glob.glob('ifE*.log')+glob.glob('inV*.log'):
             rows += parse_file(path)
         new=[]
         for lane,tag,conds,hits in rows:

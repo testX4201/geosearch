@@ -2454,3 +2454,22 @@ Fleet restarted as generation M (`cmM`, `g45`, `tgW`, `ifV`, `inW`) with these s
 **Closure bug fixed:** scan-time angle/circle filtering previously used only the original input angle-equality keys, not those induced by metrically inferred equalities (e.g. base angles of an isosceles triangle forced by product cancellation). All lanes now use augmented scan keys. This eliminates large classes of object-hit explosions caused by hidden kite symmetry.
 
 Fleet restarted as generation Q (`cmQ`, `g49`, `tgA`, `ifZ`, `inQ`); focused anchored-interior lanes now rejection-sample for an outer `C/D/E` hinge coupling plus a nonlinear extra materially involving `F`. Still no clean survivor.
+
+## 2026-12-10 05:35-06:20 AEDT — test-solve kills despite clean necessity validation
+
+**Kill: `g6w90-f8` sine-area one-liner.** Family `AB=BC=CD`, `∠BCD=∠AEC`, `[ACE]=[BCD]` with output `AB·BC=AE·CE`. Since `BC=CD=AB`, the area formula immediately gives
+`[BCD]=½ AB² sin∠BCD` and `[ACE]=½ AE·CE sin∠AEC`; equal areas and equal included angles imply `AE·CE=AB²` in one step. Added the reverse sine-area screen (`area_angle_product_trivial`); the old filter only handled the inverse direction.
+
+**Kill: `g6w90-f17` Ptolemy-looking length sum — short sine-rule proof.** Family `AB=BC=CD`, `∠CBE=∠ACD=x`, `∠BEC=2∠CAD=2θ`; output reduces (using the three equal lengths) to `BE+CE=AC`. In triangle `BCE`, the sine rule gives
+`BE+CE = BC( sin(x+2θ)+sin x)/sin 2θ = BC sin(x+θ)/sin θ`.
+In triangle `ACD`, `∠ADC=180°-x-θ`, so the sine rule gives
+`AC = CD sin(x+θ)/sin θ`.
+Since `BC=CD`, the result follows. Four lines of sine rule; dead under the absolute test-solve discipline even though fp64 necessity validation had `ndecoy=0` for every condition.
+
+**Kill: `g6w90-f57` hidden cyclic `ABDE` — 3-line supplementary angle chase.** `BC=CD` gives `∠BDC=∠CBD`; input `∠BDC=½∠BDE` gives `∠BDE=2∠BDC`; triangle `BCD` therefore yields `∠BCD+∠BDE=180°`. Since input `∠BAE=∠BCD`, we get `∠BAE+∠BDE=180°`, hence `A,B,D,E` concyclic. Added a supplementary-chord cyclic screen for this isosceles-plus-halving pattern.
+
+**Kill: `g6w90-f93` forced equilateral/rigid chain.** Input `∠CBD=∠BCD` forces `BD=CD`; with `AB=BC=CD` and product cancellation from `BE·AB=BC·BD`, the metric closure makes triangle `BCD` equilateral and additionally `AB=BE` equal to its side. The `ACDE` concyclicity and Ptolemy scan hits are rigid equilateral artifacts. Added `forced-equilateral` screening after metric equality closure.
+
+**General affine syzygy screen.** `g51w80-f5` (`areasum ACE+ABC=ACD+BDE`, `area CDE=ABE`, length-sum decoy) output `AB∥CD`. Shoelace linear algebra shows the first two inputs combine exactly to `AB×CD=0`; focused fp64 validation confirmed the length-sum condition was a total decoy. Added exact coefficient-matrix linear-span screening for parallelism forced purely by input area forms.
+
+Additional structural upgrades: rigorous fan-angle linear algebra (including subtraction/bisector consequences at hull vertices), augmented scan keys everywhere, object-explosion threshold, randomized equal-length chain backbones rather than fixed `AB=BC=CD`, and structured backward-invention lanes around the G5 reflection mechanism. Fleet restarted as generation V. No clean survivor.

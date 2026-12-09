@@ -354,14 +354,12 @@ def rand_gpu_conds(rng,n,k):
             usedkeys.add(key);conds.append((t,t1,t2))
         elif t=='ptol':
             ss=[str(segs[int(x)]) for x in rng.choice(len(segs),size=6,replace=False)]
-            ss=[segs[int(x)] for x in ss]
             if classical_ptolemy_pattern(ss,n):continue
             key=(t,)+tuple(ss)
             if key in usedkeys:continue
             usedkeys.add(key);conds.append(key)
         elif t=='prod3':
             ss=[str(segs[int(x)]) for x in rng.choice(len(segs),size=6,replace=False)]
-            ss=[segs[int(x)] for x in ss]
             # exact alternating cyclic-hexagon Ceva pattern is a known one-step theorem; reject it
             if n==6 and tuple(ss) in [('AB','CD','EF','BC','DE','FA'),('BC','DE','FA','AB','CD','EF')]:continue
             key=(t,)+tuple(ss)
@@ -369,7 +367,7 @@ def rand_gpu_conds(rng,n,k):
             usedkeys.add(key);conds.append(key)
         else:
             ss=[str(segs[int(x)]) for x in rng.choice(len(segs),size=4,replace=False)]
-            s1,s2,s3,s4=[segs[int(x)] for x in ss]
+            s1,s2,s3,s4=ss
             key=(t,s1,s2,s3,s4)
             conds.append(key)
     if len(conds)==k:
@@ -481,7 +479,7 @@ def vprod_similarity_trivial(hit,simaps):
             if hp==need:return True
     return False
 
-def input_keys_and_filters(conds,n):
+def input_keys_and_filters(conds,n,skip_centers=frozenset()):
     inputkeys=set()
     inputanglekeys=set()  # bare sorted angle-pair keys, including trivial transitive consequences
     for c in conds:
@@ -691,6 +689,11 @@ def input_keys_and_filters(conds,n):
                     key=tuple(sorted([a1,a2]))
                     if key not in inputanglekeys:
                         inputanglekeys.add(key);changed=True
+    # rigorous linear fan-angle addition closure at hull vertices
+    for t1,t2 in combinations(triples,2):
+        key=tuple(sorted([t1,t2]))
+        if key not in inputanglekeys and fan_angle_linear_trivial(conds,t1,t2,n,skip_centers):
+            inputanglekeys.add(key)
     # transitive closure over every trivial/input angle-equality relation collected above
     gp={}
     def gfind(x):
@@ -913,6 +916,39 @@ def area_product_angle_trivial(conds,hit):
     return False
 
 
+def area_angle_product_trivial(conds,hit,n):
+    """Direct sine-area collapse: if two input triangles have equal area and their included
+    angles are input-equal, then the products of the enclosing side pairs are equal.
+    Equality of side lengths is quotiented through explicit input equalities."""
+    if hit[0]!='vprod':return False
+    V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)]
+    parent={s:s for s in segs}
+    def find(x):
+        while parent[x]!=x:parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb:parent[rb]=ra
+    for c in conds:
+        if c[0]=='eq' and c[1] in parent and c[2] in parent:union(canonical_seg(*c[1]),canonical_seg(*c[2]))
+    def rep(s):return find(canonical_seg(*s))
+    left={rep(hit[1][0]),rep(hit[1][1])};right={rep(hit[2][0]),rep(hit[2][1])}
+    for ca in conds:
+        if ca[0]!='area':continue
+        trs=[]
+        for tt in [ca[1],ca[2]]:
+            verts=list(tt);opts=[]
+            for v in verts:
+                u,w=[x for x in verts if x!=v]
+                opts.append((v,{rep(v+u),rep(v+w)},canonical_angle(u+v+w)))
+            trs.append(opts)
+        for v1,p1,a1 in trs[0]:
+            for v2,p2,a2 in trs[1]:
+                if {frozenset(p1),frozenset(p2)}=={frozenset(left),frozenset(right)}:
+                    if input_implies_angle_equality(conds,a1,a2) or fan_angle_linear_trivial(conds,a1,a2,n):return True
+    return False
+
+
 def ang2_bisector_trivial(conds,hit):
     """If an input says one ray halves an angle at B, equality of the two bisector parts is tautological."""
     if hit[0]!='vang':return False
@@ -930,6 +966,59 @@ def ang2_bisector_trivial(conds,hit):
         if not mid or not outer:continue
         pair=(canonical_angle(a+b+mid),canonical_angle(mid+b+outer))
         if tuple(sorted([x,y]))==tuple(sorted(pair)):return True
+    return False
+
+
+def chord_arc_relation(p,q,u,v,n):
+    """For hull vertices in convex order, return 'same' or 'opposite' according to the arcs
+    of chord uv containing p,q. Interior points are not handled."""
+    V=VALL[:n]
+    if len({p,q,u,v})<4 or any(x not in V for x in (p,q,u,v)):return None
+    idx={x:V.index(x) for x in (p,q,u,v)}
+    a,b=idx[u],idx[v]
+    def on_forward(x):
+        # positions strictly along circular order a -> b
+        return (idx[x]-a)%n < (b-a)%n and idx[x]!=a
+    fp=on_forward(p);fq=on_forward(q)
+    return 'same' if fp==fq else 'opposite'
+
+def isosceles_half_supplement_pairs(conds,n):
+    """Infer supplementary angle pairs from an isosceles triangle: apex angle plus twice a
+    base angle is 180. Detect when an input angle equals the apex and an input half-angle
+    condition makes another angle twice a base angle."""
+    V=VALL[:n];out=set()
+    # explicit equal sides xy=xz, apex x, base endpoints y,z
+    for c in conds:
+        if c[0]!='eq':continue
+        s1,s2=canonical_seg(*c[1]),canonical_seg(*c[2])
+        common=set(s1)&set(s2)
+        if len(common)!=1:continue
+        x=list(common)[0];y=(set(s1)-{x}).pop();z=(set(s2)-{x}).pop()
+        apex=canonical_angle(y+x+z)
+        base1=canonical_angle(x+y+z)  # at y
+        base2=canonical_angle(x+z+y)  # at z
+        for ca in conds:
+            if ca[0]!='ang':continue
+            for alpha in [ca[1],ca[2]]:
+                other=ca[2] if alpha==ca[1] else ca[1]
+                if not (input_implies_angle_equality(conds,alpha,apex) or fan_angle_linear_trivial(conds,alpha,apex,n)):continue
+                # alpha is the apex angle (possibly transitively)
+                if alpha!=apex and other!=apex:pass
+                for cb in conds:
+                    if cb[0]!='ang2':continue
+                    big,small=cb[1],cb[2]
+                    if input_implies_angle_equality(conds,small,base1) or input_implies_angle_equality(conds,small,base2) or fan_angle_linear_trivial(conds,small,base1,n) or fan_angle_linear_trivial(conds,small,base2,n):
+                        out.add(tuple(sorted([alpha,big])))
+    return out
+
+def supplementary_chord_concyc_trivial(conds,hit,n):
+    if hit[0]!='vconcyc4':return False
+    for a1,a2 in isosceles_half_supplement_pairs(conds,n):
+        if len(a1)!=3 or len(a2)!=3:continue
+        chord1=''.join(sorted(a1[0]+a1[2]));chord2=''.join(sorted(a2[0]+a2[2]))
+        if chord1!=chord2:continue
+        u,v=chord1[0],chord1[1];p,q=a1[1],a2[1]
+        if chord_arc_relation(p,q,u,v,n)=='opposite' and ''.join(sorted({u,v,p,q}))==hit[1]:return True
     return False
 
 
@@ -1220,7 +1309,7 @@ def implied_equalities_metric(conds,n):
                 # sides cen-a and cen-b are equal iff angles at b and a opposite them are equal
                 x=canonical_angle(cen+b+a)
                 y=canonical_angle(cen+a+b)
-                if x!=y and input_implies_angle_equality(conds,x,y):
+                if x!=y and (input_implies_angle_equality(conds,x,y) or fan_angle_linear_trivial(conds,x,y,n)):
                     key=tuple(sorted([canonical_seg(cen,a),canonical_seg(cen,b)]))
                     if key[0]!=key[1] and not any(c2[0]=='eq' and tuple(sorted([c2[1],c2[2]]))==key for c2 in base):
                         base.append(('eq',key[0],key[1]));inferred.add(key);changed=True
@@ -1596,6 +1685,55 @@ def affine_rank2_areasum(cond,n):
     return affine_rank2_areasum_terms([(cond[1],1),(cond[2],1),(cond[3],-1),(cond[4],-1)],n)
 
 
+def fan_angle_vectors(angles,n,skip_centers=frozenset()):
+    """Linear representations of hull-vertex angles as sums of adjacent fan gaps.
+    Returns (vector-list, usable-mask). Interior-point-centered angles are excluded because
+    their ray order is not fixed by the hull order."""
+    V=VALL[:n]
+    # variables are (center,gap-index); flatten densely
+    var={};cnt=0;orders={}
+    for cen in V:
+        vi=V.index(cen);others=[V[(vi+1+q)%n] for q in range(n-1)]
+        orders[cen]={x:i for i,x in enumerate(others)}
+        for j in range(n-2):var[(cen,j)]=cnt;cnt+=1
+    rows=[];ok=[]
+    for t in angles:
+        vv=np.zeros(cnt);good=len(t)==3 and t[1] in V and t[1] not in skip_centers
+        if good:
+            cen=t[1];pos=orders[cen]
+            if t[0] in pos and t[2] in pos:
+                a,b=sorted([pos[t[0]],pos[t[2]]])
+                for j in range(a,b):vv[var[(cen,j)]]=1.0
+            else:good=False
+        rows.append(vv);ok.append(good)
+    return rows,ok
+
+def fan_angle_linear_trivial(conds,x,y,n,skip_centers=frozenset()):
+    """Detect angle equalities forced by linear fan-angle addition plus input angle/half-angle
+    equalities. This is a rigorous convex-hull angle-chase fragment (no metric content)."""
+    if x==y:return True
+    angles=[];rows=[]
+    # collect every angle appearing in inputs/target
+    for c in conds:
+        if c[0] in ('ang','ang2'):angles += [c[1],c[2]]
+    angles += [x,y]
+    angles=list(dict.fromkeys(angles))
+    vec,ok=fan_angle_vectors(angles,n,skip_centers);amap={t:i for i,t in enumerate(angles)}
+    if not ok[amap[x]] or not ok[amap[y]]:return False
+    eqrows=[]
+    for c in conds:
+        if c[0]=='ang':
+            i,j=amap[c[1]],amap[c[2]]
+            if ok[i] and ok[j]:eqrows.append(vec[i]-vec[j])
+        elif c[0]=='ang2':
+            i,j=amap[c[1]],amap[c[2]]
+            if ok[i] and ok[j]:eqrows.append(vec[i]-2*vec[j])
+    tv=vec[amap[x]]-vec[amap[y]]
+    if not eqrows:return False
+    R=np.array(eqrows,dtype=float)
+    return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(np.vstack([R,tv]),tol=1e-9)
+
+
 def side_angle_collinearity_trivial(conds,hit,n):
     """If input angles force ∠UVR=∠WVR where VR is a polygon side, then in a convex
     configuration U,W lie in the same half-plane and the rays VU,VW coincide: U,V,W collinear.
@@ -1615,16 +1753,68 @@ def side_angle_collinearity_trivial(conds,hit,n):
     return False
 
 
+def cross_segment_coeff_matrix(s1,s2,n):
+    V=VALL[:n];ix={v:i for i,v in enumerate(V)}
+    a,b=[ix[x] for x in s1];c,d=[ix[x] for x in s2]
+    M=np.zeros((n,n))
+    def add(i,j,val):
+        if i==j:return
+        if i<j:M[i,j]+=val;M[j,i]-=val
+        else:M[j,i]-=val;M[i,j]+=val
+    # (b-a) cross (d-c)
+    add(b,d,1);add(b,c,-1);add(a,d,-1);add(a,c,1)
+    return M
+
+def area_condition_matrix(c,n):
+    if c[0]=='area':
+        return areasum_coeff_matrix([(c[1],1),(c[2],-1)],n)
+    if c[0]=='areasum':
+        return areasum_coeff_matrix([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)],n)
+    return None
+
+def parallel_area_linear_trivial(conds,hit,n):
+    """If cross(u,v) is an exact linear combination of input oriented-area forms,
+    the parallelism follows by pure bilinear algebra (before any geometry)."""
+    if hit[0]!='vpara':return False
+    T=cross_segment_coeff_matrix(hit[1],hit[2],n).reshape(-1)
+    rows=[]
+    for c in conds:
+        M=area_condition_matrix(c,n)
+        if M is not None:rows.append(M.reshape(-1))
+    if not rows:return False
+    R=np.array(rows,dtype=float)
+    return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(np.vstack([R,T]),tol=1e-9)
+
+
 def hidden_parallel_scan_trivial(conds,hit,n):
     if hit[0]=='vareasum':
         hc=('areasum',''.join(hit[1][0]),''.join(hit[1][1]),''.join(hit[2][0]),''.join(hit[2][1]))
         return hidden_parallel_areasum(hc,n) is not None or affine_rank2_areasum(hc,n)
     if hit[0]=='vpara':
+        if parallel_area_linear_trivial(conds,hit,n):return True
         hp={tuple(sorted(hit[1])),tuple(sorted(hit[2]))}
         for c in conds:
             q=hidden_parallel_areasum(c,n)
             if q is not None and {tuple(sorted(q[0])),tuple(sorted(q[1]))}==hp:return True
     return False
+
+
+def forced_equilateral_triangles(conds,n):
+    V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)]
+    parent={s:s for s in segs}
+    def find(x):
+        while parent[x]!=x:parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb:parent[rb]=ra
+    for c in conds:
+        if c[0]=='eq' and c[1] in parent and c[2] in parent:union(c[1],c[2])
+    out=[]
+    for tri in combinations(V,3):
+        ss=[canonical_seg(*x) for x in combinations(tri,2)]
+        if find(ss[0])==find(ss[1])==find(ss[2]):out.append(''.join(tri))
+    return out
 
 
 def forced_reflection_axes(conds,n):
@@ -1861,6 +2051,8 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         impeq,augconds=implied_equalities_metric(conds,n)
         axes=forced_reflection_axes(augconds,n)
         if axes:print(tag,'forced-reflection-axis',axes,flush=True);continue
+        eqtris=forced_equilateral_triangles(augconds,n)
+        if eqtris:print(tag,'forced-equilateral',eqtris,flush=True);continue
         scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(augconds,n)
         if scantrivialquads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads),flush=True);continue
         vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst]
@@ -1884,10 +2076,11 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         if structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
         if angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n)
-        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and input_implies_angle_equality(conds,h[1],h[2])) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
-        vcommon={h for h in vcommon if not side_angle_collinearity_trivial(augconds,h,n) and not multiplicative_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
+        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and (input_implies_angle_equality(conds,h[1],h[2]) or fan_angle_linear_trivial(conds,h[1],h[2],n))) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not area_angle_product_trivial(augconds,h,n) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(augconds,h,n) and not supplementary_chord_concyc_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
+        vcommon={h for h in vcommon if not side_angle_collinearity_trivial(augconds,h,n) and not multiplicative_trivial(augconds,h,n) and not supplementary_chord_concyc_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
         ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,augconds)}
         ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds)}
+        if len(ocommon)>100:print(tag,'object-explosion',len(ocommon),flush=True);continue
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)
             for c in sorted(vcommon)[:10]: print('  VHIT',tag,c,flush=True)
