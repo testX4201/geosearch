@@ -1,0 +1,324 @@
+tgw95-f0-n5 barren
+tgw95-f1-n5 underdet 0
+tgw95-f2-n5 underdet 0
+tgw95-f3-n5 CONDS [('ang', 'AEB', 'BED'), ('ang2', 'BCE', 'ABD'), ('eq', 'BC', 'CE')] VHITS 1 AHITS 3 OHITS 7
+  VHIT tgw95-f3-n5 ('vpara', 'AB', 'CE')
+  AHIT tgw95-f3-n5 ('vang', 'ABE', 'BEC')
+  AHIT tgw95-f3-n5 ('vang', 'ABE', 'CBE')
+  AHIT tgw95-f3-n5 ('vang', 'ACE', 'BAC')
+  OHIT tgw95-f3-n5 ('concyc', 'XAEBC,OABE', 'AC')
+  OHIT tgw95-f3-n5 ('linecoin', 'pDAB,pDCE')
+  OHIT tgw95-f3-n5 ('pencil', 'BC,DE,pABE')
+  OHIT tgw95-f3-n5 ('pencil', 'BE,gA,gC,gD')
+  OHIT tgw95-f3-n5 ('pencil', 'pABE,pBDE,pEBC')
+  OHIT tgw95-f3-n5 ('pencil', 'pCDE,pDAB,pECD')
+  OHIT tgw95-f3-n5 ('perp', 'XABDE,XAEBC', 'BE')
+tgw95-f4-n5 CONDS [('prod', 'AC', 'AD', 'AB', 'BC'), ('sum', 'AE', 'BC', 'AD', 'DE'), ('para', 'BC', 'DE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT tgw95-f4-n5 ('linecoin', 'pABC,pADE')
+  OHIT tgw95-f4-n5 ('pencil', 'pABC,pDAE,pEAD')
+tgw95-f5-n5 underdet 5
+tgw95-f6-n5 barren
+tgw95-f7-n5 underdet 0
+tgw95-f8-n5 underdet 0
+tgw95-f9-n5 barren
+tgw95-f10-n5 underdet 0
+tgw95-f11-n5 underdet 0
+tgw95-f12-n5 barren
+tgw95-f14-n5 underdet 0
+tgw95-f15-n5 CONDS [('eq', 'BC', 'AB'), ('prod', 'BD', 'DE', 'AD', 'AE'), ('para', 'BC', 'AD')] VHITS 0 AHITS 2 OHITS 12
+  AHIT tgw95-f15-n5 ('vang', 'ACD', 'CAE')
+  AHIT tgw95-f15-n5 ('vang', 'BAE', 'BCD')
+  OHIT tgw95-f15-n5 ('coll3', 'OABC', 'OACE', 'XAECD')
+  OHIT tgw95-f15-n5 ('concyc', 'XABCD,OACD', 'BD')
+  OHIT tgw95-f15-n5 ('concyc', 'XAECD,OACD', 'AD')
+  OHIT tgw95-f15-n5 ('concyc', 'XAECD,OACE', 'CE')
+  OHIT tgw95-f15-n5 ('linecoin', 'pEAD,pEBC')
+  OHIT tgw95-f15-n5 ('para', 'XABCD,XAEBC', 'AC')
+  OHIT tgw95-f15-n5 ('pencil', 'AE,CD,gB')
+  OHIT tgw95-f15-n5 ('pencil', 'gB,pACD,pCAE')
+  OHIT tgw95-f15-n5 ('pencil', 'pBCE,pCBE,pEAD')
+  OHIT tgw95-f15-n5 ('perp', 'XAECD,OABC', 'AC')
+tgw95-f16-n5 CONDS [('prod', 'AC', 'AD', 'CE', 'CD'), ('ang', 'ACE', 'ADC'), ('sum', 'BE', 'AC', 'CE', 'CD')] VHITS 1 AHITS 3 OHITS 5
+  VHIT tgw95-f16-n5 ('veq', 'AB', 'BC')
+  AHIT tgw95-f16-n5 ('vang', 'ACB', 'BAC')
+  AHIT tgw95-f16-n5 ('vang', 'BAE', 'BCD')
+  AHIT tgw95-f16-n5 ('vprod', ('AC', 'CE'), ('AD', 'AE'))
+  OHIT tgw95-f16-n5 ('linecoin', 'gB,pBAC')
+  OHIT tgw95-f16-n5 ('para', 'XABCD,XAEBC', 'AC')
+  OHIT tgw95-f16-n5 ('pencil', 'AE,CD,gB')
+  OHIT tgw95-f16-n5 ('pencil', 'gB,pABC,pCAB')
+  OHIT tgw95-f16-n5 ('pencil', 'gB,pACD,pCAE')
+tgw95-f17-n5 barren
+tgw95-f18-n5 underdet 0
+tgw95-f19-n5 underdet 7
+tgw95-f20-n5 barren
+tgw95-f22-n5 underdet 4
+tgw95-f23-n5 CONDS [('area', 'ACD', 'BCE'), ('area', 'ABD', 'BCE'), ('eq', 'BE', 'CE')] VHITS 1 AHITS 2 OHITS 1
+  VHIT tgw95-f23-n5 ('vpara', 'AD', 'BC')
+  AHIT tgw95-f23-n5 ('vang', 'ACB', 'CAD')
+  AHIT tgw95-f23-n5 ('vang', 'ADB', 'CBD')
+  OHIT tgw95-f23-n5 ('concyc', 'XADBE,XADCE', 'BC')
+tgw95-f24-n5 underdet 0
+tgw95-f25-n5 barren
+tgw95-f26-n5 underdet 0
+tgw95-f27-n5 underdet 6
+tgw95-f28-n5 CONDS [('ang2', 'CAD', 'DAE'), ('prod', 'CD', 'BC', 'BE', 'DE'), ('eq', 'BC', 'DE')] VHITS 2 AHITS 6 OHITS 18
+  VHIT tgw95-f28-n5 ('vpara', 'BC', 'DE')
+  VHIT tgw95-f28-n5 ('vpara', 'BE', 'CD')
+  AHIT tgw95-f28-n5 ('vang', 'BCD', 'BED')
+  AHIT tgw95-f28-n5 ('vang', 'BCE', 'CED')
+  AHIT tgw95-f28-n5 ('vang', 'BDC', 'DBE')
+  AHIT tgw95-f28-n5 ('vang', 'BDE', 'CBD')
+  AHIT tgw95-f28-n5 ('vang', 'BEC', 'DCE')
+  AHIT tgw95-f28-n5 ('vang', 'CBE', 'CDE')
+  OHIT tgw95-f28-n5 ('coll3', 'OABD', 'OBCD', 'XBDCE')
+  OHIT tgw95-f28-n5 ('coll3', 'OABD', 'OBDE', 'XBDCE')
+  OHIT tgw95-f28-n5 ('coll3', 'OACE', 'OBCE', 'XBDCE')
+  OHIT tgw95-f28-n5 ('coll3', 'OACE', 'OCDE', 'XBDCE')
+  OHIT tgw95-f28-n5 ('coll3', 'OBCD', 'OBDE', 'XBDCE')
+  OHIT tgw95-f28-n5 ('coll3', 'OBCE', 'OCDE', 'XBDCE')
+  OHIT tgw95-f28-n5 ('linecoin', 'pABC,pADE')
+  OHIT tgw95-f28-n5 ('linecoin', 'pABE,pACD')
+  OHIT tgw95-f28-n5 ('mid', 'XBDCE', 'BD')
+  OHIT tgw95-f28-n5 ('mid', 'XBDCE', 'CE')
+tgw95-f29-n5 barren
+tgw95-f30-n5 barren
+tgw95-f32-n5 underdet 0
+tgw95-f33-n5 barren
+tgw95-f34-n5 underdet 0
+tgw95-f35-n5 barren
+tgw95-f36-n5 barren
+tgw95-f37-n5 barren
+tgw95-f38-n5 underdet 0
+tgw95-f39-n5 barren
+tgw95-f40-n5 underdet 0
+tgw95-f41-n5 barren
+tgw95-f42-n5 cyclic-input-trivial ['ACDE']
+tgw95-f43-n5 underdet 0
+tgw95-f44-n5 barren
+tgw95-f45-n5 underdet 0
+tgw95-f46-n5 barren
+tgw95-f47-n5 underdet 0
+tgw95-f48-n5 CONDS [('sum', 'AD', 'BD', 'BE', 'BC'), ('area', 'BCE', 'ADE'), ('eq', 'CD', 'DE')] VHITS 0 AHITS 2 OHITS 9
+  AHIT tgw95-f48-n5 ('vang', 'AEC', 'BCE')
+  AHIT tgw95-f48-n5 ('vang', 'AED', 'BCD')
+  OHIT tgw95-f48-n5 ('coll3', 'OACE', 'OBCE', 'XAEBC')
+  OHIT tgw95-f48-n5 ('coll3', 'OACE', 'OCDE', 'XAEBC')
+  OHIT tgw95-f48-n5 ('coll3', 'OBCE', 'OCDE', 'XAEBC')
+  OHIT tgw95-f48-n5 ('concyc', 'XAEBC,OBCE', 'BE')
+  OHIT tgw95-f48-n5 ('pencil', 'AE,BC,gD')
+  OHIT tgw95-f48-n5 ('pencil', 'gD,pCAE,pEBC')
+  OHIT tgw95-f48-n5 ('perp', 'XAEBC,OACE', 'CE')
+  OHIT tgw95-f48-n5 ('perp', 'XAEBC,OBCE', 'CE')
+  OHIT tgw95-f48-n5 ('perp', 'XAEBC,OCDE', 'CE')
+tgw95-f49-n5 barren
+tgw95-f50-n5 underdet 0
+tgw95-f51-n5 barren
+tgw95-f52-n5 underdet 0
+tgw95-f53-n5 barren
+tgw95-f54-n5 CONDS [('eq', 'BC', 'AE'), ('sum', 'BC', 'AD', 'AE', 'CD'), ('prod', 'BC', 'AC', 'DE', 'CE')] VHITS 0 AHITS 3 OHITS 0
+  AHIT tgw95-f54-n5 ('vang', 'ACD', 'CAD')
+  AHIT tgw95-f54-n5 ('vprod', ('AD', 'AE'), ('BC', 'CD'))
+  AHIT tgw95-f54-n5 ('vprod', ('AD', 'BC'), ('AE', 'CD'))
+tgw95-f55-n5 underdet 0
+tgw95-f56-n5 barren
+tgw95-f57-n5 underdet 0
+tgw95-f58-n5 underdet 0
+tgw95-f59-n5 barren
+tgw95-f60-n5 underdet 0
+tgw95-f61-n5 underdet 0
+tgw95-f62-n5 underdet 0
+tgw95-f63-n5 underdet 0
+tgw95-f64-n5 underdet 3
+tgw95-f65-n5 underdet 0
+tgw95-f66-n5 barren
+tgw95-f67-n5 underdet 0
+tgw95-f68-n5 underdet 1
+tgw95-f69-n5 barren
+tgw95-f70-n5 barren
+tgw95-f71-n5 barren
+tgw95-f72-n5 underdet 0
+tgw95-f73-n5 CONDS [('ang2', 'BDE', 'ADB'), ('prod', 'CE', 'BE', 'CD', 'BC'), ('ang', 'CDE', 'ABD')] VHITS 0 AHITS 1 OHITS 0
+  AHIT tgw95-f73-n5 ('vang', 'ADB', 'ADE')
+tgw95-f74-n5 barren
+tgw95-f75-n5 underdet 0
+tgw95-f76-n5 underdet 0
+tgw95-f77-n5 underdet 5
+tgw95-f78-n5 CONDS [('ang', 'ABE', 'ADC'), ('eq', 'BE', 'AE'), ('ang', 'BCE', 'BAD')] VHITS 0 AHITS 1 OHITS 0
+  AHIT tgw95-f78-n5 ('vang', 'AEC', 'BCD')
+tgw95-f79-n5 barren
+tgw95-f80-n5 barren
+tgw95-f81-n5 barren
+tgw95-f82-n5 barren
+tgw95-f83-n5 barren
+tgw95-f84-n5 underdet 4
+tgw95-f85-n5 underdet 6
+tgw95-f87-n5 underdet 0
+tgw95-f88-n5 underdet 0
+tgw95-f89-n5 CONDS [('ang', 'AEC', 'ACB'), ('ang', 'CDE', 'BAE'), ('sum', 'BD', 'BE', 'AD', 'AC')] VHITS 1 AHITS 2 OHITS 12
+  VHIT tgw95-f89-n5 ('veq', 'AE', 'DE')
+  AHIT tgw95-f89-n5 ('vang', 'ADC', 'BAD')
+  AHIT tgw95-f89-n5 ('vang', 'ADE', 'DAE')
+  OHIT tgw95-f89-n5 ('coll3', 'OABD', 'OACD', 'XABCD')
+  OHIT tgw95-f89-n5 ('coll3', 'OACD', 'OADE', 'XABCD')
+  OHIT tgw95-f89-n5 ('concyc', 'XABCD,OABD', 'BD')
+  OHIT tgw95-f89-n5 ('concyc', 'XABCD,OACD', 'AC')
+  OHIT tgw95-f89-n5 ('linecoin', 'gE,pEAD')
+  OHIT tgw95-f89-n5 ('para', 'XABDE,XAECD', 'AD')
+  OHIT tgw95-f89-n5 ('pencil', 'AB,CD,gE')
+  OHIT tgw95-f89-n5 ('pencil', 'gE,pACD,pDAB')
+  OHIT tgw95-f89-n5 ('pencil', 'gE,pADE,pDAE')
+  OHIT tgw95-f89-n5 ('perp', 'XABCD,OABD', 'AD')
+tgw95-f90-n5 underdet 0
+tgw95-f91-n5 underdet 3
+tgw95-f92-n5 underdet 0
+tgw95-f93-n5 underdet 0
+tgw95-f94-n5 CONDS [('ang', 'ADB', 'BDC'), ('prod', 'AE', 'AD', 'BE', 'CD'), ('ang', 'BDC', 'CAD')] VHITS 0 AHITS 0 OHITS 6
+  OHIT tgw95-f94-n5 ('coll3', 'OABD', 'OADE', 'XACBD')
+  OHIT tgw95-f94-n5 ('coll3', 'OACD', 'OADE', 'XACBD')
+  OHIT tgw95-f94-n5 ('concyc', 'XACBD,OABD', 'AB')
+  OHIT tgw95-f94-n5 ('perp', 'XACBD,OABD', 'AD')
+  OHIT tgw95-f94-n5 ('perp', 'XACBD,OACD', 'AD')
+  OHIT tgw95-f94-n5 ('perp', 'XACBD,OADE', 'AD')
+tgw95-f95-n5 underdet 0
+tgw95-f96-n5 CONDS [('eq', 'AB', 'BC'), ('ang', 'CDE', 'ABD'), ('ang', 'BED', 'BCE')] VHITS 0 AHITS 3 OHITS 2
+  AHIT tgw95-f96-n5 ('vang', 'ACD', 'CAE')
+  AHIT tgw95-f96-n5 ('vang', 'AEC', 'DBE')
+  AHIT tgw95-f96-n5 ('vang', 'BAE', 'BCD')
+  OHIT tgw95-f96-n5 ('para', 'XABCD,XAEBC', 'AC')
+  OHIT tgw95-f96-n5 ('pencil', 'gB,pACD,pCAE')
+tgw95-f97-n5 barren
+tgw95-f98-n5 barren
+tgw95-f99-n5 barren
+tgw95-f100-n5 barren
+tgw95-f101-n5 underdet 0
+tgw95-f102-n5 CONDS [('prod', 'AB', 'BC', 'BD', 'CD'), ('sum', 'BC', 'AD', 'CE', 'AB'), ('eq', 'AD', 'CE')] VHITS 0 AHITS 5 OHITS 11
+  AHIT tgw95-f102-n5 ('vang', 'ACB', 'BAC')
+  AHIT tgw95-f102-n5 ('vang', 'ACD', 'CAE')
+  AHIT tgw95-f102-n5 ('vang', 'BAE', 'BCD')
+  AHIT tgw95-f102-n5 ('vprod', ('AB', 'AD'), ('BC', 'CE'))
+  AHIT tgw95-f102-n5 ('vprod', ('AB', 'CE'), ('AD', 'BC'))
+  OHIT tgw95-f102-n5 ('coll3', 'OABC', 'OACD', 'XAECD')
+  OHIT tgw95-f102-n5 ('coll3', 'OABC', 'OACE', 'XAECD')
+  OHIT tgw95-f102-n5 ('concyc', 'XAECD,OACD', 'AD')
+  OHIT tgw95-f102-n5 ('concyc', 'XAECD,OACE', 'CE')
+  OHIT tgw95-f102-n5 ('para', 'XABCD,XAEBC', 'AC')
+  OHIT tgw95-f102-n5 ('pencil', 'AE,CD,gB')
+  OHIT tgw95-f102-n5 ('pencil', 'gB,pABC,pCAB')
+  OHIT tgw95-f102-n5 ('pencil', 'gB,pACD,pCAE')
+  OHIT tgw95-f102-n5 ('perp', 'XAECD,OABC', 'AC')
+  OHIT tgw95-f102-n5 ('perp', 'XAECD,OACD', 'AC')
+tgw95-f103-n5 underdet 0
+tgw95-f104-n5 underdet 0
+tgw95-f105-n5 barren
+tgw95-f106-n5 CONDS [('prod', 'BE', 'AC', 'AB', 'BD'), ('sum', 'AE', 'BC', 'DE', 'AB'), ('ang', 'CED', 'BEC')] VHITS 0 AHITS 1 OHITS 9
+  AHIT tgw95-f106-n5 ('vang', 'BCD', 'CDE')
+  OHIT tgw95-f106-n5 ('coll3', 'OACD', 'OBCD', 'XBCDE')
+  OHIT tgw95-f106-n5 ('coll3', 'OACD', 'OCDE', 'XBCDE')
+  OHIT tgw95-f106-n5 ('coll3', 'OBCD', 'OCDE', 'XBCDE')
+  OHIT tgw95-f106-n5 ('concyc', 'XBCDE,OBCD', 'BD')
+  OHIT tgw95-f106-n5 ('concyc', 'XBCDE,OCDE', 'CE')
+  OHIT tgw95-f106-n5 ('para', 'XACBD,XADCE', 'CD')
+  OHIT tgw95-f106-n5 ('perp', 'XBCDE,OACD', 'CD')
+  OHIT tgw95-f106-n5 ('perp', 'XBCDE,OBCD', 'CD')
+  OHIT tgw95-f106-n5 ('perp', 'XBCDE,OCDE', 'CD')
+tgw95-f107-n5 CONDS [('eq', 'BC', 'AB'), ('prod', 'CD', 'DE', 'CE', 'AD'), ('ang2', 'ADB', 'BDC')] VHITS 0 AHITS 2 OHITS 1
+  AHIT tgw95-f107-n5 ('vang', 'ACD', 'CAE')
+  AHIT tgw95-f107-n5 ('vang', 'BAE', 'BCD')
+  OHIT tgw95-f107-n5 ('pencil', 'gB,pACD,pCAE')
+tgw95-f108-n5 barren
+tgw95-f109-n5 underdet 0
+tgw95-f110-n5 underdet 6
+tgw95-f111-n5 underdet 0
+tgw95-f112-n5 underdet 0
+tgw95-f113-n5 underdet 0
+tgw95-f114-n5 underdet 0
+tgw95-f115-n5 underdet 5
+tgw95-f116-n5 underdet 0
+tgw95-f117-n5 barren
+tgw95-f118-n5 underdet 0
+tgw95-f120-n5 underdet 0
+tgw95-f121-n5 barren
+tgw95-f122-n5 underdet 0
+tgw95-f123-n5 underdet 0
+tgw95-f124-n5 barren
+tgw95-f125-n5 underdet 6
+tgw95-f126-n5 barren
+tgw95-f127-n5 underdet 1
+tgw95-f128-n5 barren
+tgw95-f129-n5 barren
+tgw95-f130-n5 CONDS [('ang', 'BAD', 'DAE'), ('eq', 'AC', 'BE'), ('ang2', 'DAE', 'BDC')] VHITS 0 AHITS 1 OHITS 4
+  AHIT tgw95-f130-n5 ('vang', 'ADC', 'ADE')
+  OHIT tgw95-f130-n5 ('pencil', 'AB,CD,pEAD')
+  OHIT tgw95-f130-n5 ('pencil', 'AD,gB,gC,gE')
+  OHIT tgw95-f130-n5 ('pencil', 'pACD,pDAB,pEAD')
+  OHIT tgw95-f130-n5 ('perp', 'XABDE,XAECD', 'AD')
+tgw95-f131-n5 underdet 0
+tgw95-f132-n5 underdet 0
+tgw95-f133-n5 barren
+tgw95-f134-n5 underdet 0
+tgw95-f135-n5 underdet 0
+tgw95-f137-n5 barren
+tgw95-f138-n5 CONDS [('area', 'BDE', 'ABC'), ('prod', 'BC', 'AE', 'BE', 'CD'), ('ang', 'CBE', 'ACE')] VHITS 0 AHITS 1 OHITS 1
+  AHIT tgw95-f138-n5 ('vang', 'ACD', 'AEC')
+  OHIT tgw95-f138-n5 ('concyc', 'XACBE,XAECD', 'AD')
+tgw95-f139-n5 underdet 0
+tgw95-f140-n5 underdet 0
+tgw95-f141-n5 underdet 1
+tgw95-f142-n5 barren
+tgw95-f143-n5 barren
+tgw95-f144-n5 underdet 0
+tgw95-f145-n5 underdet 0
+tgw95-f146-n5 underdet 0
+tgw95-f147-n5 underdet 0
+tgw95-f148-n5 barren
+tgw95-f149-n5 underdet 0
+tgw95-f150-n5 underdet 0
+tgw95-f151-n5 underdet 0
+tgw95-f152-n5 CONDS [('ang', 'CAD', 'BEC'), ('ang2', 'BCE', 'ACB'), ('sum', 'BD', 'DE', 'AB', 'AE')] VHITS 0 AHITS 1 OHITS 0
+  AHIT tgw95-f152-n5 ('vang', 'ACB', 'ACE')
+tgw95-f153-n5 underdet 0
+tgw95-f154-n5 underdet 0
+tgw95-f155-n5 underdet 6
+tgw95-f156-n5 underdet 0
+tgw95-f157-n5 barren
+tgw95-f158-n5 underdet 0
+tgw95-f159-n5 underdet 0
+tgw95-f161-n5 barren
+tgw95-f162-n5 underdet 0
+tgw95-f163-n5 underdet 0
+tgw95-f164-n5 underdet 1
+tgw95-f165-n5 CONDS [('para', 'AE', 'CD'), ('ang', 'ADE', 'BDC'), ('prod', 'DE', 'BD', 'CE', 'BE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT tgw95-f165-n5 ('linecoin', 'pBAE,pBCD')
+  OHIT tgw95-f165-n5 ('pencil', 'pBAE,pCBD,pDBC')
+tgw95-f167-n5 underdet 7
+tgw95-f168-n5 CONDS [('sum', 'BE', 'AB', 'BD', 'AE'), ('prod', 'CE', 'AC', 'DE', 'CD'), ('para', 'AE', 'BD')] VHITS 0 AHITS 0 OHITS 2
+  OHIT tgw95-f168-n5 ('linecoin', 'pCAE,pCBD')
+  OHIT tgw95-f168-n5 ('pencil', 'pBCD,pCAE,pDBC')
+tgw95-f169-n5 underdet 0
+tgw95-f170-n5 barren
+tgw95-f171-n5 barren
+tgw95-f172-n5 underdet 0
+tgw95-f173-n5 underdet 0
+tgw95-f174-n5 underdet 0
+tgw95-f175-n5 underdet 0
+tgw95-f176-n5 CONDS [('sum', 'AD', 'BE', 'BC', 'AC'), ('eq', 'AB', 'BE'), ('para', 'CE', 'AB')] VHITS 0 AHITS 0 OHITS 3
+  OHIT tgw95-f176-n5 ('concyc', 'XACBE,OACE', 'BC')
+  OHIT tgw95-f176-n5 ('linecoin', 'pDAB,pDCE')
+  OHIT tgw95-f176-n5 ('pencil', 'pCDE,pDAB,pECD')
+tgw95-f177-n5 barren
+tgw95-f178-n5 underdet 0
+tgw95-f179-n5 underdet 7
+tgw95-f180-n5 underdet 0
+tgw95-f181-n5 underdet 5
+tgw95-f182-n5 underdet 1
+tgw95-f183-n5 underdet 0
+tgw95-f184-n5 underdet 0
+tgw95-f185-n5 barren
+tgw95-f186-n5 barren
+tgw95-f187-n5 barren
+tgw95-f188-n5 underdet 4
+tgw95-f189-n5 CONDS [('ang', 'BAD', 'BDC'), ('para', 'BD', 'AE'), ('sum', 'AD', 'AC', 'BE', 'AE')] VHITS 0 AHITS 1 OHITS 2
+  AHIT tgw95-f189-n5 ('vang', 'ADC', 'BAE')
+  OHIT tgw95-f189-n5 ('linecoin', 'pCAE,pCBD')
+  OHIT tgw95-f189-n5 ('pencil', 'pBCD,pCAE,pDBC')

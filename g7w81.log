@@ -1,0 +1,23 @@
+g6w81-f0-n5 barren
+g6w81-f1-n5 CONDS [('ang', 'CAE', 'BCD'), ('eq', 'BC', 'CD'), ('perp', 'AD', 'BC')] VHITS 0 AHITS 0 OHITS 5
+  OHIT g6w81-f1-n5 ('concyc', 'OACD,OACE', 'CE')
+  OHIT g6w81-f1-n5 ('concyc', 'OACD,OADE', 'DE')
+  OHIT g6w81-f1-n5 ('para', 'XAEBC,OACD', 'AE')
+  OHIT g6w81-f1-n5 ('para', 'XAEBD,OACD', 'AE')
+  OHIT g6w81-f1-n5 ('para', 'XAECD,OACD', 'AE')
+g6w81-f2-n5 barren
+g6w81-f3-n5 barren
+g6w81-f4-n5 barren
+g6w81-f5-n5 underdet 0
+g6w81-f6-n5 barren
+g6w81-f7-n5 CONDS [('ang', 'CBD', 'ACD'), ('prod', 'CE', 'AE', 'BC', 'DE'), ('ang', 'CDE', 'BCD')] VHITS 0 AHITS 0 OHITS 7
+  OHIT g6w81-f7-n5 ('coll3', 'OACD', 'OBCD', 'XBCDE')
+  OHIT g6w81-f7-n5 ('coll3', 'OACD', 'OCDE', 'XBCDE')
+  OHIT g6w81-f7-n5 ('coll3', 'OBCD', 'OCDE', 'XBCDE')
+  OHIT g6w81-f7-n5 ('concyc', 'XBCDE,OBCD', 'BD')
+  OHIT g6w81-f7-n5 ('perp', 'XBCDE,OACD', 'CD')
+  OHIT g6w81-f7-n5 ('perp', 'XBCDE,OBCD', 'CD')
+  OHIT g6w81-f7-n5 ('perp', 'XBCDE,OCDE', 'CD')
+g6w81-f8-n5 underdet 4
+g6w81-f9-n5 barren
+g6w81-f10-n5 barren

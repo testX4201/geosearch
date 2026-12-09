@@ -1,0 +1,19 @@
+cw71-f6-n6 underdet 0
+cw71-f19-n6 underdet 0
+cw71-f20-n6 underdet 0
+cw71-f25-n6 barren
+cw71-f30-n6 CONDS [('sum', 'EF', 'AC', 'AE', 'BC'), ('eq', 'BC', 'CE'), ('perp', 'DF', 'AC')] VHITS 0 AHITS 0 OHITS 15
+  OHIT cw71-f30-n6 ('concyc', 'XABCD,XACDE', 'AD')
+  OHIT cw71-f30-n6 ('concyc', 'XABCF,XACEF', 'AF')
+  OHIT cw71-f30-n6 ('concyc', 'XACBD,XAECD', 'AD')
+  OHIT cw71-f30-n6 ('concyc', 'XACBE,XBECD', 'AD')
+  OHIT cw71-f30-n6 ('concyc', 'XACBE,XBECF', 'AF')
+  OHIT cw71-f30-n6 ('concyc', 'XACBF,XAECF', 'AF')
+  OHIT cw71-f30-n6 ('concyc', 'XBDCF,XCDEF', 'DF')
+  OHIT cw71-f30-n6 ('concyc', 'XBECD,XBECF', 'DF')
+  OHIT cw71-f30-n6 ('concyc', 'XBFCD,XCFDE', 'DF')
+  OHIT cw71-f30-n6 ('para', 'XABCD,XACDE', 'BE')
+cw71-f35-n6 CONDS [('ang2', 'CAE', 'DBF'), ('sum', 'EF', 'BD', 'DF', 'AF'), ('perp', 'AC', 'BE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT cw71-f35-n6 ('linecoin', 'gD,pDCF')
+  OHIT cw71-f35-n6 ('pencil', 'gD,pCDF,pFCD')
+cw71-f41-n6 underdet 0

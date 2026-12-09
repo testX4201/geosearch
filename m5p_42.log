@@ -13,3 +13,118 @@ v3w42-f0-n5 CONDS [('eq', 'AB', 'AD'), ('para', 'BE', 'CD'), ('para', 'BC', 'DE'
   OHIT v3w42-f0-n5 ('coll3', 'OBCE', 'OCDE', 'XBDCE')
   OHIT v3w42-f0-n5 ('perp', 'XBDCE,OABD', 'BD')
   OHIT v3w42-f0-n5 ('perp', 'XBDCE,OACE', 'CE')
+v3w42-f1-n5 underdet 0
+v3w42-f2-n5 underdet 0
+v3w42-f3-n5 CONDS [('perp', 'AE', 'BD'), ('eq', 'AE', 'CE'), ('perp', 'AD', 'BC')] VHITS 0 OHITS 1
+  OHIT v3w42-f3-n5 ('concyc', 'XADBC,XAEBD', 'AB')
+v3w42-f4-n5 underdet 5
+v3w42-f5-n5 CONDS [('perp', 'AE', 'BC'), ('eq', 'AC', 'AE'), ('para', 'AE', 'BD')] VHITS 0 OHITS 3
+  OHIT v3w42-f5-n5 ('para', 'XABCD,OBCD', 'CD')
+  OHIT v3w42-f5-n5 ('para', 'XAECD,OBCD', 'CD')
+  OHIT v3w42-f5-n5 ('para', 'XBECD,OBCD', 'CD')
+v3w42-f6-n5 CONDS [('perp', 'AB', 'DE'), ('eq', 'BE', 'CD'), ('perp', 'AE', 'BD')] VHITS 1 OHITS 6
+  VHIT v3w42-f6-n5 ('vperp', 'AD', 'BE')
+  OHIT v3w42-f6-n5 ('concyc', 'XABDE,XADBE', 'AE')
+  OHIT v3w42-f6-n5 ('concyc', 'XABDE,XADBE', 'BD')
+  OHIT v3w42-f6-n5 ('concyc', 'XABDE,XAEBD', 'AD')
+  OHIT v3w42-f6-n5 ('concyc', 'XABDE,XAEBD', 'BE')
+  OHIT v3w42-f6-n5 ('concyc', 'XADBE,XAEBD', 'AB')
+  OHIT v3w42-f6-n5 ('concyc', 'XADBE,XAEBD', 'DE')
+v3w42-f7-n5 barren
+v3w42-f8-n5 underdet 0
+v3w42-f9-n5 underdet 0
+v3w42-f10-n5 underdet 0
+v3w42-f11-n5 CONDS [('eq', 'CD', 'CE'), ('perp', 'AC', 'BE'), ('perp', 'AD', 'CE')] VHITS 0 OHITS 1
+  OHIT v3w42-f11-n5 ('concyc', 'XACBE,XADCE', 'AE')
+v3w42-f12-n5 underdet 0
+v3w42-f13-n5 barren
+v3w42-f14-n5 underdet 0
+v3w42-f15-n5 barren
+v3w42-f16-n5 CONDS [('eq', 'BE', 'CD'), ('para', 'BE', 'CD'), ('perp', 'AE', 'CD')] VHITS 2 OHITS 12
+  VHIT v3w42-f16-n5 ('veq', 'BC', 'DE')
+  VHIT v3w42-f16-n5 ('vpara', 'BC', 'DE')
+  OHIT v3w42-f16-n5 ('coll3', 'OABD', 'OBCD', 'XBDCE')
+  OHIT v3w42-f16-n5 ('coll3', 'OABD', 'OBDE', 'XBDCE')
+  OHIT v3w42-f16-n5 ('coll3', 'OACE', 'OBCE', 'XBDCE')
+  OHIT v3w42-f16-n5 ('coll3', 'OACE', 'OCDE', 'XBDCE')
+  OHIT v3w42-f16-n5 ('coll3', 'OBCD', 'OBDE', 'XBDCE')
+  OHIT v3w42-f16-n5 ('coll3', 'OBCE', 'OCDE', 'XBDCE')
+  OHIT v3w42-f16-n5 ('para', 'XABCD,OABE', 'AB')
+  OHIT v3w42-f16-n5 ('para', 'XABCE,OABE', 'AB')
+v3w42-f17-n5 CONDS [('eq', 'BC', 'BD'), ('para', 'AC', 'DE'), ('perp', 'AC', 'BE')] VHITS 0 OHITS 3
+  OHIT v3w42-f17-n5 ('para', 'XACBD,OBDE', 'BD')
+  OHIT v3w42-f17-n5 ('para', 'XAEBD,OBDE', 'BD')
+  OHIT v3w42-f17-n5 ('para', 'XBDCE,OBDE', 'BD')
+v3w42-f18-n5 underdet 2
+v3w42-f19-n5 barren
+v3w42-f20-n5 underdet 0
+v3w42-f21-n5 underdet 0
+v3w42-f22-n5 underdet 0
+v3w42-f23-n5 underdet 0
+v3w42-f24-n5 CONDS [('para', 'AB', 'DE'), ('eq', 'AB', 'BC'), ('para', 'AE', 'BD')] VHITS 3 OHITS 12
+  VHIT v3w42-f24-n5 ('veq', 'AB', 'DE')
+  VHIT v3w42-f24-n5 ('veq', 'AE', 'BD')
+  VHIT v3w42-f24-n5 ('veq', 'BC', 'DE')
+  OHIT v3w42-f24-n5 ('coll3', 'OABD', 'OACD', 'XADBE')
+  OHIT v3w42-f24-n5 ('coll3', 'OABD', 'OADE', 'XADBE')
+  OHIT v3w42-f24-n5 ('coll3', 'OABE', 'OBCE', 'XADBE')
+  OHIT v3w42-f24-n5 ('coll3', 'OABE', 'OBDE', 'XADBE')
+  OHIT v3w42-f24-n5 ('coll3', 'OACD', 'OADE', 'XADBE')
+  OHIT v3w42-f24-n5 ('coll3', 'OBCE', 'OBDE', 'XADBE')
+  OHIT v3w42-f24-n5 ('concyc', 'XBDCE,OACE', 'BC')
+  OHIT v3w42-f24-n5 ('perp', 'XADBE,OABD', 'AD')
+v3w42-f25-n5 underdet 0
+v3w42-f26-n5 CONDS [('para', 'AB', 'CD'), ('para', 'AE', 'BC'), ('perp', 'BC', 'DE')] VHITS 0 OHITS 3
+  OHIT v3w42-f26-n5 ('para', 'XADBC,OADE', 'AD')
+  OHIT v3w42-f26-n5 ('para', 'XADBE,OADE', 'AD')
+  OHIT v3w42-f26-n5 ('para', 'XADCE,OADE', 'AD')
+v3w42-f27-n5 underdet 0
+v3w42-f28-n5 underdet 0
+v3w42-f29-n5 CONDS [('para', 'AE', 'CD'), ('eq', 'AC', 'AD'), ('para', 'AD', 'BC')] VHITS 0 OHITS 2
+  OHIT v3w42-f29-n5 ('concyc', 'XACBD,OBCD', 'AB')
+  OHIT v3w42-f29-n5 ('para', 'XABCD,XADCE', 'BE')
+v3w42-f30-n5 underdet 0
+v3w42-f31-n5 barren
+v3w42-f32-n5 barren
+v3w42-f33-n5 underdet 0
+v3w42-f34-n5 underdet 0
+v3w42-f35-n5 barren
+v3w42-f36-n5 underdet 0
+v3w42-f37-n5 underdet 0
+v3w42-f38-n5 CONDS [('eq', 'AB', 'DE'), ('para', 'AB', 'CD'), ('para', 'BC', 'DE')] VHITS 0 OHITS 1
+  OHIT v3w42-f38-n5 ('para', 'XADBC,XBECD', 'AE')
+v3w42-f39-n5 CONDS [('eq', 'BC', 'DE'), ('para', 'AB', 'CD'), ('para', 'AE', 'BC')] VHITS 0 OHITS 1
+  OHIT v3w42-f39-n5 ('para', 'XABCE,XADBC', 'DE')
+v3w42-f40-n5 barren
+v3w42-f41-n5 barren
+v3w42-f42-n5 underdet 1
+v3w42-f43-n5 underdet 2
+v3w42-f44-n5 underdet 0
+v3w42-f45-n5 CONDS [('eq', 'BD', 'DE'), ('para', 'AE', 'CD'), ('perp', 'AD', 'CE')] VHITS 0 OHITS 1
+  OHIT v3w42-f45-n5 ('concyc', 'XABCD,OABE', 'BD')
+v3w42-f46-n5 underdet 7
+v3w42-f47-n5 underdet 0
+v3w42-f48-n5 barren
+v3w42-f49-n5 underdet 0
+v3w42-f50-n5 CONDS [('eq', 'AB', 'AD'), ('para', 'AE', 'BC'), ('para', 'AB', 'DE')] VHITS 0 OHITS 3
+  OHIT v3w42-f50-n5 ('concyc', 'XADBE,OBDE', 'AE')
+  OHIT v3w42-f50-n5 ('concyc', 'XAECD,OBCD', 'AD')
+  OHIT v3w42-f50-n5 ('para', 'XABCE,XAEBD', 'CD')
+v3w42-f51-n5 barren
+v3w42-f52-n5 underdet 2
+v3w42-f53-n5 underdet 0
+v3w42-f54-n5 underdet 0
+v3w42-f55-n5 underdet 0
+v3w42-f56-n5 CONDS [('eq', 'AD', 'BD'), ('para', 'BD', 'CE'), ('para', 'AC', 'DE')] VHITS 0 OHITS 1
+  OHIT v3w42-f56-n5 ('para', 'XADCE,XBCDE', 'AB')
+v3w42-f57-n5 barren
+v3w42-f58-n5 CONDS [('para', 'AD', 'BC'), ('eq', 'AD', 'AE'), ('para', 'AC', 'DE')] VHITS 0 OHITS 12
+  OHIT v3w42-f58-n5 ('coll3', 'OABC', 'OACD', 'XAEBC')
+  OHIT v3w42-f58-n5 ('coll3', 'OABC', 'OACE', 'XAEBC')
+  OHIT v3w42-f58-n5 ('coll3', 'OACD', 'OACE', 'XAEBC')
+  OHIT v3w42-f58-n5 ('concyc', 'XAEBC,OABC', 'AB')
+  OHIT v3w42-f58-n5 ('concyc', 'XAEBC,OACE', 'CE')
+  OHIT v3w42-f58-n5 ('para', 'XACBD,XADCE', 'BE')
+  OHIT v3w42-f58-n5 ('perp', 'XAEBC,OABC', 'AC')
+  OHIT v3w42-f58-n5 ('perp', 'XAEBC,OABC', 'DE')
+v3w42-f59-n5 barren

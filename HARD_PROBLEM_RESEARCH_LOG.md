@@ -2363,3 +2363,11 @@ The rebiased m5 fleet (pentagon k=3 workers 40–45, hexagon k=3 workers 46–49
 
 ### Current status
 No clean survivor. The hidden-equilateral pentagon was the most elegant structure found in the polygon lane so far, but it failed the material-participation and difficulty requirements. Search continues in genuinely coupled non-cyclic/tangency/hidden-object lanes.
+
+## 2026-12-10 ~03:05 AEDT — backward rotation/spiral lanes negative; fan-angle subtraction and SAS-trapezoid kills
+
+* Continuous triage processed roughly 1.1k mined hit rows with **zero PROMISING** rows; almost all were `decoy` or `underdet`. This is negative evidence for unguided random nonlinear condition sampling, but the triage itself also lacks lane-specific solvers for tangential/interior families, so it is not a proof of absence.
+* Backward-invention tests with rotationally/spirally related hexagons were scanned directly. Their exact common object hits were only the three opposite-intersection concyclicities (`X(AB,DE),X(AC,DF),A,D` etc.). Algebraically these are just restatements of the corresponding angle equalities in similar triangles `ABC`/`DEF`; product relations were direct ratio equalities. A candidate input package using nonlinear sums/products/areas was rejected analytically because the first three length equations already force the two triangles congruent (the area condition is redundant), making the conclusion SSS/angle-transfer trivial.
+* Interior-point family `inw97-f40` was validated exactly at fp64, but killed: the conclusion `∠AEB=∠DEF` follows in one subtraction step from the single input `∠AEF=∠BED`; area, half-angle, and product conditions all relaxed exactly. Added an automated fan-angle-subtraction tautology filter.
+* Chain-mix family `g6w91-f116` was killed before escalation: transitivity gives `AB=CD`, and with input `∠BAD=∠ADC` triangles `BAD`/`CDA` are SAS-congruent, forcing the isosceles trapezoid `BC∥AD` and hence all length/parallel/circumcenter hits in a few lines. Added a forced-isosceles-trapezoid input screen.
+* Added scanning of vertex equal-area and two-segment-sum targets, plus a complete-quadrilateral concyclicity/angle-equality equivalence filter. These increase coverage while suppressing shallow repackagings. Miner fleet restarted with these filters; interior-free generation remains the priority lane.

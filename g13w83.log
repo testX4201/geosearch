@@ -1,0 +1,13 @@
+g6w83-f0-n6 underdet 0
+g6w83-f1-n6 underdet 0
+g6w83-f2-n6 underdet 0
+g6w83-f3-n6 CONDS [('perp', 'DF', 'AE'), ('prod', 'BD', 'AE', 'CE', 'AF'), ('perp', 'EF', 'AC')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w83-f3-n6 ('pencil', 'pADE,pECD,pFCE')
+g6w83-f4-n6 underdet 0
+g6w83-f5-n6 barren
+g6w83-f6-n6 barren
+g6w83-f8-n6 underdet 3
+g6w83-f9-n6 barren
+g6w83-f10-n6 barren
+g6w83-f11-n6 CONDS [('ang', 'ABD', 'BCF'), ('prod', 'BE', 'AC', 'BC', 'CF'), ('ang', 'ACB', 'ADE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w83-f11-n6 ('concyc', 'XACDE,XADBC', 'CD')

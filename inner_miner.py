@@ -55,7 +55,7 @@ def rand_inner_conds(rng):
         elif t=='area':
             tris=list(combinations(V,3))
             tt1=tris[rng.randint(len(tris))];tt2=tris[rng.randint(len(tris))]
-            if tt1==tt2:continue
+            if tt1==tt2 or len(set(tt1)&set(tt2))>=2:continue
             key=(t,)+tuple(sorted([tt1,tt2]))
             if key in used:continue
             used.add(key);extra.append((t,''.join(tt1),''.join(tt2)))
@@ -104,7 +104,9 @@ def inner_worker(wid,nfams,seed,batch=512):
         inputkeys,inputanglekeys,eqclasses,trivialquads=input_keys_and_filters(conds,n)
         vworlds=[vertex_relations(P,n,inputkeys,eqclasses) for P in inst];vcommon=set.intersection(*vworlds)
         inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},inputkeys)
-        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,inputkeys) for P in inst]
+        inputsumkeys={tuple(sorted(gpu_miner.canon_sum_key((tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))),inputkeys))) for c in conds if c[0]=='sum'}
+        inputareakeys={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='area'}
+        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,inputkeys)|gpu_miner.vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,inputkeys) for P in inst]
         acommon=set.intersection(*aworlds)
         oworlds=[scan3_fast(P,n) for P in inst];ocommon=set.intersection(*oworlds)
         xmap=isosceles_x_map(inputanglekeys)
@@ -112,7 +114,8 @@ def inner_worker(wid,nfams,seed,batch=512):
         ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,inputanglekeys) and not line_hit_input_trivial(h,inputkeys,inputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
         vcommon={h for h in vcommon if not veq_sum_trivial(h,conds,eqclasses)}
         if sum_difference_collapse(conds,vcommon,eqclasses):print(tag,'sum-difference-collapse',flush=True);continue
-        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps)}
+        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h)}
+        ocommon={h for h in ocommon if not (gpu_miner.concyc_angle_transfer_equiv(h) in acommon or (gpu_miner.concyc_angle_transfer_equiv(h) and tuple(sorted(gpu_miner.concyc_angle_transfer_equiv(h)[1:])) in inputanglekeys))}
         # require at least one reported hit involving the interior point F, otherwise P is decorative here
         def usesF(h):return 'F' in str(h)
         vcommon={h for h in vcommon if usesF(h)};acommon={h for h in acommon if usesF(h)};ocommon={h for h in ocommon if usesF(h)}

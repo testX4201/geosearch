@@ -1,0 +1,33 @@
+tgw96-f0-n6 CONDS [('sum', 'DF', 'AC', 'BC', 'DE'), ('ang', 'CBD', 'BED'), ('para', 'BE', 'AF')] VHITS 0 AHITS 0 OHITS 8
+  OHIT tgw96-f0-n6 ('concyc', 'XAFBC,XAFDE', 'BD')
+  OHIT tgw96-f0-n6 ('linecoin', 'pCAF,pCBE')
+  OHIT tgw96-f0-n6 ('linecoin', 'pDAF,pDBE')
+  OHIT tgw96-f0-n6 ('para', 'XACBE,XADCF', 'AF')
+  OHIT tgw96-f0-n6 ('para', 'XADCF,XBECD', 'AF')
+  OHIT tgw96-f0-n6 ('para', 'XADCF,XBEDF', 'AF')
+  OHIT tgw96-f0-n6 ('pencil', 'pBCE,pCAF,pEBC')
+  OHIT tgw96-f0-n6 ('pencil', 'pBDE,pDAF,pEBD')
+tgw96-f1-n6 barren
+tgw96-f2-n6 underdet 0
+tgw96-f3-n6 CONDS [('ang2', 'BEF', 'DAF'), ('ang', 'AEF', 'ADB'), ('ang2', 'CBE', 'ACD')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw96-f3-n6 ('concyc', 'XADEF,XAEBD', 'DE')
+tgw96-f4-n6 CONDS [('eq', 'CE', 'CF'), ('ang', 'DCF', 'BCE'), ('sum', 'CF', 'AF', 'EF', 'BE')] VHITS 0 AHITS 2 OHITS 17
+  AHIT tgw96-f4-n6 ('vang', 'AFC', 'CED')
+  AHIT tgw96-f4-n6 ('vang', 'AFE', 'DEF')
+  OHIT tgw96-f4-n6 ('coll3', 'OAEF', 'ODEF', 'XAFDE')
+  OHIT tgw96-f4-n6 ('coll3', 'OCEF', 'ODEF', 'XAFDE')
+  OHIT tgw96-f4-n6 ('concyc', 'XAFCD,XBCDE', 'EF')
+  OHIT tgw96-f4-n6 ('concyc', 'XAFCE,XCFDE', 'EF')
+  OHIT tgw96-f4-n6 ('concyc', 'XAFDE,OAEF', 'AE')
+  OHIT tgw96-f4-n6 ('concyc', 'XAFDE,ODEF', 'DF')
+  OHIT tgw96-f4-n6 ('para', 'XAFCD,XBCDE', 'EF')
+  OHIT tgw96-f4-n6 ('para', 'XAFCE,XCFDE', 'EF')
+  OHIT tgw96-f4-n6 ('pencil', 'AF,DE,gC')
+  OHIT tgw96-f4-n6 ('pencil', 'gC,pEAF,pFDE')
+tgw96-f5-n6 barren
+tgw96-f6-n6 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 193): The solver failed because the input matrix is singular.')
+tgw96-f7-n6 barren
+tgw96-f8-n6 underdet 0
+tgw96-f9-n6 barren
+tgw96-f10-n6 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 191): The solver failed because the input matrix is singular.')
+tgw96-f11-n6 barren

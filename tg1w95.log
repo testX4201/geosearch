@@ -1,0 +1,139 @@
+tgw95-f0-n5 underdet 0
+tgw95-f1-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 115): The solver failed because the input matrix is singular.')
+tgw95-f2-n5 underdet 0
+tgw95-f3-n5 CONDS [('eq', 'CE', 'AB'), ('ang', 'ADB', 'CBE'), ('ang', 'ACD', 'ACB')] VHITS 0 AHITS 1 OHITS 3
+  AHIT tgw95-f3-n5 ('vang', 'BAC', 'CAE')
+  OHIT tgw95-f3-n5 ('pencil', 'AC,gB,gD,gE')
+  OHIT tgw95-f3-n5 ('pencil', 'AE,CD,pBAC')
+  OHIT tgw95-f3-n5 ('pencil', 'pACD,pBAC,pCAE')
+tgw95-f4-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 164): The solver failed because the input matrix is singular.')
+tgw95-f5-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 188): The solver failed because the input matrix is singular.')
+tgw95-f6-n5 underdet 0
+tgw95-f7-n5 underdet 0
+tgw95-f8-n5 CONDS [('sum', 'AD', 'AC', 'BC', 'AB'), ('perp', 'BE', 'AD'), ('prod', 'CD', 'AD', 'AE', 'DE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f8-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f9-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 71): The solver failed because the input matrix is singular.')
+tgw95-f10-n5 CONDS [('eq', 'DE', 'BE'), ('sum', 'DE', 'CE', 'AB', 'AC'), ('prod', 'CD', 'DE', 'AE', 'BD')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f10-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f11-n5 underdet 0
+tgw95-f12-n5 underdet 0
+tgw95-f13-n5 CONDS [('sum', 'AC', 'AE', 'BC', 'AD'), ('prod', 'CE', 'BD', 'BE', 'AE'), ('eq', 'BD', 'AD')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f13-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f14-n5 underdet 0
+tgw95-f15-n5 underdet 7
+tgw95-f16-n5 underdet 0
+tgw95-f17-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 99): The solver failed because the input matrix is singular.')
+tgw95-f18-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 89): The solver failed because the input matrix is singular.')
+tgw95-f19-n5 underdet 0
+tgw95-f20-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 127): The solver failed because the input matrix is singular.')
+tgw95-f21-n5 underdet 0
+tgw95-f22-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 318): The solver failed because the input matrix is singular.')
+tgw95-f23-n5 CONDS [('prod', 'AD', 'CE', 'AE', 'DE'), ('ang', 'BAD', 'ACE'), ('sum', 'DE', 'AC', 'BC', 'BE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f23-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f24-n5 CONDS [('perp', 'CE', 'BD'), ('sum', 'CD', 'BD', 'BE', 'CE'), ('perp', 'CD', 'AE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT tgw95-f24-n5 ('pencil', 'gA,gB,gC,gD,gE')
+  OHIT tgw95-f24-n5 ('pencil', 'pCAB,pDAC,pEBC')
+tgw95-f25-n5 underdet 0
+tgw95-f26-n5 CONDS [('ang', 'ABE', 'ADB'), ('prod', 'AD', 'BE', 'DE', 'CE'), ('sum', 'AD', 'DE', 'AC', 'AE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f26-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f27-n5 underdet 3
+tgw95-f28-n5 CONDS [('sum', 'BC', 'BD', 'AD', 'CE'), ('prod', 'BC', 'AB', 'AD', 'BD'), ('eq', 'DE', 'AB')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f28-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f29-n5 CONDS [('prod', 'BD', 'AE', 'CD', 'AD'), ('ang', 'CAE', 'CED'), ('eq', 'BC', 'BD')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f29-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f31-n5 underdet 0
+tgw95-f32-n5 underdet 0
+tgw95-f33-n5 underdet 0
+tgw95-f34-n5 underdet 0
+tgw95-f35-n5 CONDS [('eq', 'AE', 'AB'), ('sum', 'BE', 'AD', 'AE', 'CD'), ('ang', 'ACD', 'ADE')] VHITS 0 AHITS 2 OHITS 4
+  AHIT tgw95-f35-n5 ('vang', 'ABC', 'AED')
+  AHIT tgw95-f35-n5 ('vang', 'BED', 'CBE')
+  OHIT tgw95-f35-n5 ('concyc', 'XABDE,XAEBC', 'BE')
+  OHIT tgw95-f35-n5 ('para', 'XABDE,XAEBC', 'BE')
+  OHIT tgw95-f35-n5 ('pencil', 'gA,gB,gC,gD,gE')
+  OHIT tgw95-f35-n5 ('pencil', 'gA,pBDE,pEBC')
+tgw95-f36-n5 CONDS [('sum', 'AB', 'CE', 'BD', 'AD'), ('prod', 'CD', 'AD', 'AC', 'BC'), ('para', 'DE', 'BC')] VHITS 0 AHITS 0 OHITS 3
+  OHIT tgw95-f36-n5 ('linecoin', 'pABC,pADE')
+  OHIT tgw95-f36-n5 ('pencil', 'gA,gB,gC,gD,gE')
+  OHIT tgw95-f36-n5 ('pencil', 'pABC,pDAE,pEAD')
+tgw95-f37-n5 underdet 0
+tgw95-f38-n5 underdet 0
+tgw95-f39-n5 underdet 0
+tgw95-f40-n5 underdet 0
+tgw95-f41-n5 CONDS [('prod', 'DE', 'BC', 'AB', 'BD'), ('eq', 'CE', 'AE'), ('ang', 'ACB', 'BDC')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f41-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f42-n5 CONDS [('prod', 'AD', 'CD', 'BC', 'AC'), ('eq', 'AC', 'BE'), ('ang', 'DAE', 'ACB')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f42-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f43-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 135): The solver failed because the input matrix is singular.')
+tgw95-f44-n5 underdet 0
+tgw95-f45-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 386): The solver failed because the input matrix is singular.')
+tgw95-f46-n5 CONDS [('eq', 'AE', 'DE'), ('prod', 'DE', 'CD', 'AC', 'AB'), ('para', 'AE', 'BD')] VHITS 0 AHITS 2 OHITS 16
+  AHIT tgw95-f46-n5 ('vang', 'ADC', 'BAD')
+  AHIT tgw95-f46-n5 ('vang', 'BAE', 'CDE')
+  OHIT tgw95-f46-n5 ('coll3', 'OABD', 'OACD', 'XABCD')
+  OHIT tgw95-f46-n5 ('coll3', 'OABD', 'OADE', 'XABCD')
+  OHIT tgw95-f46-n5 ('concyc', 'XABCD,OABD', 'BD')
+  OHIT tgw95-f46-n5 ('concyc', 'XABCD,OACD', 'AC')
+  OHIT tgw95-f46-n5 ('concyc', 'XABDE,OABD', 'BE')
+  OHIT tgw95-f46-n5 ('concyc', 'XABDE,XAECD', 'AD')
+  OHIT tgw95-f46-n5 ('linecoin', 'pCAE,pCBD')
+  OHIT tgw95-f46-n5 ('para', 'XABDE,XAECD', 'AD')
+  OHIT tgw95-f46-n5 ('para', 'XACDE,XADBC', 'AB')
+  OHIT tgw95-f46-n5 ('pencil', 'AB,CD,gE')
+tgw95-f47-n5 underdet 1
+tgw95-f48-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 167): The solver failed because the input matrix is singular.')
+tgw95-f49-n5 CONDS [('prod', 'DE', 'AB', 'AD', 'AE'), ('perp', 'CD', 'AE'), ('eq', 'CD', 'BE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f49-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f50-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 499): The solver failed because the input matrix is singular.')
+tgw95-f51-n5 CONDS [('ang', 'ABD', 'ACB'), ('prod', 'BC', 'AC', 'CE', 'BD'), ('ang', 'CBD', 'DBE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f51-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f52-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 404): The solver failed because the input matrix is singular.')
+tgw95-f53-n5 underdet 0
+tgw95-f54-n5 CONDS [('perp', 'BC', 'AD'), ('eq', 'BC', 'CE'), ('perp', 'AE', 'BD')] VHITS 0 AHITS 0 OHITS 2
+  OHIT tgw95-f54-n5 ('pencil', 'gA,gB,gC,gD,gE')
+  OHIT tgw95-f54-n5 ('pencil', 'pACD,pBDE,pDCE')
+tgw95-f55-n5 underdet 6
+tgw95-f56-n5 underdet 3
+tgw95-f57-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 348): The solver failed because the input matrix is singular.')
+tgw95-f58-n5 underdet 0
+tgw95-f59-n5 CONDS [('sum', 'DE', 'BD', 'CE', 'AD'), ('prod', 'AE', 'CE', 'AC', 'AD'), ('perp', 'AE', 'BC')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f59-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f60-n5 underdet 0
+tgw95-f61-n5 underdet 0
+tgw95-f62-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 447): The solver failed because the input matrix is singular.')
+tgw95-f63-n5 CONDS [('prod', 'AE', 'BC', 'CD', 'AB'), ('para', 'DE', 'BC'), ('sum', 'AE', 'BD', 'AC', 'BC')] VHITS 0 AHITS 0 OHITS 3
+  OHIT tgw95-f63-n5 ('linecoin', 'pABC,pADE')
+  OHIT tgw95-f63-n5 ('pencil', 'gA,gB,gC,gD,gE')
+  OHIT tgw95-f63-n5 ('pencil', 'pABC,pDAE,pEAD')
+tgw95-f64-n5 underdet 0
+tgw95-f65-n5 underdet 0
+tgw95-f66-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 296): The solver failed because the input matrix is singular.')
+tgw95-f67-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 350): The solver failed because the input matrix is singular.')
+tgw95-f68-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 381): The solver failed because the input matrix is singular.')
+tgw95-f69-n5 underdet 0
+tgw95-f70-n5 underdet 0
+tgw95-f71-n5 CONDS [('perp', 'BC', 'DE'), ('ang', 'ADC', 'ACE'), ('ang', 'BAD', 'BDC')] VHITS 0 AHITS 0 OHITS 2
+  OHIT tgw95-f71-n5 ('concyc', 'XABCE,XACBD', 'BC')
+  OHIT tgw95-f71-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f72-n5 CONDS [('ang', 'BCD', 'AEC'), ('prod', 'BE', 'AB', 'DE', 'AC'), ('ang', 'DAE', 'CBD')] VHITS 0 AHITS 0 OHITS 3
+  OHIT tgw95-f72-n5 ('concyc', 'XADBC,XAEBD', 'AB')
+  OHIT tgw95-f72-n5 ('pencil', 'gA,gB,gC,gD,gE')
+  OHIT tgw95-f72-n5 ('pencil', 'pBCE,pCAD,pDAE')
+tgw95-f73-n5 CONDS [('ang', 'BDC', 'ACE'), ('sum', 'BC', 'AD', 'AE', 'BD'), ('ang', 'CAD', 'ABE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f73-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f74-n5 CONDS [('prod', 'BD', 'BE', 'CE', 'CD'), ('ang', 'BED', 'AEC'), ('sum', 'DE', 'CE', 'BC', 'AD')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f74-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f75-n5 CONDS [('sum', 'AB', 'AE', 'AC', 'DE'), ('ang', 'BED', 'ADC'), ('prod', 'BC', 'BE', 'AD', 'AC')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f75-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f76-n5 underdet 0
+tgw95-f77-n5 CONDS [('sum', 'AE', 'AD', 'AB', 'CE'), ('perp', 'AE', 'BC'), ('prod', 'CE', 'BD', 'AD', 'CD')] VHITS 0 AHITS 0 OHITS 1
+  OHIT tgw95-f77-n5 ('pencil', 'gA,gB,gC,gD,gE')
+tgw95-f78-n5 CONDS [('para', 'AE', 'BC'), ('sum', 'CE', 'DE', 'CD', 'AB'), ('ang', 'ADE', 'ACD')] VHITS 0 AHITS 0 OHITS 3
+  OHIT tgw95-f78-n5 ('linecoin', 'pDAE,pDBC')
+  OHIT tgw95-f78-n5 ('pencil', 'gA,gB,gC,gD,gE')
+  OHIT tgw95-f78-n5 ('pencil', 'pBCD,pCBD,pDAE')
+tgw95-f79-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 434): The solver failed because the input matrix is singular.')
+tgw95-f80-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 56): The solver failed because the input matrix is singular.')
+tgw95-f81-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 168): The solver failed because the input matrix is singular.')
+tgw95-f82-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 472): The solver failed because the input matrix is singular.')
+tgw95-f83-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 178): The solver failed because the input matrix is singular.')

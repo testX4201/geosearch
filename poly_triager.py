@@ -31,7 +31,13 @@ def target_res(P,h):
     if typ=='vperp':return abs(vv(P,h[1])@vv(P,h[2]))
     if typ in ('veq','eq'):return abs(L(P,h[1])**2-L(P,h[2])**2)
     if typ=='vang':return abs(anglecos(P,h[1])-anglecos(P,h[2]))
-    if typ=='vprod':return abs(L(P,h[1])*L(P,h[2])-L(P,h[3])*L(P,h[4]))
+    if typ=='vprod':return abs(L(P,h[1][0])*L(P,h[1][1])-L(P,h[2][0])*L(P,h[2][1]))
+    if typ=='vsum':return abs(L(P,h[1][0])+L(P,h[1][1])-L(P,h[2][0])-L(P,h[2][1]))
+    if typ=='varea':
+        def ar(t):
+            a,b,c=[pt(P,x) for x in t]
+            return abs(np.cross(b-a,c-a))/2
+        return abs(ar(h[1])-ar(h[2]))
     if typ=='concr':
         ls=[line_named(P,x) for x in h[1:]]
         if any(x is None for x in ls):return 999.0
@@ -62,6 +68,11 @@ def target_res(P,h):
         except Exception:return 999.0
         u=x2-x1;w=vv(P,h[2])
         return abs(np.cross(u,w)) if typ=='para' else abs(u@w)
+    if typ=='mid':
+        objs=buildX(P,len(P))[0]
+        try:x=objs[h[1]]
+        except Exception:return 999.0
+        return np.linalg.norm(x-(pt(P,h[2][0])+pt(P,h[2][1]))/2)
     if typ=='on':
         objs=buildX(P,len(P))[0]
         try:x=objs[h[1]]

@@ -1,0 +1,118 @@
+inw97-f1 underdet 4
+inw97-f2 underdet 5
+inw97-f3 barren
+inw97-f4 barren
+inw97-f5 barren
+inw97-f6 barren
+inw97-f7 barren
+inw97-f8 underdet 1
+inw97-f9 barren
+inw97-f10 underdet 0
+inw97-f11 barren
+inw97-f12 underdet 0
+inw97-f13 barren
+inw97-f14 underdet 0
+inw97-f15 underdet 0
+inw97-f16 barren
+inw97-f17 underdet 0
+inw97-f18 underdet 0
+inw97-f19 barren
+inw97-f20 barren
+inw97-f21 underdet 0
+inw97-f22 CONDS [('ang2', 'DBF', 'BAF'), ('perp', 'BF', 'CE'), ('ang2', 'BED', 'ABE'), ('area', 'AEF', 'ABC')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f22 ('pencil', 'pABF,pBAE,pFAC')
+  OHIT inw97-f22 ('pencil', 'pACE,pCAF,pEAB')
+inw97-f23 underdet 1
+inw97-f24 barren
+inw97-f25 barren
+inw97-f26 barren
+inw97-f27 underdet 1
+inw97-f28 barren
+inw97-f29 barren
+inw97-f30 barren
+inw97-f31 barren
+inw97-f32 barren
+inw97-f33 barren
+inw97-f34 barren
+inw97-f35 barren
+inw97-f36 barren
+inw97-f37 CONDS [('area', 'ACF', 'ABE'), ('eq', 'EF', 'CD'), ('prod', 'AB', 'AF', 'BF', 'AD'), ('ang', 'BFD', 'ADF')] VHITS 0 AHITS 0 OHITS 12
+  OHIT inw97-f37 ('coll3', 'OADF', 'OBDF', 'XADBF')
+  OHIT inw97-f37 ('coll3', 'OADF', 'OCDF', 'XADBF')
+  OHIT inw97-f37 ('coll3', 'OADF', 'ODEF', 'XADBF')
+  OHIT inw97-f37 ('coll3', 'OBDF', 'OCDF', 'XADBF')
+  OHIT inw97-f37 ('coll3', 'OBDF', 'ODEF', 'XADBF')
+  OHIT inw97-f37 ('coll3', 'OCDF', 'ODEF', 'XADBF')
+  OHIT inw97-f37 ('concyc', 'XADBF,OADF', 'AF')
+  OHIT inw97-f37 ('concyc', 'XADBF,OBDF', 'BD')
+  OHIT inw97-f37 ('perp', 'XADBF,OADF', 'DF')
+  OHIT inw97-f37 ('perp', 'XADBF,OBDF', 'DF')
+inw97-f38 barren
+inw97-f39 underdet 3
+inw97-f40 CONDS [('area', 'BCD', 'AEF'), ('ang2', 'BCF', 'AEB'), ('prod', 'AD', 'AB', 'EF', 'AE'), ('ang', 'AEF', 'BED')] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw97-f40 ('vang', 'AEB', 'DEF')
+inw97-f41 underdet 0
+inw97-f42 underdet 5
+inw97-f43 barren
+inw97-f44 barren
+inw97-f45 barren
+inw97-f46 barren
+inw97-f47 CONDS [('ang', 'BDF', 'EAF'), ('eq', 'AC', 'CF'), ('ang', 'DBE', 'CAF'), ('ang', 'AEF', 'BED')] VHITS 0 AHITS 1 OHITS 1
+  AHIT inw97-f47 ('vang', 'AEB', 'DEF')
+  OHIT inw97-f47 ('concyc', 'XACDF,XBEDF', 'AE')
+inw97-f48 barren
+inw97-f49 barren
+inw97-f50 barren
+inw97-f51 underdet 0
+inw97-f52 CONDS [('sum', 'DF', 'AE', 'AD', 'AF'), ('ang', 'CBE', 'AEB'), ('area', 'ABC', 'BDE'), ('prod', 'AC', 'BD', 'AB', 'BE'), ('perp', 'CE', 'AF')] VHITS 0 AHITS 0 OHITS 4
+  OHIT inw97-f52 ('linecoin', 'pFAE,pFBC')
+  OHIT inw97-f52 ('linecoin', 'pFBE,pFCD')
+  OHIT inw97-f52 ('pencil', 'pBCF,pCBF,pFAE')
+  OHIT inw97-f52 ('pencil', 'pCDF,pDCF,pFBE')
+inw97-f53 barren
+inw97-f54 underdet 0
+inw97-f55 underdet 0
+inw97-f56 barren
+inw97-f57 barren
+inw97-f58 barren
+inw97-f59 CONDS [('area', 'ADF', 'BEF'), ('perp', 'CE', 'DF'), ('ang', 'AED', 'DBE'), ('perp', 'AF', 'BE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT inw97-f59 ('perp', 'XAFCE,XBEDF', 'EF')
+inw97-f60 underdet 1
+inw97-f61 barren
+inw97-f62 barren
+inw97-f63 underdet 0
+inw97-f64 barren
+inw97-f65 barren
+inw97-f66 barren
+inw97-f67 underdet 0
+inw97-f68 underdet 0
+inw97-f69 CONDS [('ang2', 'DBE', 'BFC'), ('area', 'ABC', 'BDE'), ('prod', 'BF', 'DF', 'DE', 'BC'), ('ang2', 'DBE', 'CEF')] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw97-f69 ('vang', 'BFC', 'CEF')
+inw97-f71 barren
+inw97-f72 barren
+inw97-f73 barren
+inw97-f74 barren
+inw97-f75 barren
+inw97-f76 barren
+inw97-f77 barren
+inw97-f78 barren
+inw97-f79 underdet 0
+inw97-f80 barren
+inw97-f81 underdet 0
+inw97-f82 barren
+inw97-f83 barren
+inw97-f84 barren
+inw97-f85 barren
+inw97-f86 underdet 7
+inw97-f87 barren
+inw97-f88 barren
+inw97-f89 barren
+inw97-f90 barren
+inw97-f91 barren
+inw97-f92 barren
+inw97-f93 barren
+inw97-f94 CONDS [('ang2', 'CDE', 'AFD'), ('eq', 'AC', 'BF'), ('ang', 'CBD', 'ADB'), ('sum', 'DE', 'DF', 'BC', 'AE'), ('ang2', 'ECF', 'AFD')] VHITS 0 AHITS 1 OHITS 2
+  AHIT inw97-f94 ('vang', 'CDE', 'ECF')
+  OHIT inw97-f94 ('linecoin', 'pFAD,pFBC')
+  OHIT inw97-f94 ('pencil', 'pBCF,pCBF,pFAD')
+inw97-f95 barren

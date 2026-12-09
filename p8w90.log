@@ -1,0 +1,584 @@
+g6w90-f0-n5 underdet 0
+g6w90-f1-n5 underdet 0
+g6w90-f2-n5 underdet 0
+g6w90-f3-n5 underdet 0
+g6w90-f4-n5 underdet 0
+g6w90-f5-n5 underdet 0
+g6w90-f6-n5 underdet 0
+g6w90-f7-n5 underdet 0
+g6w90-f8-n5 underdet 0
+g6w90-f9-n5 underdet 0
+g6w90-f10-n5 underdet 0
+g6w90-f11-n5 underdet 0
+g6w90-f12-n5 underdet 0
+g6w90-f13-n5 underdet 0
+g6w90-f14-n5 underdet 0
+g6w90-f15-n5 underdet 0
+g6w90-f16-n5 underdet 0
+g6w90-f17-n5 underdet 0
+g6w90-f18-n5 underdet 0
+g6w90-f19-n5 underdet 0
+g6w90-f20-n5 underdet 0
+g6w90-f21-n5 underdet 0
+g6w90-f22-n5 underdet 0
+g6w90-f23-n5 underdet 0
+g6w90-f24-n5 underdet 0
+g6w90-f25-n5 underdet 0
+g6w90-f26-n5 underdet 0
+g6w90-f27-n5 underdet 0
+g6w90-f28-n5 underdet 0
+g6w90-f29-n5 underdet 0
+g6w90-f30-n5 underdet 0
+g6w90-f31-n5 underdet 0
+g6w90-f32-n5 underdet 0
+g6w90-f33-n5 underdet 0
+g6w90-f34-n5 underdet 0
+g6w90-f35-n5 underdet 0
+g6w90-f36-n5 underdet 0
+g6w90-f37-n5 cyclic-input-trivial ['ABCE']
+g6w90-f38-n5 underdet 0
+g6w90-f39-n5 underdet 0
+g6w90-f40-n5 underdet 0
+g6w90-f41-n5 underdet 0
+g6w90-f42-n5 underdet 0
+g6w90-f43-n5 underdet 0
+g6w90-f44-n5 underdet 0
+g6w90-f45-n5 underdet 0
+g6w90-f46-n5 underdet 0
+g6w90-f47-n5 underdet 0
+g6w90-f48-n5 underdet 0
+g6w90-f49-n5 underdet 0
+g6w90-f50-n5 underdet 0
+g6w90-f51-n5 underdet 0
+g6w90-f52-n5 underdet 0
+g6w90-f53-n5 underdet 0
+g6w90-f54-n5 underdet 0
+g6w90-f55-n5 underdet 0
+g6w90-f56-n5 underdet 0
+g6w90-f57-n5 underdet 0
+g6w90-f58-n5 underdet 0
+g6w90-f59-n5 underdet 0
+g6w90-f60-n5 underdet 0
+g6w90-f61-n5 underdet 0
+g6w90-f62-n5 underdet 0
+g6w90-f63-n5 underdet 0
+g6w90-f64-n5 underdet 0
+g6w90-f65-n5 underdet 0
+g6w90-f66-n5 underdet 0
+g6w90-f67-n5 underdet 0
+g6w90-f68-n5 underdet 0
+g6w90-f69-n5 underdet 0
+g6w90-f70-n5 underdet 0
+g6w90-f71-n5 underdet 0
+g6w90-f72-n5 underdet 0
+g6w90-f73-n5 underdet 0
+g6w90-f74-n5 underdet 0
+g6w90-f75-n5 underdet 0
+g6w90-f76-n5 underdet 0
+g6w90-f77-n5 underdet 0
+g6w90-f78-n5 underdet 0
+g6w90-f79-n5 underdet 0
+g6w90-f80-n5 underdet 0
+g6w90-f81-n5 underdet 0
+g6w90-f82-n5 underdet 0
+g6w90-f83-n5 underdet 0
+g6w90-f84-n5 underdet 0
+g6w90-f85-n5 underdet 0
+g6w90-f86-n5 underdet 0
+g6w90-f87-n5 underdet 0
+g6w90-f88-n5 underdet 0
+g6w90-f89-n5 underdet 0
+g6w90-f90-n5 CONDS [('para', 'AC', 'DE'), ('para', 'CE', 'AB'), ('para', 'BD', 'AE'), ('para', 'AD', 'BC')] VHITS 1 AHITS 16 OHITS 20
+  VHIT g6w90-f90-n5 ('vpara', 'BE', 'CD')
+  AHIT g6w90-f90-n5 ('vang', 'ABE', 'DCE')
+  AHIT g6w90-f90-n5 ('vang', 'ACD', 'BED')
+  AHIT g6w90-f90-n5 ('vang', 'ADC', 'CBE')
+  AHIT g6w90-f90-n5 ('vang', 'AEB', 'BDC')
+  AHIT g6w90-f90-n5 ('vang', 'BDC', 'DBE')
+  AHIT g6w90-f90-n5 ('vang', 'BEC', 'DCE')
+  AHIT g6w90-f90-n5 ('vprod', ('AB', 'AC'), ('CE', 'DE'))
+  AHIT g6w90-f90-n5 ('vprod', ('AB', 'AD'), ('BC', 'CE'))
+  AHIT g6w90-f90-n5 ('vprod', ('AB', 'BD'), ('AE', 'CE'))
+  AHIT g6w90-f90-n5 ('vprod', ('AB', 'BE'), ('CD', 'CE'))
+  OHIT g6w90-f90-n5 ('para', 'XABCD,XAEBC', 'AC')
+  OHIT g6w90-f90-n5 ('para', 'XABCD,XAEBC', 'DE')
+  OHIT g6w90-f90-n5 ('para', 'XABCD,XBCDE', 'AE')
+  OHIT g6w90-f90-n5 ('para', 'XABCD,XBCDE', 'BD')
+  OHIT g6w90-f90-n5 ('para', 'XABDE,XAEBC', 'BE')
+  OHIT g6w90-f90-n5 ('para', 'XABDE,XAEBC', 'CD')
+  OHIT g6w90-f90-n5 ('para', 'XABDE,XAECD', 'AD')
+  OHIT g6w90-f90-n5 ('para', 'XABDE,XAECD', 'BC')
+  OHIT g6w90-f90-n5 ('para', 'XACBD,XADBE', 'AB')
+  OHIT g6w90-f90-n5 ('para', 'XACBD,XADBE', 'CE')
+g6w90-f91-n5 underdet 0
+g6w90-f92-n5 underdet 0
+g6w90-f93-n5 underdet 0
+g6w90-f94-n5 underdet 0
+g6w90-f95-n5 underdet 0
+g6w90-f96-n5 underdet 0
+g6w90-f97-n5 underdet 0
+g6w90-f98-n5 underdet 0
+g6w90-f99-n5 underdet 0
+g6w90-f100-n5 underdet 0
+g6w90-f101-n5 underdet 0
+g6w90-f102-n5 underdet 0
+g6w90-f103-n5 underdet 0
+g6w90-f104-n5 underdet 0
+g6w90-f105-n5 underdet 0
+g6w90-f106-n5 underdet 0
+g6w90-f107-n5 underdet 0
+g6w90-f108-n5 underdet 0
+g6w90-f109-n5 underdet 0
+g6w90-f110-n5 underdet 0
+g6w90-f111-n5 underdet 0
+g6w90-f112-n5 underdet 0
+g6w90-f113-n5 underdet 0
+g6w90-f114-n5 underdet 0
+g6w90-f115-n5 underdet 0
+g6w90-f116-n5 underdet 0
+g6w90-f117-n5 underdet 0
+g6w90-f118-n5 underdet 0
+g6w90-f119-n5 underdet 0
+g6w90-f120-n5 underdet 0
+g6w90-f121-n5 underdet 0
+g6w90-f122-n5 underdet 0
+g6w90-f123-n5 underdet 0
+g6w90-f124-n5 underdet 0
+g6w90-f125-n5 underdet 0
+g6w90-f126-n5 underdet 0
+g6w90-f127-n5 underdet 0
+g6w90-f128-n5 underdet 0
+g6w90-f129-n5 underdet 0
+g6w90-f130-n5 underdet 0
+g6w90-f131-n5 underdet 0
+g6w90-f132-n5 underdet 0
+g6w90-f133-n5 underdet 0
+g6w90-f134-n5 underdet 0
+g6w90-f135-n5 underdet 0
+g6w90-f136-n5 underdet 0
+g6w90-f137-n5 underdet 0
+g6w90-f138-n5 underdet 0
+g6w90-f139-n5 underdet 0
+g6w90-f140-n5 underdet 0
+g6w90-f141-n5 underdet 0
+g6w90-f142-n5 underdet 0
+g6w90-f143-n5 underdet 0
+g6w90-f144-n5 underdet 0
+g6w90-f145-n5 underdet 0
+g6w90-f146-n5 underdet 0
+g6w90-f147-n5 underdet 0
+g6w90-f148-n5 underdet 0
+g6w90-f149-n5 underdet 0
+g6w90-f150-n5 underdet 0
+g6w90-f151-n5 underdet 0
+g6w90-f152-n5 underdet 0
+g6w90-f153-n5 underdet 0
+g6w90-f154-n5 underdet 0
+g6w90-f155-n5 underdet 0
+g6w90-f156-n5 underdet 0
+g6w90-f157-n5 underdet 0
+g6w90-f158-n5 underdet 0
+g6w90-f159-n5 underdet 0
+g6w90-f160-n5 underdet 0
+g6w90-f161-n5 underdet 0
+g6w90-f162-n5 underdet 0
+g6w90-f163-n5 underdet 0
+g6w90-f164-n5 underdet 0
+g6w90-f165-n5 underdet 0
+g6w90-f166-n5 underdet 0
+g6w90-f167-n5 underdet 0
+g6w90-f168-n5 underdet 0
+g6w90-f169-n5 underdet 0
+g6w90-f170-n5 underdet 0
+g6w90-f171-n5 underdet 0
+g6w90-f172-n5 underdet 0
+g6w90-f173-n5 underdet 0
+g6w90-f174-n5 underdet 0
+g6w90-f175-n5 underdet 0
+g6w90-f176-n5 underdet 0
+g6w90-f177-n5 underdet 0
+g6w90-f178-n5 underdet 0
+g6w90-f179-n5 underdet 0
+g6w90-f180-n5 underdet 0
+g6w90-f181-n5 underdet 0
+g6w90-f182-n5 underdet 0
+g6w90-f183-n5 underdet 0
+g6w90-f184-n5 underdet 0
+g6w90-f185-n5 CONDS [('para', 'AB', 'CE'), ('para', 'BC', 'AD'), ('para', 'CD', 'BE'), ('para', 'BD', 'AE')] VHITS 1 AHITS 16 OHITS 20
+  VHIT g6w90-f185-n5 ('vpara', 'AC', 'DE')
+  AHIT g6w90-f185-n5 ('vang', 'ACB', 'ADE')
+  AHIT g6w90-f185-n5 ('vang', 'ACD', 'BED')
+  AHIT g6w90-f185-n5 ('vang', 'ACE', 'CED')
+  AHIT g6w90-f185-n5 ('vang', 'ADE', 'CAD')
+  AHIT g6w90-f185-n5 ('vang', 'BAC', 'CED')
+  AHIT g6w90-f185-n5 ('vang', 'BDE', 'CAE')
+  AHIT g6w90-f185-n5 ('vprod', ('AB', 'AC'), ('CE', 'DE'))
+  AHIT g6w90-f185-n5 ('vprod', ('AB', 'AD'), ('BC', 'CE'))
+  AHIT g6w90-f185-n5 ('vprod', ('AB', 'BD'), ('AE', 'CE'))
+  AHIT g6w90-f185-n5 ('vprod', ('AB', 'BE'), ('CD', 'CE'))
+  OHIT g6w90-f185-n5 ('para', 'XABCD,XAEBC', 'AC')
+  OHIT g6w90-f185-n5 ('para', 'XABCD,XAEBC', 'DE')
+  OHIT g6w90-f185-n5 ('para', 'XABCD,XBCDE', 'AE')
+  OHIT g6w90-f185-n5 ('para', 'XABCD,XBCDE', 'BD')
+  OHIT g6w90-f185-n5 ('para', 'XABDE,XAEBC', 'BE')
+  OHIT g6w90-f185-n5 ('para', 'XABDE,XAEBC', 'CD')
+  OHIT g6w90-f185-n5 ('para', 'XABDE,XAECD', 'AD')
+  OHIT g6w90-f185-n5 ('para', 'XABDE,XAECD', 'BC')
+  OHIT g6w90-f185-n5 ('para', 'XACBD,XADBE', 'AB')
+  OHIT g6w90-f185-n5 ('para', 'XACBD,XADBE', 'CE')
+g6w90-f186-n5 underdet 0
+g6w90-f187-n5 underdet 0
+g6w90-f188-n5 underdet 0
+g6w90-f189-n5 underdet 0
+g6w90-f190-n5 underdet 0
+g6w90-f191-n5 underdet 0
+g6w90-f192-n5 underdet 0
+g6w90-f193-n5 underdet 0
+g6w90-f194-n5 underdet 0
+g6w90-f195-n5 underdet 0
+g6w90-f196-n5 underdet 0
+g6w90-f197-n5 underdet 0
+g6w90-f198-n5 underdet 0
+g6w90-f199-n5 underdet 0
+g6w90-f200-n5 underdet 0
+g6w90-f201-n5 underdet 0
+g6w90-f202-n5 underdet 0
+g6w90-f203-n5 underdet 0
+g6w90-f204-n5 underdet 0
+g6w90-f205-n5 underdet 0
+g6w90-f206-n5 underdet 0
+g6w90-f207-n5 underdet 0
+g6w90-f208-n5 underdet 0
+g6w90-f209-n5 underdet 0
+g6w90-f210-n5 underdet 0
+g6w90-f211-n5 underdet 0
+g6w90-f212-n5 underdet 0
+g6w90-f213-n5 underdet 0
+g6w90-f214-n5 underdet 0
+g6w90-f215-n5 underdet 0
+g6w90-f216-n5 underdet 0
+g6w90-f217-n5 underdet 0
+g6w90-f218-n5 underdet 0
+g6w90-f219-n5 underdet 0
+g6w90-f220-n5 underdet 0
+g6w90-f221-n5 underdet 0
+g6w90-f222-n5 underdet 0
+g6w90-f223-n5 underdet 0
+g6w90-f224-n5 underdet 0
+g6w90-f225-n5 underdet 0
+g6w90-f226-n5 underdet 0
+g6w90-f227-n5 underdet 0
+g6w90-f228-n5 underdet 0
+g6w90-f229-n5 CONDS [('para', 'CE', 'AB'), ('para', 'BC', 'AD'), ('para', 'AE', 'BD'), ('para', 'AC', 'DE')] VHITS 1 AHITS 16 OHITS 20
+  VHIT g6w90-f229-n5 ('vpara', 'BE', 'CD')
+  AHIT g6w90-f229-n5 ('vang', 'ABE', 'DCE')
+  AHIT g6w90-f229-n5 ('vang', 'ACD', 'BED')
+  AHIT g6w90-f229-n5 ('vang', 'ADC', 'CBE')
+  AHIT g6w90-f229-n5 ('vang', 'AEB', 'BDC')
+  AHIT g6w90-f229-n5 ('vang', 'BDC', 'DBE')
+  AHIT g6w90-f229-n5 ('vang', 'BEC', 'DCE')
+  AHIT g6w90-f229-n5 ('vprod', ('AB', 'AC'), ('CE', 'DE'))
+  AHIT g6w90-f229-n5 ('vprod', ('AB', 'AD'), ('BC', 'CE'))
+  AHIT g6w90-f229-n5 ('vprod', ('AB', 'BD'), ('AE', 'CE'))
+  AHIT g6w90-f229-n5 ('vprod', ('AB', 'BE'), ('CD', 'CE'))
+  OHIT g6w90-f229-n5 ('para', 'XABCD,XAEBC', 'AC')
+  OHIT g6w90-f229-n5 ('para', 'XABCD,XAEBC', 'DE')
+  OHIT g6w90-f229-n5 ('para', 'XABCD,XBCDE', 'AE')
+  OHIT g6w90-f229-n5 ('para', 'XABCD,XBCDE', 'BD')
+  OHIT g6w90-f229-n5 ('para', 'XABDE,XAEBC', 'BE')
+  OHIT g6w90-f229-n5 ('para', 'XABDE,XAEBC', 'CD')
+  OHIT g6w90-f229-n5 ('para', 'XABDE,XAECD', 'AD')
+  OHIT g6w90-f229-n5 ('para', 'XABDE,XAECD', 'BC')
+  OHIT g6w90-f229-n5 ('para', 'XACBD,XADBE', 'AB')
+  OHIT g6w90-f229-n5 ('para', 'XACBD,XADBE', 'CE')
+g6w90-f230-n5 underdet 0
+g6w90-f231-n5 underdet 0
+g6w90-f232-n5 underdet 0
+g6w90-f233-n5 underdet 0
+g6w90-f234-n5 underdet 0
+g6w90-f235-n5 underdet 0
+g6w90-f236-n5 underdet 0
+g6w90-f237-n5 underdet 0
+g6w90-f238-n5 underdet 0
+g6w90-f239-n5 underdet 0
+g6w90-f240-n5 underdet 0
+g6w90-f241-n5 underdet 0
+g6w90-f242-n5 underdet 0
+g6w90-f243-n5 underdet 0
+g6w90-f244-n5 underdet 0
+g6w90-f245-n5 underdet 0
+g6w90-f246-n5 underdet 0
+g6w90-f247-n5 underdet 0
+g6w90-f248-n5 underdet 0
+g6w90-f249-n5 underdet 0
+g6w90-f250-n5 underdet 0
+g6w90-f251-n5 underdet 0
+g6w90-f252-n5 underdet 0
+g6w90-f253-n5 underdet 0
+g6w90-f254-n5 underdet 0
+g6w90-f255-n5 underdet 0
+g6w90-f256-n5 underdet 0
+g6w90-f257-n5 underdet 0
+g6w90-f258-n5 underdet 0
+g6w90-f259-n5 underdet 0
+g6w90-f260-n5 underdet 0
+g6w90-f261-n5 underdet 0
+g6w90-f262-n5 underdet 0
+g6w90-f263-n5 underdet 0
+g6w90-f264-n5 underdet 0
+g6w90-f265-n5 underdet 0
+g6w90-f266-n5 underdet 0
+g6w90-f267-n5 underdet 0
+g6w90-f268-n5 underdet 0
+g6w90-f269-n5 underdet 0
+g6w90-f270-n5 underdet 0
+g6w90-f271-n5 underdet 0
+g6w90-f272-n5 underdet 0
+g6w90-f273-n5 underdet 0
+g6w90-f274-n5 underdet 0
+g6w90-f275-n5 underdet 0
+g6w90-f276-n5 underdet 0
+g6w90-f277-n5 underdet 0
+g6w90-f278-n5 underdet 0
+g6w90-f279-n5 underdet 0
+g6w90-f280-n5 underdet 0
+g6w90-f281-n5 underdet 0
+g6w90-f282-n5 underdet 0
+g6w90-f283-n5 underdet 0
+g6w90-f284-n5 underdet 0
+g6w90-f285-n5 underdet 0
+g6w90-f286-n5 underdet 0
+g6w90-f287-n5 underdet 0
+g6w90-f288-n5 underdet 0
+g6w90-f289-n5 underdet 0
+g6w90-f290-n5 underdet 0
+g6w90-f291-n5 underdet 0
+g6w90-f292-n5 underdet 0
+g6w90-f293-n5 underdet 0
+g6w90-f294-n5 underdet 0
+g6w90-f295-n5 underdet 0
+g6w90-f296-n5 underdet 0
+g6w90-f297-n5 underdet 0
+g6w90-f298-n5 underdet 0
+g6w90-f299-n5 underdet 0
+g6w90-f300-n5 underdet 0
+g6w90-f301-n5 underdet 0
+g6w90-f302-n5 underdet 0
+g6w90-f303-n5 underdet 0
+g6w90-f304-n5 underdet 0
+g6w90-f305-n5 underdet 0
+g6w90-f306-n5 underdet 0
+g6w90-f307-n5 underdet 0
+g6w90-f308-n5 underdet 0
+g6w90-f309-n5 underdet 0
+g6w90-f310-n5 underdet 0
+g6w90-f311-n5 underdet 0
+g6w90-f312-n5 underdet 0
+g6w90-f313-n5 underdet 0
+g6w90-f314-n5 underdet 0
+g6w90-f315-n5 underdet 0
+g6w90-f316-n5 underdet 0
+g6w90-f317-n5 cyclic-input-trivial ['BCDE']
+g6w90-f318-n5 underdet 0
+g6w90-f319-n5 underdet 0
+g6w90-f320-n5 underdet 0
+g6w90-f321-n5 underdet 0
+g6w90-f322-n5 underdet 0
+g6w90-f323-n5 underdet 0
+g6w90-f324-n5 underdet 0
+g6w90-f325-n5 underdet 0
+g6w90-f326-n5 underdet 0
+g6w90-f327-n5 underdet 0
+g6w90-f328-n5 underdet 0
+g6w90-f329-n5 underdet 0
+g6w90-f330-n5 underdet 0
+g6w90-f331-n5 underdet 0
+g6w90-f332-n5 underdet 0
+g6w90-f333-n5 underdet 0
+g6w90-f334-n5 underdet 0
+g6w90-f335-n5 underdet 0
+g6w90-f336-n5 underdet 0
+g6w90-f337-n5 underdet 0
+g6w90-f338-n5 underdet 0
+g6w90-f339-n5 underdet 0
+g6w90-f340-n5 underdet 0
+g6w90-f341-n5 underdet 0
+g6w90-f342-n5 underdet 0
+g6w90-f343-n5 underdet 0
+g6w90-f344-n5 underdet 0
+g6w90-f345-n5 underdet 0
+g6w90-f346-n5 underdet 0
+g6w90-f347-n5 underdet 0
+g6w90-f348-n5 underdet 0
+g6w90-f349-n5 underdet 0
+g6w90-f350-n5 underdet 0
+g6w90-f351-n5 underdet 0
+g6w90-f352-n5 underdet 0
+g6w90-f353-n5 underdet 0
+g6w90-f354-n5 underdet 0
+g6w90-f355-n5 underdet 0
+g6w90-f356-n5 CONDS [('para', 'BD', 'AE'), ('para', 'AC', 'DE'), ('para', 'CE', 'AB'), ('para', 'CD', 'BE')] VHITS 1 AHITS 16 OHITS 20
+  VHIT g6w90-f356-n5 ('vpara', 'AD', 'BC')
+  AHIT g6w90-f356-n5 ('vang', 'ACB', 'ADE')
+  AHIT g6w90-f356-n5 ('vang', 'ACB', 'CAD')
+  AHIT g6w90-f356-n5 ('vang', 'ADB', 'CBD')
+  AHIT g6w90-f356-n5 ('vang', 'ADC', 'CBE')
+  AHIT g6w90-f356-n5 ('vang', 'BAD', 'BCE')
+  AHIT g6w90-f356-n5 ('vang', 'CBD', 'DAE')
+  AHIT g6w90-f356-n5 ('vprod', ('AB', 'AC'), ('CE', 'DE'))
+  AHIT g6w90-f356-n5 ('vprod', ('AB', 'AD'), ('BC', 'CE'))
+  AHIT g6w90-f356-n5 ('vprod', ('AB', 'BD'), ('AE', 'CE'))
+  AHIT g6w90-f356-n5 ('vprod', ('AB', 'BE'), ('CD', 'CE'))
+  OHIT g6w90-f356-n5 ('para', 'XABCD,XAEBC', 'AC')
+  OHIT g6w90-f356-n5 ('para', 'XABCD,XAEBC', 'DE')
+  OHIT g6w90-f356-n5 ('para', 'XABCD,XBCDE', 'AE')
+  OHIT g6w90-f356-n5 ('para', 'XABCD,XBCDE', 'BD')
+  OHIT g6w90-f356-n5 ('para', 'XABDE,XAEBC', 'BE')
+  OHIT g6w90-f356-n5 ('para', 'XABDE,XAEBC', 'CD')
+  OHIT g6w90-f356-n5 ('para', 'XABDE,XAECD', 'AD')
+  OHIT g6w90-f356-n5 ('para', 'XABDE,XAECD', 'BC')
+  OHIT g6w90-f356-n5 ('para', 'XACBD,XADBE', 'AB')
+  OHIT g6w90-f356-n5 ('para', 'XACBD,XADBE', 'CE')
+g6w90-f357-n5 underdet 0
+g6w90-f358-n5 underdet 0
+g6w90-f359-n5 underdet 0
+g6w90-f360-n5 underdet 0
+g6w90-f361-n5 underdet 0
+g6w90-f362-n5 underdet 0
+g6w90-f363-n5 underdet 0
+g6w90-f364-n5 underdet 0
+g6w90-f365-n5 underdet 0
+g6w90-f366-n5 underdet 0
+g6w90-f367-n5 underdet 0
+g6w90-f368-n5 underdet 0
+g6w90-f369-n5 underdet 0
+g6w90-f370-n5 underdet 0
+g6w90-f371-n5 underdet 0
+g6w90-f372-n5 underdet 0
+g6w90-f373-n5 underdet 0
+g6w90-f374-n5 underdet 0
+g6w90-f375-n5 underdet 0
+g6w90-f376-n5 underdet 0
+g6w90-f377-n5 underdet 0
+g6w90-f378-n5 underdet 0
+g6w90-f379-n5 underdet 0
+g6w90-f380-n5 underdet 0
+g6w90-f381-n5 underdet 0
+g6w90-f382-n5 underdet 0
+g6w90-f383-n5 underdet 0
+g6w90-f384-n5 underdet 0
+g6w90-f385-n5 underdet 0
+g6w90-f386-n5 underdet 0
+g6w90-f387-n5 underdet 0
+g6w90-f388-n5 underdet 0
+g6w90-f389-n5 underdet 0
+g6w90-f390-n5 underdet 0
+g6w90-f391-n5 underdet 0
+g6w90-f392-n5 underdet 0
+g6w90-f393-n5 underdet 0
+g6w90-f394-n5 underdet 0
+g6w90-f395-n5 underdet 0
+g6w90-f396-n5 underdet 0
+g6w90-f397-n5 underdet 0
+g6w90-f398-n5 underdet 0
+g6w90-f399-n5 underdet 0
+g6w90-f400-n5 underdet 0
+g6w90-f401-n5 underdet 0
+g6w90-f402-n5 underdet 0
+g6w90-f403-n5 underdet 0
+g6w90-f404-n5 underdet 0
+g6w90-f405-n5 underdet 0
+g6w90-f406-n5 underdet 0
+g6w90-f407-n5 underdet 0
+g6w90-f408-n5 underdet 0
+g6w90-f409-n5 underdet 0
+g6w90-f410-n5 underdet 0
+g6w90-f411-n5 underdet 0
+g6w90-f412-n5 underdet 0
+g6w90-f413-n5 underdet 0
+g6w90-f414-n5 underdet 0
+g6w90-f415-n5 underdet 0
+g6w90-f416-n5 underdet 0
+g6w90-f417-n5 underdet 0
+g6w90-f418-n5 underdet 0
+g6w90-f419-n5 underdet 0
+g6w90-f420-n5 underdet 0
+g6w90-f421-n5 underdet 0
+g6w90-f422-n5 underdet 0
+g6w90-f423-n5 underdet 0
+g6w90-f424-n5 underdet 0
+g6w90-f425-n5 underdet 0
+g6w90-f426-n5 underdet 0
+g6w90-f427-n5 underdet 0
+g6w90-f428-n5 underdet 0
+g6w90-f429-n5 underdet 0
+g6w90-f430-n5 underdet 0
+g6w90-f431-n5 underdet 0
+g6w90-f432-n5 underdet 0
+g6w90-f433-n5 underdet 0
+g6w90-f434-n5 underdet 0
+g6w90-f435-n5 underdet 0
+g6w90-f436-n5 underdet 0
+g6w90-f437-n5 underdet 0
+g6w90-f438-n5 underdet 0
+g6w90-f439-n5 underdet 0
+g6w90-f440-n5 underdet 0
+g6w90-f441-n5 underdet 0
+g6w90-f442-n5 underdet 0
+g6w90-f443-n5 underdet 0
+g6w90-f444-n5 underdet 0
+g6w90-f445-n5 underdet 0
+g6w90-f446-n5 underdet 0
+g6w90-f447-n5 underdet 0
+g6w90-f448-n5 underdet 0
+g6w90-f449-n5 underdet 0
+g6w90-f450-n5 underdet 0
+g6w90-f451-n5 underdet 0
+g6w90-f452-n5 underdet 0
+g6w90-f453-n5 underdet 0
+g6w90-f454-n5 underdet 0
+g6w90-f455-n5 underdet 0
+g6w90-f456-n5 underdet 0
+g6w90-f457-n5 underdet 0
+g6w90-f458-n5 underdet 0
+g6w90-f459-n5 underdet 0
+g6w90-f460-n5 underdet 0
+g6w90-f461-n5 underdet 0
+g6w90-f462-n5 underdet 0
+g6w90-f463-n5 underdet 0
+g6w90-f464-n5 underdet 0
+g6w90-f465-n5 underdet 0
+g6w90-f466-n5 underdet 0
+g6w90-f467-n5 underdet 0
+g6w90-f468-n5 underdet 0
+g6w90-f469-n5 underdet 0
+g6w90-f470-n5 underdet 0
+g6w90-f471-n5 underdet 0
+g6w90-f472-n5 underdet 0
+g6w90-f473-n5 underdet 0
+g6w90-f474-n5 underdet 0
+g6w90-f475-n5 underdet 0
+g6w90-f476-n5 underdet 0
+g6w90-f477-n5 underdet 0
+g6w90-f478-n5 underdet 0
+g6w90-f479-n5 underdet 0
+g6w90-f480-n5 underdet 0
+g6w90-f481-n5 underdet 0
+g6w90-f482-n5 underdet 0
+g6w90-f483-n5 underdet 0
+g6w90-f484-n5 underdet 0
+g6w90-f485-n5 underdet 0
+g6w90-f486-n5 underdet 0
+g6w90-f487-n5 underdet 0
+g6w90-f488-n5 underdet 0
+g6w90-f489-n5 underdet 0
+g6w90-f490-n5 underdet 0
+g6w90-f491-n5 underdet 0
+g6w90-f492-n5 underdet 0
+g6w90-f493-n5 underdet 0
+g6w90-f494-n5 underdet 0
+g6w90-f495-n5 underdet 0
+g6w90-f496-n5 underdet 0
+g6w90-f497-n5 underdet 0
+g6w90-f498-n5 underdet 0
+g6w90-f499-n5 underdet 0

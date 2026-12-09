@@ -1,0 +1,56 @@
+cw71-f6-n6 underdet 0
+cw71-f19-n6 underdet 0
+cw71-f20-n6 underdet 0
+cw71-f25-n6 barren
+cw71-f30-n6 CONDS [('sum', 'EF', 'AC', 'AE', 'BC'), ('eq', 'BC', 'CE'), ('perp', 'DF', 'AC')] VHITS 0 AHITS 0 OHITS 15
+  OHIT cw71-f30-n6 ('concyc', 'XABCD,XACDE', 'AD')
+  OHIT cw71-f30-n6 ('concyc', 'XABCF,XACEF', 'AF')
+  OHIT cw71-f30-n6 ('concyc', 'XACBD,XAECD', 'AD')
+  OHIT cw71-f30-n6 ('concyc', 'XACBE,XBECD', 'AD')
+  OHIT cw71-f30-n6 ('concyc', 'XACBE,XBECF', 'AF')
+  OHIT cw71-f30-n6 ('concyc', 'XACBF,XAECF', 'AF')
+  OHIT cw71-f30-n6 ('concyc', 'XBDCF,XCDEF', 'DF')
+  OHIT cw71-f30-n6 ('concyc', 'XBECD,XBECF', 'DF')
+  OHIT cw71-f30-n6 ('concyc', 'XBFCD,XCFDE', 'DF')
+  OHIT cw71-f30-n6 ('para', 'XABCD,XACDE', 'BE')
+cw71-f35-n6 CONDS [('ang2', 'CAE', 'DBF'), ('sum', 'EF', 'BD', 'DF', 'AF'), ('perp', 'AC', 'BE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT cw71-f35-n6 ('linecoin', 'gD,pDCF')
+  OHIT cw71-f35-n6 ('pencil', 'gD,pCDF,pFCD')
+cw71-f41-n6 underdet 0
+cw71-f42-n6 underdet 2
+cw71-f43-n6 CONDS [('sum', 'AD', 'BC', 'CF', 'AB'), ('prod', 'BF', 'DF', 'AD', 'CE'), ('eq', 'AC', 'BF')] VHITS 2 AHITS 2 OHITS 31
+  VHIT cw71-f43-n6 ('veq', 'AF', 'BC')
+  VHIT cw71-f43-n6 ('vpara', 'AB', 'CF')
+  AHIT cw71-f43-n6 ('vprod', ('AC', 'AF'), ('BC', 'BF'))
+  AHIT cw71-f43-n6 ('vprod', ('AC', 'BC'), ('AF', 'BF'))
+  OHIT cw71-f43-n6 ('coll3', 'OABC', 'XACBF', 'XAFBC')
+  OHIT cw71-f43-n6 ('concyc', 'XABCD,XABEF', 'DE')
+  OHIT cw71-f43-n6 ('concyc', 'XABCE,XABDF', 'DE')
+  OHIT cw71-f43-n6 ('concyc', 'XACBF,OABC', 'AF')
+  OHIT cw71-f43-n6 ('concyc', 'XACBF,OABC', 'BC')
+  OHIT cw71-f43-n6 ('concyc', 'XADCE,XBEDF', 'DE')
+  OHIT cw71-f43-n6 ('concyc', 'XADCF,XBECF', 'DE')
+  OHIT cw71-f43-n6 ('concyc', 'XADEF,XBECD', 'DE')
+  OHIT cw71-f43-n6 ('concyc', 'XAECD,XBDEF', 'DE')
+  OHIT cw71-f43-n6 ('concyc', 'XAECF,XBDCF', 'DE')
+cw71-f45-n6 barren
+cw71-f59-n6 CONDS [('eq', 'DF', 'AE'), ('sum', 'EF', 'CE', 'BC', 'AB'), ('perp', 'CE', 'AD')] VHITS 2 AHITS 2 OHITS 60
+  VHIT cw71-f59-n6 ('veq', 'AF', 'DE')
+  VHIT cw71-f59-n6 ('vpara', 'AD', 'EF')
+  AHIT cw71-f59-n6 ('vprod', ('AE', 'AF'), ('DE', 'DF'))
+  AHIT cw71-f59-n6 ('vprod', ('AE', 'DE'), ('AF', 'DF'))
+  OHIT cw71-f59-n6 ('coll3', 'OABC', 'XAEDF', 'XAFDE')
+  OHIT cw71-f59-n6 ('concyc', 'XABCE,XBFCD', 'BC')
+  OHIT cw71-f59-n6 ('concyc', 'XABCF,XBECD', 'BC')
+  OHIT cw71-f59-n6 ('concyc', 'XABEF,XCDEF', 'BC')
+  OHIT cw71-f59-n6 ('concyc', 'XACBE,XBDCF', 'BC')
+  OHIT cw71-f59-n6 ('concyc', 'XACBF,XAFBC', 'AB')
+  OHIT cw71-f59-n6 ('concyc', 'XACBF,XBDCE', 'BC')
+  OHIT cw71-f59-n6 ('concyc', 'XACDF,XAFCD', 'AD')
+  OHIT cw71-f59-n6 ('concyc', 'XACEF,XAFCE', 'AE')
+  OHIT cw71-f59-n6 ('concyc', 'XACEF,XBDEF', 'BC')
+cw71-f62-n6 underdet 0
+cw71-f67-n6 underdet 0
+cw71-f68-n6 underdet 0
+cw71-f72-n6 barren
+cw71-f80-n6 underdet 0

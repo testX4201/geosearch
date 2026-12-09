@@ -1,0 +1,20 @@
+/home/ubuntu/repos/geosearch/inner_miner.py:19: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  cr=np.cross(b-a,p-a)
+inw98-f0 barren
+inw98-f1 barren
+inw98-f2 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'DAE', 'ADB'), ('sum', np.str_('CD'), np.str_('BC'), np.str_('AB'), np.str_('AE')), ('prod', np.str_('AD'), np.str_('CD'), np.str_('CE'), np.str_('AB'))] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw98-f2 ('linecoin', 'pFAE,pFBD')
+  OHIT inw98-f2 ('pencil', 'pBDF,pDBF,pFAE')
+inw98-f3 underdet 0
+inw98-f4 underdet 5
+inw98-f5 underdet 0
+inw98-f6 barren
+inw98-f7 barren
+inw98-f8 barren
+inw98-f9 underdet 3
+inw98-f10 underdet 0
+inw98-f11 barren
+inw98-f12 underdet 0
+inw98-f13 barren
+inw98-f14 underdet 0
+inw98-f15 barren

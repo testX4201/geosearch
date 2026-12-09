@@ -1,0 +1,561 @@
+inw97-f0 underdet 0
+/home/ubuntu/repos/geosearch/inner_miner.py:19: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  cr=np.cross(b-a,p-a)
+inw97-f1 underdet 0
+inw97-f2 barren
+inw97-f3 barren
+inw97-f4 barren
+inw97-f5 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ADE', 'ABD'), ('sum', np.str_('AB'), np.str_('BD'), np.str_('BE'), np.str_('CD')), ('ang', 'ABE', 'BEC')] VHITS 0 AHITS 0 OHITS 6
+  OHIT inw97-f5 ('coll3', 'OABE', 'OBEF', 'XADBE')
+  OHIT inw97-f5 ('coll3', 'OBCE', 'OBEF', 'XADBE')
+  OHIT inw97-f5 ('coll3', 'OBDE', 'OBEF', 'XADBE')
+  OHIT inw97-f5 ('linecoin', 'pFAB,pFCE')
+  OHIT inw97-f5 ('para', 'XADBC,OCEF', 'BF')
+  OHIT inw97-f5 ('perp', 'XADBE,OBEF', 'BE')
+inw97-f6 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('prod', np.str_('CD'), np.str_('CE'), np.str_('AB'), np.str_('BC')), ('ang', 'BAE', 'ABE'), ('area', 'ACD', 'ABD')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f6 ('linecoin', 'pFAD,pFBC')
+  OHIT inw97-f6 ('pencil', 'pBCF,pCBF,pFAD')
+inw97-f7 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('sum', np.str_('AD'), np.str_('AE'), np.str_('AB'), np.str_('AC')), ('sum', np.str_('AD'), np.str_('CD'), np.str_('AE'), np.str_('BE')), ('area', 'ABE', 'ADE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f7 ('linecoin', 'pFAE,pFBD')
+  OHIT inw97-f7 ('pencil', 'pBDF,pDBF,pFAE')
+inw97-f8 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'DAE', 'ADC'), ('ang2', 'ADB', 'CAD'), ('sum', np.str_('CD'), np.str_('DE'), np.str_('AE'), np.str_('BE'))] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f8 ('linecoin', 'pFAE,pFCD')
+  OHIT inw97-f8 ('pencil', 'pCDF,pDCF,pFAE')
+inw97-f9 barren
+inw97-f10 underdet 0
+inw97-f11 barren
+inw97-f12 barren
+inw97-f13 barren
+inw97-f14 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ADE', 'BCD'), ('area', 'ABC', 'BCE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f14 ('linecoin', 'pFAE,pFBC')
+  OHIT inw97-f14 ('pencil', 'pBCF,pCBF,pFAE')
+inw97-f15 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('prod', np.str_('BC'), np.str_('AE'), np.str_('AB'), np.str_('AC')), ('ang', 'ADB', 'DBE'), ('ang', 'CBD', 'ACB')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f15 ('coll3', 'OABD', 'OBDF', 'XADBE')
+  OHIT inw97-f15 ('coll3', 'OBCD', 'OBDF', 'XADBE')
+  OHIT inw97-f15 ('perp', 'XADBE,OBDF', 'BD')
+inw97-f16 underdet 0
+inw97-f17 barren
+inw97-f18 underdet 0
+inw97-f19 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'BCD', 'AEB'), ('area', 'CDE', 'BCD')] VHITS 0 AHITS 0 OHITS 8
+  OHIT inw97-f19 ('coll3', 'OABE', 'OBEF', 'XAEBC')
+  OHIT inw97-f19 ('coll3', 'OBCE', 'OBEF', 'XAEBC')
+  OHIT inw97-f19 ('coll3', 'OBDE', 'OBEF', 'XAEBC')
+  OHIT inw97-f19 ('concyc', 'XAFBC,OBEF', 'BF')
+  OHIT inw97-f19 ('linecoin', 'pFBE,pFCD')
+  OHIT inw97-f19 ('pencil', 'pCDF,pDCF,pFBE')
+  OHIT inw97-f19 ('perp', 'XAEBC,OBEF', 'BE')
+  OHIT inw97-f19 ('perp', 'XAEBC,OBEF', 'CD')
+inw97-f20 barren
+inw97-f21 barren
+inw97-f22 barren
+inw97-f23 underdet 0
+inw97-f24 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'CAD', 'ACE'), ('ang2', 'ADE', 'CBD')] VHITS 0 AHITS 0 OHITS 4
+  OHIT inw97-f24 ('coll3', 'OABC', 'OACF', 'XADCE')
+  OHIT inw97-f24 ('coll3', 'OACD', 'OACF', 'XADCE')
+  OHIT inw97-f24 ('coll3', 'OACE', 'OACF', 'XADCE')
+  OHIT inw97-f24 ('perp', 'XADCE,OACF', 'AC')
+inw97-f25 underdet 6
+inw97-f26 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('perp', 'DE', 'AB'), ('prod', np.str_('AB'), np.str_('DE'), np.str_('CE'), np.str_('AC')), ('prod', np.str_('AB'), np.str_('AD'), np.str_('BC'), np.str_('CE'))] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw97-f26 ('vprod', ('AC', 'AD'), ('BF', 'DE'))
+inw97-f27 underdet 0
+inw97-f28 barren
+inw97-f29 barren
+inw97-f30 barren
+inw97-f31 underdet 7
+inw97-f32 barren
+inw97-f33 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ACD', 'ABD'), ('ang2', 'BAC', 'DAE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f33 ('linecoin', 'pFAD,pFBC')
+  OHIT inw97-f33 ('pencil', 'pBCF,pCBF,pFAD')
+inw97-f34 underdet 0
+inw97-f35 underdet 0
+inw97-f36 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('sum', np.str_('BC'), np.str_('CD'), np.str_('AE'), np.str_('BE')), ('ang', 'DBE', 'ACB'), ('area', 'ADE', 'ABE')] VHITS 0 AHITS 0 OHITS 26
+  OHIT inw97-f36 ('coll3', 'OABC', 'OADE', 'OAEF')
+  OHIT inw97-f36 ('coll3', 'OABC', 'OBDE', 'OBEF')
+  OHIT inw97-f36 ('coll3', 'OABC', 'OCDE', 'OCEF')
+  OHIT inw97-f36 ('coll3', 'OABD', 'OABF', 'OACE')
+  OHIT inw97-f36 ('coll3', 'OABD', 'OABF', 'OBCE')
+  OHIT inw97-f36 ('coll3', 'OABE', 'OACD', 'OACF')
+  OHIT inw97-f36 ('coll3', 'OABE', 'OCDE', 'OCEF')
+  OHIT inw97-f36 ('coll3', 'OACD', 'OACF', 'OBCE')
+  OHIT inw97-f36 ('coll3', 'OACE', 'OBDE', 'OBEF')
+  OHIT inw97-f36 ('coll3', 'OADE', 'OAEF', 'OBCE')
+inw97-f37 barren
+inw97-f38 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('sum', np.str_('BD'), np.str_('AE'), np.str_('AB'), np.str_('DE')), ('prod', np.str_('BD'), np.str_('AB'), np.str_('AD'), np.str_('DE')), ('area', 'CDE', 'ADE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f38 ('linecoin', 'pFAC,pFDE')
+  OHIT inw97-f38 ('pencil', 'pDEF,pEDF,pFAC')
+inw97-f39 barren
+inw97-f40 barren
+inw97-f41 barren
+inw97-f42 barren
+inw97-f43 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('sum', np.str_('BE'), np.str_('BC'), np.str_('AB'), np.str_('BD')), ('ang', 'CAE', 'AEB')] VHITS 0 AHITS 0 OHITS 4
+  OHIT inw97-f43 ('coll3', 'OABE', 'OAEF', 'XACBE')
+  OHIT inw97-f43 ('coll3', 'OACE', 'OAEF', 'XACBE')
+  OHIT inw97-f43 ('coll3', 'OADE', 'OAEF', 'XACBE')
+  OHIT inw97-f43 ('perp', 'XACBE,OAEF', 'AE')
+inw97-f44 underdet 0
+inw97-f45 barren
+inw97-f46 underdet 0
+inw97-f47 barren
+inw97-f48 barren
+inw97-f49 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'AEB', 'BCD'), ('area', 'BCD', 'ACD')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f49 ('concyc', 'XABDF,OCDF', 'BF')
+  OHIT inw97-f49 ('linecoin', 'pFAB,pFCD')
+  OHIT inw97-f49 ('pencil', 'pCDF,pDCF,pFAB')
+inw97-f50 barren
+inw97-f51 barren
+inw97-f52 barren
+inw97-f53 underdet 0
+inw97-f54 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang2', 'ACB', 'BAD'), ('ang', 'DAE', 'ADC'), ('ang2', 'BAE', 'ACD')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f54 ('linecoin', 'pFAE,pFCD')
+  OHIT inw97-f54 ('pencil', 'pCDF,pDCF,pFAE')
+inw97-f55 barren
+inw97-f56 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ACD', 'BDE'), ('perp', 'BC', 'AE'), ('area', 'BCD', 'CDE')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f56 ('concyc', 'XBEDF,OCDF', 'BF')
+  OHIT inw97-f56 ('linecoin', 'pFBE,pFCD')
+  OHIT inw97-f56 ('pencil', 'pCDF,pDCF,pFBE')
+inw97-f57 barren
+inw97-f58 barren
+inw97-f59 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ADE', 'ABD'), ('ang', 'CED', 'BDE'), ('perp', 'CD', 'AB')] VHITS 0 AHITS 0 OHITS 7
+  OHIT inw97-f59 ('coll3', 'OADE', 'ODEF', 'XBDCE')
+  OHIT inw97-f59 ('coll3', 'OBCE', 'OBEF', 'XADBE')
+  OHIT inw97-f59 ('coll3', 'OBDE', 'OBEF', 'XADBE')
+  OHIT inw97-f59 ('coll3', 'OBDE', 'ODEF', 'XBDCE')
+  OHIT inw97-f59 ('coll3', 'OCDE', 'ODEF', 'XBDCE')
+  OHIT inw97-f59 ('perp', 'XADBE,OBEF', 'BE')
+  OHIT inw97-f59 ('perp', 'XBDCE,ODEF', 'DE')
+inw97-f60 barren
+inw97-f61 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ADE', 'BCD'), ('area', 'BDE', 'CDE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f61 ('linecoin', 'pFBC,pFDE')
+  OHIT inw97-f61 ('pencil', 'pDEF,pEDF,pFBC')
+inw97-f62 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'ABD', 'CBE'), ('area', 'ACE', 'BCD'), ('ang', 'BAC', 'ACD')] VHITS 0 AHITS 0 OHITS 5
+  OHIT inw97-f62 ('concyc', 'XABDF,OCDF', 'BF')
+  OHIT inw97-f62 ('linecoin', 'pFAB,pFCD')
+  OHIT inw97-f62 ('linecoin', 'pFAC,pFDE')
+  OHIT inw97-f62 ('pencil', 'pCDF,pDCF,pFAB')
+  OHIT inw97-f62 ('pencil', 'pDEF,pEDF,pFAC')
+inw97-f63 barren
+inw97-f64 barren
+inw97-f65 barren
+inw97-f66 underdet 0
+inw97-f67 barren
+inw97-f68 underdet 0
+inw97-f69 underdet 0
+inw97-f70 barren
+inw97-f71 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang2', 'CDE', 'BAD'), ('area', 'ABE', 'ADE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f71 ('linecoin', 'pFAE,pFBD')
+  OHIT inw97-f71 ('pencil', 'pBDF,pDBF,pFAE')
+inw97-f72 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'BAE', 'ABC'), ('sum', np.str_('BD'), np.str_('BE'), np.str_('DE'), np.str_('AD'))] VHITS 0 AHITS 0 OHITS 4
+  OHIT inw97-f72 ('coll3', 'OABC', 'OABF', 'XAEBC')
+  OHIT inw97-f72 ('coll3', 'OABD', 'OABF', 'XAEBC')
+  OHIT inw97-f72 ('coll3', 'OABE', 'OABF', 'XAEBC')
+  OHIT inw97-f72 ('perp', 'XAEBC,OABF', 'AB')
+inw97-f73 barren
+inw97-f74 barren
+inw97-f75 barren
+inw97-f76 underdet 0
+inw97-f77 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'ADE', 'BEC'), ('ang', 'BCD', 'CBE')] VHITS 0 AHITS 0 OHITS 4
+  OHIT inw97-f77 ('coll3', 'OABC', 'OBCF', 'XBECD')
+  OHIT inw97-f77 ('coll3', 'OBCD', 'OBCF', 'XBECD')
+  OHIT inw97-f77 ('coll3', 'OBCE', 'OBCF', 'XBECD')
+  OHIT inw97-f77 ('perp', 'XBECD,OBCF', 'BC')
+inw97-f78 underdet 0
+inw97-f79 underdet 0
+inw97-f80 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'CDE', 'BCD'), ('area', 'BCE', 'ABC'), ('prod', np.str_('AB'), np.str_('DE'), np.str_('CE'), np.str_('BD'))] VHITS 0 AHITS 0 OHITS 6
+  OHIT inw97-f80 ('coll3', 'OACD', 'OCDF', 'XBCDE')
+  OHIT inw97-f80 ('coll3', 'OBCD', 'OCDF', 'XBCDE')
+  OHIT inw97-f80 ('coll3', 'OCDE', 'OCDF', 'XBCDE')
+  OHIT inw97-f80 ('linecoin', 'pFAE,pFBC')
+  OHIT inw97-f80 ('pencil', 'pBCF,pCBF,pFAE')
+  OHIT inw97-f80 ('perp', 'XBCDE,OCDF', 'CD')
+inw97-f81 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ABD', 'BDE'), ('sum', np.str_('BC'), np.str_('CE'), np.str_('AB'), np.str_('BD'))] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f81 ('linecoin', 'pFAE,pFBD')
+  OHIT inw97-f81 ('pencil', 'pBDF,pDBF,pFAE')
+inw97-f82 barren
+inw97-f83 barren
+inw97-f84 underdet 0
+inw97-f85 barren
+inw97-f86 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('sum', np.str_('AE'), np.str_('BE'), np.str_('AB'), np.str_('BC')), ('area', 'BCD', 'CDE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f86 ('linecoin', 'pFBE,pFCD')
+  OHIT inw97-f86 ('pencil', 'pCDF,pDCF,pFBE')
+inw97-f87 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ADE', 'ABE'), ('sum', np.str_('CD'), np.str_('CE'), np.str_('BE'), np.str_('AC')), ('sum', np.str_('DE'), np.str_('AB'), np.str_('AE'), np.str_('AC'))] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f87 ('linecoin', 'pFAE,pFBD')
+  OHIT inw97-f87 ('pencil', 'pBDF,pDBF,pFAE')
+inw97-f88 underdet 0
+inw97-f89 underdet 0
+inw97-f90 barren
+inw97-f91 underdet 0
+inw97-f92 barren
+inw97-f93 barren
+inw97-f94 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ABE', 'ADE'), ('ang2', 'BCD', 'ACD'), ('prod', np.str_('DE'), np.str_('AE'), np.str_('BE'), np.str_('CD'))] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f94 ('linecoin', 'pFAE,pFBD')
+  OHIT inw97-f94 ('pencil', 'pBDF,pDBF,pFAE')
+inw97-f95 barren
+inw97-f96 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'ABE', 'CBD'), ('ang', 'ACE', 'CED'), ('ang2', 'AED', 'DBE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f96 ('linecoin', 'pFAC,pFDE')
+  OHIT inw97-f96 ('pencil', 'pDEF,pEDF,pFAC')
+inw97-f97 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ADE', 'BDE'), ('area', 'ABC', 'BCE')] VHITS 0 AHITS 0 OHITS 5
+  OHIT inw97-f97 ('concyc', 'XABDF,ODEF', 'AF')
+  OHIT inw97-f97 ('linecoin', 'pFAB,pFDE')
+  OHIT inw97-f97 ('linecoin', 'pFAE,pFBC')
+  OHIT inw97-f97 ('pencil', 'pBCF,pCBF,pFAE')
+  OHIT inw97-f97 ('pencil', 'pDEF,pEDF,pFAB')
+inw97-f98 underdet 0
+inw97-f99 barren
+inw97-f100 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'ADB', 'DCE'), ('area', 'ABE', 'ABD'), ('perp', 'BC', 'DE')] VHITS 0 AHITS 0 OHITS 4
+  OHIT inw97-f100 ('concyc', 'XABDF,ODEF', 'AF')
+  OHIT inw97-f100 ('linecoin', 'pFAB,pFDE')
+  OHIT inw97-f100 ('para', 'XACBF,OABC', 'AC')
+  OHIT inw97-f100 ('pencil', 'pDEF,pEDF,pFAB')
+inw97-f101 underdet 0
+inw97-f102 barren
+inw97-f103 underdet 0
+inw97-f104 underdet 0
+inw97-f105 barren
+inw97-f106 underdet 0
+inw97-f107 barren
+inw97-f108 barren
+inw97-f109 barren
+inw97-f110 barren
+inw97-f111 barren
+inw97-f112 barren
+inw97-f113 underdet 0
+inw97-f114 underdet 0
+inw97-f115 underdet 0
+inw97-f116 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'ABD', 'BAC'), ('prod', np.str_('AE'), np.str_('AB'), np.str_('BD'), np.str_('AD')), ('ang', 'ADC', 'BCE')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f116 ('coll3', 'OABC', 'OABF', 'XACBD')
+  OHIT inw97-f116 ('coll3', 'OABE', 'OABF', 'XACBD')
+  OHIT inw97-f116 ('perp', 'XACBD,OABF', 'AB')
+inw97-f117 underdet 3
+inw97-f118 barren
+inw97-f119 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'BAD', 'DBE'), ('area', 'ABE', 'ABC'), ('ang', 'BDC', 'DAE')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f119 ('concyc', 'XABCF,OCEF', 'AF')
+  OHIT inw97-f119 ('linecoin', 'pFAB,pFCE')
+  OHIT inw97-f119 ('pencil', 'pCEF,pECF,pFAB')
+inw97-f120 underdet 0
+inw97-f121 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'BDE', 'ABD'), ('prod', np.str_('DE'), np.str_('BD'), np.str_('AC'), np.str_('BE'))] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f121 ('linecoin', 'pFAE,pFBD')
+  OHIT inw97-f121 ('pencil', 'pBDF,pDBF,pFAE')
+inw97-f122 barren
+inw97-f123 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'CBD', 'BCE'), ('ang', 'CED', 'DCE'), ('area', 'ABC', 'BCE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f123 ('linecoin', 'pFAE,pFBC')
+  OHIT inw97-f123 ('pencil', 'pBCF,pCBF,pFAE')
+inw97-f124 underdet 0
+inw97-f125 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'BDE', 'ADE'), ('area', 'ABE', 'ACE')] VHITS 0 AHITS 0 OHITS 5
+  OHIT inw97-f125 ('concyc', 'XABDF,ODEF', 'AF')
+  OHIT inw97-f125 ('linecoin', 'pFAB,pFDE')
+  OHIT inw97-f125 ('linecoin', 'pFAE,pFBC')
+  OHIT inw97-f125 ('pencil', 'pBCF,pCBF,pFAE')
+  OHIT inw97-f125 ('pencil', 'pDEF,pEDF,pFAB')
+inw97-f126 underdet 0
+inw97-f127 barren
+inw97-f128 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ABD', 'ABC'), ('ang', 'CAD', 'BDE'), ('ang2', 'CBE', 'ACD')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f128 ('concyc', 'XABDF,OCDF', 'BF')
+  OHIT inw97-f128 ('linecoin', 'pFAB,pFCD')
+  OHIT inw97-f128 ('pencil', 'pCDF,pDCF,pFAB')
+inw97-f129 barren
+inw97-f130 barren
+inw97-f131 barren
+inw97-f132 barren
+inw97-f133 underdet 0
+inw97-f134 underdet 0
+inw97-f135 underdet 0
+inw97-f136 underdet 0
+inw97-f137 underdet 0
+inw97-f138 underdet 0
+inw97-f139 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'BCD', 'BDE'), ('area', 'BCD', 'CDE')] VHITS 1 AHITS 10 OHITS 13
+  VHIT inw97-f139 ('veq', 'BF', 'DE')
+  AHIT inw97-f139 ('vprod', ('AE', 'BC'), ('AF', 'DE'))
+  AHIT inw97-f139 ('vprod', ('AE', 'BE'), ('AF', 'CD'))
+  AHIT inw97-f139 ('vprod', ('AE', 'BF'), ('AF', 'DE'))
+  AHIT inw97-f139 ('vprod', ('AE', 'CD'), ('AF', 'BE'))
+  AHIT inw97-f139 ('vprod', ('AE', 'DE'), ('AF', 'BC'))
+  AHIT inw97-f139 ('vprod', ('AE', 'DE'), ('AF', 'BF'))
+  AHIT inw97-f139 ('vprod', ('BC', 'BE'), ('BF', 'CD'))
+  AHIT inw97-f139 ('vprod', ('BC', 'CD'), ('BE', 'BF'))
+  AHIT inw97-f139 ('vprod', ('BE', 'BF'), ('CD', 'DE'))
+  AHIT inw97-f139 ('vprod', ('BE', 'DE'), ('BF', 'CD'))
+  OHIT inw97-f139 ('coll3', 'OABD', 'OBDF', 'XBDCE')
+  OHIT inw97-f139 ('coll3', 'OACE', 'OCEF', 'XBDCE')
+  OHIT inw97-f139 ('coll3', 'OBCD', 'OBDF', 'XBDCE')
+  OHIT inw97-f139 ('coll3', 'OBCE', 'OCEF', 'XBDCE')
+  OHIT inw97-f139 ('coll3', 'OBDE', 'OBDF', 'XBDCE')
+  OHIT inw97-f139 ('coll3', 'OCDE', 'OCEF', 'XBDCE')
+  OHIT inw97-f139 ('concyc', 'XBEDF,OCDF', 'BF')
+  OHIT inw97-f139 ('linecoin', 'pFBC,pFDE')
+  OHIT inw97-f139 ('linecoin', 'pFBE,pFCD')
+  OHIT inw97-f139 ('pencil', 'pCDF,pDCF,pFBE')
+inw97-f140 barren
+inw97-f141 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang2', 'DAE', 'ADE'), ('sum', np.str_('CD'), np.str_('AC'), np.str_('CE'), np.str_('BD')), ('sum', np.str_('AD'), np.str_('BD'), np.str_('AC'), np.str_('CD'))] VHITS 0 AHITS 4 OHITS 0
+  AHIT inw97-f141 ('vprod', ('AD', 'AE'), ('AF', 'CE'))
+  AHIT inw97-f141 ('vprod', ('AD', 'AF'), ('AE', 'CE'))
+  AHIT inw97-f141 ('vprod', ('AD', 'BC'), ('BF', 'CE'))
+  AHIT inw97-f141 ('vprod', ('AD', 'BF'), ('BC', 'CE'))
+inw97-f142 underdet 0
+inw97-f143 barren
+inw97-f144 barren
+inw97-f145 barren
+inw97-f146 barren
+inw97-f147 barren
+inw97-f148 barren
+inw97-f149 barren
+inw97-f150 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ABD', 'ABC'), ('sum', np.str_('AC'), np.str_('AE'), np.str_('AB'), np.str_('CD'))] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f150 ('concyc', 'XABDF,OCDF', 'BF')
+  OHIT inw97-f150 ('linecoin', 'pFAB,pFCD')
+  OHIT inw97-f150 ('pencil', 'pCDF,pDCF,pFAB')
+inw97-f151 barren
+inw97-f152 barren
+inw97-f153 underdet 0
+inw97-f154 barren
+inw97-f155 underdet 0
+inw97-f156 barren
+inw97-f157 barren
+inw97-f158 underdet 0
+inw97-f159 barren
+inw97-f160 barren
+inw97-f161 barren
+inw97-f162 underdet 0
+inw97-f163 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ABC', 'BDE'), ('ang', 'CAD', 'ACE')] VHITS 0 AHITS 0 OHITS 4
+  OHIT inw97-f163 ('coll3', 'OABC', 'OACF', 'XADCE')
+  OHIT inw97-f163 ('coll3', 'OACD', 'OACF', 'XADCE')
+  OHIT inw97-f163 ('coll3', 'OACE', 'OACF', 'XADCE')
+  OHIT inw97-f163 ('perp', 'XADCE,OACF', 'AC')
+inw97-f164 barren
+inw97-f165 barren
+inw97-f166 barren
+inw97-f167 underdet 0
+inw97-f168 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ADE', 'ABC'), ('area', 'ABE', 'ABD'), ('ang', 'BED', 'ACE')] VHITS 0 AHITS 0 OHITS 22
+  OHIT inw97-f168 ('coll3', 'OABC', 'OBDE', 'OBEF')
+  OHIT inw97-f168 ('coll3', 'OABC', 'OCDE', 'OCEF')
+  OHIT inw97-f168 ('coll3', 'OABE', 'OCDE', 'OCEF')
+  OHIT inw97-f168 ('coll3', 'OACE', 'OBDE', 'OBEF')
+  OHIT inw97-f168 ('concyc', 'OACF,OBEF', 'AB')
+  OHIT inw97-f168 ('concyc', 'XABDF,ODEF', 'AF')
+  OHIT inw97-f168 ('linecoin', 'pFAB,pFDE')
+  OHIT inw97-f168 ('pencil', 'pDEF,pEDF,pFAB')
+  OHIT inw97-f168 ('perp', 'OABC,OAEF', 'AE')
+  OHIT inw97-f168 ('perp', 'OABC,OBEF', 'BE')
+inw97-f169 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('perp', 'BC', 'DE'), ('area', 'ACE', 'BCE'), ('sum', np.str_('AB'), np.str_('DE'), np.str_('BD'), np.str_('CE'))] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f169 ('linecoin', 'pFAB,pFCE')
+  OHIT inw97-f169 ('pencil', 'pCEF,pECF,pFAB')
+inw97-f170 underdet 0
+inw97-f171 barren
+inw97-f172 underdet 0
+inw97-f173 barren
+inw97-f174 underdet 0
+inw97-f175 underdet 0
+inw97-f176 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ABE', 'ABD'), ('sum', np.str_('AD'), np.str_('AB'), np.str_('CD'), np.str_('BC')), ('sum', np.str_('CE'), np.str_('AD'), np.str_('AE'), np.str_('BC'))] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f176 ('concyc', 'XABDF,ODEF', 'AF')
+  OHIT inw97-f176 ('linecoin', 'pFAB,pFDE')
+  OHIT inw97-f176 ('pencil', 'pDEF,pEDF,pFAB')
+inw97-f177 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('sum', np.str_('AD'), np.str_('AE'), np.str_('CD'), np.str_('BE')), ('ang', 'BAE', 'BCD'), ('ang', 'BDE', 'CBD')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f177 ('linecoin', 'pFBC,pFDE')
+  OHIT inw97-f177 ('pencil', 'pDEF,pEDF,pFBC')
+inw97-f178 barren
+inw97-f179 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('prod', np.str_('AD'), np.str_('AC'), np.str_('CE'), np.str_('CD')), ('prod', np.str_('AB'), np.str_('BD'), np.str_('BC'), np.str_('DE')), ('ang', 'CED', 'ACE')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f179 ('concyc', 'XACDF,ODEF', 'AF')
+  OHIT inw97-f179 ('linecoin', 'pFAC,pFDE')
+  OHIT inw97-f179 ('pencil', 'pDEF,pEDF,pFAC')
+inw97-f180 underdet 6
+inw97-f181 underdet 3
+inw97-f182 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ABD', 'CDE'), ('area', 'BCD', 'ABC'), ('ang', 'CDE', 'DCE')] VHITS 0 AHITS 0 OHITS 4
+  OHIT inw97-f182 ('linecoin', 'pFAD,pFBC')
+  OHIT inw97-f182 ('linecoin', 'pFAE,pFCD')
+  OHIT inw97-f182 ('pencil', 'pBCF,pCBF,pFAD')
+  OHIT inw97-f182 ('pencil', 'pCDF,pDCF,pFAE')
+inw97-f183 barren
+inw97-f184 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'BCD', 'CDE'), ('prod', np.str_('CD'), np.str_('AE'), np.str_('BC'), np.str_('BD')), ('area', 'BDE', 'ABE')] VHITS 0 AHITS 0 OHITS 8
+  OHIT inw97-f184 ('coll3', 'OABC', 'OACF', 'XACBE')
+  OHIT inw97-f184 ('coll3', 'OABD', 'OADF', 'XADBE')
+  OHIT inw97-f184 ('coll3', 'OACD', 'OACF', 'XACBE')
+  OHIT inw97-f184 ('coll3', 'OACD', 'OADF', 'XADBE')
+  OHIT inw97-f184 ('linecoin', 'pFBE,pFCD')
+  OHIT inw97-f184 ('pencil', 'pCDF,pDCF,pFBE')
+  OHIT inw97-f184 ('perp', 'XACBE,OACF', 'AC')
+  OHIT inw97-f184 ('perp', 'XADBE,OADF', 'AD')
+inw97-f185 barren
+inw97-f186 barren
+inw97-f187 barren
+inw97-f188 underdet 0
+inw97-f189 barren
+inw97-f190 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'BDE', 'ABE'), ('ang', 'AEB', 'ACD')] VHITS 0 AHITS 0 OHITS 4
+  OHIT inw97-f190 ('coll3', 'OABD', 'OADF', 'XADBE')
+  OHIT inw97-f190 ('coll3', 'OACD', 'OADF', 'XADBE')
+  OHIT inw97-f190 ('coll3', 'OADE', 'OADF', 'XADBE')
+  OHIT inw97-f190 ('perp', 'XADBE,OADF', 'AD')
+inw97-f191 underdet 0
+inw97-f192 underdet 0
+inw97-f193 barren
+inw97-f194 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'BED', 'AEC'), ('ang', 'CAD', 'ABC'), ('area', 'BDE', 'BCD')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f194 ('coll3', 'OACE', 'OCEF', 'XBDCE')
+  OHIT inw97-f194 ('coll3', 'OBCE', 'OCEF', 'XBDCE')
+  OHIT inw97-f194 ('perp', 'XBDCE,OCEF', 'CE')
+inw97-f195 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'CDE', 'BCD'), ('sum', np.str_('AC'), np.str_('AB'), np.str_('AD'), np.str_('DE')), ('ang2', 'BDE', 'ABD')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f195 ('concyc', 'XBEDF,OCDF', 'BF')
+  OHIT inw97-f195 ('linecoin', 'pFBE,pFCD')
+  OHIT inw97-f195 ('pencil', 'pCDF,pDCF,pFBE')
+inw97-f196 barren
+inw97-f197 barren
+inw97-f198 barren
+inw97-f199 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'CDE', 'ACD'), ('ang', 'BCE', 'AEB')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f199 ('linecoin', 'pFAE,pFCD')
+  OHIT inw97-f199 ('pencil', 'pCDF,pDCF,pFAE')
+inw97-f200 barren
+inw97-f201 underdet 0
+inw97-f202 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'CDE', 'BDE'), ('ang', 'DAE', 'CBD')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f202 ('linecoin', 'pFBC,pFDE')
+  OHIT inw97-f202 ('pencil', 'pDEF,pEDF,pFBC')
+inw97-f203 barren
+inw97-f204 barren
+inw97-f205 barren
+inw97-f206 barren
+inw97-f207 barren
+inw97-f208 underdet 0
+inw97-f209 barren
+inw97-f210 underdet 0
+inw97-f211 underdet 0
+inw97-f212 barren
+inw97-f213 barren
+inw97-f214 underdet 0
+inw97-f215 barren
+inw97-f216 barren
+inw97-f217 barren
+inw97-f218 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('sum', np.str_('CE'), np.str_('BD'), np.str_('AC'), np.str_('AD')), ('area', 'BCD', 'BCE'), ('sum', np.str_('CE'), np.str_('AE'), np.str_('BE'), np.str_('DE'))] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f218 ('linecoin', 'pFBC,pFDE')
+  OHIT inw97-f218 ('pencil', 'pDEF,pEDF,pFBC')
+inw97-f219 underdet 0
+inw97-f220 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ABE', 'BDE'), ('ang2', 'DAE', 'BEC'), ('ang2', 'CED', 'CDE')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f220 ('coll3', 'OABD', 'OADF', 'XADBE')
+  OHIT inw97-f220 ('coll3', 'OACD', 'OADF', 'XADBE')
+  OHIT inw97-f220 ('perp', 'XADBE,OADF', 'AD')
+inw97-f221 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('prod', np.str_('BE'), np.str_('CE'), np.str_('BC'), np.str_('AD')), ('prod', np.str_('AB'), np.str_('BD'), np.str_('BE'), np.str_('AD')), ('ang', 'DCE', 'ADC')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f221 ('coll3', 'OACD', 'OCDF', 'XADCE')
+  OHIT inw97-f221 ('coll3', 'OBCD', 'OCDF', 'XADCE')
+  OHIT inw97-f221 ('perp', 'XADCE,OCDF', 'CD')
+inw97-f222 barren
+inw97-f223 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('perp', 'AC', 'BE'), ('ang', 'ACD', 'BAC')] VHITS 0 AHITS 0 OHITS 1
+  OHIT inw97-f223 ('linecoin', 'pFAB,pFCD')
+inw97-f224 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'BDE', 'ACD'), ('ang', 'CAD', 'ACB'), ('perp', 'BE', 'AC')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f224 ('linecoin', 'pFAD,pFBC')
+  OHIT inw97-f224 ('pencil', 'pBCF,pCBF,pFAD')
+inw97-f225 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('prod', np.str_('AE'), np.str_('AB'), np.str_('BE'), np.str_('BD')), ('ang', 'CBE', 'BAE'), ('area', 'ACE', 'ACD')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f225 ('linecoin', 'pFAC,pFDE')
+  OHIT inw97-f225 ('pencil', 'pDEF,pEDF,pFAC')
+inw97-f226 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ABC', 'ABD'), ('ang', 'CAD', 'AED'), ('ang', 'BDE', 'ABC')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f226 ('concyc', 'XABDF,OCDF', 'BF')
+  OHIT inw97-f226 ('linecoin', 'pFAB,pFCD')
+  OHIT inw97-f226 ('pencil', 'pCDF,pDCF,pFAB')
+inw97-f227 underdet 0
+inw97-f228 underdet 0
+inw97-f229 barren
+inw97-f230 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('prod', np.str_('BC'), np.str_('CE'), np.str_('CD'), np.str_('DE')), ('area', 'ABD', 'BDE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT inw97-f230 ('linecoin', 'pFAE,pFBD')
+inw97-f231 barren
+inw97-f232 barren
+inw97-f233 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'CDE', 'ACE'), ('ang', 'CBE', 'BAC'), ('ang', 'DAE', 'ABE')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f233 ('coll3', 'OABD', 'OADF', 'XADCE')
+  OHIT inw97-f233 ('coll3', 'OADE', 'OADF', 'XADCE')
+  OHIT inw97-f233 ('perp', 'XADCE,OADF', 'AD')
+inw97-f234 barren
+inw97-f235 barren
+inw97-f236 underdet 0
+inw97-f237 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ABE', 'ABD'), ('prod', np.str_('DE'), np.str_('AE'), np.str_('BD'), np.str_('AB'))] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f237 ('concyc', 'XABDF,ODEF', 'AF')
+  OHIT inw97-f237 ('linecoin', 'pFAB,pFDE')
+  OHIT inw97-f237 ('pencil', 'pDEF,pEDF,pFAB')
+inw97-f238 underdet 1
+inw97-f239 underdet 0
+inw97-f240 barren
+inw97-f241 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'CED', 'DCE'), ('sum', np.str_('CD'), np.str_('AD'), np.str_('BC'), np.str_('AB')), ('area', 'CDE', 'ABE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT inw97-f241 ('pencil', 'pCBD,pEAD,pFAB')
+inw97-f242 underdet 0
+inw97-f243 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ACE', 'ACD'), ('sum', np.str_('DE'), np.str_('CD'), np.str_('BD'), np.str_('AE')), ('ang2', 'BED', 'ADC')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f243 ('concyc', 'XACDF,ODEF', 'AF')
+  OHIT inw97-f243 ('linecoin', 'pFAC,pFDE')
+  OHIT inw97-f243 ('pencil', 'pDEF,pEDF,pFAC')
+inw97-f244 underdet 7
+inw97-f245 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ABD', 'ADE'), ('sum', np.str_('AB'), np.str_('BE'), np.str_('AE'), np.str_('AC')), ('area', 'ABD', 'BDE')] VHITS 1 AHITS 10 OHITS 8
+  VHIT inw97-f245 ('veq', 'AF', 'BD')
+  AHIT inw97-f245 ('vprod', ('AB', 'AE'), ('AF', 'DE'))
+  AHIT inw97-f245 ('vprod', ('AB', 'AF'), ('AE', 'DE'))
+  AHIT inw97-f245 ('vprod', ('AB', 'AF'), ('BD', 'DE'))
+  AHIT inw97-f245 ('vprod', ('AB', 'BC'), ('BF', 'DE'))
+  AHIT inw97-f245 ('vprod', ('AB', 'BD'), ('AF', 'DE'))
+  AHIT inw97-f245 ('vprod', ('AB', 'BF'), ('BC', 'DE'))
+  AHIT inw97-f245 ('vprod', ('AE', 'BC'), ('BD', 'BF'))
+  AHIT inw97-f245 ('vprod', ('AE', 'BF'), ('BC', 'BD'))
+  AHIT inw97-f245 ('vprod', ('AF', 'BC'), ('BD', 'BF'))
+  AHIT inw97-f245 ('vprod', ('AF', 'BF'), ('BC', 'BD'))
+  OHIT inw97-f245 ('coll3', 'OBCE', 'OBEF', 'XADBE')
+  OHIT inw97-f245 ('coll3', 'OBDE', 'OBEF', 'XADBE')
+  OHIT inw97-f245 ('concyc', 'XABDF,ODEF', 'AF')
+  OHIT inw97-f245 ('linecoin', 'pFAB,pFDE')
+  OHIT inw97-f245 ('linecoin', 'pFAE,pFBD')
+  OHIT inw97-f245 ('pencil', 'pBDF,pDBF,pFAE')
+  OHIT inw97-f245 ('pencil', 'pDEF,pEDF,pFAB')
+  OHIT inw97-f245 ('perp', 'XADBE,OBEF', 'BE')
+inw97-f246 underdet 3
+inw97-f247 barren
+inw97-f248 barren
+inw97-f249 barren
+inw97-f250 barren
+inw97-f251 barren
+inw97-f252 barren
+inw97-f253 underdet 2
+inw97-f254 barren
+inw97-f255 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'ACB', 'ABC'), ('sum', np.str_('CE'), np.str_('AD'), np.str_('CD'), np.str_('DE')), ('area', 'BCD', 'ABC')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f255 ('linecoin', 'pFAD,pFBC')
+  OHIT inw97-f255 ('pencil', 'pBCF,pCBF,pFAD')
+inw97-f256 underdet 0
+inw97-f257 barren
+inw97-f258 underdet 0
+inw97-f259 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ACE', 'ACD'), ('ang2', 'CBE', 'BCD'), ('ang', 'CAE', 'BCE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw97-f259 ('linecoin', 'pFAC,pFDE')
+  OHIT inw97-f259 ('pencil', 'pDEF,pEDF,pFAC')
+inw97-f260 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('sum', np.str_('BD'), np.str_('AE'), np.str_('BE'), np.str_('CE')), ('sum', np.str_('BC'), np.str_('AE'), np.str_('BD'), np.str_('AB')), ('area', 'ABC', 'ACE')] VHITS 0 AHITS 0 OHITS 4
+  OHIT inw97-f260 ('coll3', 'OABE', 'OBEF', 'XACBE')
+  OHIT inw97-f260 ('coll3', 'OBCE', 'OBEF', 'XACBE')
+  OHIT inw97-f260 ('coll3', 'OBDE', 'OBEF', 'XACBE')
+  OHIT inw97-f260 ('perp', 'XACBE,OBEF', 'BE')
+inw97-f261 barren
+inw97-f262 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'BCE', 'ACE'), ('prod', np.str_('BC'), np.str_('AB'), np.str_('BE'), np.str_('AE'))] VHITS 0 AHITS 0 OHITS 1
+  OHIT inw97-f262 ('linecoin', 'pFAB,pFCE')
+inw97-f263 underdet 0
+inw97-f264 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('prod', np.str_('AC'), np.str_('AB'), np.str_('CD'), np.str_('AD')), ('ang', 'DBE', 'BDC'), ('prod', np.str_('AD'), np.str_('AB'), np.str_('AC'), np.str_('BD'))] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f264 ('concyc', 'XBEDF,OCDF', 'BF')
+  OHIT inw97-f264 ('linecoin', 'pFBE,pFCD')
+  OHIT inw97-f264 ('pencil', 'pCDF,pDCF,pFBE')
+inw97-f265 barren
+inw97-f266 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'CDE', 'ACE'), ('ang', 'ADC', 'BCE'), ('perp', 'BC', 'DE')] VHITS 0 AHITS 0 OHITS 4
+  OHIT inw97-f266 ('coll3', 'OABD', 'OADF', 'XADCE')
+  OHIT inw97-f266 ('coll3', 'OACD', 'OADF', 'XADCE')
+  OHIT inw97-f266 ('coll3', 'OADE', 'OADF', 'XADCE')
+  OHIT inw97-f266 ('perp', 'XADCE,OADF', 'AD')
+inw97-f267 barren
+inw97-f268 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('area', 'ABD', 'ACE'), ('sum', np.str_('AD'), np.str_('BD'), np.str_('AC'), np.str_('BC')), ('ang', 'ADE', 'BED')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw97-f268 ('coll3', 'OBDE', 'ODEF', 'XADBE')
+  OHIT inw97-f268 ('coll3', 'OCDE', 'ODEF', 'XADBE')
+  OHIT inw97-f268 ('perp', 'XADBE,ODEF', 'DE')
+inw97-f269 barren
+inw97-f270 underdet 0
+inw97-f271 underdet 0
+inw97-f272 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('perp', 'BD', 'AC'), ('prod', np.str_('BD'), np.str_('DE'), np.str_('AE'), np.str_('AB')), ('ang', 'BCE', 'CBD')] VHITS 0 AHITS 0 OHITS 4
+  OHIT inw97-f272 ('coll3', 'OABC', 'OBCF', 'XBDCE')
+  OHIT inw97-f272 ('coll3', 'OBCD', 'OBCF', 'XBDCE')
+  OHIT inw97-f272 ('coll3', 'OBCE', 'OBCF', 'XBDCE')
+  OHIT inw97-f272 ('perp', 'XBDCE,OBCF', 'BC')
+inw97-f273 barren
+inw97-f274 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'ACB', 'CAD'), ('ang', 'ADC', 'BCD'), ('prod', np.str_('AB'), np.str_('BC'), np.str_('BD'), np.str_('AD'))] VHITS 0 AHITS 0 OHITS 9
+  OHIT inw97-f274 ('concyc', 'XADBF,OCDF', 'DF')
+  OHIT inw97-f274 ('linecoin', 'pFAD,pFBC')
+  OHIT inw97-f274 ('para', 'XACBF,OACD', 'AC')
+  OHIT inw97-f274 ('para', 'XACDF,OACD', 'AC')
+  OHIT inw97-f274 ('para', 'XACEF,OACD', 'AC')
+  OHIT inw97-f274 ('para', 'XADBF,OCDF', 'CF')
+  OHIT inw97-f274 ('para', 'XAFBD,OBCD', 'BD')
+  OHIT inw97-f274 ('para', 'XBDEF,OBCD', 'BD')
+  OHIT inw97-f274 ('pencil', 'pBCF,pCBF,pFAD')
+inw97-f275 CONDS [('eq', 'AF', 'AE'), ('eq', 'BF', 'BC'), ('ang', 'BAE', 'CED'), ('ang2', 'ACD', 'ADB'), ('ang', 'ABE', 'AEB')] VHITS 0 AHITS 1 OHITS 2
+  AHIT inw97-f275 ('vang', 'ABF', 'AFB')
+  OHIT inw97-f275 ('linecoin', 'gA,pABF')
+  OHIT inw97-f275 ('pencil', 'gA,pBAF,pFAB')
+inw97-f276 underdet 0

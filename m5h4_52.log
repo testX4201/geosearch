@@ -2,3 +2,115 @@
   if c[0]=='para': r.append(np.cross(v1,v2))
 /home/ubuntu/repos/geosearch/miner3.py:35: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
   signs.append(np.cross(b-a,c-b))
+v3w52-f0-n6 underdet 5
+v3w52-f1-n6 underdet 0
+v3w52-f2-n6 underdet 0
+v3w52-f3-n6 underdet 0
+v3w52-f4-n6 underdet 0
+v3w52-f5-n6 underdet 0
+v3w52-f6-n6 underdet 0
+v3w52-f7-n6 CONDS [('eq', 'AB', 'BC'), ('perp', 'AC', 'BE'), ('para', 'AE', 'BC'), ('para', 'AF', 'BD')] VHITS 6 OHITS 143
+  VHIT v3w52-f7-n6 ('veq', 'AB', 'AE')
+  VHIT v3w52-f7-n6 ('veq', 'AB', 'CE')
+  VHIT v3w52-f7-n6 ('veq', 'AE', 'BC')
+  VHIT v3w52-f7-n6 ('veq', 'AE', 'CE')
+  VHIT v3w52-f7-n6 ('veq', 'BC', 'CE')
+  VHIT v3w52-f7-n6 ('vpara', 'AB', 'CE')
+  OHIT v3w52-f7-n6 ('coll3', 'OABC', 'OACD', 'XACBE')
+  OHIT v3w52-f7-n6 ('coll3', 'OABC', 'OACD', 'XADBE')
+  OHIT v3w52-f7-n6 ('coll3', 'OABC', 'OACD', 'XAFBE')
+  OHIT v3w52-f7-n6 ('coll3', 'OABC', 'OACD', 'XBECD')
+  OHIT v3w52-f7-n6 ('coll3', 'OABC', 'OACD', 'XBECF')
+  OHIT v3w52-f7-n6 ('coll3', 'OABC', 'OACD', 'XBEDF')
+  OHIT v3w52-f7-n6 ('coll3', 'OABC', 'OACE', 'XACBE')
+  OHIT v3w52-f7-n6 ('coll3', 'OABC', 'OACE', 'XADBE')
+v3w52-f8-n6 underdet 1
+v3w52-f9-n6 underdet 0
+v3w52-f10-n6 underdet 0
+v3w52-f11-n6 underdet 3
+v3w52-f12-n6 underdet 0
+v3w52-f13-n6 underdet 0
+v3w52-f14-n6 underdet 0
+v3w52-f15-n6 underdet 0
+v3w52-f16-n6 underdet 0
+v3w52-f17-n6 underdet 0
+v3w52-f18-n6 underdet 0
+v3w52-f19-n6 CONDS [('eq', 'AF', 'CF'), ('perp', 'AD', 'EF'), ('perp', 'AF', 'DE'), ('perp', 'AB', 'CF')] VHITS 1 OHITS 10
+  VHIT v3w52-f19-n6 ('vperp', 'AE', 'DF')
+  OHIT v3w52-f19-n6 ('concyc', 'XADEF,XAEDF', 'AF')
+  OHIT v3w52-f19-n6 ('concyc', 'XADEF,XAEDF', 'DE')
+  OHIT v3w52-f19-n6 ('concyc', 'XADEF,XAFDE', 'AE')
+  OHIT v3w52-f19-n6 ('concyc', 'XADEF,XAFDE', 'DF')
+  OHIT v3w52-f19-n6 ('concyc', 'XAEDF,XAFDE', 'AD')
+  OHIT v3w52-f19-n6 ('concyc', 'XAEDF,XAFDE', 'EF')
+  OHIT v3w52-f19-n6 ('para', 'XABDF,XAECF', 'DE')
+  OHIT v3w52-f19-n6 ('para', 'XABEF,XADCF', 'DE')
+v3w52-f20-n6 underdet 0
+v3w52-f21-n6 underdet 0
+v3w52-f22-n6 CONDS [('para', 'AE', 'DF'), ('eq', 'AE', 'DE'), ('perp', 'AD', 'BE'), ('para', 'AD', 'CF')] VHITS 1 OHITS 113
+  VHIT v3w52-f22-n6 ('veq', 'AB', 'BD')
+  OHIT v3w52-f22-n6 ('coll3', 'OABD', 'OACD', 'XACBE')
+  OHIT v3w52-f22-n6 ('coll3', 'OABD', 'OACD', 'XADBE')
+  OHIT v3w52-f22-n6 ('coll3', 'OABD', 'OACD', 'XAFBE')
+  OHIT v3w52-f22-n6 ('coll3', 'OABD', 'OACD', 'XBECD')
+  OHIT v3w52-f22-n6 ('coll3', 'OABD', 'OACD', 'XBECF')
+  OHIT v3w52-f22-n6 ('coll3', 'OABD', 'OACD', 'XBEDF')
+  OHIT v3w52-f22-n6 ('coll3', 'OABD', 'OADE', 'XACBE')
+  OHIT v3w52-f22-n6 ('coll3', 'OABD', 'OADE', 'XADBE')
+v3w52-f23-n6 underdet 0
+v3w52-f24-n6 CONDS [('perp', 'CF', 'DE'), ('eq', 'AB', 'AD'), ('para', 'CE', 'DF'), ('perp', 'AD', 'EF')] VHITS 0 OHITS 1
+  OHIT v3w52-f24-n6 ('concyc', 'XADEF,XCFDE', 'DF')
+v3w52-f25-n6 underdet 1
+v3w52-f26-n6 underdet 0
+v3w52-f27-n6 underdet 0
+v3w52-f28-n6 underdet 0
+v3w52-f29-n6 underdet 3
+v3w52-f30-n6 underdet 0
+v3w52-f31-n6 underdet 0
+v3w52-f32-n6 underdet 0
+v3w52-f33-n6 underdet 0
+v3w52-f34-n6 underdet 0
+v3w52-f35-n6 underdet 1
+v3w52-f36-n6 underdet 1
+v3w52-f37-n6 CONDS [('eq', 'BD', 'DF'), ('para', 'BE', 'CD'), ('perp', 'CE', 'DF'), ('perp', 'AD', 'EF')] VHITS 0 OHITS 2
+  OHIT v3w52-f37-n6 ('concyc', 'XADEF,XCEDF', 'DE')
+  OHIT v3w52-f37-n6 ('concyc', 'XCDEF,OBEF', 'DF')
+v3w52-f38-n6 underdet 6
+v3w52-f39-n6 underdet 0
+v3w52-f40-n6 CONDS [('perp', 'BD', 'EF'), ('eq', 'AD', 'BC'), ('para', 'BF', 'CD'), ('para', 'AB', 'DF')] VHITS 0 OHITS 1
+  OHIT v3w52-f40-n6 ('para', 'XADBF,XBCDF', 'AC')
+v3w52-f41-n6 underdet 0
+v3w52-f42-n6 underdet 2
+v3w52-f43-n6 underdet 0
+v3w52-f44-n6 CONDS [('eq', 'AB', 'EF'), ('perp', 'CE', 'DF'), ('perp', 'AD', 'BE'), ('para', 'BE', 'CF')] VHITS 0 OHITS 1
+  OHIT v3w52-f44-n6 ('perp', 'XADCE,XBEDF', 'DE')
+v3w52-f45-n6 CONDS [('para', 'AD', 'CE'), ('eq', 'CF', 'DF'), ('para', 'AF', 'CD'), ('perp', 'BE', 'CD')] VHITS 0 OHITS 1
+  OHIT v3w52-f45-n6 ('para', 'XADCF,XAECD', 'EF')
+v3w52-f46-n6 underdet 0
+v3w52-f47-n6 CONDS [('eq', 'AB', 'DE'), ('perp', 'BE', 'DF'), ('para', 'BE', 'CD'), ('para', 'AE', 'BD')] VHITS 0 OHITS 7
+  OHIT v3w52-f47-n6 ('coll3', 'OABD', 'OADE', 'XADBE')
+  OHIT v3w52-f47-n6 ('coll3', 'OABE', 'OBDE', 'XADBE')
+  OHIT v3w52-f47-n6 ('para', 'XADBE,XBDCE', 'AC')
+  OHIT v3w52-f47-n6 ('para', 'XAECF,OCDF', 'CF')
+  OHIT v3w52-f47-n6 ('para', 'XBDCF,OCDF', 'CF')
+  OHIT v3w52-f47-n6 ('para', 'XBECF,OCDF', 'CF')
+  OHIT v3w52-f47-n6 ('para', 'XCFDE,OCDF', 'CF')
+v3w52-f48-n6 CONDS [('eq', 'AD', 'BF'), ('perp', 'AE', 'BC'), ('perp', 'AB', 'CF'), ('para', 'AC', 'EF')] VHITS 0 OHITS 4
+  OHIT v3w52-f48-n6 ('concyc', 'XABCF,XAEBC', 'AC')
+  OHIT v3w52-f48-n6 ('concyc', 'XABCF,XAEBC', 'EF')
+  OHIT v3w52-f48-n6 ('perp', 'XABEF,XAECF', 'BF')
+  OHIT v3w52-f48-n6 ('perp', 'XAECF,XBCEF', 'BE')
+v3w52-f49-n6 underdet 2
+v3w52-f50-n6 underdet 0
+v3w52-f51-n6 underdet 0
+v3w52-f52-n6 underdet 0
+v3w52-f53-n6 underdet 0
+v3w52-f54-n6 underdet 0
+v3w52-f55-n6 underdet 0
+v3w52-f56-n6 underdet 0
+v3w52-f57-n6 CONDS [('eq', 'CE', 'DE'), ('para', 'BE', 'CF'), ('para', 'BC', 'DE'), ('perp', 'AB', 'DF')] VHITS 0 OHITS 3
+  OHIT v3w52-f57-n6 ('concyc', 'XBDCE,OBCD', 'BE')
+  OHIT v3w52-f57-n6 ('para', 'XBCEF,XBECD', 'DF')
+  OHIT v3w52-f57-n6 ('perp', 'XBCEF,XBECD', 'AB')
+v3w52-f58-n6 underdet 1
+v3w52-f59-n6 underdet 0

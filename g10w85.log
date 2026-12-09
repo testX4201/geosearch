@@ -1,0 +1,7 @@
+g6w85-f0-n6 underdet 3
+g6w85-f1-n6 underdet 0
+g6w85-f2-n6 cyclic-input-trivial ['BCDF']
+g6w85-f3-n6 barren
+g6w85-f4-n6 CONDS [('ang', 'ACE', 'AEB'), ('ang', 'BDC', 'BDE'), ('eq', 'AB', 'BF'), ('ang', 'DCF', 'ADB')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w85-f4-n6 ('linecoin', 'BD,gD')
+g6w85-f5-n6 underdet 5

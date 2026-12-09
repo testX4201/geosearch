@@ -1,0 +1,33 @@
+g6w83-f0-n6 underdet 0
+g6w83-f1-n6 underdet 0
+g6w83-f2-n6 underdet 0
+g6w83-f3-n6 CONDS [('perp', 'DF', 'AE'), ('prod', 'BD', 'AE', 'CE', 'AF'), ('perp', 'EF', 'AC')] VHITS 0 AHITS 0 OHITS 1150
+  OHIT g6w83-f3-n6 ('concr', 'AB', 'AC', 'pCEF')
+  OHIT g6w83-f3-n6 ('concr', 'AB', 'AC', 'pEDF')
+  OHIT g6w83-f3-n6 ('concr', 'AB', 'AD', 'pCEF')
+  OHIT g6w83-f3-n6 ('concr', 'AB', 'AD', 'pEDF')
+  OHIT g6w83-f3-n6 ('concr', 'AB', 'AE', 'pCEF')
+  OHIT g6w83-f3-n6 ('concr', 'AB', 'AE', 'pEDF')
+  OHIT g6w83-f3-n6 ('concr', 'AB', 'AF', 'pCEF')
+  OHIT g6w83-f3-n6 ('concr', 'AB', 'AF', 'pEDF')
+  OHIT g6w83-f3-n6 ('concr', 'AB', 'DF', 'pDAE')
+  OHIT g6w83-f3-n6 ('concr', 'AB', 'DF', 'pFAE')
+g6w83-f4-n6 underdet 0
+g6w83-f5-n6 barren
+g6w83-f6-n6 barren
+g6w83-f8-n6 underdet 3
+g6w83-f9-n6 barren
+g6w83-f10-n6 CONDS [('prod', 'CE', 'BC', 'DE', 'AD'), ('eq', 'AC', 'DF'), ('perp', 'BD', 'CE')] VHITS 0 AHITS 0 OHITS 560
+  OHIT g6w83-f10-n6 ('concr', 'AB', 'BC', 'pDCE')
+  OHIT g6w83-f10-n6 ('concr', 'AB', 'BD', 'pDCE')
+  OHIT g6w83-f10-n6 ('concr', 'AB', 'BE', 'pDCE')
+  OHIT g6w83-f10-n6 ('concr', 'AB', 'BF', 'pDCE')
+  OHIT g6w83-f10-n6 ('concr', 'AB', 'CE', 'pCBD')
+  OHIT g6w83-f10-n6 ('concr', 'AB', 'CE', 'pEBD')
+  OHIT g6w83-f10-n6 ('concr', 'AB', 'pBAC', 'pDCE')
+  OHIT g6w83-f10-n6 ('concr', 'AB', 'pBAD', 'pDCE')
+  OHIT g6w83-f10-n6 ('concr', 'AB', 'pBAE', 'pDCE')
+  OHIT g6w83-f10-n6 ('concr', 'AB', 'pBAF', 'pDCE')
+g6w83-f11-n6 CONDS [('ang', 'ABD', 'BCF'), ('prod', 'BE', 'AC', 'BC', 'CF'), ('ang', 'ACB', 'ADE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w83-f11-n6 ('concyc', 'XACDE,XADBC', 'CD')
+g6w83-f13-n6 barren

@@ -1,0 +1,47 @@
+bw72-f2-n5 barren
+bw72-f4-n5 CONDS [('sum', 'AC', 'BD', 'DE', 'AE')] VHITS 2 AHITS 2 OHITS 15
+  VHIT bw72-f4-n5 ('veq', 'AC', 'AE')
+  VHIT bw72-f4-n5 ('veq', 'BD', 'DE')
+  AHIT bw72-f4-n5 ('vprod', ('AC', 'BD'), ('AE', 'DE'))
+  AHIT bw72-f4-n5 ('vprod', ('AC', 'DE'), ('AE', 'BD'))
+  OHIT bw72-f4-n5 ('concyc', 'XABCD,XADBE', 'BD')
+  OHIT bw72-f4-n5 ('concyc', 'XABCD,XADCE', 'AC')
+  OHIT bw72-f4-n5 ('concyc', 'XABCE,XADCE', 'BD')
+  OHIT bw72-f4-n5 ('concyc', 'XABDE,XADBC', 'BD')
+  OHIT bw72-f4-n5 ('concyc', 'XADBC,XAECD', 'AC')
+  OHIT bw72-f4-n5 ('concyc', 'XADBE,XBECD', 'AC')
+  OHIT bw72-f4-n5 ('linecoin', 'AD,gA,gD')
+  OHIT bw72-f4-n5 ('para', 'XABCD,XADBE', 'CE')
+  OHIT bw72-f4-n5 ('para', 'XABCD,XADCE', 'BE')
+  OHIT bw72-f4-n5 ('para', 'XABDE,XADBC', 'CE')
+bw72-f6-n5 barren
+bw72-f7-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 356): The solver failed because the input matrix is singular.')
+bw72-f8-n5 barren
+bw72-f10-n5 barren
+bw72-f17-n5 barren
+bw72-f20-n5 barren
+bw72-f21-n5 barren
+bw72-f22-n5 barren
+bw72-f30-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 53): The solver failed because the input matrix is singular.')
+bw72-f40-n5 barren
+bw72-f42-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 140): The solver failed because the input matrix is singular.')
+bw72-f45-n5 barren
+bw72-f48-n5 barren
+bw72-f52-n5 CONDS [('ang2', 'ABD', 'CDE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT bw72-f52-n5 ('linecoin', 'gE,pECD')
+  OHIT bw72-f52-n5 ('pencil', 'gE,pCDE,pDCE')
+bw72-f53-n5 underdet 0
+bw72-f58-n5 barren
+bw72-f60-n5 barren
+bw72-f63-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 287): The solver failed because the input matrix is singular.')
+bw72-f69-n5 barren
+bw72-f70-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 66): The solver failed because the input matrix is singular.')
+bw72-f71-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 53): The solver failed because the input matrix is singular.')
+bw72-f76-n5 underdet 0
+bw72-f77-n5 barren
+bw72-f80-n5 barren
+bw72-f85-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 17): The solver failed because the input matrix is singular.')
+bw72-f88-n5 barren
+bw72-f90-n5 barren
+bw72-f91-n5 barren
+bw72-f94-n5 barren

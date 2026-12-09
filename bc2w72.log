@@ -1,0 +1,891 @@
+bw72-f2-n5 barren
+bw72-f4-n5 CONDS [('sum', 'AC', 'BD', 'DE', 'AE')] VHITS 2 AHITS 2 OHITS 15
+  VHIT bw72-f4-n5 ('veq', 'AC', 'AE')
+  VHIT bw72-f4-n5 ('veq', 'BD', 'DE')
+  AHIT bw72-f4-n5 ('vprod', ('AC', 'BD'), ('AE', 'DE'))
+  AHIT bw72-f4-n5 ('vprod', ('AC', 'DE'), ('AE', 'BD'))
+  OHIT bw72-f4-n5 ('concyc', 'XABCD,XADBE', 'BD')
+  OHIT bw72-f4-n5 ('concyc', 'XABCD,XADCE', 'AC')
+  OHIT bw72-f4-n5 ('concyc', 'XABCE,XADCE', 'BD')
+  OHIT bw72-f4-n5 ('concyc', 'XABDE,XADBC', 'BD')
+  OHIT bw72-f4-n5 ('concyc', 'XADBC,XAECD', 'AC')
+  OHIT bw72-f4-n5 ('concyc', 'XADBE,XBECD', 'AC')
+  OHIT bw72-f4-n5 ('linecoin', 'AD,gA,gD')
+  OHIT bw72-f4-n5 ('para', 'XABCD,XADBE', 'CE')
+  OHIT bw72-f4-n5 ('para', 'XABCD,XADCE', 'BE')
+  OHIT bw72-f4-n5 ('para', 'XABDE,XADBC', 'CE')
+bw72-f6-n5 barren
+bw72-f7-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 356): The solver failed because the input matrix is singular.')
+bw72-f8-n5 barren
+bw72-f10-n5 barren
+bw72-f17-n5 barren
+bw72-f20-n5 barren
+bw72-f21-n5 barren
+bw72-f22-n5 barren
+bw72-f30-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 53): The solver failed because the input matrix is singular.')
+bw72-f40-n5 barren
+bw72-f42-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 140): The solver failed because the input matrix is singular.')
+bw72-f45-n5 barren
+bw72-f48-n5 barren
+bw72-f52-n5 CONDS [('ang2', 'ABD', 'CDE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT bw72-f52-n5 ('linecoin', 'gE,pECD')
+  OHIT bw72-f52-n5 ('pencil', 'gE,pCDE,pDCE')
+bw72-f53-n5 underdet 0
+bw72-f58-n5 barren
+bw72-f60-n5 barren
+bw72-f63-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 287): The solver failed because the input matrix is singular.')
+bw72-f69-n5 barren
+bw72-f70-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 66): The solver failed because the input matrix is singular.')
+bw72-f71-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 53): The solver failed because the input matrix is singular.')
+bw72-f76-n5 underdet 0
+bw72-f77-n5 barren
+bw72-f80-n5 barren
+bw72-f85-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 17): The solver failed because the input matrix is singular.')
+bw72-f88-n5 barren
+bw72-f90-n5 barren
+bw72-f91-n5 barren
+bw72-f94-n5 barren
+bw72-f95-n5 barren
+bw72-f97-n5 barren
+bw72-f101-n5 barren
+bw72-f103-n5 underdet 0
+bw72-f104-n5 barren
+bw72-f113-n5 barren
+bw72-f122-n5 barren
+bw72-f123-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 294): The solver failed because the input matrix is singular.')
+bw72-f125-n5 barren
+bw72-f126-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 126): The solver failed because the input matrix is singular.')
+bw72-f127-n5 CONDS [('sum', 'BE', 'AC', 'CE', 'AD')] VHITS 5 AHITS 12 OHITS 123
+  VHIT bw72-f127-n5 ('veq', 'AB', 'DE')
+  VHIT bw72-f127-n5 ('veq', 'AC', 'CE')
+  VHIT bw72-f127-n5 ('veq', 'AD', 'BE')
+  VHIT bw72-f127-n5 ('veq', 'BC', 'CD')
+  VHIT bw72-f127-n5 ('vpara', 'AE', 'BD')
+  AHIT bw72-f127-n5 ('vprod', ('AB', 'AC'), ('CE', 'DE'))
+  AHIT bw72-f127-n5 ('vprod', ('AB', 'AD'), ('BE', 'DE'))
+  AHIT bw72-f127-n5 ('vprod', ('AB', 'BC'), ('CD', 'DE'))
+  AHIT bw72-f127-n5 ('vprod', ('AB', 'BE'), ('AD', 'DE'))
+  AHIT bw72-f127-n5 ('vprod', ('AB', 'CD'), ('BC', 'DE'))
+  AHIT bw72-f127-n5 ('vprod', ('AB', 'CE'), ('AC', 'DE'))
+  AHIT bw72-f127-n5 ('vprod', ('AC', 'AD'), ('BE', 'CE'))
+  AHIT bw72-f127-n5 ('vprod', ('AC', 'BC'), ('CD', 'CE'))
+  AHIT bw72-f127-n5 ('vprod', ('AC', 'BE'), ('AD', 'CE'))
+  AHIT bw72-f127-n5 ('vprod', ('AC', 'CD'), ('BC', 'CE'))
+  OHIT bw72-f127-n5 ('coll3', 'OABC', 'XABDE', 'XADBE')
+  OHIT bw72-f127-n5 ('coll3', 'OABD', 'XABDE', 'XADBE')
+  OHIT bw72-f127-n5 ('coll3', 'OABE', 'XABDE', 'XADBE')
+  OHIT bw72-f127-n5 ('coll3', 'OACD', 'XABDE', 'XADBE')
+  OHIT bw72-f127-n5 ('coll3', 'OACE', 'XABDE', 'XADBE')
+  OHIT bw72-f127-n5 ('coll3', 'OADE', 'XABDE', 'XADBE')
+  OHIT bw72-f127-n5 ('coll3', 'OBCD', 'XABDE', 'XADBE')
+  OHIT bw72-f127-n5 ('coll3', 'OBCE', 'XABDE', 'XADBE')
+  OHIT bw72-f127-n5 ('coll3', 'OBDE', 'XABDE', 'XADBE')
+  OHIT bw72-f127-n5 ('coll3', 'OCDE', 'XABDE', 'XADBE')
+bw72-f133-n5 CONDS [('sum', 'AD', 'BC', 'AB', 'CE')] VHITS 0 AHITS 1 OHITS 0
+  AHIT bw72-f133-n5 ('vprod', ('AB', 'CE'), ('AD', 'BC'))
+bw72-f139-n5 barren
+bw72-f141-n5 barren
+bw72-f142-n5 CONDS [('prod', 'BC', 'CD', 'AB', 'AE')] VHITS 5 AHITS 11 OHITS 127
+  VHIT bw72-f142-n5 ('veq', 'AB', 'BC')
+  VHIT bw72-f142-n5 ('veq', 'AD', 'CE')
+  VHIT bw72-f142-n5 ('veq', 'AE', 'CD')
+  VHIT bw72-f142-n5 ('veq', 'BD', 'BE')
+  VHIT bw72-f142-n5 ('vpara', 'AC', 'DE')
+  AHIT bw72-f142-n5 ('vprod', ('AB', 'AD'), ('BC', 'CE'))
+  AHIT bw72-f142-n5 ('vprod', ('AB', 'BD'), ('BC', 'BE'))
+  AHIT bw72-f142-n5 ('vprod', ('AB', 'BE'), ('BC', 'BD'))
+  AHIT bw72-f142-n5 ('vprod', ('AB', 'CD'), ('AE', 'BC'))
+  AHIT bw72-f142-n5 ('vprod', ('AB', 'CE'), ('AD', 'BC'))
+  AHIT bw72-f142-n5 ('vprod', ('AD', 'AE'), ('CD', 'CE'))
+  AHIT bw72-f142-n5 ('vprod', ('AD', 'BD'), ('BE', 'CE'))
+  AHIT bw72-f142-n5 ('vprod', ('AD', 'BE'), ('BD', 'CE'))
+  AHIT bw72-f142-n5 ('vprod', ('AD', 'CD'), ('AE', 'CE'))
+  AHIT bw72-f142-n5 ('vprod', ('AE', 'BD'), ('BE', 'CD'))
+  OHIT bw72-f142-n5 ('coll3', 'OABC', 'XADCE', 'XAECD')
+  OHIT bw72-f142-n5 ('coll3', 'OABD', 'XADCE', 'XAECD')
+  OHIT bw72-f142-n5 ('coll3', 'OABE', 'XADCE', 'XAECD')
+  OHIT bw72-f142-n5 ('coll3', 'OACD', 'XADCE', 'XAECD')
+  OHIT bw72-f142-n5 ('coll3', 'OACE', 'XADCE', 'XAECD')
+  OHIT bw72-f142-n5 ('coll3', 'OADE', 'XADCE', 'XAECD')
+  OHIT bw72-f142-n5 ('coll3', 'OBCD', 'XADCE', 'XAECD')
+  OHIT bw72-f142-n5 ('coll3', 'OBCE', 'XADCE', 'XAECD')
+  OHIT bw72-f142-n5 ('coll3', 'OBDE', 'XADCE', 'XAECD')
+  OHIT bw72-f142-n5 ('coll3', 'OCDE', 'XADCE', 'XAECD')
+bw72-f146-n5 barren
+bw72-f149-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 178): The solver failed because the input matrix is singular.')
+bw72-f161-n5 underdet 0
+bw72-f166-n5 barren
+bw72-f170-n5 barren
+bw72-f172-n5 barren
+bw72-f175-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 175): The solver failed because the input matrix is singular.')
+bw72-f178-n5 CONDS [('ang2', 'ACD', 'ABE')] VHITS 5 AHITS 12 OHITS 34
+  VHIT bw72-f178-n5 ('veq', 'AB', 'CD')
+  VHIT bw72-f178-n5 ('veq', 'AC', 'BD')
+  VHIT bw72-f178-n5 ('veq', 'AE', 'DE')
+  VHIT bw72-f178-n5 ('veq', 'BE', 'CE')
+  VHIT bw72-f178-n5 ('vpara', 'AD', 'BC')
+  AHIT bw72-f178-n5 ('vprod', ('AB', 'AC'), ('BD', 'CD'))
+  AHIT bw72-f178-n5 ('vprod', ('AB', 'AE'), ('CD', 'DE'))
+  AHIT bw72-f178-n5 ('vprod', ('AB', 'BD'), ('AC', 'CD'))
+  AHIT bw72-f178-n5 ('vprod', ('AB', 'BE'), ('CD', 'CE'))
+  AHIT bw72-f178-n5 ('vprod', ('AB', 'CE'), ('BE', 'CD'))
+  AHIT bw72-f178-n5 ('vprod', ('AB', 'DE'), ('AE', 'CD'))
+  AHIT bw72-f178-n5 ('vprod', ('AC', 'AE'), ('BD', 'DE'))
+  AHIT bw72-f178-n5 ('vprod', ('AC', 'BE'), ('BD', 'CE'))
+  AHIT bw72-f178-n5 ('vprod', ('AC', 'CE'), ('BD', 'BE'))
+  AHIT bw72-f178-n5 ('vprod', ('AC', 'DE'), ('AE', 'BD'))
+  OHIT bw72-f178-n5 ('concyc', 'XABCE,XBECD', 'AD')
+  OHIT bw72-f178-n5 ('concyc', 'XABCE,XBECD', 'BC')
+  OHIT bw72-f178-n5 ('concyc', 'XABDE,XAECD', 'AD')
+  OHIT bw72-f178-n5 ('concyc', 'XABDE,XAECD', 'BC')
+  OHIT bw72-f178-n5 ('concyc', 'XACBE,XBDCE', 'AD')
+  OHIT bw72-f178-n5 ('concyc', 'XACBE,XBDCE', 'BC')
+  OHIT bw72-f178-n5 ('concyc', 'XACDE,XAEBD', 'AD')
+  OHIT bw72-f178-n5 ('concyc', 'XACDE,XAEBD', 'BC')
+  OHIT bw72-f178-n5 ('concyc', 'XADBE,XADCE', 'BC')
+  OHIT bw72-f178-n5 ('concyc', 'XAEBC,XBCDE', 'AD')
+bw72-f180-n5 barren
+bw72-f186-n5 barren
+bw72-f189-n5 CONDS [('ang2', 'ABD', 'BCE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT bw72-f189-n5 ('linecoin', 'gE,pEBD')
+  OHIT bw72-f189-n5 ('pencil', 'gE,pBDE,pDBE')
+bw72-f191-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 247): The solver failed because the input matrix is singular.')
+bw72-f193-n5 barren
+bw72-f208-n5 barren
+bw72-f211-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 285): The solver failed because the input matrix is singular.')
+bw72-f212-n5 barren
+bw72-f214-n5 barren
+bw72-f217-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 201): The solver failed because the input matrix is singular.')
+bw72-f224-n5 underdet 0
+bw72-f227-n5 barren
+bw72-f230-n5 barren
+bw72-f231-n5 barren
+bw72-f243-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 148): The solver failed because the input matrix is singular.')
+bw72-f245-n5 barren
+bw72-f248-n5 barren
+bw72-f249-n5 barren
+bw72-f257-n5 barren
+bw72-f258-n5 barren
+bw72-f259-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 54): The solver failed because the input matrix is singular.')
+bw72-f263-n5 barren
+bw72-f264-n5 barren
+bw72-f266-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 4): The solver failed because the input matrix is singular.')
+bw72-f269-n5 barren
+bw72-f271-n5 barren
+bw72-f274-n5 CONDS [('prod', 'CD', 'AC', 'CE', 'BC')] VHITS 5 AHITS 11 OHITS 127
+  VHIT bw72-f274-n5 ('veq', 'AB', 'DE')
+  VHIT bw72-f274-n5 ('veq', 'AC', 'CE')
+  VHIT bw72-f274-n5 ('veq', 'AD', 'BE')
+  VHIT bw72-f274-n5 ('veq', 'BC', 'CD')
+  VHIT bw72-f274-n5 ('vpara', 'AE', 'BD')
+  AHIT bw72-f274-n5 ('vprod', ('AB', 'AC'), ('CE', 'DE'))
+  AHIT bw72-f274-n5 ('vprod', ('AB', 'AD'), ('BE', 'DE'))
+  AHIT bw72-f274-n5 ('vprod', ('AB', 'BC'), ('CD', 'DE'))
+  AHIT bw72-f274-n5 ('vprod', ('AB', 'BE'), ('AD', 'DE'))
+  AHIT bw72-f274-n5 ('vprod', ('AB', 'CD'), ('BC', 'DE'))
+  AHIT bw72-f274-n5 ('vprod', ('AB', 'CE'), ('AC', 'DE'))
+  AHIT bw72-f274-n5 ('vprod', ('AC', 'AD'), ('BE', 'CE'))
+  AHIT bw72-f274-n5 ('vprod', ('AC', 'BC'), ('CD', 'CE'))
+  AHIT bw72-f274-n5 ('vprod', ('AC', 'BE'), ('AD', 'CE'))
+  AHIT bw72-f274-n5 ('vprod', ('AD', 'BC'), ('BE', 'CD'))
+  OHIT bw72-f274-n5 ('coll3', 'OABC', 'XABDE', 'XADBE')
+  OHIT bw72-f274-n5 ('coll3', 'OABD', 'XABDE', 'XADBE')
+  OHIT bw72-f274-n5 ('coll3', 'OABE', 'XABDE', 'XADBE')
+  OHIT bw72-f274-n5 ('coll3', 'OACD', 'XABDE', 'XADBE')
+  OHIT bw72-f274-n5 ('coll3', 'OACE', 'XABDE', 'XADBE')
+  OHIT bw72-f274-n5 ('coll3', 'OADE', 'XABDE', 'XADBE')
+  OHIT bw72-f274-n5 ('coll3', 'OBCD', 'XABDE', 'XADBE')
+  OHIT bw72-f274-n5 ('coll3', 'OBCE', 'XABDE', 'XADBE')
+  OHIT bw72-f274-n5 ('coll3', 'OBDE', 'XABDE', 'XADBE')
+  OHIT bw72-f274-n5 ('coll3', 'OCDE', 'XABDE', 'XADBE')
+bw72-f285-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 52): The solver failed because the input matrix is singular.')
+bw72-f293-n5 barren
+bw72-f295-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 276): The solver failed because the input matrix is singular.')
+bw72-f299-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 106): The solver failed because the input matrix is singular.')
+bw72-f302-n5 barren
+bw72-f309-n5 barren
+bw72-f314-n5 barren
+bw72-f322-n5 CONDS [('prod', 'CD', 'BE', 'AB', 'CE')] VHITS 5 AHITS 11 OHITS 119
+  VHIT bw72-f322-n5 ('veq', 'AB', 'CD')
+  VHIT bw72-f322-n5 ('veq', 'AC', 'BD')
+  VHIT bw72-f322-n5 ('veq', 'AE', 'DE')
+  VHIT bw72-f322-n5 ('veq', 'BE', 'CE')
+  VHIT bw72-f322-n5 ('vpara', 'AD', 'BC')
+  AHIT bw72-f322-n5 ('vprod', ('AB', 'AC'), ('BD', 'CD'))
+  AHIT bw72-f322-n5 ('vprod', ('AB', 'AE'), ('CD', 'DE'))
+  AHIT bw72-f322-n5 ('vprod', ('AB', 'BD'), ('AC', 'CD'))
+  AHIT bw72-f322-n5 ('vprod', ('AB', 'BE'), ('CD', 'CE'))
+  AHIT bw72-f322-n5 ('vprod', ('AB', 'DE'), ('AE', 'CD'))
+  AHIT bw72-f322-n5 ('vprod', ('AC', 'AE'), ('BD', 'DE'))
+  AHIT bw72-f322-n5 ('vprod', ('AC', 'BE'), ('BD', 'CE'))
+  AHIT bw72-f322-n5 ('vprod', ('AC', 'CE'), ('BD', 'BE'))
+  AHIT bw72-f322-n5 ('vprod', ('AC', 'DE'), ('AE', 'BD'))
+  AHIT bw72-f322-n5 ('vprod', ('AE', 'BE'), ('CE', 'DE'))
+  OHIT bw72-f322-n5 ('coll3', 'OABC', 'XABCD', 'XACBD')
+  OHIT bw72-f322-n5 ('coll3', 'OABD', 'XABCD', 'XACBD')
+  OHIT bw72-f322-n5 ('coll3', 'OABE', 'XABCD', 'XACBD')
+  OHIT bw72-f322-n5 ('coll3', 'OACD', 'XABCD', 'XACBD')
+  OHIT bw72-f322-n5 ('coll3', 'OACE', 'XABCD', 'XACBD')
+  OHIT bw72-f322-n5 ('coll3', 'OADE', 'XABCD', 'XACBD')
+  OHIT bw72-f322-n5 ('coll3', 'OBCD', 'XABCD', 'XACBD')
+  OHIT bw72-f322-n5 ('coll3', 'OBCE', 'XABCD', 'XACBD')
+  OHIT bw72-f322-n5 ('coll3', 'OBDE', 'XABCD', 'XACBD')
+  OHIT bw72-f322-n5 ('coll3', 'OCDE', 'XABCD', 'XACBD')
+bw72-f323-n5 barren
+bw72-f326-n5 barren
+bw72-f330-n5 barren
+bw72-f331-n5 CONDS [('ang2', 'BED', 'AEC')] VHITS 0 AHITS 0 OHITS 2
+  OHIT bw72-f331-n5 ('linecoin', 'gC,pCAD')
+  OHIT bw72-f331-n5 ('pencil', 'gC,pACD,pDAC')
+bw72-f333-n5 underdet 0
+bw72-f339-n5 barren
+bw72-f342-n5 barren
+bw72-f350-n5 barren
+bw72-f351-n5 barren
+bw72-f356-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 288): The solver failed because the input matrix is singular.')
+bw72-f364-n5 barren
+bw72-f365-n5 barren
+bw72-f369-n5 barren
+bw72-f381-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 103): The solver failed because the input matrix is singular.')
+bw72-f384-n5 barren
+bw72-f392-n5 barren
+bw72-f394-n5 barren
+bw72-f395-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 5): The solver failed because the input matrix is singular.')
+bw72-f404-n5 barren
+bw72-f405-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 48): The solver failed because the input matrix is singular.')
+bw72-f406-n5 barren
+bw72-f407-n5 CONDS [('prod', 'BE', 'AC', 'DE', 'BC')] VHITS 1 AHITS 0 OHITS 5
+  VHIT bw72-f407-n5 ('veq', 'CD', 'CE')
+  OHIT bw72-f407-n5 ('concyc', 'XACBD,XAEBC', 'AB')
+  OHIT bw72-f407-n5 ('concyc', 'XACBE,XADBC', 'AB')
+  OHIT bw72-f407-n5 ('concyc', 'XACDE,XBCDE', 'AB')
+  OHIT bw72-f407-n5 ('para', 'XACBD,XAEBC', 'DE')
+  OHIT bw72-f407-n5 ('para', 'XACBE,XADBC', 'DE')
+bw72-f411-n5 barren
+bw72-f412-n5 barren
+bw72-f413-n5 barren
+bw72-f417-n5 barren
+bw72-f420-n5 CONDS [('sum', 'AB', 'CD', 'DE', 'BC')] VHITS 5 AHITS 12 OHITS 127
+  VHIT bw72-f420-n5 ('veq', 'AB', 'DE')
+  VHIT bw72-f420-n5 ('veq', 'AC', 'CE')
+  VHIT bw72-f420-n5 ('veq', 'AD', 'BE')
+  VHIT bw72-f420-n5 ('veq', 'BC', 'CD')
+  VHIT bw72-f420-n5 ('vpara', 'AE', 'BD')
+  AHIT bw72-f420-n5 ('vprod', ('AB', 'AC'), ('CE', 'DE'))
+  AHIT bw72-f420-n5 ('vprod', ('AB', 'AD'), ('BE', 'DE'))
+  AHIT bw72-f420-n5 ('vprod', ('AB', 'BC'), ('CD', 'DE'))
+  AHIT bw72-f420-n5 ('vprod', ('AB', 'BE'), ('AD', 'DE'))
+  AHIT bw72-f420-n5 ('vprod', ('AB', 'CD'), ('BC', 'DE'))
+  AHIT bw72-f420-n5 ('vprod', ('AB', 'CE'), ('AC', 'DE'))
+  AHIT bw72-f420-n5 ('vprod', ('AC', 'AD'), ('BE', 'CE'))
+  AHIT bw72-f420-n5 ('vprod', ('AC', 'BC'), ('CD', 'CE'))
+  AHIT bw72-f420-n5 ('vprod', ('AC', 'BE'), ('AD', 'CE'))
+  AHIT bw72-f420-n5 ('vprod', ('AC', 'CD'), ('BC', 'CE'))
+  OHIT bw72-f420-n5 ('coll3', 'OABC', 'XABDE', 'XADBE')
+  OHIT bw72-f420-n5 ('coll3', 'OABD', 'XABDE', 'XADBE')
+  OHIT bw72-f420-n5 ('coll3', 'OABE', 'XABDE', 'XADBE')
+  OHIT bw72-f420-n5 ('coll3', 'OACD', 'XABDE', 'XADBE')
+  OHIT bw72-f420-n5 ('coll3', 'OACE', 'XABDE', 'XADBE')
+  OHIT bw72-f420-n5 ('coll3', 'OADE', 'XABDE', 'XADBE')
+  OHIT bw72-f420-n5 ('coll3', 'OBCD', 'XABDE', 'XADBE')
+  OHIT bw72-f420-n5 ('coll3', 'OBCE', 'XABDE', 'XADBE')
+  OHIT bw72-f420-n5 ('coll3', 'OBDE', 'XABDE', 'XADBE')
+  OHIT bw72-f420-n5 ('coll3', 'OCDE', 'XABDE', 'XADBE')
+bw72-f429-n5 barren
+bw72-f431-n5 CONDS [('ang2', 'AEC', 'BDC')] VHITS 5 AHITS 12 OHITS 127
+  VHIT bw72-f431-n5 ('veq', 'AB', 'BC')
+  VHIT bw72-f431-n5 ('veq', 'AD', 'CE')
+  VHIT bw72-f431-n5 ('veq', 'AE', 'CD')
+  VHIT bw72-f431-n5 ('veq', 'BD', 'BE')
+  VHIT bw72-f431-n5 ('vpara', 'AC', 'DE')
+  AHIT bw72-f431-n5 ('vprod', ('AB', 'AD'), ('BC', 'CE'))
+  AHIT bw72-f431-n5 ('vprod', ('AB', 'AE'), ('BC', 'CD'))
+  AHIT bw72-f431-n5 ('vprod', ('AB', 'BD'), ('BC', 'BE'))
+  AHIT bw72-f431-n5 ('vprod', ('AB', 'BE'), ('BC', 'BD'))
+  AHIT bw72-f431-n5 ('vprod', ('AB', 'CD'), ('AE', 'BC'))
+  AHIT bw72-f431-n5 ('vprod', ('AB', 'CE'), ('AD', 'BC'))
+  AHIT bw72-f431-n5 ('vprod', ('AD', 'AE'), ('CD', 'CE'))
+  AHIT bw72-f431-n5 ('vprod', ('AD', 'BD'), ('BE', 'CE'))
+  AHIT bw72-f431-n5 ('vprod', ('AD', 'BE'), ('BD', 'CE'))
+  AHIT bw72-f431-n5 ('vprod', ('AD', 'CD'), ('AE', 'CE'))
+  OHIT bw72-f431-n5 ('coll3', 'OABC', 'XADCE', 'XAECD')
+  OHIT bw72-f431-n5 ('coll3', 'OABD', 'XADCE', 'XAECD')
+  OHIT bw72-f431-n5 ('coll3', 'OABE', 'XADCE', 'XAECD')
+  OHIT bw72-f431-n5 ('coll3', 'OACD', 'XADCE', 'XAECD')
+  OHIT bw72-f431-n5 ('coll3', 'OACE', 'XADCE', 'XAECD')
+  OHIT bw72-f431-n5 ('coll3', 'OADE', 'XADCE', 'XAECD')
+  OHIT bw72-f431-n5 ('coll3', 'OBCD', 'XADCE', 'XAECD')
+  OHIT bw72-f431-n5 ('coll3', 'OBCE', 'XADCE', 'XAECD')
+  OHIT bw72-f431-n5 ('coll3', 'OBDE', 'XADCE', 'XAECD')
+  OHIT bw72-f431-n5 ('coll3', 'OCDE', 'XADCE', 'XAECD')
+bw72-f432-n5 barren
+bw72-f433-n5 CONDS [('sum', 'BD', 'AE', 'DE', 'AC')] VHITS 0 AHITS 1 OHITS 0
+  AHIT bw72-f433-n5 ('vprod', ('AC', 'DE'), ('AE', 'BD'))
+bw72-f445-n5 underdet 0
+bw72-f448-n5 barren
+bw72-f449-n5 barren
+bw72-f455-n5 barren
+bw72-f456-n5 barren
+bw72-f460-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 133): The solver failed because the input matrix is singular.')
+bw72-f461-n5 CONDS [('sum', 'CE', 'DE', 'AC', 'AB')] VHITS 5 AHITS 12 OHITS 127
+  VHIT bw72-f461-n5 ('veq', 'AB', 'DE')
+  VHIT bw72-f461-n5 ('veq', 'AC', 'CE')
+  VHIT bw72-f461-n5 ('veq', 'AD', 'BE')
+  VHIT bw72-f461-n5 ('veq', 'BC', 'CD')
+  VHIT bw72-f461-n5 ('vpara', 'AE', 'BD')
+  AHIT bw72-f461-n5 ('vprod', ('AB', 'AC'), ('CE', 'DE'))
+  AHIT bw72-f461-n5 ('vprod', ('AB', 'AD'), ('BE', 'DE'))
+  AHIT bw72-f461-n5 ('vprod', ('AB', 'BC'), ('CD', 'DE'))
+  AHIT bw72-f461-n5 ('vprod', ('AB', 'BE'), ('AD', 'DE'))
+  AHIT bw72-f461-n5 ('vprod', ('AB', 'CD'), ('BC', 'DE'))
+  AHIT bw72-f461-n5 ('vprod', ('AB', 'CE'), ('AC', 'DE'))
+  AHIT bw72-f461-n5 ('vprod', ('AC', 'AD'), ('BE', 'CE'))
+  AHIT bw72-f461-n5 ('vprod', ('AC', 'BC'), ('CD', 'CE'))
+  AHIT bw72-f461-n5 ('vprod', ('AC', 'BE'), ('AD', 'CE'))
+  AHIT bw72-f461-n5 ('vprod', ('AC', 'CD'), ('BC', 'CE'))
+  OHIT bw72-f461-n5 ('coll3', 'OABC', 'XABDE', 'XADBE')
+  OHIT bw72-f461-n5 ('coll3', 'OABD', 'XABDE', 'XADBE')
+  OHIT bw72-f461-n5 ('coll3', 'OABE', 'XABDE', 'XADBE')
+  OHIT bw72-f461-n5 ('coll3', 'OACD', 'XABDE', 'XADBE')
+  OHIT bw72-f461-n5 ('coll3', 'OACE', 'XABDE', 'XADBE')
+  OHIT bw72-f461-n5 ('coll3', 'OADE', 'XABDE', 'XADBE')
+  OHIT bw72-f461-n5 ('coll3', 'OBCD', 'XABDE', 'XADBE')
+  OHIT bw72-f461-n5 ('coll3', 'OBCE', 'XABDE', 'XADBE')
+  OHIT bw72-f461-n5 ('coll3', 'OBDE', 'XABDE', 'XADBE')
+  OHIT bw72-f461-n5 ('coll3', 'OCDE', 'XABDE', 'XADBE')
+bw72-f464-n5 barren
+bw72-f466-n5 barren
+bw72-f467-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 115): The solver failed because the input matrix is singular.')
+bw72-f468-n5 CONDS [('prod', 'BD', 'CE', 'AD', 'BE')] VHITS 5 AHITS 11 OHITS 127
+  VHIT bw72-f468-n5 ('veq', 'AB', 'BC')
+  VHIT bw72-f468-n5 ('veq', 'AD', 'CE')
+  VHIT bw72-f468-n5 ('veq', 'AE', 'CD')
+  VHIT bw72-f468-n5 ('veq', 'BD', 'BE')
+  VHIT bw72-f468-n5 ('vpara', 'AC', 'DE')
+  AHIT bw72-f468-n5 ('vprod', ('AB', 'AD'), ('BC', 'CE'))
+  AHIT bw72-f468-n5 ('vprod', ('AB', 'AE'), ('BC', 'CD'))
+  AHIT bw72-f468-n5 ('vprod', ('AB', 'BD'), ('BC', 'BE'))
+  AHIT bw72-f468-n5 ('vprod', ('AB', 'BE'), ('BC', 'BD'))
+  AHIT bw72-f468-n5 ('vprod', ('AB', 'CD'), ('AE', 'BC'))
+  AHIT bw72-f468-n5 ('vprod', ('AB', 'CE'), ('AD', 'BC'))
+  AHIT bw72-f468-n5 ('vprod', ('AD', 'AE'), ('CD', 'CE'))
+  AHIT bw72-f468-n5 ('vprod', ('AD', 'BD'), ('BE', 'CE'))
+  AHIT bw72-f468-n5 ('vprod', ('AD', 'CD'), ('AE', 'CE'))
+  AHIT bw72-f468-n5 ('vprod', ('AE', 'BD'), ('BE', 'CD'))
+  OHIT bw72-f468-n5 ('coll3', 'OABC', 'XADCE', 'XAECD')
+  OHIT bw72-f468-n5 ('coll3', 'OABD', 'XADCE', 'XAECD')
+  OHIT bw72-f468-n5 ('coll3', 'OABE', 'XADCE', 'XAECD')
+  OHIT bw72-f468-n5 ('coll3', 'OACD', 'XADCE', 'XAECD')
+  OHIT bw72-f468-n5 ('coll3', 'OACE', 'XADCE', 'XAECD')
+  OHIT bw72-f468-n5 ('coll3', 'OADE', 'XADCE', 'XAECD')
+  OHIT bw72-f468-n5 ('coll3', 'OBCD', 'XADCE', 'XAECD')
+  OHIT bw72-f468-n5 ('coll3', 'OBCE', 'XADCE', 'XAECD')
+  OHIT bw72-f468-n5 ('coll3', 'OBDE', 'XADCE', 'XAECD')
+  OHIT bw72-f468-n5 ('coll3', 'OCDE', 'XADCE', 'XAECD')
+bw72-f469-n5 barren
+bw72-f473-n5 CONDS [('ang2', 'BCE', 'ACD')] VHITS 0 AHITS 0 OHITS 2
+  OHIT bw72-f473-n5 ('linecoin', 'gA,pABD')
+  OHIT bw72-f473-n5 ('pencil', 'gA,pBAD,pDAB')
+bw72-f481-n5 barren
+bw72-f483-n5 barren
+bw72-f494-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 246): The solver failed because the input matrix is singular.')
+bw72-f496-n5 barren
+bw72-f498-n5 barren
+bw72-f501-n5 barren
+bw72-f516-n5 barren
+bw72-f521-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 132): The solver failed because the input matrix is singular.')
+bw72-f524-n5 barren
+bw72-f526-n5 barren
+bw72-f528-n5 CONDS [('sum', 'AC', 'BC', 'DE', 'AD')] VHITS 5 AHITS 12 OHITS 119
+  VHIT bw72-f528-n5 ('veq', 'AB', 'AE')
+  VHIT bw72-f528-n5 ('veq', 'AC', 'AD')
+  VHIT bw72-f528-n5 ('veq', 'BC', 'DE')
+  VHIT bw72-f528-n5 ('veq', 'BD', 'CE')
+  VHIT bw72-f528-n5 ('vpara', 'BE', 'CD')
+  AHIT bw72-f528-n5 ('vprod', ('AB', 'AC'), ('AD', 'AE'))
+  AHIT bw72-f528-n5 ('vprod', ('AB', 'AD'), ('AC', 'AE'))
+  AHIT bw72-f528-n5 ('vprod', ('AB', 'BC'), ('AE', 'DE'))
+  AHIT bw72-f528-n5 ('vprod', ('AB', 'BD'), ('AE', 'CE'))
+  AHIT bw72-f528-n5 ('vprod', ('AB', 'CE'), ('AE', 'BD'))
+  AHIT bw72-f528-n5 ('vprod', ('AB', 'DE'), ('AE', 'BC'))
+  AHIT bw72-f528-n5 ('vprod', ('AC', 'BC'), ('AD', 'DE'))
+  AHIT bw72-f528-n5 ('vprod', ('AC', 'BD'), ('AD', 'CE'))
+  AHIT bw72-f528-n5 ('vprod', ('AC', 'CE'), ('AD', 'BD'))
+  AHIT bw72-f528-n5 ('vprod', ('AC', 'DE'), ('AD', 'BC'))
+  OHIT bw72-f528-n5 ('coll3', 'OABC', 'XBCDE', 'XBDCE')
+  OHIT bw72-f528-n5 ('coll3', 'OABD', 'XBCDE', 'XBDCE')
+  OHIT bw72-f528-n5 ('coll3', 'OABE', 'XBCDE', 'XBDCE')
+  OHIT bw72-f528-n5 ('coll3', 'OACD', 'XBCDE', 'XBDCE')
+  OHIT bw72-f528-n5 ('coll3', 'OACE', 'XBCDE', 'XBDCE')
+  OHIT bw72-f528-n5 ('coll3', 'OADE', 'XBCDE', 'XBDCE')
+  OHIT bw72-f528-n5 ('coll3', 'OBCD', 'XBCDE', 'XBDCE')
+  OHIT bw72-f528-n5 ('coll3', 'OBCE', 'XBCDE', 'XBDCE')
+  OHIT bw72-f528-n5 ('coll3', 'OBDE', 'XBCDE', 'XBDCE')
+  OHIT bw72-f528-n5 ('coll3', 'OCDE', 'XBCDE', 'XBDCE')
+bw72-f530-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 135): The solver failed because the input matrix is singular.')
+bw72-f532-n5 barren
+bw72-f535-n5 barren
+bw72-f546-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 188): The solver failed because the input matrix is singular.')
+bw72-f552-n5 barren
+bw72-f555-n5 barren
+bw72-f561-n5 CONDS [('prod', 'BE', 'AD', 'BD', 'CE')] VHITS 5 AHITS 11 OHITS 119
+  VHIT bw72-f561-n5 ('veq', 'AB', 'BC')
+  VHIT bw72-f561-n5 ('veq', 'AD', 'CE')
+  VHIT bw72-f561-n5 ('veq', 'AE', 'CD')
+  VHIT bw72-f561-n5 ('veq', 'BD', 'BE')
+  VHIT bw72-f561-n5 ('vpara', 'AC', 'DE')
+  AHIT bw72-f561-n5 ('vprod', ('AB', 'AD'), ('BC', 'CE'))
+  AHIT bw72-f561-n5 ('vprod', ('AB', 'AE'), ('BC', 'CD'))
+  AHIT bw72-f561-n5 ('vprod', ('AB', 'BD'), ('BC', 'BE'))
+  AHIT bw72-f561-n5 ('vprod', ('AB', 'BE'), ('BC', 'BD'))
+  AHIT bw72-f561-n5 ('vprod', ('AB', 'CD'), ('AE', 'BC'))
+  AHIT bw72-f561-n5 ('vprod', ('AB', 'CE'), ('AD', 'BC'))
+  AHIT bw72-f561-n5 ('vprod', ('AD', 'AE'), ('CD', 'CE'))
+  AHIT bw72-f561-n5 ('vprod', ('AD', 'BD'), ('BE', 'CE'))
+  AHIT bw72-f561-n5 ('vprod', ('AD', 'CD'), ('AE', 'CE'))
+  AHIT bw72-f561-n5 ('vprod', ('AE', 'BD'), ('BE', 'CD'))
+  OHIT bw72-f561-n5 ('coll3', 'OABC', 'XADCE', 'XAECD')
+  OHIT bw72-f561-n5 ('coll3', 'OABD', 'XADCE', 'XAECD')
+  OHIT bw72-f561-n5 ('coll3', 'OABE', 'XADCE', 'XAECD')
+  OHIT bw72-f561-n5 ('coll3', 'OACD', 'XADCE', 'XAECD')
+  OHIT bw72-f561-n5 ('coll3', 'OACE', 'XADCE', 'XAECD')
+  OHIT bw72-f561-n5 ('coll3', 'OADE', 'XADCE', 'XAECD')
+  OHIT bw72-f561-n5 ('coll3', 'OBCD', 'XADCE', 'XAECD')
+  OHIT bw72-f561-n5 ('coll3', 'OBCE', 'XADCE', 'XAECD')
+  OHIT bw72-f561-n5 ('coll3', 'OBDE', 'XADCE', 'XAECD')
+  OHIT bw72-f561-n5 ('coll3', 'OCDE', 'XADCE', 'XAECD')
+bw72-f567-n5 barren
+bw72-f568-n5 barren
+bw72-f569-n5 barren
+bw72-f570-n5 barren
+bw72-f571-n5 barren
+bw72-f575-n5 barren
+bw72-f577-n5 barren
+bw72-f580-n5 barren
+bw72-f582-n5 barren
+bw72-f583-n5 barren
+bw72-f586-n5 barren
+bw72-f591-n5 CONDS [('ang2', 'CBE', 'ADB')] VHITS 0 AHITS 0 OHITS 1
+  OHIT bw72-f591-n5 ('pencil', 'gD,pABC,pBAE')
+bw72-f593-n5 barren
+bw72-f595-n5 barren
+bw72-f600-n5 CONDS [('ang2', 'AEC', 'BDE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT bw72-f600-n5 ('linecoin', 'gB,pBCE')
+  OHIT bw72-f600-n5 ('pencil', 'gB,pCBE,pEBC')
+bw72-f605-n5 barren
+bw72-f607-n5 barren
+bw72-f609-n5 barren
+bw72-f613-n5 barren
+bw72-f618-n5 CONDS [('sum', 'DE', 'CE', 'AE', 'BE')] VHITS 5 AHITS 12 OHITS 115
+  VHIT bw72-f618-n5 ('veq', 'AB', 'CD')
+  VHIT bw72-f618-n5 ('veq', 'AC', 'BD')
+  VHIT bw72-f618-n5 ('veq', 'AE', 'DE')
+  VHIT bw72-f618-n5 ('veq', 'BE', 'CE')
+  VHIT bw72-f618-n5 ('vpara', 'AD', 'BC')
+  AHIT bw72-f618-n5 ('vprod', ('AB', 'AC'), ('BD', 'CD'))
+  AHIT bw72-f618-n5 ('vprod', ('AB', 'AE'), ('CD', 'DE'))
+  AHIT bw72-f618-n5 ('vprod', ('AB', 'BD'), ('AC', 'CD'))
+  AHIT bw72-f618-n5 ('vprod', ('AB', 'BE'), ('CD', 'CE'))
+  AHIT bw72-f618-n5 ('vprod', ('AB', 'CE'), ('BE', 'CD'))
+  AHIT bw72-f618-n5 ('vprod', ('AB', 'DE'), ('AE', 'CD'))
+  AHIT bw72-f618-n5 ('vprod', ('AC', 'AE'), ('BD', 'DE'))
+  AHIT bw72-f618-n5 ('vprod', ('AC', 'BE'), ('BD', 'CE'))
+  AHIT bw72-f618-n5 ('vprod', ('AC', 'CE'), ('BD', 'BE'))
+  AHIT bw72-f618-n5 ('vprod', ('AC', 'DE'), ('AE', 'BD'))
+  OHIT bw72-f618-n5 ('coll3', 'OABC', 'XABCD', 'XACBD')
+  OHIT bw72-f618-n5 ('coll3', 'OABD', 'XABCD', 'XACBD')
+  OHIT bw72-f618-n5 ('coll3', 'OABE', 'XABCD', 'XACBD')
+  OHIT bw72-f618-n5 ('coll3', 'OACD', 'XABCD', 'XACBD')
+  OHIT bw72-f618-n5 ('coll3', 'OACE', 'XABCD', 'XACBD')
+  OHIT bw72-f618-n5 ('coll3', 'OADE', 'XABCD', 'XACBD')
+  OHIT bw72-f618-n5 ('coll3', 'OBCD', 'XABCD', 'XACBD')
+  OHIT bw72-f618-n5 ('coll3', 'OBCE', 'XABCD', 'XACBD')
+  OHIT bw72-f618-n5 ('coll3', 'OBDE', 'XABCD', 'XACBD')
+  OHIT bw72-f618-n5 ('coll3', 'OCDE', 'XABCD', 'XACBD')
+bw72-f620-n5 CONDS [('prod', 'CD', 'AE', 'DE', 'BC')] VHITS 5 AHITS 11 OHITS 127
+  VHIT bw72-f620-n5 ('veq', 'AC', 'BE')
+  VHIT bw72-f620-n5 ('veq', 'AD', 'BD')
+  VHIT bw72-f620-n5 ('veq', 'AE', 'BC')
+  VHIT bw72-f620-n5 ('veq', 'CD', 'DE')
+  VHIT bw72-f620-n5 ('vpara', 'AB', 'CE')
+  AHIT bw72-f620-n5 ('vprod', ('AC', 'AD'), ('BD', 'BE'))
+  AHIT bw72-f620-n5 ('vprod', ('AC', 'AE'), ('BC', 'BE'))
+  AHIT bw72-f620-n5 ('vprod', ('AC', 'BC'), ('AE', 'BE'))
+  AHIT bw72-f620-n5 ('vprod', ('AC', 'BD'), ('AD', 'BE'))
+  AHIT bw72-f620-n5 ('vprod', ('AC', 'CD'), ('BE', 'DE'))
+  AHIT bw72-f620-n5 ('vprod', ('AC', 'DE'), ('BE', 'CD'))
+  AHIT bw72-f620-n5 ('vprod', ('AD', 'AE'), ('BC', 'BD'))
+  AHIT bw72-f620-n5 ('vprod', ('AD', 'BC'), ('AE', 'BD'))
+  AHIT bw72-f620-n5 ('vprod', ('AD', 'CD'), ('BD', 'DE'))
+  AHIT bw72-f620-n5 ('vprod', ('AD', 'DE'), ('BD', 'CD'))
+  OHIT bw72-f620-n5 ('coll3', 'OABC', 'XACBE', 'XAEBC')
+  OHIT bw72-f620-n5 ('coll3', 'OABD', 'XACBE', 'XAEBC')
+  OHIT bw72-f620-n5 ('coll3', 'OABE', 'XACBE', 'XAEBC')
+  OHIT bw72-f620-n5 ('coll3', 'OACD', 'XACBE', 'XAEBC')
+  OHIT bw72-f620-n5 ('coll3', 'OACE', 'XACBE', 'XAEBC')
+  OHIT bw72-f620-n5 ('coll3', 'OADE', 'XACBE', 'XAEBC')
+  OHIT bw72-f620-n5 ('coll3', 'OBCD', 'XACBE', 'XAEBC')
+  OHIT bw72-f620-n5 ('coll3', 'OBCE', 'XACBE', 'XAEBC')
+  OHIT bw72-f620-n5 ('coll3', 'OBDE', 'XACBE', 'XAEBC')
+  OHIT bw72-f620-n5 ('coll3', 'OCDE', 'XACBE', 'XAEBC')
+bw72-f623-n5 barren
+bw72-f629-n5 CONDS [('prod', 'AE', 'CD', 'DE', 'AB')] VHITS 5 AHITS 11 OHITS 26
+  VHIT bw72-f629-n5 ('veq', 'AB', 'CD')
+  VHIT bw72-f629-n5 ('veq', 'AC', 'BD')
+  VHIT bw72-f629-n5 ('veq', 'AE', 'DE')
+  VHIT bw72-f629-n5 ('veq', 'BE', 'CE')
+  VHIT bw72-f629-n5 ('vpara', 'AD', 'BC')
+  AHIT bw72-f629-n5 ('vprod', ('AB', 'AC'), ('BD', 'CD'))
+  AHIT bw72-f629-n5 ('vprod', ('AB', 'AE'), ('CD', 'DE'))
+  AHIT bw72-f629-n5 ('vprod', ('AB', 'BD'), ('AC', 'CD'))
+  AHIT bw72-f629-n5 ('vprod', ('AB', 'BE'), ('CD', 'CE'))
+  AHIT bw72-f629-n5 ('vprod', ('AB', 'CE'), ('BE', 'CD'))
+  AHIT bw72-f629-n5 ('vprod', ('AC', 'AE'), ('BD', 'DE'))
+  AHIT bw72-f629-n5 ('vprod', ('AC', 'BE'), ('BD', 'CE'))
+  AHIT bw72-f629-n5 ('vprod', ('AC', 'CE'), ('BD', 'BE'))
+  AHIT bw72-f629-n5 ('vprod', ('AC', 'DE'), ('AE', 'BD'))
+  AHIT bw72-f629-n5 ('vprod', ('AE', 'BE'), ('CE', 'DE'))
+  OHIT bw72-f629-n5 ('concyc', 'XABDE,XAECD', 'AD')
+  OHIT bw72-f629-n5 ('concyc', 'XABDE,XAECD', 'BC')
+  OHIT bw72-f629-n5 ('concyc', 'XACBE,XBDCE', 'AD')
+  OHIT bw72-f629-n5 ('concyc', 'XACBE,XBDCE', 'BC')
+  OHIT bw72-f629-n5 ('concyc', 'XADBE,XADCE', 'BC')
+  OHIT bw72-f629-n5 ('concyc', 'XAEBC,XBCDE', 'AD')
+  OHIT bw72-f629-n5 ('linecoin', 'gE,pEAD,pEBC')
+  OHIT bw72-f629-n5 ('para', 'XABDE,XAECD', 'AD')
+  OHIT bw72-f629-n5 ('para', 'XABDE,XAECD', 'BC')
+  OHIT bw72-f629-n5 ('para', 'XACBE,XBDCE', 'AD')
+bw72-f635-n5 barren
+bw72-f638-n5 CONDS [('ang2', 'ACD', 'CBE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT bw72-f638-n5 ('linecoin', 'gE,pEAC')
+  OHIT bw72-f638-n5 ('pencil', 'gE,pACE,pCAE')
+bw72-f643-n5 barren
+bw72-f648-n5 barren
+bw72-f652-n5 barren
+bw72-f653-n5 barren
+bw72-f654-n5 barren
+bw72-f658-n5 barren
+bw72-f660-n5 barren
+bw72-f665-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 282): The solver failed because the input matrix is singular.')
+bw72-f668-n5 barren
+bw72-f669-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 13): The solver failed because the input matrix is singular.')
+bw72-f674-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 327): The solver failed because the input matrix is singular.')
+bw72-f675-n5 barren
+bw72-f677-n5 barren
+bw72-f681-n5 barren
+bw72-f686-n5 barren
+bw72-f693-n5 barren
+bw72-f695-n5 CONDS [('ang2', 'AEC', 'BED')] VHITS 0 AHITS 0 OHITS 2
+  OHIT bw72-f695-n5 ('linecoin', 'gB,pBAD')
+  OHIT bw72-f695-n5 ('pencil', 'gB,pABD,pDAB')
+bw72-f696-n5 barren
+bw72-f697-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 364): The solver failed because the input matrix is singular.')
+bw72-f698-n5 barren
+bw72-f699-n5 barren
+bw72-f700-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 144): The solver failed because the input matrix is singular.')
+bw72-f702-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 327): The solver failed because the input matrix is singular.')
+bw72-f704-n5 barren
+bw72-f706-n5 barren
+bw72-f711-n5 CONDS [('sum', 'BE', 'AC', 'CD', 'DE')] VHITS 2 AHITS 2 OHITS 10
+  VHIT bw72-f711-n5 ('veq', 'AC', 'CD')
+  VHIT bw72-f711-n5 ('veq', 'BE', 'DE')
+  AHIT bw72-f711-n5 ('vprod', ('AC', 'BE'), ('CD', 'DE'))
+  AHIT bw72-f711-n5 ('vprod', ('AC', 'DE'), ('BE', 'CD'))
+  OHIT bw72-f711-n5 ('concyc', 'XADBC,XADCE', 'BE')
+  OHIT bw72-f711-n5 ('concyc', 'XADCE,XAEBC', 'AC')
+  OHIT bw72-f711-n5 ('concyc', 'XAEBC,XBDCE', 'BE')
+  OHIT bw72-f711-n5 ('concyc', 'XAEBD,XBDCE', 'AC')
+  OHIT bw72-f711-n5 ('linecoin', 'CE,gC,gE')
+  OHIT bw72-f711-n5 ('para', 'XADCE,XAEBC', 'BD')
+  OHIT bw72-f711-n5 ('para', 'XAEBC,XBDCE', 'AD')
+  OHIT bw72-f711-n5 ('pencil', 'AE,BC,pDCE')
+  OHIT bw72-f711-n5 ('pencil', 'CE,gA,gB,gD')
+  OHIT bw72-f711-n5 ('pencil', 'pCAE,pDCE,pEBC')
+bw72-f716-n5 barren
+bw72-f720-n5 barren
+bw72-f722-n5 barren
+bw72-f723-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 333): The solver failed because the input matrix is singular.')
+bw72-f726-n5 underdet 0
+bw72-f727-n5 barren
+bw72-f731-n5 CONDS [('ang2', 'BCD', 'DAE')] VHITS 2 AHITS 2 OHITS 15
+  VHIT bw72-f731-n5 ('veq', 'AC', 'CD')
+  VHIT bw72-f731-n5 ('veq', 'BE', 'DE')
+  AHIT bw72-f731-n5 ('vprod', ('AC', 'BE'), ('CD', 'DE'))
+  AHIT bw72-f731-n5 ('vprod', ('AC', 'DE'), ('BE', 'CD'))
+  OHIT bw72-f731-n5 ('concyc', 'XABCE,XAECD', 'AC')
+  OHIT bw72-f731-n5 ('concyc', 'XABCE,XBCDE', 'BE')
+  OHIT bw72-f731-n5 ('concyc', 'XADBC,XADCE', 'BE')
+  OHIT bw72-f731-n5 ('concyc', 'XADCE,XAEBC', 'AC')
+  OHIT bw72-f731-n5 ('concyc', 'XAEBC,XBDCE', 'BE')
+  OHIT bw72-f731-n5 ('concyc', 'XAEBD,XBDCE', 'AC')
+  OHIT bw72-f731-n5 ('linecoin', 'CE,gC,gE')
+  OHIT bw72-f731-n5 ('para', 'XABCE,XAECD', 'BD')
+  OHIT bw72-f731-n5 ('para', 'XABCE,XBCDE', 'AD')
+  OHIT bw72-f731-n5 ('para', 'XADCE,XAEBC', 'BD')
+bw72-f735-n5 barren
+bw72-f739-n5 barren
+bw72-f741-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 363): The solver failed because the input matrix is singular.')
+bw72-f743-n5 barren
+bw72-f747-n5 barren
+bw72-f748-n5 barren
+bw72-f749-n5 barren
+bw72-f750-n5 barren
+bw72-f752-n5 barren
+bw72-f757-n5 barren
+bw72-f761-n5 barren
+bw72-f763-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 287): The solver failed because the input matrix is singular.')
+bw72-f765-n5 barren
+bw72-f777-n5 barren
+bw72-f779-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 278): The solver failed because the input matrix is singular.')
+bw72-f782-n5 barren
+bw72-f785-n5 CONDS [('ang2', 'BCE', 'CAD')] VHITS 0 AHITS 0 OHITS 1
+  OHIT bw72-f785-n5 ('pencil', 'gA,pCDE,pDBC')
+bw72-f787-n5 barren
+bw72-f789-n5 CONDS [('ang2', 'BCE', 'ADE')] VHITS 5 AHITS 12 OHITS 30
+  VHIT bw72-f789-n5 ('veq', 'AB', 'AE')
+  VHIT bw72-f789-n5 ('veq', 'AC', 'AD')
+  VHIT bw72-f789-n5 ('veq', 'BC', 'DE')
+  VHIT bw72-f789-n5 ('veq', 'BD', 'CE')
+  VHIT bw72-f789-n5 ('vpara', 'BE', 'CD')
+  AHIT bw72-f789-n5 ('vprod', ('AB', 'AC'), ('AD', 'AE'))
+  AHIT bw72-f789-n5 ('vprod', ('AB', 'AD'), ('AC', 'AE'))
+  AHIT bw72-f789-n5 ('vprod', ('AB', 'BC'), ('AE', 'DE'))
+  AHIT bw72-f789-n5 ('vprod', ('AB', 'BD'), ('AE', 'CE'))
+  AHIT bw72-f789-n5 ('vprod', ('AB', 'CE'), ('AE', 'BD'))
+  AHIT bw72-f789-n5 ('vprod', ('AB', 'DE'), ('AE', 'BC'))
+  AHIT bw72-f789-n5 ('vprod', ('AC', 'BC'), ('AD', 'DE'))
+  AHIT bw72-f789-n5 ('vprod', ('AC', 'BD'), ('AD', 'CE'))
+  AHIT bw72-f789-n5 ('vprod', ('AC', 'CE'), ('AD', 'BD'))
+  AHIT bw72-f789-n5 ('vprod', ('AC', 'DE'), ('AD', 'BC'))
+  OHIT bw72-f789-n5 ('concyc', 'XABCD,XAECD', 'BE')
+  OHIT bw72-f789-n5 ('concyc', 'XABDE,XAEBC', 'BE')
+  OHIT bw72-f789-n5 ('concyc', 'XABDE,XAEBC', 'CD')
+  OHIT bw72-f789-n5 ('concyc', 'XACBD,XADCE', 'BE')
+  OHIT bw72-f789-n5 ('concyc', 'XACBD,XADCE', 'CD')
+  OHIT bw72-f789-n5 ('concyc', 'XACBE,XADBE', 'CD')
+  OHIT bw72-f789-n5 ('concyc', 'XACDE,XADBC', 'BE')
+  OHIT bw72-f789-n5 ('concyc', 'XACDE,XADBC', 'CD')
+  OHIT bw72-f789-n5 ('linecoin', 'gA,pABE,pACD')
+  OHIT bw72-f789-n5 ('para', 'XABDE,XAEBC', 'BE')
+bw72-f793-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 176): The solver failed because the input matrix is singular.')
+bw72-f795-n5 underdet 0
+bw72-f796-n5 barren
+bw72-f800-n5 barren
+bw72-f802-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 145): The solver failed because the input matrix is singular.')
+bw72-f803-n5 barren
+bw72-f805-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 343): The solver failed because the input matrix is singular.')
+bw72-f809-n5 CONDS [('ang2', 'ABD', 'BCE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT bw72-f809-n5 ('linecoin', 'gE,pEBD')
+  OHIT bw72-f809-n5 ('pencil', 'gE,pBDE,pDBE')
+bw72-f812-n5 barren
+bw72-f814-n5 barren
+bw72-f815-n5 underdet 0
+bw72-f819-n5 CONDS [('prod', 'BE', 'AD', 'BC', 'DE')] VHITS 1 AHITS 0 OHITS 3
+  VHIT bw72-f819-n5 ('veq', 'BD', 'CD')
+  OHIT bw72-f819-n5 ('concyc', 'XACDE,XADBE', 'AE')
+  OHIT bw72-f819-n5 ('para', 'XABDE,XADCE', 'BC')
+  OHIT bw72-f819-n5 ('para', 'XACDE,XADBE', 'BC')
+bw72-f821-n5 barren
+bw72-f822-n5 barren
+bw72-f823-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 202): The solver failed because the input matrix is singular.')
+bw72-f829-n5 barren
+bw72-f832-n5 barren
+bw72-f835-n5 CONDS [('sum', 'AB', 'AE', 'BC', 'CD')] VHITS 5 AHITS 12 OHITS 34
+  VHIT bw72-f835-n5 ('veq', 'AB', 'BC')
+  VHIT bw72-f835-n5 ('veq', 'AD', 'CE')
+  VHIT bw72-f835-n5 ('veq', 'AE', 'CD')
+  VHIT bw72-f835-n5 ('veq', 'BD', 'BE')
+  VHIT bw72-f835-n5 ('vpara', 'AC', 'DE')
+  AHIT bw72-f835-n5 ('vprod', ('AB', 'AD'), ('BC', 'CE'))
+  AHIT bw72-f835-n5 ('vprod', ('AB', 'AE'), ('BC', 'CD'))
+  AHIT bw72-f835-n5 ('vprod', ('AB', 'BD'), ('BC', 'BE'))
+  AHIT bw72-f835-n5 ('vprod', ('AB', 'BE'), ('BC', 'BD'))
+  AHIT bw72-f835-n5 ('vprod', ('AB', 'CD'), ('AE', 'BC'))
+  AHIT bw72-f835-n5 ('vprod', ('AB', 'CE'), ('AD', 'BC'))
+  AHIT bw72-f835-n5 ('vprod', ('AD', 'AE'), ('CD', 'CE'))
+  AHIT bw72-f835-n5 ('vprod', ('AD', 'BD'), ('BE', 'CE'))
+  AHIT bw72-f835-n5 ('vprod', ('AD', 'BE'), ('BD', 'CE'))
+  AHIT bw72-f835-n5 ('vprod', ('AD', 'CD'), ('AE', 'CE'))
+  OHIT bw72-f835-n5 ('concyc', 'XABCD,XAEBC', 'AC')
+  OHIT bw72-f835-n5 ('concyc', 'XABCD,XAEBC', 'DE')
+  OHIT bw72-f835-n5 ('concyc', 'XABCE,XADBC', 'AC')
+  OHIT bw72-f835-n5 ('concyc', 'XABCE,XADBC', 'DE')
+  OHIT bw72-f835-n5 ('concyc', 'XABDE,XBCDE', 'AC')
+  OHIT bw72-f835-n5 ('concyc', 'XACBD,XACBE', 'DE')
+  OHIT bw72-f835-n5 ('concyc', 'XADBE,XBDCE', 'AC')
+  OHIT bw72-f835-n5 ('concyc', 'XADBE,XBDCE', 'DE')
+  OHIT bw72-f835-n5 ('concyc', 'XAEBD,XBECD', 'AC')
+  OHIT bw72-f835-n5 ('concyc', 'XAEBD,XBECD', 'DE')
+bw72-f837-n5 underdet 0
+bw72-f838-n5 CONDS [('sum', 'AD', 'AE', 'BC', 'BD')] VHITS 5 AHITS 12 OHITS 30
+  VHIT bw72-f838-n5 ('veq', 'AC', 'BE')
+  VHIT bw72-f838-n5 ('veq', 'AD', 'BD')
+  VHIT bw72-f838-n5 ('veq', 'AE', 'BC')
+  VHIT bw72-f838-n5 ('veq', 'CD', 'DE')
+  VHIT bw72-f838-n5 ('vpara', 'AB', 'CE')
+  AHIT bw72-f838-n5 ('vprod', ('AC', 'AD'), ('BD', 'BE'))
+  AHIT bw72-f838-n5 ('vprod', ('AC', 'AE'), ('BC', 'BE'))
+  AHIT bw72-f838-n5 ('vprod', ('AC', 'BC'), ('AE', 'BE'))
+  AHIT bw72-f838-n5 ('vprod', ('AC', 'BD'), ('AD', 'BE'))
+  AHIT bw72-f838-n5 ('vprod', ('AC', 'CD'), ('BE', 'DE'))
+  AHIT bw72-f838-n5 ('vprod', ('AC', 'DE'), ('BE', 'CD'))
+  AHIT bw72-f838-n5 ('vprod', ('AD', 'AE'), ('BC', 'BD'))
+  AHIT bw72-f838-n5 ('vprod', ('AD', 'BC'), ('AE', 'BD'))
+  AHIT bw72-f838-n5 ('vprod', ('AD', 'CD'), ('BD', 'DE'))
+  AHIT bw72-f838-n5 ('vprod', ('AD', 'DE'), ('BD', 'CD'))
+  OHIT bw72-f838-n5 ('concyc', 'XABCD,XABDE', 'CE')
+  OHIT bw72-f838-n5 ('concyc', 'XACBD,XADBE', 'AB')
+  OHIT bw72-f838-n5 ('concyc', 'XACBD,XADBE', 'CE')
+  OHIT bw72-f838-n5 ('concyc', 'XACDE,XBECD', 'AB')
+  OHIT bw72-f838-n5 ('concyc', 'XACDE,XBECD', 'CE')
+  OHIT bw72-f838-n5 ('concyc', 'XADBC,XAEBD', 'AB')
+  OHIT bw72-f838-n5 ('concyc', 'XADBC,XAEBD', 'CE')
+  OHIT bw72-f838-n5 ('concyc', 'XADCE,XBDCE', 'AB')
+  OHIT bw72-f838-n5 ('linecoin', 'gD,pDAB,pDCE')
+  OHIT bw72-f838-n5 ('para', 'XACBD,XADBE', 'AB')
+bw72-f853-n5 barren
+bw72-f855-n5 barren
+bw72-f856-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 273): The solver failed because the input matrix is singular.')
+bw72-f874-n5 barren
+bw72-f879-n5 barren
+bw72-f880-n5 barren
+bw72-f884-n5 barren
+bw72-f885-n5 barren
+bw72-f888-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 106): The solver failed because the input matrix is singular.')
+bw72-f897-n5 barren
+bw72-f898-n5 barren
+bw72-f906-n5 barren
+bw72-f907-n5 barren
+bw72-f917-n5 barren
+bw72-f919-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 326): The solver failed because the input matrix is singular.')
+bw72-f924-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 21): The solver failed because the input matrix is singular.')
+bw72-f929-n5 barren
+bw72-f937-n5 barren
+bw72-f938-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 194): The solver failed because the input matrix is singular.')
+bw72-f943-n5 barren
+bw72-f951-n5 barren
+bw72-f952-n5 barren
+bw72-f960-n5 underdet 0
+bw72-f972-n5 barren
+bw72-f975-n5 barren
+bw72-f979-n5 barren
+bw72-f981-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 243): The solver failed because the input matrix is singular.')
+bw72-f989-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 39): The solver failed because the input matrix is singular.')
+bw72-f991-n5 barren
+bw72-f993-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 199): The solver failed because the input matrix is singular.')
+bw72-f1002-n5 barren
+bw72-f1003-n5 barren
+bw72-f1008-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 261): The solver failed because the input matrix is singular.')
+bw72-f1009-n5 barren
+bw72-f1019-n5 barren
+bw72-f1020-n5 barren
+bw72-f1024-n5 barren
+bw72-f1029-n5 barren
+bw72-f1035-n5 barren
+bw72-f1039-n5 barren
+bw72-f1044-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 73): The solver failed because the input matrix is singular.')
+bw72-f1046-n5 barren
+bw72-f1047-n5 barren
+bw72-f1048-n5 barren
+bw72-f1055-n5 barren
+bw72-f1056-n5 barren
+bw72-f1058-n5 barren
+bw72-f1061-n5 barren
+bw72-f1068-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 211): The solver failed because the input matrix is singular.')
+bw72-f1069-n5 barren
+bw72-f1070-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 267): The solver failed because the input matrix is singular.')
+bw72-f1073-n5 barren
+bw72-f1075-n5 barren
+bw72-f1076-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 294): The solver failed because the input matrix is singular.')
+bw72-f1078-n5 barren
+bw72-f1079-n5 CONDS [('sum', 'CD', 'DE', 'AB', 'AE')] VHITS 5 AHITS 12 OHITS 26
+  VHIT bw72-f1079-n5 ('veq', 'AB', 'CD')
+  VHIT bw72-f1079-n5 ('veq', 'AC', 'BD')
+  VHIT bw72-f1079-n5 ('veq', 'AE', 'DE')
+  VHIT bw72-f1079-n5 ('veq', 'BE', 'CE')
+  VHIT bw72-f1079-n5 ('vpara', 'AD', 'BC')
+  AHIT bw72-f1079-n5 ('vprod', ('AB', 'AC'), ('BD', 'CD'))
+  AHIT bw72-f1079-n5 ('vprod', ('AB', 'AE'), ('CD', 'DE'))
+  AHIT bw72-f1079-n5 ('vprod', ('AB', 'BD'), ('AC', 'CD'))
+  AHIT bw72-f1079-n5 ('vprod', ('AB', 'BE'), ('CD', 'CE'))
+  AHIT bw72-f1079-n5 ('vprod', ('AB', 'CE'), ('BE', 'CD'))
+  AHIT bw72-f1079-n5 ('vprod', ('AB', 'DE'), ('AE', 'CD'))
+  AHIT bw72-f1079-n5 ('vprod', ('AC', 'AE'), ('BD', 'DE'))
+  AHIT bw72-f1079-n5 ('vprod', ('AC', 'BE'), ('BD', 'CE'))
+  AHIT bw72-f1079-n5 ('vprod', ('AC', 'CE'), ('BD', 'BE'))
+  AHIT bw72-f1079-n5 ('vprod', ('AC', 'DE'), ('AE', 'BD'))
+  OHIT bw72-f1079-n5 ('concyc', 'XABDE,XAECD', 'AD')
+  OHIT bw72-f1079-n5 ('concyc', 'XABDE,XAECD', 'BC')
+  OHIT bw72-f1079-n5 ('concyc', 'XACBE,XBDCE', 'AD')
+  OHIT bw72-f1079-n5 ('concyc', 'XACBE,XBDCE', 'BC')
+  OHIT bw72-f1079-n5 ('concyc', 'XADBE,XADCE', 'BC')
+  OHIT bw72-f1079-n5 ('concyc', 'XAEBC,XBCDE', 'AD')
+  OHIT bw72-f1079-n5 ('linecoin', 'gE,pEAD,pEBC')
+  OHIT bw72-f1079-n5 ('para', 'XABDE,XAECD', 'AD')
+  OHIT bw72-f1079-n5 ('para', 'XABDE,XAECD', 'BC')
+  OHIT bw72-f1079-n5 ('para', 'XACBE,XBDCE', 'AD')
+bw72-f1083-n5 barren
+bw72-f1087-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 159): The solver failed because the input matrix is singular.')
+bw72-f1089-n5 barren
+bw72-f1092-n5 barren
+bw72-f1104-n5 underdet 0
+bw72-f1107-n5 barren
+bw72-f1108-n5 barren
+bw72-f1114-n5 CONDS [('sum', 'DE', 'CD', 'AB', 'BC')] VHITS 5 AHITS 12 OHITS 127
+  VHIT bw72-f1114-n5 ('veq', 'AB', 'DE')
+  VHIT bw72-f1114-n5 ('veq', 'AC', 'CE')
+  VHIT bw72-f1114-n5 ('veq', 'AD', 'BE')
+  VHIT bw72-f1114-n5 ('veq', 'BC', 'CD')
+  VHIT bw72-f1114-n5 ('vpara', 'AE', 'BD')
+  AHIT bw72-f1114-n5 ('vprod', ('AB', 'AC'), ('CE', 'DE'))
+  AHIT bw72-f1114-n5 ('vprod', ('AB', 'AD'), ('BE', 'DE'))
+  AHIT bw72-f1114-n5 ('vprod', ('AB', 'BC'), ('CD', 'DE'))
+  AHIT bw72-f1114-n5 ('vprod', ('AB', 'BE'), ('AD', 'DE'))
+  AHIT bw72-f1114-n5 ('vprod', ('AB', 'CD'), ('BC', 'DE'))
+  AHIT bw72-f1114-n5 ('vprod', ('AB', 'CE'), ('AC', 'DE'))
+  AHIT bw72-f1114-n5 ('vprod', ('AC', 'AD'), ('BE', 'CE'))
+  AHIT bw72-f1114-n5 ('vprod', ('AC', 'BC'), ('CD', 'CE'))
+  AHIT bw72-f1114-n5 ('vprod', ('AC', 'BE'), ('AD', 'CE'))
+  AHIT bw72-f1114-n5 ('vprod', ('AC', 'CD'), ('BC', 'CE'))
+  OHIT bw72-f1114-n5 ('coll3', 'OABC', 'XABDE', 'XADBE')
+  OHIT bw72-f1114-n5 ('coll3', 'OABD', 'XABDE', 'XADBE')
+  OHIT bw72-f1114-n5 ('coll3', 'OABE', 'XABDE', 'XADBE')
+  OHIT bw72-f1114-n5 ('coll3', 'OACD', 'XABDE', 'XADBE')
+  OHIT bw72-f1114-n5 ('coll3', 'OACE', 'XABDE', 'XADBE')
+  OHIT bw72-f1114-n5 ('coll3', 'OADE', 'XABDE', 'XADBE')
+  OHIT bw72-f1114-n5 ('coll3', 'OBCD', 'XABDE', 'XADBE')
+  OHIT bw72-f1114-n5 ('coll3', 'OBCE', 'XABDE', 'XADBE')
+  OHIT bw72-f1114-n5 ('coll3', 'OBDE', 'XABDE', 'XADBE')
+  OHIT bw72-f1114-n5 ('coll3', 'OCDE', 'XABDE', 'XADBE')
+bw72-f1115-n5 barren
+bw72-f1119-n5 barren
+bw72-f1121-n5 CONDS [('ang2', 'AEC', 'ADB')] VHITS 5 AHITS 12 OHITS 123
+  VHIT bw72-f1121-n5 ('veq', 'AB', 'BC')
+  VHIT bw72-f1121-n5 ('veq', 'AD', 'CE')
+  VHIT bw72-f1121-n5 ('veq', 'AE', 'CD')
+  VHIT bw72-f1121-n5 ('veq', 'BD', 'BE')
+  VHIT bw72-f1121-n5 ('vpara', 'AC', 'DE')
+  AHIT bw72-f1121-n5 ('vprod', ('AB', 'AD'), ('BC', 'CE'))
+  AHIT bw72-f1121-n5 ('vprod', ('AB', 'AE'), ('BC', 'CD'))
+  AHIT bw72-f1121-n5 ('vprod', ('AB', 'BD'), ('BC', 'BE'))
+  AHIT bw72-f1121-n5 ('vprod', ('AB', 'BE'), ('BC', 'BD'))
+  AHIT bw72-f1121-n5 ('vprod', ('AB', 'CD'), ('AE', 'BC'))
+  AHIT bw72-f1121-n5 ('vprod', ('AB', 'CE'), ('AD', 'BC'))
+  AHIT bw72-f1121-n5 ('vprod', ('AD', 'AE'), ('CD', 'CE'))
+  AHIT bw72-f1121-n5 ('vprod', ('AD', 'BD'), ('BE', 'CE'))
+  AHIT bw72-f1121-n5 ('vprod', ('AD', 'BE'), ('BD', 'CE'))
+  AHIT bw72-f1121-n5 ('vprod', ('AD', 'CD'), ('AE', 'CE'))
+  OHIT bw72-f1121-n5 ('coll3', 'OABC', 'XADCE', 'XAECD')
+  OHIT bw72-f1121-n5 ('coll3', 'OABD', 'XADCE', 'XAECD')
+  OHIT bw72-f1121-n5 ('coll3', 'OABE', 'XADCE', 'XAECD')
+  OHIT bw72-f1121-n5 ('coll3', 'OACD', 'XADCE', 'XAECD')
+  OHIT bw72-f1121-n5 ('coll3', 'OACE', 'XADCE', 'XAECD')
+  OHIT bw72-f1121-n5 ('coll3', 'OADE', 'XADCE', 'XAECD')
+  OHIT bw72-f1121-n5 ('coll3', 'OBCD', 'XADCE', 'XAECD')
+  OHIT bw72-f1121-n5 ('coll3', 'OBCE', 'XADCE', 'XAECD')
+  OHIT bw72-f1121-n5 ('coll3', 'OBDE', 'XADCE', 'XAECD')
+  OHIT bw72-f1121-n5 ('coll3', 'OCDE', 'XADCE', 'XAECD')
+bw72-f1123-n5 barren
+bw72-f1129-n5 barren
+bw72-f1130-n5 barren
+bw72-f1138-n5 barren

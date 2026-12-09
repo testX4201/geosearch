@@ -1,0 +1,48 @@
+g6w83-f0-n6 underdet 0
+g6w83-f1-n6 underdet 0
+/home/ubuntu/repos/geosearch/gpu_miner.py:35: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  out.append(np.cross(v1,v2) if c[0]=='para' else v1@v2)
+g6w83-f2-n6 CONDS [('eq', 'AC', 'BC'), ('prod', 'CD', 'AF', 'BC', 'CE'), ('para', 'DF', 'AC')] VHITS 0 AHITS 0 OHITS 3
+  OHIT g6w83-f2-n6 ('linecoin', 'pBAC,pBDF')
+  OHIT g6w83-f2-n6 ('linecoin', 'pEAC,pEDF')
+  OHIT g6w83-f2-n6 ('pencil', 'pBAC,pDBF,pFBD')
+g6w83-f3-n6 underdet 0
+g6w83-f4-n6 barren
+g6w83-f5-n6 underdet 4
+g6w83-f6-n6 CONDS [('prod', 'AF', 'CE', 'BF', 'CD'), ('ang', 'DAE', 'ACF'), ('para', 'AD', 'BC')] VHITS 0 AHITS 1 OHITS 4
+  AHIT g6w83-f6-n6 ('vang', 'BCF', 'CAE')
+  OHIT g6w83-f6-n6 ('linecoin', 'pEAD,pEBC')
+  OHIT g6w83-f6-n6 ('linecoin', 'pFAD,pFBC')
+  OHIT g6w83-f6-n6 ('pencil', 'pBCE,pCBE,pEAD')
+  OHIT g6w83-f6-n6 ('pencil', 'pBCF,pCBF,pFAD')
+g6w83-f7-n6 underdet 0
+g6w83-f9-n6 CONDS [('ang', 'AEC', 'DCF'), ('eq', 'AD', 'AF'), ('para', 'BE', 'AF')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w83-f9-n6 ('linecoin', 'pCAF,pCBE')
+  OHIT g6w83-f9-n6 ('linecoin', 'pDAF,pDBE')
+  OHIT g6w83-f9-n6 ('pencil', 'pBCE,pCAF,pEBC')
+  OHIT g6w83-f9-n6 ('pencil', 'pBDE,pDAF,pEBD')
+g6w83-f10-n6 underdet 1
+g6w83-f12-n6 barren
+g6w83-f13-n6 barren
+g6w83-f14-n6 underdet 0
+g6w83-f15-n6 barren
+g6w83-f16-n6 barren
+g6w83-f19-n6 barren
+g6w83-f20-n6 barren
+g6w83-f21-n6 CONDS [('sum', 'AD', 'DF', 'BD', 'BC'), ('para', 'AE', 'CD'), ('para', 'DE', 'CF')] VHITS 0 AHITS 0 OHITS 9
+  OHIT g6w83-f21-n6 ('linecoin', 'pACF,pADE')
+  OHIT g6w83-f21-n6 ('linecoin', 'pBAE,pBCD')
+  OHIT g6w83-f21-n6 ('linecoin', 'pBCF,pBDE')
+  OHIT g6w83-f21-n6 ('linecoin', 'pFAE,pFCD')
+  OHIT g6w83-f21-n6 ('para', 'XACDE,XCDEF', 'AF')
+  OHIT g6w83-f21-n6 ('pencil', 'pACF,pDAE,pEAD')
+  OHIT g6w83-f21-n6 ('pencil', 'pBAE,pCBD,pDBC')
+  OHIT g6w83-f21-n6 ('pencil', 'pBCF,pDBE,pEBD')
+  OHIT g6w83-f21-n6 ('pencil', 'pCDF,pDCF,pFAE')
+g6w83-f22-n6 underdet 2
+g6w83-f23-n6 barren
+g6w83-f24-n6 underdet 0
+g6w83-f25-n6 barren
+g6w83-f26-n6 underdet 0
+g6w83-f27-n6 barren
+g6w83-f28-n6 underdet 0

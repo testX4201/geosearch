@@ -1,0 +1,22 @@
+inw97-f0 underdet 0
+/home/ubuntu/repos/geosearch/inner_miner.py:19: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  cr=np.cross(b-a,p-a)
+inw97-f1 underdet 0
+inw97-f2 barren
+inw97-f3 underdet 0
+inw97-f4 underdet 0
+inw97-f5 barren
+inw97-f6 underdet 0
+inw97-f7 barren
+inw97-f8 barren
+inw97-f9 barren
+inw97-f10 barren
+inw97-f11 barren
+inw97-f12 underdet 0
+inw97-f13 underdet 0
+inw97-f14 underdet 0
+inw97-f15 barren
+inw97-f16 underdet 6
+inw97-f17 underdet 0
+inw97-f18 underdet 0
+inw97-f19 barren

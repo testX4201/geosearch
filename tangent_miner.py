@@ -24,9 +24,10 @@ def tpoints_torch(z,n):
         t1=th[(i-1)%n];t2=th[i]
         n1=torch.stack([torch.cos(t1),torch.sin(t1)])
         n2=torch.stack([torch.cos(t2),torch.sin(t2)])
-        M=torch.stack([n1,n2])
-        rhs=torch.stack([one,one])
-        pts.append(torch.linalg.solve(M,rhs))
+        det=torch.sin(t2-t1).clamp(min=1e-8)
+        x=(torch.sin(t2)-torch.sin(t1))/det
+        y=(torch.cos(t1)-torch.cos(t2))/det
+        pts.append(torch.stack([x,y]))
     return torch.stack(pts)
 
 def make_tresid_torch(conds,n):
@@ -116,6 +117,36 @@ def refine_tangent(z0,conds,n):
     except Exception:pass
     return None
 
+
+def brianchon_angle_transfer(hit,inputanglekeys,n):
+    """Tangential-hexagon Brianchon tautology: main diagonal intersections are one point.
+    Concyclicity then often restates an input angle equality after replacing X by the third diagonal."""
+    if n!=6 or hit[0]!='concyc' or not inputanglekeys:return False
+    objs=hit[1].split(',')
+    if len(objs)!=2:return False
+    bnames={'XADBE','XADCF','XBECF'}
+    x1,x2=objs;l1=gpu_miner.parse_xobject(x1);l2=gpu_miner.parse_xobject(x2)
+    if l1 is None or l2 is None:return False
+    if x1 in bnames:l1=list(l1)+['AD','BE','CF']
+    if x2 in bnames:l2=list(l2)+['AD','BE','CF']
+    if x1 not in bnames and x2 not in bnames:return False
+    seg=hit[2]
+    if len(seg)!=2:return False
+    u,v=seg[0],seg[1]
+    for uu,vv in [(u,v),(v,u)]:
+        for i in range(len(l1)):
+            for j in range(len(l2)):
+                if uu not in l1[i] or uu not in l2[j]:continue
+                # choose a possibly different line through the other chord endpoint in each object
+                for ii in range(len(l1)):
+                    for jj in range(len(l2)):
+                        if vv not in l1[ii] or vv not in l2[jj]:continue
+                        def other(line,p):return line[0] if line[1]==p else line[1]
+                        a1=gpu_miner.canonical_angle(other(l1[i],uu)+uu+other(l2[j],uu))
+                        a2=gpu_miner.canonical_angle(other(l1[ii],vv)+vv+other(l2[jj],vv))
+                        if tuple(sorted([a1,a2])) in inputanglekeys:return True
+    return False
+
 def tangential_worker(wid,n,nfams,k,seed,batch=512):
     rng=np.random.RandomState(seed+wid*9173);device='cuda' if torch.cuda.is_available() else 'cpu'
     for f in range(nfams):
@@ -160,16 +191,19 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         if trivialquads:print(tag,'cyclic-input-trivial',sorted(trivialquads),flush=True);continue
         vworlds=[vertex_relations(P,n,inputkeys,eqclasses) for P in inst];vcommon=set.intersection(*vworlds)
         inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},inputkeys)
-        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,inputkeys) for P in inst]
+        inputsumkeys={tuple(sorted(gpu_miner.canon_sum_key((tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))),inputkeys))) for c in conds if c[0]=='sum'}
+        inputareakeys={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='area'}
+        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,inputkeys)|gpu_miner.vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,inputkeys) for P in inst]
         acommon=set.intersection(*aworlds)
         oworlds=[scan3_fast(P,n) for P in inst];ocommon=set.intersection(*oworlds)
         xmap=isosceles_x_map(inputanglekeys)
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
         ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,inputanglekeys) and not line_hit_input_trivial(h,inputkeys,inputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
-        ocommon={h for h in ocommon if not tangential_universal(h,n)[0]}
+        ocommon={h for h in ocommon if not tangential_universal(h,n)[0] and not brianchon_angle_transfer(h,inputanglekeys,n)}
         vcommon={h for h in vcommon if not veq_sum_trivial(h,conds,eqclasses)}
         if sum_difference_collapse(conds,vcommon,eqclasses):print(tag,'sum-difference-collapse',flush=True);continue
-        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps)}
+        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h)}
+        ocommon={h for h in ocommon if not (gpu_miner.concyc_angle_transfer_equiv(h) in acommon or (gpu_miner.concyc_angle_transfer_equiv(h) and tuple(sorted(gpu_miner.concyc_angle_transfer_equiv(h)[1:])) in inputanglekeys))}
         ocommon={h for h in ocommon if not (h[0]=='pencil' and all(x.startswith('g') for x in h[1].split(',')))}
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)

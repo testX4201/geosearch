@@ -1,0 +1,6 @@
+g6w83-f0-n6 underdet 0
+g6w83-f1-n6 underdet 0
+g6w83-f2-n6 underdet 0
+g6w83-f3-n6 CONDS [('perp', 'DF', 'AE'), ('prod', 'BD', 'AE', 'CE', 'AF'), ('perp', 'EF', 'AC')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w83-f3-n6 ('pencil', 'pADE,pECD,pFCE')
+g6w83-f4-n6 underdet 0

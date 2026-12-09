@@ -1,0 +1,155 @@
+inw98-f0 barren
+inw98-f1 underdet 4
+inw98-f2 underdet 1
+inw98-f3 barren
+inw98-f4 barren
+inw98-f5 barren
+inw98-f6 barren
+inw98-f7 barren
+inw98-f8 barren
+inw98-f9 barren
+inw98-f10 underdet 0
+inw98-f11 underdet 4
+inw98-f12 barren
+inw98-f13 underdet 0
+inw98-f14 barren
+inw98-f15 underdet 4
+inw98-f16 CONDS [('sum', 'CD', 'BC', 'BE', 'AC'), ('ang', 'CBE', 'EDF'), ('eq', 'AD', 'CF'), ('ang', 'BCF', 'DFE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT inw98-f16 ('pencil', 'pDCF,pEBC,pFBE')
+inw98-f17 underdet 6
+inw98-f18 barren
+inw98-f19 underdet 1
+inw98-f20 underdet 0
+inw98-f21 underdet 0
+inw98-f23 barren
+inw98-f24 barren
+inw98-f25 barren
+inw98-f26 barren
+inw98-f27 barren
+inw98-f28 barren
+inw98-f29 underdet 0
+inw98-f30 barren
+inw98-f31 barren
+inw98-f32 barren
+inw98-f33 underdet 0
+inw98-f34 underdet 0
+inw98-f35 barren
+inw98-f36 barren
+inw98-f37 CONDS [('ang', 'ACD', 'BEF'), ('eq', 'BC', 'CD'), ('sum', 'AD', 'CD', 'DF', 'DE'), ('perp', 'CF', 'BD')] VHITS 0 AHITS 0 OHITS 80
+  OHIT inw98-f37 ('coll3', 'OABD', 'OBCD', 'XADCF')
+  OHIT inw98-f37 ('coll3', 'OABD', 'OBCD', 'XAECF')
+  OHIT inw98-f37 ('coll3', 'OABD', 'OBCD', 'XCFDE')
+  OHIT inw98-f37 ('coll3', 'OABD', 'OBDE', 'XADCF')
+  OHIT inw98-f37 ('coll3', 'OABD', 'OBDE', 'XAECF')
+  OHIT inw98-f37 ('coll3', 'OABD', 'OBDE', 'XBDCF')
+  OHIT inw98-f37 ('coll3', 'OABD', 'OBDE', 'XCFDE')
+  OHIT inw98-f37 ('coll3', 'OABD', 'OBDF', 'XADCF')
+  OHIT inw98-f37 ('coll3', 'OABD', 'OBDF', 'XAECF')
+  OHIT inw98-f37 ('coll3', 'OABD', 'OBDF', 'XBDCF')
+inw98-f38 CONDS [('area', 'BCE', 'ADF'), ('sum', 'AC', 'BF', 'CD', 'BC'), ('eq', 'BC', 'DE'), ('area', 'BCE', 'ABD')] VHITS 1 AHITS 2 OHITS 4
+  VHIT inw98-f38 ('vpara', 'AD', 'BF')
+  AHIT inw98-f38 ('vang', 'ADB', 'DBF')
+  AHIT inw98-f38 ('vang', 'AFB', 'DAF')
+  OHIT inw98-f38 ('linecoin', 'pCAD,pCBF')
+  OHIT inw98-f38 ('linecoin', 'pEAD,pEBF')
+  OHIT inw98-f38 ('pencil', 'pBCF,pCAD,pFBC')
+  OHIT inw98-f38 ('pencil', 'pBEF,pEAD,pFBE')
+inw98-f39 underdet 1
+inw98-f40 underdet 0
+inw98-f41 underdet 0
+inw98-f42 barren
+inw98-f43 barren
+inw98-f44 barren
+inw98-f45 barren
+inw98-f46 underdet 0
+inw98-f47 underdet 0
+inw98-f48 barren
+inw98-f49 underdet 0
+inw98-f51 barren
+inw98-f52 underdet 3
+inw98-f53 barren
+inw98-f54 barren
+inw98-f55 underdet 0
+inw98-f56 barren
+inw98-f57 barren
+inw98-f58 underdet 0
+inw98-f59 CONDS [('eq', 'AC', 'AB'), ('ang', 'AEC', 'CAD'), ('area', 'BCF', 'ABE'), ('perp', 'AC', 'BE'), ('sum', 'EF', 'AC', 'AB', 'CE')] VHITS 0 AHITS 3 OHITS 0
+  AHIT inw98-f59 ('vang', 'CFE', 'ECF')
+  AHIT inw98-f59 ('vprod', ('AB', 'CE'), ('AC', 'EF'))
+  AHIT inw98-f59 ('vprod', ('AB', 'EF'), ('AC', 'CE'))
+inw98-f60 barren
+inw98-f61 barren
+inw98-f62 CONDS [('perp', 'BC', 'AD'), ('area', 'ADF', 'BCE'), ('ang2', 'CAF', 'ADF'), ('eq', 'DE', 'AF'), ('ang', 'ACD', 'ABC')] VHITS 0 AHITS 0 OHITS 3
+  OHIT inw98-f62 ('para', 'XABCF,OACD', 'AB')
+  OHIT inw98-f62 ('para', 'XABDF,OACD', 'AB')
+  OHIT inw98-f62 ('para', 'XABEF,OACD', 'AB')
+inw98-f63 barren
+inw98-f64 barren
+inw98-f65 underdet 0
+inw98-f66 barren
+inw98-f67 barren
+inw98-f68 barren
+inw98-f69 barren
+inw98-f70 CONDS [('ang', 'AEB', 'CEF'), ('perp', 'AE', 'CF'), ('prod', 'AC', 'BC', 'BD', 'DE'), ('eq', 'AB', 'BD')] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw98-f70 ('vang', 'AEF', 'BEC')
+inw98-f71 barren
+inw98-f72 barren
+inw98-f74 sum-difference-collapse
+inw98-f75 barren
+inw98-f76 barren
+inw98-f77 underdet 0
+inw98-f78 underdet 0
+inw98-f80 barren
+inw98-f81 barren
+inw98-f82 CONDS [('ang', 'AFE', 'DAE'), ('sum', 'AF', 'BD', 'CE', 'AB'), ('eq', 'BD', 'CE'), ('ang', 'AEF', 'CED'), ('ang', 'AFE', 'CFD')] VHITS 0 AHITS 5 OHITS 2
+  AHIT inw98-f82 ('vang', 'ABF', 'AFB')
+  AHIT inw98-f82 ('vang', 'AEC', 'DEF')
+  AHIT inw98-f82 ('vang', 'AFD', 'CFE')
+  AHIT inw98-f82 ('vprod', ('AB', 'BD'), ('AF', 'CE'))
+  AHIT inw98-f82 ('vprod', ('AB', 'CE'), ('AF', 'BD'))
+  OHIT inw98-f82 ('linecoin', 'gA,pABF')
+  OHIT inw98-f82 ('pencil', 'gA,pBAF,pFAB')
+inw98-f83 barren
+inw98-f84 underdet 0
+inw98-f85 barren
+inw98-f86 barren
+inw98-f87 CONDS [('ang', 'EBF', 'BFE'), ('ang', 'DEF', 'EBF'), ('prod', 'AF', 'DE', 'CF', 'BD'), ('ang', 'BFC', 'BFD')] VHITS 0 AHITS 0 OHITS 5
+  OHIT inw98-f87 ('linecoin', 'pABF,pADE')
+  OHIT inw98-f87 ('linecoin', 'pCBF,pCDE')
+  OHIT inw98-f87 ('pencil', 'pABF,pDAE,pEAD')
+  OHIT inw98-f87 ('pencil', 'pCBF,pDCE,pECD')
+  OHIT inw98-f87 ('pencil', 'pDBE,pECF,pFDE')
+inw98-f88 underdet 4
+inw98-f89 CONDS [('ang2', 'DCF', 'BDC'), ('sum', 'DE', 'AB', 'BC', 'AF'), ('eq', 'AF', 'BF'), ('ang', 'EAF', 'AED'), ('ang', 'BEF', 'BCE')] VHITS 0 AHITS 0 OHITS 12
+  OHIT inw98-f89 ('coll3', 'OABE', 'OACE', 'XAFDE')
+  OHIT inw98-f89 ('coll3', 'OABE', 'OADE', 'XAFDE')
+  OHIT inw98-f89 ('coll3', 'OABE', 'OAEF', 'XAFDE')
+  OHIT inw98-f89 ('coll3', 'OACE', 'OAEF', 'XAFDE')
+  OHIT inw98-f89 ('coll3', 'OADE', 'OAEF', 'XAFDE')
+  OHIT inw98-f89 ('concyc', 'XAFDE,OADE', 'AD')
+  OHIT inw98-f89 ('concyc', 'XAFDE,OAEF', 'EF')
+  OHIT inw98-f89 ('concyc', 'XBFDE,OABE', 'BE')
+  OHIT inw98-f89 ('perp', 'XAFDE,OABE', 'AE')
+  OHIT inw98-f89 ('perp', 'XAFDE,OACE', 'AE')
+inw98-f90 CONDS [('ang', 'BFC', 'AFC'), ('perp', 'EF', 'AC'), ('ang2', 'BAD', 'AFB'), ('ang2', 'AFE', 'CAD')] VHITS 0 AHITS 0 OHITS 2
+  OHIT inw98-f90 ('linecoin', 'gF,pFAD')
+  OHIT inw98-f90 ('pencil', 'gF,pADF,pDAF')
+inw98-f91 barren
+inw98-f92 barren
+inw98-f93 underdet 0
+inw98-f94 underdet 7
+inw98-f95 barren
+inw98-f96 CONDS [('prod', 'AE', 'BD', 'CF', 'BC'), ('eq', 'BD', 'AF'), ('sum', 'CD', 'BC', 'AD', 'DE'), ('ang', 'BFD', 'BDF'), ('ang2', 'CAE', 'BEF')] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw98-f96 ('vang', 'ABF', 'BAF')
+inw98-f97 barren
+inw98-f98 barren
+inw98-f100 underdet 0
+inw98-f101 CONDS [('ang2', 'AFE', 'AEB'), ('sum', 'AB', 'BC', 'AE', 'AD'), ('ang', 'AFE', 'BFD'), ('eq', 'CF', 'DF'), ('ang2', 'AEF', 'EAF')] VHITS 0 AHITS 1 OHITS 0
+  AHIT inw98-f101 ('vang', 'AFD', 'BFE')
+inw98-f102 barren
+inw98-f103 barren
+inw98-f105 barren
+inw98-f106 CONDS [('perp', 'AE', 'CD'), ('ang', 'BCF', 'CAF'), ('ang', 'DBE', 'BFC'), ('ang2', 'ACB', 'CAF')] VHITS 1 AHITS 2 OHITS 0
+  VHIT inw98-f106 ('veq', 'AF', 'CF')
+  AHIT inw98-f106 ('vang', 'ACF', 'BCF')
+  AHIT inw98-f106 ('vang', 'ACF', 'CAF')

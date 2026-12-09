@@ -269,7 +269,7 @@ def rand_gpu_conds(rng,n,k):
         elif t=='area':
             tris=list(combinations(V,3))
             tt1=tris[rng.randint(len(tris))];tt2=tris[rng.randint(len(tris))]
-            if tt1==tt2:continue
+            if tt1==tt2 or len(set(tt1)&set(tt2))>=2:continue
             key=(t,)+tuple(sorted([tt1,tt2]))
             if key in usedkeys:continue
             usedkeys.add(key);conds.append((t,''.join(tt1),''.join(tt2)))
@@ -805,9 +805,85 @@ def veq_sum_trivial(hit,conds,eqclasses):
             if {a,b}=={h1,h2}: return True
     return False
 
+def angle_subtraction_trivial(conds,hit):
+    """Detect one-line fan-angle subtraction: if angles (a,c)=(b,d) at one vertex
+    are input, then endpoint-pair rearrangements like (a,b)=(c,d) are tautological."""
+    if hit[0]!='vang':return False
+    x,y=hit[1],hit[2]
+    if len(x)!=3 or len(y)!=3 or x[1]!=y[1]:return False
+    v=x[1]
+    hp=[frozenset([x[0],x[2]]),frozenset([y[0],y[2]])]
+    for c in conds:
+        if c[0]!='ang':continue
+        a,b=c[1],c[2]
+        if len(a)!=3 or len(b)!=3 or a[1]!=v or b[1]!=v:continue
+        ep=[frozenset([a[0],a[2]]),frozenset([b[0],b[2]])]
+        allpts=list(set().union(*ep))
+        if len(allpts)!=4:continue
+        # Every nontrivial regrouping of the four endpoints into two pairs is just linear
+        # addition/subtraction of the input fan angles.
+        pts=sorted(allpts)
+        from itertools import combinations
+        pairsets=set()
+        for p,q in combinations(pts,2):
+            r=tuple(sorted(set(pts)-{p,q}))
+            pairsets.add(tuple(sorted([frozenset([p,q]),frozenset(r)])))
+        if tuple(sorted(hp)) in pairsets:return True
+    return False
+
+
+def forced_isosceles_trapezoids(conds,n):
+    """Detect the two-line SAS collapse: equal opposite legs plus equal adjacent base angles
+    force an isosceles trapezoid in an ordered vertex quadruple."""
+    V=VALL[:n]
+    inputkeys,inputanglekeys,eqclasses,trivialquads=input_keys_and_filters(conds,n)
+    def same_eq(a,b):
+        if a==b:return True
+        return any(a in cl and b in cl for cl in eqclasses)
+    out=[]
+    for ii in range(n):
+      for jj in range(ii+1,n):
+       for kk in range(jj+1,n):
+        for ll in range(kk+1,n):
+            a,b,c,d=V[ii],V[jj],V[kk],V[ll]
+            # ordered quadrilateral abcd: base ad, equal legs ab/cd
+            ab=canonical_seg(a,b);cd=canonical_seg(c,d)
+            if same_eq(ab,cd):
+                x=canonical_angle(b+a+d);y=canonical_angle(a+d+c)
+                if tuple(sorted([x,y])) in inputanglekeys:out.append((a+b+c+d,a+d,b+c))
+            # base ac? symmetry with equal legs ab? no: second orientation equal sides bc/ad
+            bc=canonical_seg(b,c);ad=canonical_seg(a,d)
+            if same_eq(bc,ad):
+                x=canonical_angle(a+b+c);y=canonical_angle(b+c+d)
+                if tuple(sorted([x,y])) in inputanglekeys:out.append((a+b+c+d,b+c,a+d))
+    return out
+
+
+def concyc_angle_transfer_equiv(hit):
+    """If opposite complete-quadrilateral intersections X,Y are concyclic with connector
+    vertices p,q, this is exactly the equality of the two angles at p and q."""
+    if hit[0]!='concyc' or len(hit)<3 or len(hit[2])!=2:return None
+    objs=hit[1].split(',')
+    if len(objs)!=2:return None
+    xs=[parse_xobject(x) for x in objs]
+    if any(x is None for x in xs):return None
+    p,q=hit[2][0],hit[2][1]
+    plines=[];qlines=[]
+    for lines in xs:
+        lp=[x for x in lines if p in x];lq=[x for x in lines if q in x]
+        if len(lp)!=1 or len(lq)!=1:return None
+        plines.append(lp[0]);qlines.append(lq[0])
+    if len(set(plines))!=2 or len(set(qlines))!=2:return None
+    def other(line,cent):
+        z=line.replace(cent,'',1)
+        return z[0] if z else None
+    a=other(plines[0],p);b=other(plines[1],p);c=other(qlines[0],q);d=other(qlines[1],q)
+    if not all([a,b,c,d]):return None
+    return ('vang',canonical_angle(a+p+b),canonical_angle(c+q+d))
+
+
 def object_hit_input_trivial(hit,xmap,inputanglekeys=None):
     """Filter incidences that merely restate X lying on the perpendicular bisector of the base."""
-    if not xmap: return False
     typ=hit[0]
     if typ in ('perp','para'):
         objs=hit[1].split(',');seg=hit[2]
@@ -930,6 +1006,56 @@ def line_hit_input_trivial(hit,inputkeys,inputanglekeys=None,n=5):
             if {'p'+x+yz,'p'+y+xz,'p'+z+xy}.issubset(st):return True
     return False
 
+def canon_sum_key(pairs,inputkeys):
+    parent={}
+    def find(x):
+        parent.setdefault(x,x)
+        while parent[x]!=x:
+            parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb:
+            if rb<ra:parent[ra]=rb
+            else:parent[rb]=ra
+    for kk in inputkeys:
+        if kk[0]=='eq':union(kk[1],kk[2])
+    def cr(p):return tuple(sorted([find(p[0]),find(p[1])]))
+    a,b=pairs
+    return tuple(sorted([cr(a),cr(b)]))
+
+def vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,inputkeys=None):
+    """Scan equal triangle areas and equal two-segment sums, suppressing equality-class tautologies."""
+    V=VALL[:n]
+    segs=[''.join(x) for x in combinations(V,2)]
+    L={s:np.linalg.norm(P[V.index(s[0])]-P[V.index(s[1])]) for s in segs}
+    def area(t):
+        a,b,c=[P[V.index(x)] for x in t]
+        return abs(np.cross(b-a,c-a))/2
+    out=set()
+    tris=[''.join(x) for x in combinations(V,3)]
+    for t1,t2 in combinations(tris,2):
+        key=tuple(sorted([t1,t2]))
+        if key in inputareakeys:continue
+        # equal areas on a common base are usually a thin equidistance/parallel encoding
+        if len(set(t1)&set(t2))>=2:continue
+        if abs(area(t1)-area(t2))<1e-9:
+            out.add(('varea',)+key)
+    pairkeys=[]
+    for s1,s2 in combinations(segs,2):pairkeys.append(tuple(sorted([s1,s2])))
+    for p1,p2 in combinations(pairkeys,2):
+        if set(p1)&set(p2):continue
+        key=tuple(sorted([p1,p2]))
+        if inputkeys is not None:
+            ck=canon_sum_key(key,inputkeys)
+            if ck[0]==ck[1]:continue
+            if ck in inputsumkeys:continue
+        if key in inputsumkeys:continue
+        val=L[p1[0]]+L[p1[1]]-L[p2[0]]-L[p2[1]]
+        if abs(val)<1e-9:out.add(('vsum',p1,p2))
+    return out
+
+
 def gpu_worker(wid,n,nfams,k,seed,batch=768):
     rng=np.random.RandomState(seed+wid*9173)
     device='cuda' if torch.cuda.is_available() else 'cpu'
@@ -970,10 +1096,15 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         inputkeys,inputanglekeys,eqclasses,trivialquads=input_keys_and_filters(conds,n)
         if trivialquads:
             print(tag,'cyclic-input-trivial',sorted(trivialquads),flush=True);continue
+        if forced_isosceles_trapezoids(conds,n):
+            print(tag,'forced-isosceles-trapezoid',forced_isosceles_trapezoids(conds,n),flush=True);continue
         vworlds=[vertex_relations(P,n,inputkeys,eqclasses) for P in inst]
         vcommon=set.intersection(*vworlds)
         inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},inputkeys)
-        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,inputkeys) for P in inst]
+        inputsumkeys={canon_sum_key((tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))),inputkeys) for c in conds if c[0]=='sum'}
+        inputsumkeys={tuple(sorted(x)) for x in inputsumkeys}
+        inputareakeys={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='area'}
+        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,inputkeys)|vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,inputkeys) for P in inst]
         acommon=set.intersection(*aworlds)
         oworlds=[scan3_fast(P,n) for P in inst]
         ocommon=set.intersection(*oworlds)
@@ -983,7 +1114,8 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         vcommon={h for h in vcommon if not veq_sum_trivial(h,conds,eqclasses)}
         if sum_difference_collapse(conds,vcommon,eqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n)
-        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps)}
+        acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h)}
+        ocommon={h for h in ocommon if not (concyc_angle_transfer_equiv(h) in acommon or (concyc_angle_transfer_equiv(h) and tuple(sorted(concyc_angle_transfer_equiv(h)[1:])) in inputanglekeys))}
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)
             for c in sorted(vcommon)[:10]: print('  VHIT',tag,c,flush=True)

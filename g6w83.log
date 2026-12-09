@@ -1,0 +1,5 @@
+g6w83-f0-n6 CONDS [('perp', 'DF', 'AB'), ('eq', 'AE', 'AD'), ('perp', 'BC', 'EF'), ('ang', 'AEF', 'BCF')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w83-f0-n6 ('perp', 'XABEF,XBCDF', 'BF')
+/home/ubuntu/repos/geosearch/gpu_miner.py:35: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  out.append(np.cross(v1,v2) if c[0]=='para' else v1@v2)
+g6w83-f1-n6 underdet 4

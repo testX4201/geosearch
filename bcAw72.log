@@ -1,0 +1,64 @@
+bw72-f4-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 80): The solver failed because the input matrix is singular.')
+bw72-f6-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 221): The solver failed because the input matrix is singular.')
+bw72-f8-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 56): The solver failed because the input matrix is singular.')
+bw72-f10-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 174): The solver failed because the input matrix is singular.')
+bw72-f11-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 40): The solver failed because the input matrix is singular.')
+bw72-f20-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 72): The solver failed because the input matrix is singular.')
+bw72-f25-n5 barren
+bw72-f28-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 272): The solver failed because the input matrix is singular.')
+bw72-f29-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 109): The solver failed because the input matrix is singular.')
+bw72-f32-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 93): The solver failed because the input matrix is singular.')
+bw72-f40-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 118): The solver failed because the input matrix is singular.')
+bw72-f43-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 247): The solver failed because the input matrix is singular.')
+bw72-f45-n5 barren
+bw72-f48-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 29): The solver failed because the input matrix is singular.')
+bw72-f50-n5 barren
+bw72-f51-n5 barren
+bw72-f52-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 367): The solver failed because the input matrix is singular.')
+bw72-f53-n5 barren
+bw72-f54-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 126): The solver failed because the input matrix is singular.')
+bw72-f56-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 270): The solver failed because the input matrix is singular.')
+bw72-f57-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 34): The solver failed because the input matrix is singular.')
+bw72-f59-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 338): The solver failed because the input matrix is singular.')
+bw72-f63-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 3): The solver failed because the input matrix is singular.')
+bw72-f65-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 290): The solver failed because the input matrix is singular.')
+bw72-f67-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 244): The solver failed because the input matrix is singular.')
+bw72-f69-n5 barren
+bw72-f71-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 289): The solver failed because the input matrix is singular.')
+bw72-f74-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 167): The solver failed because the input matrix is singular.')
+bw72-f78-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 139): The solver failed because the input matrix is singular.')
+bw72-f81-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 329): The solver failed because the input matrix is singular.')
+bw72-f86-n5 barren
+bw72-f87-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 297): The solver failed because the input matrix is singular.')
+bw72-f94-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 250): The solver failed because the input matrix is singular.')
+bw72-f95-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 238): The solver failed because the input matrix is singular.')
+bw72-f98-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 257): The solver failed because the input matrix is singular.')
+bw72-f101-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 4): The solver failed because the input matrix is singular.')
+bw72-f106-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 324): The solver failed because the input matrix is singular.')
+bw72-f107-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 314): The solver failed because the input matrix is singular.')
+bw72-f109-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 203): The solver failed because the input matrix is singular.')
+bw72-f120-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 148): The solver failed because the input matrix is singular.')
+bw72-f123-n5 barren
+bw72-f129-n5 sum-difference-collapse
+bw72-f130-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 349): The solver failed because the input matrix is singular.')
+bw72-f133-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 70): The solver failed because the input matrix is singular.')
+bw72-f139-n5 barren
+bw72-f145-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 46): The solver failed because the input matrix is singular.')
+bw72-f150-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 56): The solver failed because the input matrix is singular.')
+bw72-f159-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 213): The solver failed because the input matrix is singular.')
+bw72-f163-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 90): The solver failed because the input matrix is singular.')
+bw72-f165-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 233): The solver failed because the input matrix is singular.')
+bw72-f177-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 138): The solver failed because the input matrix is singular.')
+bw72-f178-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 240): The solver failed because the input matrix is singular.')
+bw72-f179-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 340): The solver failed because the input matrix is singular.')
+bw72-f181-n5 barren
+bw72-f189-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 132): The solver failed because the input matrix is singular.')
+bw72-f194-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 155): The solver failed because the input matrix is singular.')
+bw72-f198-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 49): The solver failed because the input matrix is singular.')
+bw72-f199-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 304): The solver failed because the input matrix is singular.')
+bw72-f204-n5 barren
+bw72-f207-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 49): The solver failed because the input matrix is singular.')
+bw72-f210-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 64): The solver failed because the input matrix is singular.')
+bw72-f212-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 99): The solver failed because the input matrix is singular.')
+bw72-f214-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 335): The solver failed because the input matrix is singular.')
+bw72-f219-n5 gpu-error _LinAlgError('torch.linalg.solve: (Batch element 107): The solver failed because the input matrix is singular.')

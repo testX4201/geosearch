@@ -1,0 +1,22 @@
+/home/ubuntu/repos/geosearch/gpu_miner.py:35: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  out.append(np.cross(v1,v2) if c[0]=='para' else v1@v2)
+g6w80-f0-n5 CONDS [('prod', 'CE', 'BE', 'AD', 'CD'), ('eq', 'BE', 'AD'), ('para', 'AD', 'BC')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w80-f0-n5 ('concyc', 'XAEBC,OADE', 'CE')
+g6w80-f1-n5 barren
+g6w80-f2-n5 underdet 3
+g6w80-f3-n5 barren
+g6w80-f4-n5 barren
+g6w80-f5-n5 CONDS [('prod', 'AE', 'DE', 'BC', 'CD'), ('eq', 'DE', 'AC'), ('ang', 'CED', 'ABD')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w80-f5-n5 ('concyc', 'XABDE,XBDCE', 'BE')
+g6w80-f6-n5 barren
+g6w80-f7-n5 underdet 0
+g6w80-f8-n5 barren
+g6w80-f9-n5 underdet 4
+g6w80-f10-n5 barren
+g6w80-f11-n5 barren
+g6w80-f12-n5 barren
+g6w80-f13-n5 barren
+g6w80-f14-n5 barren
+g6w80-f16-n5 barren
+g6w80-f17-n5 barren
+g6w80-f18-n5 cyclic-input-trivial ['ACDE']

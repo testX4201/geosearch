@@ -446,6 +446,15 @@ def scan3_fast(P,n):
             for pr in pairs[mask]:out.add(('perp',names[int(pr[0])]+','+names[int(pr[1])],sg))
             mask=(dn>=0.02)&(cr<1e-9)
             for pr in pairs[mask]:out.add(('para',names[int(pr[0])]+','+names[int(pr[1])],sg))
+    # midpoint targets: an intersection object can bisect either parent chord/segment
+    for nm,x in objs:
+        lpar=lk.get(nm,())
+        if not lpar:continue
+        for ln in lpar:
+            sg=''.join(V[q] for q in sorted(ln))
+            mid=(P[ln[0]]+P[ln[1]])/2
+            if np.linalg.norm(x-mid)<1e-9 and min(np.linalg.norm(x-P[ln[0]]),np.linalg.norm(x-P[ln[1]]))>0.03:
+                out.add(('mid',nm,sg))
     # object-on-polygon-line incidences (often hidden inside spurious parallel hits)
     for oi,(nm,x) in enumerate(objs):
         for si,sg in enumerate(segs):

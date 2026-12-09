@@ -1,0 +1,67 @@
+/home/ubuntu/repos/geosearch/gpu_miner.py:35: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  out.append(np.cross(v1,v2) if c[0]=='para' else v1@v2)
+g6w81-f0-n5 barren
+g6w81-f1-n5 CONDS [('para', 'AE', 'CD'), ('prod', 'BE', 'AE', 'CE', 'AC'), ('para', 'AB', 'DE'), ('ang', 'ADB', 'BDC')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w81-f1-n5 ('para', 'XACDE,XAEBD', 'BC')
+g6w81-f2-n5 barren
+g6w81-f3-n5 underdet 7
+g6w81-f4-n5 underdet 0
+g6w81-f5-n5 CONDS [('eq', 'CD', 'AC'), ('para', 'BC', 'AE'), ('prod', 'BE', 'CE', 'AB', 'AD'), ('ang', 'CED', 'BAE')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w81-f5-n5 ('concyc', 'OABC,OCDE', 'AD')
+  OHIT g6w81-f5-n5 ('concyc', 'XABCE,OADE', 'AC')
+  OHIT g6w81-f5-n5 ('concyc', 'XBCDE,OADE', 'CD')
+  OHIT g6w81-f5-n5 ('para', 'OABC,OCDE', 'AD')
+g6w81-f6-n5 barren
+g6w81-f7-n5 barren
+g6w81-f8-n5 barren
+g6w81-f9-n5 underdet 0
+g6w81-f10-n5 underdet 5
+g6w81-f11-n5 underdet 5
+g6w81-f12-n5 barren
+g6w81-f13-n5 underdet 1
+g6w81-f14-n5 underdet 0
+g6w81-f15-n5 underdet 7
+g6w81-f16-n5 underdet 4
+g6w81-f17-n5 underdet 0
+g6w81-f18-n5 CONDS [('ang', 'ABE', 'BAE'), ('eq', 'AE', 'CE'), ('ang', 'ACB', 'DAE'), ('ang', 'BDC', 'ABD')] VHITS 1 AHITS 2 OHITS 18
+  VHIT g6w81-f18-n5 ('veq', 'BE', 'CE')
+  AHIT g6w81-f18-n5 ('vang', 'ACD', 'BAC')
+  AHIT g6w81-f18-n5 ('vang', 'BCE', 'CBE')
+  OHIT g6w81-f18-n5 ('coll3', 'OACE', 'XACDE', 'XADBC')
+  OHIT g6w81-f18-n5 ('concyc', 'OABD,OABE', 'BD')
+  OHIT g6w81-f18-n5 ('concyc', 'OABE,OADE', 'DE')
+  OHIT g6w81-f18-n5 ('concyc', 'XAECD,XBECD', 'AB')
+  OHIT g6w81-f18-n5 ('para', 'XABDE,OABC', 'DE')
+  OHIT g6w81-f18-n5 ('para', 'XACBE,OABC', 'BE')
+  OHIT g6w81-f18-n5 ('para', 'XACDE,OABC', 'DE')
+  OHIT g6w81-f18-n5 ('para', 'XADBC,OABE', 'AD')
+  OHIT g6w81-f18-n5 ('para', 'XADBE,OABC', 'BE')
+  OHIT g6w81-f18-n5 ('para', 'XADBE,OABE', 'AD')
+g6w81-f19-n5 underdet 1
+g6w81-f20-n5 CONDS [('ang', 'BAD', 'ABE'), ('eq', 'AB', 'AE'), ('prod', 'AB', 'CE', 'BC', 'AD'), ('ang', 'BED', 'ADE')] VHITS 4 AHITS 15 OHITS 38
+  VHIT g6w81-f20-n5 ('veq', 'AB', 'BD')
+  VHIT g6w81-f20-n5 ('veq', 'AD', 'BE')
+  VHIT g6w81-f20-n5 ('veq', 'AE', 'BD')
+  VHIT g6w81-f20-n5 ('vpara', 'AB', 'DE')
+  AHIT g6w81-f20-n5 ('vang', 'ABD', 'BAE')
+  AHIT g6w81-f20-n5 ('vang', 'ABE', 'ADB')
+  AHIT g6w81-f20-n5 ('vang', 'ABE', 'ADE')
+  AHIT g6w81-f20-n5 ('vang', 'ABE', 'BED')
+  AHIT g6w81-f20-n5 ('vang', 'ADB', 'ADE')
+  AHIT g6w81-f20-n5 ('vang', 'ADB', 'AEB')
+  AHIT g6w81-f20-n5 ('vang', 'ADB', 'BAD')
+  AHIT g6w81-f20-n5 ('vang', 'ADB', 'BED')
+  AHIT g6w81-f20-n5 ('vang', 'ADE', 'AEB')
+  AHIT g6w81-f20-n5 ('vang', 'ADE', 'BAD')
+  OHIT g6w81-f20-n5 ('coll3', 'OABD', 'OCDE', 'XAEBD')
+  OHIT g6w81-f20-n5 ('coll3', 'OABE', 'OCDE', 'XAEBD')
+  OHIT g6w81-f20-n5 ('coll3', 'OADE', 'OCDE', 'XAEBD')
+  OHIT g6w81-f20-n5 ('coll3', 'OBDE', 'OCDE', 'XAEBD')
+  OHIT g6w81-f20-n5 ('coll3', 'OCDE', 'XADBE', 'XAEBD')
+  OHIT g6w81-f20-n5 ('concyc', 'XAEBD,OABD', 'AD')
+  OHIT g6w81-f20-n5 ('concyc', 'XAEBD,OABD', 'BE')
+  OHIT g6w81-f20-n5 ('concyc', 'XAEBD,OABE', 'AD')
+  OHIT g6w81-f20-n5 ('concyc', 'XAEBD,OABE', 'BE')
+  OHIT g6w81-f20-n5 ('concyc', 'XAEBD,OADE', 'AD')
+g6w81-f21-n5 barren
+g6w81-f22-n5 barren

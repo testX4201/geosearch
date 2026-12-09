@@ -1,0 +1,1080 @@
+g6w85-f0-n6 underdet 2
+g6w85-f1-n6 underdet 0
+g6w85-f2-n6 underdet 1
+g6w85-f3-n6 underdet 7
+g6w85-f4-n6 underdet 0
+g6w85-f5-n6 underdet 2
+g6w85-f6-n6 barren
+g6w85-f7-n6 underdet 7
+g6w85-f8-n6 CONDS [('prod', 'AB', 'CD', 'DF', 'AF'), ('area', 'BEF', 'ABE'), ('ang', 'AFE', 'CAE'), ('ang2', 'CBE', 'DCF'), ('ang', 'BDC', 'BCF')] VHITS 1 AHITS 2 OHITS 4
+  VHIT g6w85-f8-n6 ('vpara', 'AF', 'BE')
+  AHIT g6w85-f8-n6 ('vang', 'AEB', 'EAF')
+  AHIT g6w85-f8-n6 ('vang', 'AFB', 'EBF')
+  OHIT g6w85-f8-n6 ('linecoin', 'pCAF,pCBE')
+  OHIT g6w85-f8-n6 ('linecoin', 'pDAF,pDBE')
+  OHIT g6w85-f8-n6 ('pencil', 'pBCE,pCAF,pEBC')
+  OHIT g6w85-f8-n6 ('pencil', 'pBDE,pDAF,pEBD')
+g6w85-f9-n6 underdet 0
+/home/ubuntu/repos/geosearch/gpu_miner.py:35: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  out.append(np.cross(v1,v2) if c[0]=='para' else v1@v2)
+g6w85-f10-n6 CONDS [('para', 'AF', 'CD'), ('eq', 'DE', 'AB'), ('ang2', 'AFD', 'BED'), ('sum', 'CF', 'AF', 'EF', 'DF'), ('ang', 'EBF', 'CFD')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w85-f10-n6 ('linecoin', 'pBAF,pBCD')
+  OHIT g6w85-f10-n6 ('linecoin', 'pEAF,pECD')
+  OHIT g6w85-f10-n6 ('pencil', 'pBAF,pCBD,pDBC')
+  OHIT g6w85-f10-n6 ('pencil', 'pCDE,pDCE,pEAF')
+g6w85-f11-n6 underdet 0
+g6w85-f12-n6 CONDS [('eq', 'CD', 'CF'), ('area', 'CDE', 'BCE'), ('area', 'ACD', 'CDE'), ('sum', 'DF', 'AB', 'BD', 'BC'), ('area', 'BCF', 'DEF')] VHITS 1 AHITS 2 OHITS 13
+  VHIT g6w85-f12-n6 ('vpara', 'AE', 'CD')
+  AHIT g6w85-f12-n6 ('vang', 'ADC', 'DAE')
+  AHIT g6w85-f12-n6 ('vang', 'AEC', 'DCE')
+  OHIT g6w85-f12-n6 ('coll3', 'OABD', 'OBCD', 'XBDCE')
+  OHIT g6w85-f12-n6 ('coll3', 'OABD', 'OBDF', 'XBDCE')
+  OHIT g6w85-f12-n6 ('coll3', 'OBCD', 'OBDF', 'XBDCE')
+  OHIT g6w85-f12-n6 ('linecoin', 'pBAE,pBCD')
+  OHIT g6w85-f12-n6 ('linecoin', 'pFAE,pFCD')
+  OHIT g6w85-f12-n6 ('mid', 'XBDCE', 'BD')
+  OHIT g6w85-f12-n6 ('para', 'XABCE,XACDE', 'BC')
+  OHIT g6w85-f12-n6 ('para', 'XBCDE,XBECD', 'BD')
+  OHIT g6w85-f12-n6 ('pencil', 'pBAE,pCBD,pDBC')
+  OHIT g6w85-f12-n6 ('pencil', 'pCDF,pDCF,pFAE')
+g6w85-f13-n6 underdet 0
+g6w85-f14-n6 underdet 0
+g6w85-f15-n6 CONDS [('sum', 'CF', 'BC', 'CD', 'AF'), ('prod', 'AE', 'CF', 'DE', 'DF'), ('ang', 'AED', 'BCD'), ('eq', 'CF', 'CD'), ('area', 'ACF', 'ACE')] VHITS 1 AHITS 4 OHITS 3
+  VHIT g6w85-f15-n6 ('vpara', 'AC', 'EF')
+  AHIT g6w85-f15-n6 ('vang', 'ACF', 'CFE')
+  AHIT g6w85-f15-n6 ('vang', 'AEF', 'CAE')
+  AHIT g6w85-f15-n6 ('vprod', ('AF', 'CD'), ('BC', 'CF'))
+  AHIT g6w85-f15-n6 ('vprod', ('AF', 'CF'), ('BC', 'CD'))
+  OHIT g6w85-f15-n6 ('linecoin', 'pBAC,pBEF')
+  OHIT g6w85-f15-n6 ('linecoin', 'pDAC,pDEF')
+  OHIT g6w85-f15-n6 ('pencil', 'pBAC,pEBF,pFBE')
+g6w85-f16-n6 underdet 0
+g6w85-f17-n6 underdet 2
+g6w85-f18-n6 CONDS [('area', 'ACD', 'BCE'), ('para', 'AD', 'EF'), ('sum', 'CF', 'BE', 'AD', 'AE'), ('area', 'BDF', 'ACD'), ('ang', 'DAE', 'BED')] VHITS 0 AHITS 1 OHITS 4
+  AHIT g6w85-f18-n6 ('vang', 'AED', 'BEF')
+  OHIT g6w85-f18-n6 ('linecoin', 'pBAD,pBEF')
+  OHIT g6w85-f18-n6 ('linecoin', 'pCAD,pCEF')
+  OHIT g6w85-f18-n6 ('pencil', 'pBAD,pEBF,pFBE')
+  OHIT g6w85-f18-n6 ('pencil', 'pCAD,pECF,pFCE')
+g6w85-f19-n6 underdet 0
+g6w85-f20-n6 underdet 0
+g6w85-f21-n6 underdet 3
+g6w85-f22-n6 underdet 0
+g6w85-f23-n6 underdet 0
+g6w85-f24-n6 underdet 0
+g6w85-f25-n6 underdet 0
+g6w85-f26-n6 underdet 3
+g6w85-f27-n6 underdet 2
+g6w85-f28-n6 underdet 0
+g6w85-f29-n6 underdet 0
+g6w85-f30-n6 underdet 1
+g6w85-f31-n6 barren
+g6w85-f32-n6 CONDS [('area', 'ACF', 'ADE'), ('eq', 'DE', 'CD'), ('prod', 'BF', 'BE', 'AE', 'CE'), ('area', 'ACF', 'ACE'), ('ang2', 'BCF', 'ABF')] VHITS 2 AHITS 5 OHITS 10
+  VHIT g6w85-f32-n6 ('vpara', 'AC', 'EF')
+  VHIT g6w85-f32-n6 ('vpara', 'AE', 'CD')
+  AHIT g6w85-f32-n6 ('vang', 'ACF', 'CFE')
+  AHIT g6w85-f32-n6 ('vang', 'ADC', 'DAE')
+  AHIT g6w85-f32-n6 ('vang', 'AEC', 'CED')
+  AHIT g6w85-f32-n6 ('vang', 'AEC', 'DCE')
+  AHIT g6w85-f32-n6 ('vang', 'AEF', 'CAE')
+  OHIT g6w85-f32-n6 ('concyc', 'XACDE,OACE', 'AD')
+  OHIT g6w85-f32-n6 ('linecoin', 'pBAC,pBEF')
+  OHIT g6w85-f32-n6 ('linecoin', 'pBAE,pBCD')
+  OHIT g6w85-f32-n6 ('linecoin', 'pDAC,pDEF')
+  OHIT g6w85-f32-n6 ('linecoin', 'pFAE,pFCD')
+  OHIT g6w85-f32-n6 ('para', 'XACDE,XAECF', 'DF')
+  OHIT g6w85-f32-n6 ('pencil', 'pBAC,pEBF,pFBE')
+  OHIT g6w85-f32-n6 ('pencil', 'pBAE,pCBD,pDBC')
+  OHIT g6w85-f32-n6 ('pencil', 'pCDF,pDCF,pFAE')
+  OHIT g6w85-f32-n6 ('pencil', 'pDAC,pEDF,pFDE')
+g6w85-f33-n6 underdet 0
+g6w85-f34-n6 underdet 0
+g6w85-f35-n6 CONDS [('area', 'BCE', 'ACE'), ('sum', 'AF', 'CE', 'DF', 'EF'), ('area', 'ADE', 'ACF'), ('ang', 'BED', 'BCE'), ('eq', 'DE', 'CF')] VHITS 1 AHITS 2 OHITS 4
+  VHIT g6w85-f35-n6 ('vpara', 'AB', 'CE')
+  AHIT g6w85-f35-n6 ('vang', 'ABE', 'BEC')
+  AHIT g6w85-f35-n6 ('vang', 'ACE', 'BAC')
+  OHIT g6w85-f35-n6 ('linecoin', 'pDAB,pDCE')
+  OHIT g6w85-f35-n6 ('linecoin', 'pFAB,pFCE')
+  OHIT g6w85-f35-n6 ('pencil', 'pCDE,pDAB,pECD')
+  OHIT g6w85-f35-n6 ('pencil', 'pCEF,pECF,pFAB')
+g6w85-f36-n6 underdet 0
+g6w85-f37-n6 barren
+g6w85-f38-n6 CONDS [('eq', 'BF', 'DE'), ('ang2', 'CAE', 'ABF'), ('ang', 'BAC', 'CFE'), ('ang', 'ADF', 'DBE'), ('ang', 'BCD', 'BFE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT g6w85-f38-n6 ('concyc', 'XABCF,XACEF', 'AF')
+  OHIT g6w85-f38-n6 ('concyc', 'XBCEF,XBFCD', 'CF')
+g6w85-f39-n6 underdet 0
+g6w85-f40-n6 CONDS [('sum', 'CD', 'AB', 'BE', 'AD'), ('para', 'BF', 'DE'), ('eq', 'DE', 'AF'), ('ang2', 'CBD', 'ADF'), ('ang2', 'ACD', 'EBF')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w85-f40-n6 ('linecoin', 'pABF,pADE')
+  OHIT g6w85-f40-n6 ('linecoin', 'pCBF,pCDE')
+  OHIT g6w85-f40-n6 ('pencil', 'pABF,pDAE,pEAD')
+  OHIT g6w85-f40-n6 ('pencil', 'pCBF,pDCE,pECD')
+g6w85-f41-n6 CONDS [('para', 'AD', 'BC'), ('sum', 'AE', 'DE', 'AB', 'BE'), ('area', 'ACF', 'CDF'), ('ang2', 'EDF', 'AEB'), ('ang', 'BED', 'CBD')] VHITS 0 AHITS 0 OHITS 18
+  OHIT g6w85-f41-n6 ('coll3', 'OABD', 'OADE', 'XADCF')
+  OHIT g6w85-f41-n6 ('coll3', 'OABD', 'OADF', 'XADCF')
+  OHIT g6w85-f41-n6 ('coll3', 'XABCD', 'XACBD', 'XADCF')
+  OHIT g6w85-f41-n6 ('coll3', 'XABCF', 'XAFBC', 'XBFCD')
+  OHIT g6w85-f41-n6 ('coll3', 'XACBF', 'XBCDF', 'XBDCF')
+  OHIT g6w85-f41-n6 ('linecoin', 'pEAD,pEBC')
+  OHIT g6w85-f41-n6 ('linecoin', 'pFAD,pFBC')
+  OHIT g6w85-f41-n6 ('mid', 'XADCF', 'AD')
+  OHIT g6w85-f41-n6 ('para', 'XACDF,XAFCD', 'AD')
+  OHIT g6w85-f41-n6 ('para', 'XACDF,XAFCD', 'BC')
+g6w85-f42-n6 CONDS [('ang', 'CFE', 'BDE'), ('eq', 'AE', 'CF'), ('prod', 'CF', 'BF', 'BC', 'DE'), ('sum', 'BD', 'AE', 'DE', 'CE'), ('ang', 'CDF', 'AFC')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w85-f42-n6 ('concyc', 'XBDEF,XCFDE', 'DF')
+g6w85-f43-n6 underdet 0
+g6w85-f44-n6 underdet 0
+g6w85-f45-n6 CONDS [('area', 'ADF', 'ABD'), ('eq', 'EF', 'BD'), ('sum', 'CE', 'CF', 'DE', 'BE'), ('prod', 'BD', 'EF', 'CD', 'BF'), ('area', 'ABC', 'CDE')] VHITS 0 AHITS 0 OHITS 7
+  OHIT g6w85-f45-n6 ('coll3', 'OABF', 'OBCF', 'XADBF')
+  OHIT g6w85-f45-n6 ('coll3', 'OBCF', 'OBEF', 'XADBF')
+  OHIT g6w85-f45-n6 ('mid', 'XADBF', 'BF')
+  OHIT g6w85-f45-n6 ('para', 'XABDF,XAFBD', 'BF')
+  OHIT g6w85-f45-n6 ('perp', 'XADBF,OABF', 'BF')
+  OHIT g6w85-f45-n6 ('perp', 'XADBF,OBCF', 'BF')
+  OHIT g6w85-f45-n6 ('perp', 'XADBF,OBEF', 'BF')
+g6w85-f46-n6 underdet 0
+g6w85-f47-n6 underdet 0
+g6w85-f48-n6 underdet 0
+g6w85-f49-n6 underdet 1
+g6w85-f50-n6 underdet 0
+g6w85-f51-n6 underdet 0
+g6w85-f52-n6 barren
+g6w85-f53-n6 underdet 0
+g6w85-f54-n6 underdet 5
+g6w85-f55-n6 underdet 0
+g6w85-f56-n6 underdet 0
+g6w85-f57-n6 underdet 0
+g6w85-f58-n6 cyclic-input-trivial ['BCDE']
+g6w85-f59-n6 underdet 0
+g6w85-f60-n6 underdet 0
+g6w85-f61-n6 underdet 0
+g6w85-f62-n6 barren
+g6w85-f63-n6 underdet 0
+g6w85-f64-n6 underdet 6
+g6w85-f65-n6 underdet 0
+g6w85-f66-n6 underdet 0
+g6w85-f67-n6 CONDS [('area', 'BDF', 'DEF'), ('ang', 'CDF', 'CFE'), ('ang', 'AFC', 'EBF'), ('para', 'BE', 'CD'), ('sum', 'BC', 'DE', 'AB', 'BD')] VHITS 0 AHITS 1 OHITS 20
+  AHIT g6w85-f67-n6 ('vang', 'BEF', 'CFD')
+  OHIT g6w85-f67-n6 ('coll3', 'OBCE', 'OBDE', 'XBEDF')
+  OHIT g6w85-f67-n6 ('coll3', 'OBCE', 'OBEF', 'XBEDF')
+  OHIT g6w85-f67-n6 ('coll3', 'OBDE', 'OBEF', 'XBEDF')
+  OHIT g6w85-f67-n6 ('coll3', 'XACEF', 'XAECF', 'XCEDF')
+  OHIT g6w85-f67-n6 ('coll3', 'XADCF', 'XAEDF', 'XAFDE')
+  OHIT g6w85-f67-n6 ('coll3', 'XBCDE', 'XBDCE', 'XBEDF')
+  OHIT g6w85-f67-n6 ('coll3', 'XBDCF', 'XCDEF', 'XCEDF')
+  OHIT g6w85-f67-n6 ('linecoin', 'pABE,pACD')
+  OHIT g6w85-f67-n6 ('linecoin', 'pFBE,pFCD')
+  OHIT g6w85-f67-n6 ('mid', 'XBEDF', 'BE')
+g6w85-f68-n6 underdet 0
+g6w85-f69-n6 underdet 0
+g6w85-f70-n6 underdet 0
+g6w85-f71-n6 underdet 0
+g6w85-f72-n6 underdet 0
+g6w85-f73-n6 underdet 0
+g6w85-f74-n6 underdet 0
+g6w85-f75-n6 CONDS [('area', 'ACF', 'ADF'), ('sum', 'CE', 'DE', 'CF', 'AD'), ('perp', 'BD', 'AF'), ('ang2', 'BAD', 'CBD'), ('eq', 'AB', 'EF')] VHITS 1 AHITS 2 OHITS 10
+  VHIT g6w85-f75-n6 ('vpara', 'AF', 'CD')
+  AHIT g6w85-f75-n6 ('vang', 'ADC', 'DAF')
+  AHIT g6w85-f75-n6 ('vang', 'AFC', 'DCF')
+  OHIT g6w85-f75-n6 ('linecoin', 'CD,pCBD')
+  OHIT g6w85-f75-n6 ('linecoin', 'pEAF,pECD')
+  OHIT g6w85-f75-n6 ('on', 'OBCD', 'BC')
+  OHIT g6w85-f75-n6 ('para', 'XADBC,OBCD', 'BC')
+  OHIT g6w85-f75-n6 ('para', 'XAEBC,OBCD', 'BC')
+  OHIT g6w85-f75-n6 ('para', 'XAFBC,OBCD', 'BC')
+  OHIT g6w85-f75-n6 ('para', 'XBCDE,OBCD', 'BC')
+  OHIT g6w85-f75-n6 ('para', 'XBCDF,OBCD', 'BC')
+  OHIT g6w85-f75-n6 ('para', 'XBCEF,OBCD', 'BC')
+  OHIT g6w85-f75-n6 ('pencil', 'pCDE,pDCE,pEAF')
+g6w85-f76-n6 underdet 0
+g6w85-f77-n6 CONDS [('area', 'ABC', 'BDE'), ('sum', 'BE', 'AD', 'AF', 'CF'), ('para', 'DF', 'AB'), ('prod', 'AE', 'BD', 'DF', 'AC'), ('area', 'BDE', 'CDF')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w85-f77-n6 ('linecoin', 'pCAB,pCDF')
+  OHIT g6w85-f77-n6 ('linecoin', 'pEAB,pEDF')
+  OHIT g6w85-f77-n6 ('pencil', 'pCAB,pDCF,pFCD')
+  OHIT g6w85-f77-n6 ('pencil', 'pDEF,pEAB,pFDE')
+g6w85-f78-n6 underdet 0
+g6w85-f79-n6 underdet 0
+g6w85-f80-n6 underdet 0
+g6w85-f81-n6 underdet 0
+g6w85-f82-n6 underdet 0
+g6w85-f83-n6 underdet 0
+g6w85-f84-n6 underdet 0
+g6w85-f85-n6 underdet 0
+g6w85-f86-n6 CONDS [('area', 'ABC', 'BCD'), ('ang', 'BDC', 'BDF'), ('sum', 'CF', 'DE', 'BE', 'AD'), ('eq', 'DE', 'AB'), ('ang2', 'DAF', 'CAE')] VHITS 1 AHITS 2 OHITS 4
+  VHIT g6w85-f86-n6 ('vpara', 'AD', 'BC')
+  AHIT g6w85-f86-n6 ('vang', 'ACB', 'CAD')
+  AHIT g6w85-f86-n6 ('vang', 'ADB', 'CBD')
+  OHIT g6w85-f86-n6 ('linecoin', 'pEAD,pEBC')
+  OHIT g6w85-f86-n6 ('linecoin', 'pFAD,pFBC')
+  OHIT g6w85-f86-n6 ('pencil', 'pBCE,pCBE,pEAD')
+  OHIT g6w85-f86-n6 ('pencil', 'pBCF,pCBF,pFAD')
+g6w85-f87-n6 barren
+g6w85-f88-n6 underdet 0
+g6w85-f89-n6 underdet 1
+g6w85-f90-n6 CONDS [('ang', 'DBF', 'CED'), ('eq', 'BD', 'AC'), ('ang', 'EDF', 'ADB'), ('ang2', 'ABD', 'CEF'), ('ang2', 'CDF', 'BCE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT g6w85-f90-n6 ('concyc', 'XBDCE,XBFDE', 'BE')
+  OHIT g6w85-f90-n6 ('pencil', 'pBAD,pDCE,pFDE')
+g6w85-f91-n6 underdet 0
+g6w85-f92-n6 CONDS [('ang', 'EBF', 'CAF'), ('ang', 'ADB', 'ACF'), ('prod', 'BD', 'DE', 'CE', 'BF'), ('area', 'BDF', 'DEF'), ('para', 'AF', 'BE')] VHITS 0 AHITS 0 OHITS 24
+  OHIT g6w85-f92-n6 ('coll3', 'OABE', 'OBCE', 'XBEDF')
+  OHIT g6w85-f92-n6 ('coll3', 'OABE', 'OBDE', 'XBEDF')
+  OHIT g6w85-f92-n6 ('coll3', 'OABE', 'OBEF', 'XBEDF')
+  OHIT g6w85-f92-n6 ('coll3', 'OBCE', 'OBEF', 'XBEDF')
+  OHIT g6w85-f92-n6 ('coll3', 'OBDE', 'OBEF', 'XBEDF')
+  OHIT g6w85-f92-n6 ('coll3', 'XABDF', 'XADEF', 'XAFBD')
+  OHIT g6w85-f92-n6 ('coll3', 'XABEF', 'XAEBF', 'XBEDF')
+  OHIT g6w85-f92-n6 ('coll3', 'XADBF', 'XAEDF', 'XAFDE')
+  OHIT g6w85-f92-n6 ('linecoin', 'pCAF,pCBE')
+  OHIT g6w85-f92-n6 ('linecoin', 'pDAF,pDBE')
+g6w85-f93-n6 underdet 0
+g6w85-f94-n6 underdet 0
+g6w85-f95-n6 barren
+g6w85-f96-n6 underdet 0
+g6w85-f97-n6 underdet 0
+g6w85-f98-n6 CONDS [('ang', 'AEF', 'AFC'), ('prod', 'AE', 'AB', 'BE', 'BD'), ('ang2', 'CAF', 'DAF'), ('ang', 'BDF', 'ADE'), ('area', 'BDF', 'ABD')] VHITS 1 AHITS 6 OHITS 14
+  VHIT g6w85-f98-n6 ('vpara', 'AF', 'BD')
+  AHIT g6w85-f98-n6 ('vang', 'ADB', 'CAD')
+  AHIT g6w85-f98-n6 ('vang', 'ADB', 'DAF')
+  AHIT g6w85-f98-n6 ('vang', 'AFB', 'DBF')
+  AHIT g6w85-f98-n6 ('vang', 'CAD', 'DAF')
+  AHIT g6w85-f98-n6 ('vang', 'CAD', 'EDF')
+  AHIT g6w85-f98-n6 ('vang', 'DAF', 'EDF')
+  OHIT g6w85-f98-n6 ('coll3', 'OABD', 'OADE', 'XACBD')
+  OHIT g6w85-f98-n6 ('coll3', 'OACD', 'OADE', 'XACBD')
+  OHIT g6w85-f98-n6 ('coll3', 'OACD', 'OADF', 'XACBD')
+  OHIT g6w85-f98-n6 ('coll3', 'OADE', 'OADF', 'XACBD')
+  OHIT g6w85-f98-n6 ('concyc', 'XACBD,OABD', 'AB')
+  OHIT g6w85-f98-n6 ('concyc', 'XACBD,OACD', 'CD')
+  OHIT g6w85-f98-n6 ('linecoin', 'pCAF,pCBD')
+  OHIT g6w85-f98-n6 ('linecoin', 'pEAF,pEBD')
+  OHIT g6w85-f98-n6 ('pencil', 'pBCD,pCAF,pDBC')
+  OHIT g6w85-f98-n6 ('pencil', 'pBDE,pDBE,pEAF')
+g6w85-f99-n6 underdet 0
+g6w85-f100-n6 underdet 0
+g6w85-f101-n6 CONDS [('para', 'CD', 'AB'), ('area', 'BCE', 'BEF'), ('ang', 'BDE', 'BAD'), ('eq', 'CF', 'AF'), ('area', 'ABE', 'BDE')] VHITS 0 AHITS 0 OHITS 26
+  OHIT g6w85-f101-n6 ('coll3', 'OABD', 'OACD', 'XADBE')
+  OHIT g6w85-f101-n6 ('coll3', 'OABD', 'OADE', 'XADBE')
+  OHIT g6w85-f101-n6 ('coll3', 'OABD', 'OADF', 'XADBE')
+  OHIT g6w85-f101-n6 ('coll3', 'OACD', 'OADE', 'XADBE')
+  OHIT g6w85-f101-n6 ('coll3', 'OACD', 'OADF', 'XADBE')
+  OHIT g6w85-f101-n6 ('coll3', 'OACF', 'OBCF', 'XBECF')
+  OHIT g6w85-f101-n6 ('coll3', 'OACF', 'OCDF', 'XBECF')
+  OHIT g6w85-f101-n6 ('coll3', 'OACF', 'OCEF', 'XBECF')
+  OHIT g6w85-f101-n6 ('coll3', 'OADE', 'OADF', 'XADBE')
+  OHIT g6w85-f101-n6 ('coll3', 'OBCF', 'OCDF', 'XBECF')
+g6w85-f102-n6 underdet 0
+g6w85-f103-n6 underdet 4
+g6w85-f104-n6 barren
+g6w85-f105-n6 underdet 0
+g6w85-f106-n6 underdet 0
+g6w85-f107-n6 underdet 6
+g6w85-f108-n6 underdet 2
+g6w85-f109-n6 underdet 0
+g6w85-f110-n6 underdet 0
+g6w85-f111-n6 CONDS [('area', 'ABF', 'CEF'), ('para', 'DE', 'AB'), ('ang2', 'BCD', 'BAE'), ('ang', 'ABF', 'DAF'), ('sum', 'AD', 'BF', 'BD', 'AE')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w85-f111-n6 ('linecoin', 'pCAB,pCDE')
+  OHIT g6w85-f111-n6 ('linecoin', 'pFAB,pFDE')
+  OHIT g6w85-f111-n6 ('pencil', 'pCAB,pDCE,pECD')
+  OHIT g6w85-f111-n6 ('pencil', 'pDEF,pEDF,pFAB')
+g6w85-f112-n6 CONDS [('area', 'ABD', 'CEF'), ('ang', 'ABF', 'ACB'), ('ang', 'CAD', 'BEF'), ('ang', 'AFD', 'ABC'), ('prod', 'CE', 'AD', 'AE', 'CD')] VHITS 0 AHITS 1 OHITS 1
+  AHIT g6w85-f112-n6 ('vang', 'BFD', 'CAF')
+  OHIT g6w85-f112-n6 ('concyc', 'XABDF,XAFBC', 'BF')
+g6w85-f113-n6 CONDS [('para', 'BE', 'CD'), ('prod', 'CF', 'DF', 'EF', 'BF'), ('ang', 'BDE', 'ABF'), ('eq', 'AE', 'AD'), ('ang', 'BAC', 'ECF')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w85-f113-n6 ('linecoin', 'pABE,pACD')
+  OHIT g6w85-f113-n6 ('linecoin', 'pFBE,pFCD')
+  OHIT g6w85-f113-n6 ('pencil', 'pABE,pCAD,pDAC')
+  OHIT g6w85-f113-n6 ('pencil', 'pCDF,pDCF,pFBE')
+g6w85-f114-n6 underdet 0
+g6w85-f115-n6 underdet 0
+g6w85-f116-n6 underdet 0
+g6w85-f117-n6 underdet 0
+g6w85-f118-n6 underdet 0
+g6w85-f119-n6 underdet 0
+g6w85-f120-n6 underdet 0
+g6w85-f121-n6 underdet 0
+g6w85-f122-n6 underdet 4
+g6w85-f123-n6 underdet 3
+g6w85-f124-n6 underdet 0
+g6w85-f125-n6 underdet 0
+g6w85-f126-n6 underdet 2
+g6w85-f127-n6 underdet 0
+g6w85-f128-n6 underdet 1
+g6w85-f129-n6 CONDS [('ang', 'BAE', 'ADB'), ('ang', 'AFD', 'CDE'), ('para', 'BE', 'CD'), ('ang', 'EBF', 'ABF'), ('para', 'CE', 'BF')] VHITS 0 AHITS 0 OHITS 9
+  OHIT g6w85-f129-n6 ('linecoin', 'pABE,pACD')
+  OHIT g6w85-f129-n6 ('linecoin', 'pABF,pACE')
+  OHIT g6w85-f129-n6 ('linecoin', 'pDBF,pDCE')
+  OHIT g6w85-f129-n6 ('linecoin', 'pFBE,pFCD')
+  OHIT g6w85-f129-n6 ('para', 'XBDCE,XBECF', 'DF')
+  OHIT g6w85-f129-n6 ('pencil', 'pABE,pCAD,pDAC')
+  OHIT g6w85-f129-n6 ('pencil', 'pABF,pCAE,pEAC')
+  OHIT g6w85-f129-n6 ('pencil', 'pCDE,pDBF,pECD')
+  OHIT g6w85-f129-n6 ('pencil', 'pCDF,pDCF,pFBE')
+g6w85-f130-n6 underdet 0
+g6w85-f131-n6 CONDS [('area', 'CDF', 'AEF'), ('eq', 'BC', 'CE'), ('area', 'CDF', 'ABF'), ('ang2', 'CAF', 'BCD'), ('sum', 'CD', 'AC', 'AD', 'AB')] VHITS 1 AHITS 2 OHITS 5
+  VHIT g6w85-f131-n6 ('vpara', 'AF', 'BE')
+  AHIT g6w85-f131-n6 ('vang', 'AEB', 'EAF')
+  AHIT g6w85-f131-n6 ('vang', 'AFB', 'EBF')
+  OHIT g6w85-f131-n6 ('concyc', 'XAFBC,XAFCE', 'BE')
+  OHIT g6w85-f131-n6 ('linecoin', 'pCAF,pCBE')
+  OHIT g6w85-f131-n6 ('linecoin', 'pDAF,pDBE')
+  OHIT g6w85-f131-n6 ('pencil', 'pBCE,pCAF,pEBC')
+  OHIT g6w85-f131-n6 ('pencil', 'pBDE,pDAF,pEBD')
+g6w85-f132-n6 CONDS [('ang2', 'EBF', 'BDF'), ('perp', 'BE', 'AF'), ('area', 'BCD', 'BCF'), ('area', 'DEF', 'BCF'), ('ang', 'BDF', 'AEF')] VHITS 1 AHITS 3 OHITS 5
+  VHIT g6w85-f132-n6 ('vpara', 'BC', 'DF')
+  AHIT g6w85-f132-n6 ('vang', 'AEF', 'CBD')
+  AHIT g6w85-f132-n6 ('vang', 'BCF', 'CFD')
+  AHIT g6w85-f132-n6 ('vang', 'BDF', 'CBD')
+  OHIT g6w85-f132-n6 ('concyc', 'XAEBD,XBCEF', 'BE')
+  OHIT g6w85-f132-n6 ('linecoin', 'pABC,pADF')
+  OHIT g6w85-f132-n6 ('linecoin', 'pEBC,pEDF')
+  OHIT g6w85-f132-n6 ('pencil', 'pABC,pDAF,pFAD')
+  OHIT g6w85-f132-n6 ('pencil', 'pDEF,pEBC,pFDE')
+g6w85-f133-n6 CONDS [('eq', 'BF', 'EF'), ('perp', 'AC', 'BF'), ('ang2', 'ABF', 'DAE'), ('area', 'CDE', 'BCD'), ('ang', 'ABF', 'CBE')] VHITS 1 AHITS 2 OHITS 18
+  VHIT g6w85-f133-n6 ('vpara', 'BE', 'CD')
+  AHIT g6w85-f133-n6 ('vang', 'BDC', 'DBE')
+  AHIT g6w85-f133-n6 ('vang', 'BEC', 'DCE')
+  OHIT g6w85-f133-n6 ('concyc', 'OABC,OABE', 'AE')
+  OHIT g6w85-f133-n6 ('concyc', 'OABC,OBCE', 'CE')
+  OHIT g6w85-f133-n6 ('concyc', 'XBFCD,XCDEF', 'BE')
+  OHIT g6w85-f133-n6 ('linecoin', 'pABE,pACD')
+  OHIT g6w85-f133-n6 ('linecoin', 'pFBE,pFCD')
+  OHIT g6w85-f133-n6 ('on', 'OABC', 'BE')
+  OHIT g6w85-f133-n6 ('para', 'XACBE,OABC', 'BE')
+  OHIT g6w85-f133-n6 ('para', 'XACBE,OABC', 'CD')
+  OHIT g6w85-f133-n6 ('para', 'XADBE,OABC', 'BE')
+  OHIT g6w85-f133-n6 ('para', 'XADBE,OABC', 'CD')
+g6w85-f134-n6 underdet 0
+g6w85-f135-n6 underdet 0
+g6w85-f136-n6 barren
+g6w85-f137-n6 underdet 0
+g6w85-f138-n6 underdet 0
+g6w85-f139-n6 underdet 1
+g6w85-f140-n6 CONDS [('eq', 'BC', 'BE'), ('ang', 'BEF', 'ECF'), ('prod', 'AF', 'BD', 'CE', 'DF'), ('area', 'BEF', 'BDF'), ('ang2', 'ACD', 'EAF')] VHITS 1 AHITS 2 OHITS 4
+  VHIT g6w85-f140-n6 ('vpara', 'BF', 'DE')
+  AHIT g6w85-f140-n6 ('vang', 'BED', 'EBF')
+  AHIT g6w85-f140-n6 ('vang', 'BFD', 'EDF')
+  OHIT g6w85-f140-n6 ('linecoin', 'pABF,pADE')
+  OHIT g6w85-f140-n6 ('linecoin', 'pCBF,pCDE')
+  OHIT g6w85-f140-n6 ('pencil', 'pABF,pDAE,pEAD')
+  OHIT g6w85-f140-n6 ('pencil', 'pCBF,pDCE,pECD')
+g6w85-f141-n6 underdet 0
+g6w85-f142-n6 barren
+g6w85-f143-n6 underdet 0
+g6w85-f144-n6 underdet 5
+g6w85-f145-n6 barren
+g6w85-f146-n6 underdet 0
+g6w85-f147-n6 underdet 0
+g6w85-f148-n6 underdet 0
+g6w85-f149-n6 underdet 0
+g6w85-f150-n6 underdet 0
+g6w85-f151-n6 CONDS [('ang', 'CFE', 'EBF'), ('sum', 'CF', 'AC', 'BD', 'EF'), ('eq', 'BD', 'AC'), ('para', 'CF', 'DE'), ('area', 'ABD', 'CDE')] VHITS 0 AHITS 5 OHITS 6
+  AHIT g6w85-f151-n6 ('vang', 'BED', 'BFE')
+  AHIT g6w85-f151-n6 ('vang', 'CED', 'CEF')
+  AHIT g6w85-f151-n6 ('vang', 'CEF', 'ECF')
+  AHIT g6w85-f151-n6 ('vprod', ('AC', 'CF'), ('BD', 'EF'))
+  AHIT g6w85-f151-n6 ('vprod', ('AC', 'EF'), ('BD', 'CF'))
+  OHIT g6w85-f151-n6 ('concyc', 'XCDEF,OCDE', 'DF')
+  OHIT g6w85-f151-n6 ('linecoin', 'CE,gE')
+  OHIT g6w85-f151-n6 ('linecoin', 'pACF,pADE')
+  OHIT g6w85-f151-n6 ('linecoin', 'pBCF,pBDE')
+  OHIT g6w85-f151-n6 ('pencil', 'pACF,pDAE,pEAD')
+  OHIT g6w85-f151-n6 ('pencil', 'pBCF,pDBE,pEBD')
+g6w85-f152-n6 underdet 0
+g6w85-f153-n6 underdet 0
+g6w85-f154-n6 underdet 0
+g6w85-f155-n6 CONDS [('prod', 'BD', 'AF', 'DF', 'EF'), ('ang2', 'ADB', 'BEC'), ('sum', 'AF', 'BF', 'DF', 'DE'), ('ang', 'ACD', 'AEC'), ('area', 'ACD', 'ADE')] VHITS 0 AHITS 0 OHITS 12
+  OHIT g6w85-f155-n6 ('coll3', 'OACE', 'OBCE', 'XADCE')
+  OHIT g6w85-f155-n6 ('coll3', 'OACE', 'OCDE', 'XADCE')
+  OHIT g6w85-f155-n6 ('coll3', 'OACE', 'OCEF', 'XADCE')
+  OHIT g6w85-f155-n6 ('coll3', 'OBCE', 'OCDE', 'XADCE')
+  OHIT g6w85-f155-n6 ('coll3', 'OBCE', 'OCEF', 'XADCE')
+  OHIT g6w85-f155-n6 ('coll3', 'OCDE', 'OCEF', 'XADCE')
+  OHIT g6w85-f155-n6 ('mid', 'XADCE', 'CE')
+  OHIT g6w85-f155-n6 ('para', 'XACDE,XAECD', 'CE')
+  OHIT g6w85-f155-n6 ('perp', 'XADCE,OACE', 'CE')
+  OHIT g6w85-f155-n6 ('perp', 'XADCE,OBCE', 'CE')
+g6w85-f156-n6 barren
+g6w85-f157-n6 underdet 0
+g6w85-f158-n6 CONDS [('eq', 'BC', 'BE'), ('area', 'ABC', 'ACF'), ('para', 'CE', 'AB'), ('area', 'ABC', 'BCD'), ('sum', 'AF', 'BD', 'DE', 'BF')] VHITS 1 AHITS 5 OHITS 41
+  VHIT g6w85-f158-n6 ('vpara', 'AD', 'BC')
+  AHIT g6w85-f158-n6 ('vang', 'ABE', 'BAD')
+  AHIT g6w85-f158-n6 ('vang', 'ACB', 'CAD')
+  AHIT g6w85-f158-n6 ('vang', 'ADB', 'CBD')
+  AHIT g6w85-f158-n6 ('vang', 'BAD', 'BCE')
+  AHIT g6w85-f158-n6 ('vang', 'BAD', 'BEC')
+  OHIT g6w85-f158-n6 ('coll3', 'OABC', 'OABD', 'XADBE')
+  OHIT g6w85-f158-n6 ('coll3', 'OABC', 'OABE', 'XADBE')
+  OHIT g6w85-f158-n6 ('coll3', 'OABC', 'OABF', 'XADBE')
+  OHIT g6w85-f158-n6 ('coll3', 'OABD', 'OABE', 'XADBE')
+  OHIT g6w85-f158-n6 ('coll3', 'OABD', 'OABF', 'XADBE')
+  OHIT g6w85-f158-n6 ('coll3', 'OABF', 'OBCF', 'XACBF')
+  OHIT g6w85-f158-n6 ('coll3', 'OABF', 'OBDF', 'XACBF')
+  OHIT g6w85-f158-n6 ('coll3', 'OBCF', 'OBDF', 'XACBF')
+  OHIT g6w85-f158-n6 ('coll3', 'OBCF', 'OBEF', 'XACBF')
+  OHIT g6w85-f158-n6 ('coll3', 'OBDF', 'OBEF', 'XACBF')
+g6w85-f159-n6 underdet 0
+g6w85-f160-n6 underdet 0
+g6w85-f161-n6 underdet 0
+g6w85-f162-n6 CONDS [('area', 'ACF', 'ACD'), ('sum', 'AB', 'AC', 'AE', 'CE'), ('area', 'BEF', 'ABC'), ('area', 'BCF', 'ABE'), ('ang', 'DFE', 'CED')] VHITS 1 AHITS 2 OHITS 4
+  VHIT g6w85-f162-n6 ('vpara', 'AC', 'DF')
+  AHIT g6w85-f162-n6 ('vang', 'ACF', 'CFD')
+  AHIT g6w85-f162-n6 ('vang', 'ADF', 'CAD')
+  OHIT g6w85-f162-n6 ('linecoin', 'pBAC,pBDF')
+  OHIT g6w85-f162-n6 ('linecoin', 'pEAC,pEDF')
+  OHIT g6w85-f162-n6 ('pencil', 'pBAC,pDBF,pFBD')
+  OHIT g6w85-f162-n6 ('pencil', 'pDEF,pEAC,pFDE')
+g6w85-f163-n6 underdet 0
+g6w85-f164-n6 underdet 0
+g6w85-f165-n6 underdet 0
+g6w85-f166-n6 underdet 0
+g6w85-f167-n6 underdet 0
+g6w85-f168-n6 underdet 0
+g6w85-f169-n6 underdet 0
+g6w85-f170-n6 underdet 1
+g6w85-f171-n6 CONDS [('sum', 'AF', 'BE', 'CD', 'AE'), ('area', 'ACD', 'ACF'), ('prod', 'BD', 'DE', 'AF', 'AD'), ('ang', 'ABD', 'ECF'), ('ang', 'AEC', 'CAF')] VHITS 1 AHITS 2 OHITS 6
+  VHIT g6w85-f171-n6 ('vpara', 'AC', 'DF')
+  AHIT g6w85-f171-n6 ('vang', 'ACF', 'CFD')
+  AHIT g6w85-f171-n6 ('vang', 'ADF', 'CAD')
+  OHIT g6w85-f171-n6 ('concyc', 'XABCF,XBDCE', 'BC')
+  OHIT g6w85-f171-n6 ('concyc', 'XAEDF,XAFCE', 'EF')
+  OHIT g6w85-f171-n6 ('linecoin', 'pBAC,pBDF')
+  OHIT g6w85-f171-n6 ('linecoin', 'pEAC,pEDF')
+  OHIT g6w85-f171-n6 ('pencil', 'pBAC,pDBF,pFBD')
+  OHIT g6w85-f171-n6 ('pencil', 'pDEF,pEAC,pFDE')
+g6w85-f172-n6 underdet 0
+g6w85-f173-n6 underdet 0
+g6w85-f174-n6 underdet 0
+g6w85-f175-n6 CONDS [('ang2', 'CAE', 'CED'), ('eq', 'BF', 'AB'), ('para', 'AC', 'DF'), ('ang', 'BAD', 'CEF'), ('ang', 'CDF', 'DAF')] VHITS 0 AHITS 1 OHITS 4
+  AHIT g6w85-f175-n6 ('vprod', ('AD', 'AF'), ('CD', 'DF'))
+  OHIT g6w85-f175-n6 ('linecoin', 'pBAC,pBDF')
+  OHIT g6w85-f175-n6 ('linecoin', 'pEAC,pEDF')
+  OHIT g6w85-f175-n6 ('pencil', 'pBAC,pDBF,pFBD')
+  OHIT g6w85-f175-n6 ('pencil', 'pDEF,pEAC,pFDE')
+g6w85-f176-n6 underdet 0
+g6w85-f177-n6 underdet 0
+g6w85-f178-n6 underdet 0
+g6w85-f179-n6 underdet 5
+g6w85-f180-n6 underdet 0
+g6w85-f181-n6 CONDS [('ang2', 'DEF', 'BFC'), ('perp', 'AF', 'DE'), ('eq', 'EF', 'DE'), ('sum', 'DF', 'AF', 'BE', 'BF'), ('area', 'ADE', 'ACF')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w85-f181-n6 ('pencil', 'gE,pCDE,pFAD')
+g6w85-f182-n6 CONDS [('area', 'BEF', 'ACF'), ('ang', 'CDF', 'ADE'), ('sum', 'CE', 'AE', 'CF', 'DE'), ('ang', 'ABD', 'DAE'), ('area', 'ACD', 'ADE')] VHITS 0 AHITS 0 OHITS 12
+  OHIT g6w85-f182-n6 ('coll3', 'OACE', 'OBCE', 'XADCE')
+  OHIT g6w85-f182-n6 ('coll3', 'OACE', 'OCDE', 'XADCE')
+  OHIT g6w85-f182-n6 ('coll3', 'OACE', 'OCEF', 'XADCE')
+  OHIT g6w85-f182-n6 ('coll3', 'OBCE', 'OCDE', 'XADCE')
+  OHIT g6w85-f182-n6 ('coll3', 'OBCE', 'OCEF', 'XADCE')
+  OHIT g6w85-f182-n6 ('coll3', 'OCDE', 'OCEF', 'XADCE')
+  OHIT g6w85-f182-n6 ('mid', 'XADCE', 'CE')
+  OHIT g6w85-f182-n6 ('para', 'XACDE,XAECD', 'CE')
+  OHIT g6w85-f182-n6 ('perp', 'XADCE,OACE', 'CE')
+  OHIT g6w85-f182-n6 ('perp', 'XADCE,OBCE', 'CE')
+g6w85-f183-n6 CONDS [('eq', 'CE', 'EF'), ('prod', 'BD', 'BC', 'EF', 'AD'), ('sum', 'AB', 'BE', 'AF', 'BC'), ('area', 'BCD', 'BCE'), ('area', 'ADF', 'ABC')] VHITS 1 AHITS 2 OHITS 4
+  VHIT g6w85-f183-n6 ('vpara', 'BC', 'DE')
+  AHIT g6w85-f183-n6 ('vang', 'BCE', 'CED')
+  AHIT g6w85-f183-n6 ('vang', 'BDE', 'CBD')
+  OHIT g6w85-f183-n6 ('linecoin', 'pABC,pADE')
+  OHIT g6w85-f183-n6 ('linecoin', 'pFBC,pFDE')
+  OHIT g6w85-f183-n6 ('pencil', 'pABC,pDAE,pEAD')
+  OHIT g6w85-f183-n6 ('pencil', 'pDEF,pEDF,pFBC')
+g6w85-f184-n6 underdet 0
+g6w85-f185-n6 CONDS [('perp', 'CF', 'BE'), ('perp', 'CE', 'DF'), ('sum', 'AF', 'AE', 'CE', 'BE'), ('prod', 'DE', 'BD', 'AD', 'EF'), ('area', 'ABF', 'BEF')] VHITS 0 AHITS 0 OHITS 3
+  OHIT g6w85-f185-n6 ('mid', 'XAEBF', 'AE')
+  OHIT g6w85-f185-n6 ('para', 'XABEF,XAFBE', 'AE')
+  OHIT g6w85-f185-n6 ('perp', 'XAEBF,OADE', 'AE')
+g6w85-f186-n6 barren
+g6w85-f187-n6 underdet 0
+g6w85-f188-n6 underdet 0
+g6w85-f189-n6 CONDS [('ang2', 'BAE', 'CDE'), ('eq', 'AB', 'DF'), ('sum', 'DE', 'CF', 'AE', 'AB'), ('ang', 'EBF', 'DAE'), ('area', 'ABE', 'BCE')] VHITS 0 AHITS 0 OHITS 9
+  OHIT g6w85-f189-n6 ('coll3', 'OACD', 'OACE', 'XACBE')
+  OHIT g6w85-f189-n6 ('coll3', 'OACD', 'OACF', 'XACBE')
+  OHIT g6w85-f189-n6 ('coll3', 'OACE', 'OACF', 'XACBE')
+  OHIT g6w85-f189-n6 ('concyc', 'XADBE,XAEBF', 'AB')
+  OHIT g6w85-f189-n6 ('mid', 'XACBE', 'AC')
+  OHIT g6w85-f189-n6 ('para', 'XABCE,XAEBC', 'AC')
+  OHIT g6w85-f189-n6 ('perp', 'XACBE,OACD', 'AC')
+  OHIT g6w85-f189-n6 ('perp', 'XACBE,OACE', 'AC')
+  OHIT g6w85-f189-n6 ('perp', 'XACBE,OACF', 'AC')
+g6w85-f190-n6 underdet 1
+g6w85-f191-n6 CONDS [('ang', 'EBF', 'AFC'), ('sum', 'AD', 'AB', 'AF', 'CE'), ('eq', 'CE', 'DF'), ('ang', 'BDE', 'CFE'), ('ang', 'ADC', 'DEF')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w85-f191-n6 ('concyc', 'XBDEF,XCFDE', 'DF')
+g6w85-f192-n6 underdet 0
+g6w85-f193-n6 CONDS [('eq', 'AF', 'DF'), ('perp', 'CD', 'BF'), ('para', 'BC', 'EF'), ('prod', 'DF', 'BE', 'AC', 'AB'), ('area', 'ACE', 'BDE')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w85-f193-n6 ('linecoin', 'pABC,pAEF')
+  OHIT g6w85-f193-n6 ('linecoin', 'pDBC,pDEF')
+  OHIT g6w85-f193-n6 ('pencil', 'pABC,pEAF,pFAE')
+  OHIT g6w85-f193-n6 ('pencil', 'pDBC,pEDF,pFDE')
+g6w85-f194-n6 barren
+g6w85-f195-n6 underdet 0
+g6w85-f196-n6 underdet 0
+g6w85-f197-n6 underdet 3
+g6w85-f198-n6 underdet 0
+g6w85-f199-n6 underdet 0
+g6w85-f200-n6 underdet 0
+g6w85-f201-n6 underdet 0
+g6w85-f202-n6 underdet 0
+g6w85-f203-n6 underdet 0
+g6w85-f204-n6 underdet 0
+g6w85-f205-n6 CONDS [('prod', 'AF', 'CF', 'AE', 'BC'), ('eq', 'BD', 'DF'), ('sum', 'BE', 'CD', 'BF', 'AC'), ('ang2', 'BCE', 'DCE'), ('ang', 'BFD', 'ADB')] VHITS 0 AHITS 0 OHITS 8
+  OHIT g6w85-f205-n6 ('coll3', 'OABD', 'OBDE', 'XADBF')
+  OHIT g6w85-f205-n6 ('coll3', 'OBCD', 'OBDE', 'XADBF')
+  OHIT g6w85-f205-n6 ('coll3', 'OBCD', 'OBDF', 'XADBF')
+  OHIT g6w85-f205-n6 ('coll3', 'OBDE', 'OBDF', 'XADBF')
+  OHIT g6w85-f205-n6 ('perp', 'XADBF,OABD', 'BD')
+  OHIT g6w85-f205-n6 ('perp', 'XADBF,OBCD', 'BD')
+  OHIT g6w85-f205-n6 ('perp', 'XADBF,OBDE', 'BD')
+  OHIT g6w85-f205-n6 ('perp', 'XADBF,OBDF', 'BD')
+g6w85-f206-n6 underdet 0
+g6w85-f207-n6 underdet 7
+g6w85-f208-n6 CONDS [('prod', 'DF', 'DE', 'AD', 'BD'), ('ang', 'EAF', 'BDC'), ('ang', 'BEC', 'CED'), ('ang', 'AEB', 'ADE'), ('para', 'AE', 'BC')] VHITS 0 AHITS 0 OHITS 5
+  OHIT g6w85-f208-n6 ('linecoin', 'pDAE,pDBC')
+  OHIT g6w85-f208-n6 ('linecoin', 'pFAE,pFBC')
+  OHIT g6w85-f208-n6 ('pencil', 'pBCD,pCBD,pDAE')
+  OHIT g6w85-f208-n6 ('pencil', 'pBCE,pCDE,pEAD')
+  OHIT g6w85-f208-n6 ('pencil', 'pBCF,pCBF,pFAE')
+g6w85-f209-n6 barren
+g6w85-f210-n6 cyclic-input-trivial ['CDEF']
+g6w85-f211-n6 underdet 0
+g6w85-f212-n6 barren
+g6w85-f213-n6 underdet 0
+g6w85-f214-n6 barren
+g6w85-f215-n6 CONDS [('area', 'DEF', 'ABF'), ('area', 'ABC', 'BCE'), ('ang', 'ECF', 'BAD'), ('ang2', 'CBF', 'BDC'), ('prod', 'AF', 'DE', 'AB', 'CD')] VHITS 1 AHITS 2 OHITS 5
+  VHIT g6w85-f215-n6 ('vpara', 'AE', 'BC')
+  AHIT g6w85-f215-n6 ('vang', 'ACB', 'CAE')
+  AHIT g6w85-f215-n6 ('vang', 'AEB', 'CBE')
+  OHIT g6w85-f215-n6 ('concyc', 'XABCE,XADCF', 'AC')
+  OHIT g6w85-f215-n6 ('linecoin', 'pDAE,pDBC')
+  OHIT g6w85-f215-n6 ('linecoin', 'pFAE,pFBC')
+  OHIT g6w85-f215-n6 ('pencil', 'pBCD,pCBD,pDAE')
+  OHIT g6w85-f215-n6 ('pencil', 'pBCF,pCBF,pFAE')
+g6w85-f216-n6 CONDS [('perp', 'AF', 'CD'), ('sum', 'AF', 'AC', 'AE', 'DF'), ('area', 'BCF', 'BCE'), ('eq', 'AB', 'AF'), ('ang', 'BFD', 'ABE')] VHITS 1 AHITS 2 OHITS 4
+  VHIT g6w85-f216-n6 ('vpara', 'BC', 'EF')
+  AHIT g6w85-f216-n6 ('vang', 'BCF', 'CFE')
+  AHIT g6w85-f216-n6 ('vang', 'BEF', 'CBE')
+  OHIT g6w85-f216-n6 ('linecoin', 'pABC,pAEF')
+  OHIT g6w85-f216-n6 ('linecoin', 'pDBC,pDEF')
+  OHIT g6w85-f216-n6 ('pencil', 'pABC,pEAF,pFAE')
+  OHIT g6w85-f216-n6 ('pencil', 'pDBC,pEDF,pFDE')
+g6w85-f217-n6 underdet 0
+g6w85-f218-n6 barren
+g6w85-f219-n6 underdet 0
+g6w85-f220-n6 underdet 0
+g6w85-f221-n6 underdet 0
+g6w85-f222-n6 CONDS [('sum', 'AC', 'BE', 'CF', 'BC'), ('ang', 'BCF', 'AFD'), ('prod', 'BD', 'AB', 'AD', 'EF'), ('ang', 'AFC', 'BEF'), ('area', 'ADE', 'BCD')] VHITS 0 AHITS 1 OHITS 0
+  AHIT g6w85-f222-n6 ('vang', 'CBE', 'DFE')
+g6w85-f223-n6 underdet 0
+g6w85-f224-n6 CONDS [('para', 'BD', 'AE'), ('sum', 'AC', 'CE', 'DF', 'BD'), ('area', 'CDE', 'BCD'), ('ang', 'BCF', 'BAC'), ('prod', 'AE', 'AF', 'BC', 'DF')] VHITS 1 AHITS 3 OHITS 9
+  VHIT g6w85-f224-n6 ('vpara', 'BE', 'CD')
+  AHIT g6w85-f224-n6 ('vang', 'AEB', 'BDC')
+  AHIT g6w85-f224-n6 ('vang', 'BDC', 'DBE')
+  AHIT g6w85-f224-n6 ('vang', 'BEC', 'DCE')
+  OHIT g6w85-f224-n6 ('linecoin', 'pABE,pACD')
+  OHIT g6w85-f224-n6 ('linecoin', 'pCAE,pCBD')
+  OHIT g6w85-f224-n6 ('linecoin', 'pFAE,pFBD')
+  OHIT g6w85-f224-n6 ('linecoin', 'pFBE,pFCD')
+  OHIT g6w85-f224-n6 ('para', 'XADBE,XBDCE', 'AC')
+  OHIT g6w85-f224-n6 ('pencil', 'pABE,pCAD,pDAC')
+  OHIT g6w85-f224-n6 ('pencil', 'pBCD,pCAE,pDBC')
+  OHIT g6w85-f224-n6 ('pencil', 'pBDF,pDBF,pFAE')
+  OHIT g6w85-f224-n6 ('pencil', 'pCDF,pDCF,pFBE')
+g6w85-f225-n6 CONDS [('prod', 'AF', 'EF', 'AD', 'CF'), ('ang', 'BAE', 'CDF'), ('ang2', 'BDE', 'BAC'), ('sum', 'AF', 'AD', 'DF', 'BC'), ('eq', 'CF', 'BE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w85-f225-n6 ('concyc', 'XABDF,XAECD', 'AD')
+g6w85-f227-n6 CONDS [('ang2', 'BED', 'BEC'), ('area', 'ABD', 'BEF'), ('ang2', 'AFB', 'DAE'), ('ang', 'ADC', 'BCE'), ('ang2', 'CAE', 'DAF')] VHITS 0 AHITS 1 OHITS 0
+  AHIT g6w85-f227-n6 ('vang', 'BEC', 'CED')
+g6w85-f228-n6 underdet 0
+g6w85-f229-n6 CONDS [('sum', 'DE', 'AE', 'BC', 'CF'), ('ang', 'ACB', 'BFD'), ('prod', 'AB', 'BC', 'CE', 'AF'), ('ang', 'AED', 'AFC'), ('area', 'ABF', 'ABD')] VHITS 1 AHITS 3 OHITS 5
+  VHIT g6w85-f229-n6 ('vpara', 'AB', 'DF')
+  AHIT g6w85-f229-n6 ('vang', 'ABF', 'ACB')
+  AHIT g6w85-f229-n6 ('vang', 'ABF', 'BFD')
+  AHIT g6w85-f229-n6 ('vang', 'ADF', 'BAD')
+  OHIT g6w85-f229-n6 ('concyc', 'XACBF,XBCDF', 'CF')
+  OHIT g6w85-f229-n6 ('linecoin', 'pCAB,pCDF')
+  OHIT g6w85-f229-n6 ('linecoin', 'pEAB,pEDF')
+  OHIT g6w85-f229-n6 ('pencil', 'pCAB,pDCF,pFCD')
+  OHIT g6w85-f229-n6 ('pencil', 'pDEF,pEAB,pFDE')
+g6w85-f230-n6 underdet 0
+g6w85-f231-n6 barren
+g6w85-f232-n6 underdet 0
+g6w85-f233-n6 CONDS [('sum', 'CF', 'AF', 'BC', 'BF'), ('ang', 'ACE', 'CBE'), ('eq', 'CD', 'AE'), ('ang', 'BFC', 'ADE'), ('ang', 'AFB', 'BDE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w85-f233-n6 ('concyc', 'XADCF,XBFDE', 'DF')
+g6w85-f234-n6 underdet 0
+g6w85-f235-n6 CONDS [('perp', 'AE', 'DF'), ('area', 'ABD', 'BDE'), ('ang2', 'DFE', 'BAC'), ('sum', 'DE', 'EF', 'AC', 'AD'), ('ang', 'CBD', 'DCE')] VHITS 1 AHITS 2 OHITS 9
+  VHIT g6w85-f235-n6 ('vpara', 'AE', 'BD')
+  AHIT g6w85-f235-n6 ('vang', 'ADB', 'DAE')
+  AHIT g6w85-f235-n6 ('vang', 'AEB', 'DBE')
+  OHIT g6w85-f235-n6 ('linecoin', 'BD,pBDF')
+  OHIT g6w85-f235-n6 ('linecoin', 'pCAE,pCBD')
+  OHIT g6w85-f235-n6 ('on', 'OBDF', 'BF')
+  OHIT g6w85-f235-n6 ('para', 'XACBF,OBDF', 'BF')
+  OHIT g6w85-f235-n6 ('para', 'XAEBF,OBDF', 'BF')
+  OHIT g6w85-f235-n6 ('para', 'XBFCD,OBDF', 'BF')
+  OHIT g6w85-f235-n6 ('para', 'XBFCE,OBDF', 'BF')
+  OHIT g6w85-f235-n6 ('para', 'XBFDE,OBDF', 'BF')
+  OHIT g6w85-f235-n6 ('pencil', 'pBCD,pCAE,pDBC')
+g6w85-f236-n6 CONDS [('eq', 'CE', 'BC'), ('area', 'DEF', 'CEF'), ('area', 'ABC', 'ADF'), ('prod', 'BE', 'AE', 'CD', 'AD'), ('ang', 'ACE', 'AFD')] VHITS 1 AHITS 2 OHITS 5
+  VHIT g6w85-f236-n6 ('vpara', 'CD', 'EF')
+  AHIT g6w85-f236-n6 ('vang', 'CDF', 'DFE')
+  AHIT g6w85-f236-n6 ('vang', 'CEF', 'DCE')
+  OHIT g6w85-f236-n6 ('concyc', 'XBFCD,OBEF', 'BC')
+  OHIT g6w85-f236-n6 ('linecoin', 'pACD,pAEF')
+  OHIT g6w85-f236-n6 ('linecoin', 'pBCD,pBEF')
+  OHIT g6w85-f236-n6 ('pencil', 'pACD,pEAF,pFAE')
+  OHIT g6w85-f236-n6 ('pencil', 'pBCD,pEBF,pFBE')
+g6w85-f237-n6 CONDS [('area', 'ACE', 'AEF'), ('prod', 'DF', 'DE', 'BE', 'EF'), ('ang', 'BAE', 'BDC'), ('ang', 'ACB', 'BEC'), ('ang', 'BFE', 'ADB')] VHITS 0 AHITS 0 OHITS 13
+  OHIT g6w85-f237-n6 ('coll3', 'OACF', 'OBCF', 'XAECF')
+  OHIT g6w85-f237-n6 ('coll3', 'OACF', 'OCDF', 'XAECF')
+  OHIT g6w85-f237-n6 ('coll3', 'OACF', 'OCEF', 'XAECF')
+  OHIT g6w85-f237-n6 ('coll3', 'OBCF', 'OCDF', 'XAECF')
+  OHIT g6w85-f237-n6 ('coll3', 'OBCF', 'OCEF', 'XAECF')
+  OHIT g6w85-f237-n6 ('coll3', 'OCDF', 'OCEF', 'XAECF')
+  OHIT g6w85-f237-n6 ('concyc', 'XADBF,XBDEF', 'DF')
+  OHIT g6w85-f237-n6 ('mid', 'XAECF', 'CF')
+  OHIT g6w85-f237-n6 ('para', 'XACEF,XAFCE', 'CF')
+  OHIT g6w85-f237-n6 ('perp', 'XAECF,OACF', 'CF')
+g6w85-f238-n6 underdet 4
+g6w85-f239-n6 underdet 1
+g6w85-f240-n6 underdet 0
+g6w85-f241-n6 CONDS [('para', 'AD', 'EF'), ('area', 'BCD', 'AEF'), ('area', 'BCF', 'BDE'), ('ang', 'CDE', 'ABF'), ('para', 'AF', 'BD')] VHITS 0 AHITS 0 OHITS 5
+  OHIT g6w85-f241-n6 ('linecoin', 'pBAD,pBEF')
+  OHIT g6w85-f241-n6 ('linecoin', 'pCAD,pCEF')
+  OHIT g6w85-f241-n6 ('linecoin', 'pCAF,pCBD')
+  OHIT g6w85-f241-n6 ('linecoin', 'pEAF,pEBD')
+  OHIT g6w85-f241-n6 ('para', 'XADBF,XAFDE', 'BE')
+g6w85-f242-n6 CONDS [('ang', 'BAE', 'BFD'), ('prod', 'DF', 'AF', 'CD', 'CF'), ('perp', 'BC', 'DF'), ('ang2', 'BAC', 'DCE'), ('ang2', 'CAD', 'DCE')] VHITS 0 AHITS 1 OHITS 0
+  AHIT g6w85-f242-n6 ('vang', 'BAC', 'CAD')
+g6w85-f243-n6 underdet 0
+g6w85-f244-n6 underdet 0
+g6w85-f245-n6 underdet 0
+g6w85-f246-n6 barren
+g6w85-f247-n6 underdet 7
+g6w85-f248-n6 underdet 0
+g6w85-f249-n6 CONDS [('ang', 'CBF', 'CDE'), ('perp', 'AE', 'DF'), ('ang2', 'ABC', 'ACF'), ('sum', 'DF', 'AE', 'CD', 'AD'), ('eq', 'BC', 'AB')] VHITS 0 AHITS 0 OHITS 10
+  OHIT g6w85-f249-n6 ('concyc', 'XAEBC,XAEDF', 'CF')
+  OHIT g6w85-f249-n6 ('linecoin', 'BC,pBCF')
+  OHIT g6w85-f249-n6 ('linecoin', 'CF,pFBC')
+  OHIT g6w85-f249-n6 ('on', 'OBCF', 'BF')
+  OHIT g6w85-f249-n6 ('para', 'XACBF,OBCF', 'BF')
+  OHIT g6w85-f249-n6 ('para', 'XADBF,OBCF', 'BF')
+  OHIT g6w85-f249-n6 ('para', 'XAEBF,OBCF', 'BF')
+  OHIT g6w85-f249-n6 ('para', 'XBFCD,OBCF', 'BF')
+  OHIT g6w85-f249-n6 ('para', 'XBFCE,OBCF', 'BF')
+  OHIT g6w85-f249-n6 ('para', 'XBFDE,OBCF', 'BF')
+g6w85-f250-n6 underdet 0
+g6w85-f252-n6 barren
+g6w85-f253-n6 CONDS [('prod', 'BD', 'AC', 'EF', 'AB'), ('eq', 'BD', 'AF'), ('ang', 'ACD', 'ADE'), ('area', 'CDF', 'ADF'), ('area', 'ABE', 'ACF')] VHITS 1 AHITS 2 OHITS 4
+  VHIT g6w85-f253-n6 ('vpara', 'AC', 'DF')
+  AHIT g6w85-f253-n6 ('vang', 'ACF', 'CFD')
+  AHIT g6w85-f253-n6 ('vang', 'ADF', 'CAD')
+  OHIT g6w85-f253-n6 ('linecoin', 'pBAC,pBDF')
+  OHIT g6w85-f253-n6 ('linecoin', 'pEAC,pEDF')
+  OHIT g6w85-f253-n6 ('pencil', 'pBAC,pDBF,pFBD')
+  OHIT g6w85-f253-n6 ('pencil', 'pDEF,pEAC,pFDE')
+g6w85-f254-n6 underdet 4
+g6w85-f255-n6 CONDS [('area', 'ACD', 'ABE'), ('area', 'ADF', 'ACD'), ('prod', 'BD', 'CD', 'AB', 'AE'), ('eq', 'DE', 'BC'), ('sum', 'AD', 'AB', 'DF', 'CD')] VHITS 0 AHITS 0 OHITS 11
+  OHIT g6w85-f255-n6 ('coll3', 'OACF', 'OBCF', 'XADCF')
+  OHIT g6w85-f255-n6 ('coll3', 'OACF', 'OCDF', 'XADCF')
+  OHIT g6w85-f255-n6 ('coll3', 'OACF', 'OCEF', 'XADCF')
+  OHIT g6w85-f255-n6 ('coll3', 'OBCF', 'OCEF', 'XADCF')
+  OHIT g6w85-f255-n6 ('coll3', 'OCDF', 'OCEF', 'XADCF')
+  OHIT g6w85-f255-n6 ('mid', 'XADCF', 'CF')
+  OHIT g6w85-f255-n6 ('para', 'XACDF,XAFCD', 'CF')
+  OHIT g6w85-f255-n6 ('perp', 'XADCF,OACF', 'CF')
+  OHIT g6w85-f255-n6 ('perp', 'XADCF,OBCF', 'CF')
+  OHIT g6w85-f255-n6 ('perp', 'XADCF,OCDF', 'CF')
+g6w85-f256-n6 underdet 0
+g6w85-f257-n6 underdet 0
+g6w85-f258-n6 CONDS [('area', 'AEF', 'ADE'), ('eq', 'BF', 'CE'), ('ang2', 'ABD', 'CFE'), ('area', 'CEF', 'ABF'), ('area', 'BCF', 'ABD')] VHITS 0 AHITS 0 OHITS 11
+  OHIT g6w85-f258-n6 ('coll3', 'OADF', 'OCDF', 'XAEDF')
+  OHIT g6w85-f258-n6 ('coll3', 'OADF', 'ODEF', 'XAEDF')
+  OHIT g6w85-f258-n6 ('coll3', 'OBDF', 'OCDF', 'XAEDF')
+  OHIT g6w85-f258-n6 ('coll3', 'OBDF', 'ODEF', 'XAEDF')
+  OHIT g6w85-f258-n6 ('coll3', 'OCDF', 'ODEF', 'XAEDF')
+  OHIT g6w85-f258-n6 ('mid', 'XAEDF', 'DF')
+  OHIT g6w85-f258-n6 ('para', 'XADEF,XAFDE', 'DF')
+  OHIT g6w85-f258-n6 ('perp', 'XAEDF,OADF', 'DF')
+  OHIT g6w85-f258-n6 ('perp', 'XAEDF,OBDF', 'DF')
+  OHIT g6w85-f258-n6 ('perp', 'XAEDF,OCDF', 'DF')
+g6w85-f259-n6 underdet 0
+g6w85-f260-n6 underdet 0
+g6w85-f261-n6 cyclic-input-trivial ['ABCD']
+g6w85-f262-n6 CONDS [('area', 'BCE', 'BCD'), ('ang', 'CDE', 'DBF'), ('prod', 'AD', 'BC', 'AE', 'AF'), ('ang', 'BCF', 'ECF'), ('sum', 'EF', 'BD', 'AF', 'BF')] VHITS 1 AHITS 2 OHITS 3
+  VHIT g6w85-f262-n6 ('vpara', 'BC', 'DE')
+  AHIT g6w85-f262-n6 ('vang', 'BCE', 'CED')
+  AHIT g6w85-f262-n6 ('vang', 'BDE', 'CBD')
+  OHIT g6w85-f262-n6 ('linecoin', 'pABC,pADE')
+  OHIT g6w85-f262-n6 ('linecoin', 'pFBC,pFDE')
+  OHIT g6w85-f262-n6 ('pencil', 'pABC,pDAE,pEAD')
+g6w85-f263-n6 underdet 0
+g6w85-f264-n6 underdet 0
+g6w85-f265-n6 CONDS [('prod', 'AF', 'BC', 'CF', 'CE'), ('ang', 'BAF', 'BED'), ('sum', 'CD', 'BD', 'EF', 'BC'), ('area', 'CEF', 'CDE'), ('ang', 'DBE', 'CDF')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w85-f265-n6 ('coll3', 'OADF', 'OCDF', 'XCEDF')
+  OHIT g6w85-f265-n6 ('mid', 'XCEDF', 'DF')
+  OHIT g6w85-f265-n6 ('perp', 'XCEDF,OADF', 'DF')
+  OHIT g6w85-f265-n6 ('perp', 'XCEDF,OCDF', 'DF')
+g6w85-f266-n6 underdet 0
+g6w85-f267-n6 underdet 0
+g6w85-f268-n6 CONDS [('para', 'BE', 'CD'), ('area', 'BEF', 'ABE'), ('prod', 'BF', 'DE', 'AD', 'BE'), ('perp', 'AE', 'BF'), ('area', 'BCD', 'BEF')] VHITS 2 AHITS 4 OHITS 16
+  VHIT g6w85-f268-n6 ('vpara', 'AF', 'BE')
+  VHIT g6w85-f268-n6 ('vpara', 'AF', 'CD')
+  AHIT g6w85-f268-n6 ('vang', 'ADC', 'DAF')
+  AHIT g6w85-f268-n6 ('vang', 'AEB', 'EAF')
+  AHIT g6w85-f268-n6 ('vang', 'AFB', 'EBF')
+  AHIT g6w85-f268-n6 ('vang', 'AFC', 'DCF')
+  OHIT g6w85-f268-n6 ('coll3', 'XABEF', 'XACDF', 'XBCDE')
+  OHIT g6w85-f268-n6 ('coll3', 'XABEF', 'XADCF', 'XBDCE')
+  OHIT g6w85-f268-n6 ('coll3', 'XACDF', 'XAEBF', 'XBDCE')
+  OHIT g6w85-f268-n6 ('coll3', 'XADCF', 'XAEBF', 'XBCDE')
+  OHIT g6w85-f268-n6 ('linecoin', 'pABE,pACD')
+  OHIT g6w85-f268-n6 ('linecoin', 'pBAF,pBCD')
+  OHIT g6w85-f268-n6 ('linecoin', 'pCAF,pCBE')
+  OHIT g6w85-f268-n6 ('linecoin', 'pDAF,pDBE')
+  OHIT g6w85-f268-n6 ('linecoin', 'pEAF,pECD')
+  OHIT g6w85-f268-n6 ('linecoin', 'pFBE,pFCD')
+g6w85-f269-n6 underdet 0
+g6w85-f270-n6 underdet 0
+g6w85-f271-n6 barren
+g6w85-f272-n6 underdet 0
+g6w85-f273-n6 underdet 0
+g6w85-f274-n6 underdet 2
+g6w85-f275-n6 CONDS [('sum', 'AC', 'BE', 'AD', 'EF'), ('ang', 'CBF', 'BAD'), ('prod', 'AB', 'CF', 'BE', 'EF'), ('area', 'ADF', 'ACD'), ('para', 'BC', 'AD')] VHITS 0 AHITS 0 OHITS 24
+  OHIT g6w85-f275-n6 ('coll3', 'OABF', 'OBCF', 'XADBF')
+  OHIT g6w85-f275-n6 ('coll3', 'OABF', 'OBDF', 'XADBF')
+  OHIT g6w85-f275-n6 ('coll3', 'OABF', 'OBEF', 'XADBF')
+  OHIT g6w85-f275-n6 ('coll3', 'OACF', 'OBCF', 'XADCF')
+  OHIT g6w85-f275-n6 ('coll3', 'OACF', 'OCDF', 'XADCF')
+  OHIT g6w85-f275-n6 ('coll3', 'OBCF', 'OBDF', 'XADBF')
+  OHIT g6w85-f275-n6 ('coll3', 'OBCF', 'OBEF', 'XADBF')
+  OHIT g6w85-f275-n6 ('coll3', 'OBCF', 'OCDF', 'XADCF')
+  OHIT g6w85-f275-n6 ('coll3', 'OBDF', 'OBEF', 'XADBF')
+  OHIT g6w85-f275-n6 ('linecoin', 'pEAD,pEBC')
+g6w85-f276-n6 underdet 0
+g6w85-f277-n6 underdet 0
+g6w85-f278-n6 underdet 4
+g6w85-f279-n6 underdet 3
+g6w85-f280-n6 underdet 0
+g6w85-f281-n6 CONDS [('ang', 'CED', 'DBE'), ('prod', 'BC', 'CD', 'DF', 'AC'), ('perp', 'AD', 'BF'), ('sum', 'BF', 'DF', 'AF', 'AC'), ('perp', 'AE', 'BC')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w85-f281-n6 ('perp', 'XADBC,XAEBF', 'AB')
+g6w85-f282-n6 underdet 0
+g6w85-f283-n6 CONDS [('sum', 'EF', 'DF', 'BE', 'BD'), ('prod', 'EF', 'DF', 'BD', 'CF'), ('area', 'ABF', 'ABC'), ('ang', 'ACE', 'DAE'), ('ang', 'AFB', 'ACF')] VHITS 0 AHITS 3 OHITS 0
+  AHIT g6w85-f283-n6 ('vang', 'ABF', 'BFC')
+  AHIT g6w85-f283-n6 ('vang', 'ACF', 'BAC')
+  AHIT g6w85-f283-n6 ('vang', 'AFB', 'BAC')
+g6w85-f284-n6 underdet 3
+g6w85-f285-n6 underdet 0
+g6w85-f286-n6 underdet 0
+g6w85-f287-n6 underdet 2
+g6w85-f288-n6 CONDS [('area', 'ACE', 'BEF'), ('prod', 'AD', 'CF', 'BC', 'DE'), ('sum', 'BE', 'AF', 'AE', 'BD'), ('ang2', 'ACE', 'ADF'), ('ang', 'DAE', 'CBF')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w85-f288-n6 ('concyc', 'XADBC,XAEBF', 'AB')
+g6w85-f289-n6 underdet 0
+g6w85-f290-n6 underdet 0
+g6w85-f291-n6 underdet 0
+g6w85-f292-n6 barren
+g6w85-f293-n6 underdet 0
+g6w85-f294-n6 underdet 0
+g6w85-f295-n6 underdet 1
+g6w85-f296-n6 CONDS [('ang', 'DBE', 'CAD'), ('prod', 'CE', 'DF', 'BC', 'BD'), ('ang', 'DEF', 'BAF'), ('ang', 'BAE', 'CDE'), ('ang', 'EAF', 'ADC')] VHITS 0 AHITS 0 OHITS 3
+  OHIT g6w85-f296-n6 ('concyc', 'XABDE,XAECD', 'AD')
+  OHIT g6w85-f296-n6 ('concyc', 'XABEF,XAFDE', 'AE')
+  OHIT g6w85-f296-n6 ('concyc', 'XACBD,XADBE', 'AB')
+g6w85-f297-n6 CONDS [('sum', 'BD', 'CF', 'AC', 'EF'), ('eq', 'EF', 'AD'), ('ang2', 'DBE', 'CFE'), ('area', 'ADE', 'ABD'), ('prod', 'CE', 'BC', 'AD', 'BE')] VHITS 0 AHITS 0 OHITS 11
+  OHIT g6w85-f297-n6 ('coll3', 'OABE', 'OBCE', 'XADBE')
+  OHIT g6w85-f297-n6 ('coll3', 'OABE', 'OBDE', 'XADBE')
+  OHIT g6w85-f297-n6 ('coll3', 'OABE', 'OBEF', 'XADBE')
+  OHIT g6w85-f297-n6 ('coll3', 'OBCE', 'OBDE', 'XADBE')
+  OHIT g6w85-f297-n6 ('coll3', 'OBCE', 'OBEF', 'XADBE')
+  OHIT g6w85-f297-n6 ('coll3', 'OBDE', 'OBEF', 'XADBE')
+  OHIT g6w85-f297-n6 ('mid', 'XADBE', 'BE')
+  OHIT g6w85-f297-n6 ('perp', 'XADBE,OABE', 'BE')
+  OHIT g6w85-f297-n6 ('perp', 'XADBE,OBCE', 'BE')
+  OHIT g6w85-f297-n6 ('perp', 'XADBE,OBDE', 'BE')
+g6w85-f298-n6 underdet 0
+g6w85-f299-n6 barren
+g6w85-f300-n6 CONDS [('area', 'CEF', 'BEF'), ('prod', 'CD', 'CF', 'EF', 'BD'), ('perp', 'CF', 'AE'), ('sum', 'CF', 'AC', 'BF', 'AE'), ('ang', 'CEF', 'ADE')] VHITS 1 AHITS 2 OHITS 5
+  VHIT g6w85-f300-n6 ('vpara', 'BC', 'EF')
+  AHIT g6w85-f300-n6 ('vang', 'BCF', 'CFE')
+  AHIT g6w85-f300-n6 ('vang', 'BEF', 'CBE')
+  OHIT g6w85-f300-n6 ('concyc', 'XADCE,XBCDE', 'CD')
+  OHIT g6w85-f300-n6 ('linecoin', 'pABC,pAEF')
+  OHIT g6w85-f300-n6 ('linecoin', 'pDBC,pDEF')
+  OHIT g6w85-f300-n6 ('pencil', 'CF,pABC,pEAF')
+  OHIT g6w85-f300-n6 ('pencil', 'pDBC,pEDF,pFDE')
+g6w85-f301-n6 barren
+g6w85-f302-n6 barren
+g6w85-f303-n6 underdet 0
+g6w85-f304-n6 CONDS [('prod', 'AF', 'BE', 'DF', 'CD'), ('ang2', 'ADC', 'CED'), ('area', 'BCF', 'BCE'), ('ang', 'ADC', 'AFD'), ('sum', 'BD', 'AC', 'BF', 'AD')] VHITS 1 AHITS 2 OHITS 4
+  VHIT g6w85-f304-n6 ('vpara', 'BC', 'EF')
+  AHIT g6w85-f304-n6 ('vang', 'BCF', 'CFE')
+  AHIT g6w85-f304-n6 ('vang', 'BEF', 'CBE')
+  OHIT g6w85-f304-n6 ('linecoin', 'pABC,pAEF')
+  OHIT g6w85-f304-n6 ('linecoin', 'pDBC,pDEF')
+  OHIT g6w85-f304-n6 ('pencil', 'pABC,pEAF,pFAE')
+  OHIT g6w85-f304-n6 ('pencil', 'pDBC,pEDF,pFDE')
+g6w85-f305-n6 underdet 0
+g6w85-f306-n6 barren
+g6w85-f307-n6 underdet 0
+g6w85-f308-n6 CONDS [('sum', 'EF', 'AF', 'BF', 'DF'), ('ang', 'AEF', 'EBF'), ('eq', 'DE', 'BC'), ('ang', 'CAE', 'BFD'), ('para', 'BE', 'CD')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w85-f308-n6 ('linecoin', 'pABE,pACD')
+  OHIT g6w85-f308-n6 ('linecoin', 'pFBE,pFCD')
+  OHIT g6w85-f308-n6 ('pencil', 'pABE,pCAD,pDAC')
+  OHIT g6w85-f308-n6 ('pencil', 'pCDF,pDCF,pFBE')
+g6w85-f309-n6 underdet 0
+g6w85-f310-n6 CONDS [('sum', 'CF', 'BC', 'AE', 'AD'), ('area', 'DEF', 'BCD'), ('eq', 'EF', 'AB'), ('ang', 'BDF', 'AFC'), ('perp', 'CF', 'BE')] VHITS 0 AHITS 0 OHITS 2
+  OHIT g6w85-f310-n6 ('pencil', 'pBDF,pDBE,pECD')
+  OHIT g6w85-f310-n6 ('pencil', 'pCDE,pDCF,pFBD')
+g6w85-f311-n6 barren
+g6w85-f312-n6 underdet 0
+g6w85-f313-n6 cyclic-input-trivial ['ACDE']
+g6w85-f314-n6 cyclic-input-trivial ['ACDF']
+g6w85-f315-n6 underdet 4
+g6w85-f316-n6 underdet 2
+g6w85-f317-n6 CONDS [('prod', 'CE', 'BC', 'BD', 'BE'), ('area', 'ABD', 'BCE'), ('ang', 'CFD', 'AEF'), ('para', 'CF', 'DE'), ('ang', 'DBE', 'EDF')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w85-f317-n6 ('linecoin', 'pACF,pADE')
+  OHIT g6w85-f317-n6 ('linecoin', 'pBCF,pBDE')
+  OHIT g6w85-f317-n6 ('pencil', 'pACF,pDAE,pEAD')
+  OHIT g6w85-f317-n6 ('pencil', 'pBCF,pDBE,pEBD')
+g6w85-f318-n6 underdet 0
+g6w85-f319-n6 underdet 0
+g6w85-f320-n6 CONDS [('ang', 'AFB', 'AEF'), ('ang', 'BEF', 'BCE'), ('ang', 'BDF', 'BAD'), ('prod', 'CE', 'EF', 'AE', 'DF'), ('area', 'ABF', 'ABE')] VHITS 0 AHITS 233 OHITS 4
+  AHIT g6w85-f320-n6 ('vang', 'ABC', 'AFE')
+  AHIT g6w85-f320-n6 ('vang', 'ABC', 'BAE')
+  AHIT g6w85-f320-n6 ('vang', 'ABC', 'BAF')
+  AHIT g6w85-f320-n6 ('vang', 'ABC', 'BFE')
+  AHIT g6w85-f320-n6 ('vang', 'ABC', 'CAE')
+  AHIT g6w85-f320-n6 ('vang', 'ABC', 'CAF')
+  AHIT g6w85-f320-n6 ('vang', 'ABC', 'CBE')
+  AHIT g6w85-f320-n6 ('vang', 'ABC', 'CBF')
+  AHIT g6w85-f320-n6 ('vang', 'ABC', 'CFE')
+  AHIT g6w85-f320-n6 ('vang', 'ABE', 'ABF')
+  OHIT g6w85-f320-n6 ('pencil', 'AC,pEAB,pEAC,pEAF,pEBC,pEBF,pECF')
+  OHIT g6w85-f320-n6 ('pencil', 'AF,pEAB,pEAC,pEAF,pEBC,pEBF,pECF')
+  OHIT g6w85-f320-n6 ('pencil', 'BC,pEAB,pEAC,pEAF,pEBC,pEBF,pECF')
+  OHIT g6w85-f320-n6 ('pencil', 'BF,pEAB,pEAC,pEAF,pEBC,pEBF,pECF')
+g6w85-f321-n6 underdet 0
+g6w85-f322-n6 CONDS [('eq', 'DF', 'AF'), ('area', 'ADE', 'AEF'), ('ang', 'DAE', 'CFE'), ('area', 'ABD', 'BCE'), ('sum', 'AB', 'DE', 'BD', 'CD')] VHITS 0 AHITS 0 OHITS 10
+  OHIT g6w85-f322-n6 ('coll3', 'OADF', 'OBDF', 'XAEDF')
+  OHIT g6w85-f322-n6 ('coll3', 'OADF', 'OCDF', 'XAEDF')
+  OHIT g6w85-f322-n6 ('coll3', 'OADF', 'ODEF', 'XAEDF')
+  OHIT g6w85-f322-n6 ('coll3', 'OBDF', 'OCDF', 'XAEDF')
+  OHIT g6w85-f322-n6 ('mid', 'XAEDF', 'DF')
+  OHIT g6w85-f322-n6 ('para', 'XADEF,XAFDE', 'DF')
+  OHIT g6w85-f322-n6 ('perp', 'XAEDF,OADF', 'DF')
+  OHIT g6w85-f322-n6 ('perp', 'XAEDF,OBDF', 'DF')
+  OHIT g6w85-f322-n6 ('perp', 'XAEDF,OCDF', 'DF')
+  OHIT g6w85-f322-n6 ('perp', 'XAEDF,ODEF', 'DF')
+g6w85-f323-n6 underdet 0
+g6w85-f324-n6 underdet 0
+g6w85-f325-n6 underdet 0
+g6w85-f326-n6 underdet 0
+g6w85-f327-n6 underdet 0
+g6w85-f328-n6 CONDS [('ang', 'CED', 'BFD'), ('eq', 'BF', 'AC'), ('area', 'DEF', 'BCF'), ('ang', 'CFE', 'ABE'), ('ang', 'BFD', 'DCF')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w85-f328-n6 ('concyc', 'XABEF,XBECF', 'BF')
+g6w85-f329-n6 underdet 0
+g6w85-f330-n6 underdet 0
+g6w85-f331-n6 underdet 0
+g6w85-f332-n6 underdet 1
+g6w85-f333-n6 underdet 0
+g6w85-f334-n6 barren
+g6w85-f335-n6 barren
+g6w85-f336-n6 barren
+g6w85-f337-n6 barren
+g6w85-f338-n6 underdet 0
+g6w85-f339-n6 underdet 0
+g6w85-f340-n6 underdet 0
+g6w85-f341-n6 underdet 0
+g6w85-f342-n6 underdet 1
+g6w85-f343-n6 barren
+g6w85-f344-n6 underdet 0
+g6w85-f345-n6 underdet 4
+g6w85-f346-n6 CONDS [('area', 'BDF', 'ABE'), ('ang', 'ACD', 'AFB'), ('area', 'ACF', 'CEF'), ('perp', 'AC', 'BE'), ('eq', 'BD', 'BC')] VHITS 0 AHITS 0 OHITS 10
+  OHIT g6w85-f346-n6 ('coll3', 'OABE', 'OACE', 'XAECF')
+  OHIT g6w85-f346-n6 ('coll3', 'OABE', 'OAEF', 'XAECF')
+  OHIT g6w85-f346-n6 ('coll3', 'OACE', 'OAEF', 'XAECF')
+  OHIT g6w85-f346-n6 ('coll3', 'OADE', 'OAEF', 'XAECF')
+  OHIT g6w85-f346-n6 ('mid', 'XAECF', 'AE')
+  OHIT g6w85-f346-n6 ('para', 'XACEF,XAFCE', 'AE')
+  OHIT g6w85-f346-n6 ('perp', 'XAECF,OABE', 'AE')
+  OHIT g6w85-f346-n6 ('perp', 'XAECF,OACE', 'AE')
+  OHIT g6w85-f346-n6 ('perp', 'XAECF,OADE', 'AE')
+  OHIT g6w85-f346-n6 ('perp', 'XAECF,OAEF', 'AE')
+g6w85-f347-n6 underdet 0
+g6w85-f348-n6 underdet 0
+g6w85-f349-n6 CONDS [('ang', 'DFE', 'ACE'), ('ang', 'CBF', 'ADE'), ('area', 'ABF', 'AEF'), ('area', 'DEF', 'CDE'), ('ang2', 'AEF', 'AFD')] VHITS 2 AHITS 5 OHITS 9
+  VHIT g6w85-f349-n6 ('vpara', 'AF', 'BE')
+  VHIT g6w85-f349-n6 ('vpara', 'CF', 'DE')
+  AHIT g6w85-f349-n6 ('vang', 'AEB', 'EAF')
+  AHIT g6w85-f349-n6 ('vang', 'AFB', 'EBF')
+  AHIT g6w85-f349-n6 ('vang', 'AFC', 'BED')
+  AHIT g6w85-f349-n6 ('vang', 'CED', 'ECF')
+  AHIT g6w85-f349-n6 ('vang', 'CFD', 'EDF')
+  OHIT g6w85-f349-n6 ('concyc', 'XACEF,XCEDF', 'CF')
+  OHIT g6w85-f349-n6 ('concyc', 'XADBF,XADCF', 'BC')
+  OHIT g6w85-f349-n6 ('linecoin', 'pACF,pADE')
+  OHIT g6w85-f349-n6 ('linecoin', 'pBCF,pBDE')
+  OHIT g6w85-f349-n6 ('linecoin', 'pCAF,pCBE')
+  OHIT g6w85-f349-n6 ('linecoin', 'pDAF,pDBE')
+  OHIT g6w85-f349-n6 ('pencil', 'pACF,pDAE,pEAD')
+  OHIT g6w85-f349-n6 ('pencil', 'pBCE,pCAF,pEBC')
+  OHIT g6w85-f349-n6 ('pencil', 'pBCF,pDAF,pEBD')
+g6w85-f350-n6 underdet 0
+g6w85-f351-n6 CONDS [('sum', 'AE', 'AD', 'BE', 'CD'), ('ang', 'CFE', 'ACD'), ('area', 'BCD', 'BDE'), ('eq', 'DF', 'AB'), ('ang', 'AFC', 'BAD')] VHITS 0 AHITS 0 OHITS 8
+  OHIT g6w85-f351-n6 ('coll3', 'OACE', 'OBCE', 'XBDCE')
+  OHIT g6w85-f351-n6 ('coll3', 'OACE', 'OCEF', 'XBDCE')
+  OHIT g6w85-f351-n6 ('coll3', 'OBCE', 'OCEF', 'XBDCE')
+  OHIT g6w85-f351-n6 ('mid', 'XBDCE', 'CE')
+  OHIT g6w85-f351-n6 ('para', 'XBCDE,XBECD', 'CE')
+  OHIT g6w85-f351-n6 ('perp', 'XBDCE,OACE', 'CE')
+  OHIT g6w85-f351-n6 ('perp', 'XBDCE,OBCE', 'CE')
+  OHIT g6w85-f351-n6 ('perp', 'XBDCE,OCEF', 'CE')
+g6w85-f352-n6 CONDS [('eq', 'EF', 'AC'), ('sum', 'EF', 'AF', 'BC', 'CD'), ('area', 'BDE', 'ABF'), ('area', 'ACD', 'ACE'), ('area', 'CDE', 'BCD')] VHITS 2 AHITS 5 OHITS 9
+  VHIT g6w85-f352-n6 ('vpara', 'AC', 'DE')
+  VHIT g6w85-f352-n6 ('vpara', 'BE', 'CD')
+  AHIT g6w85-f352-n6 ('vang', 'ACD', 'BED')
+  AHIT g6w85-f352-n6 ('vang', 'ACE', 'CED')
+  AHIT g6w85-f352-n6 ('vang', 'ADE', 'CAD')
+  AHIT g6w85-f352-n6 ('vang', 'BDC', 'DBE')
+  AHIT g6w85-f352-n6 ('vang', 'BEC', 'DCE')
+  OHIT g6w85-f352-n6 ('linecoin', 'pABE,pACD')
+  OHIT g6w85-f352-n6 ('linecoin', 'pBAC,pBDE')
+  OHIT g6w85-f352-n6 ('linecoin', 'pFAC,pFDE')
+  OHIT g6w85-f352-n6 ('linecoin', 'pFBE,pFCD')
+  OHIT g6w85-f352-n6 ('para', 'XAECD,XBCDE', 'AB')
+  OHIT g6w85-f352-n6 ('pencil', 'pABE,pCAD,pDAC')
+  OHIT g6w85-f352-n6 ('pencil', 'pBAC,pDBE,pEBD')
+  OHIT g6w85-f352-n6 ('pencil', 'pCDF,pDCF,pFBE')
+  OHIT g6w85-f352-n6 ('pencil', 'pDEF,pEDF,pFAC')
+g6w85-f353-n6 underdet 0
+g6w85-f354-n6 underdet 0
+g6w85-f355-n6 underdet 0
+g6w85-f356-n6 cyclic-input-trivial ['ACEF']
+g6w85-f357-n6 CONDS [('prod', 'DE', 'BE', 'CE', 'BD'), ('area', 'AEF', 'ADF'), ('ang2', 'ADE', 'AFB'), ('area', 'BCF', 'ADF'), ('ang', 'EDF', 'BAF')] VHITS 1 AHITS 3 OHITS 20
+  VHIT g6w85-f357-n6 ('vpara', 'AF', 'DE')
+  AHIT g6w85-f357-n6 ('vang', 'AED', 'EAF')
+  AHIT g6w85-f357-n6 ('vang', 'AFD', 'BAF')
+  AHIT g6w85-f357-n6 ('vang', 'AFD', 'EDF')
+  OHIT g6w85-f357-n6 ('coll3', 'OABF', 'OACF', 'XABDF')
+  OHIT g6w85-f357-n6 ('coll3', 'OABF', 'OADF', 'XABDF')
+  OHIT g6w85-f357-n6 ('coll3', 'OABF', 'OAEF', 'XABDF')
+  OHIT g6w85-f357-n6 ('coll3', 'OACF', 'OADF', 'XABDF')
+  OHIT g6w85-f357-n6 ('coll3', 'OACF', 'OAEF', 'XABDF')
+  OHIT g6w85-f357-n6 ('coll3', 'OADF', 'OAEF', 'XABDF')
+  OHIT g6w85-f357-n6 ('concyc', 'XABDF,OABF', 'BF')
+  OHIT g6w85-f357-n6 ('concyc', 'XABDF,OADF', 'AD')
+  OHIT g6w85-f357-n6 ('linecoin', 'pBAF,pBDE')
+  OHIT g6w85-f357-n6 ('linecoin', 'pCAF,pCDE')
+g6w85-f358-n6 barren
+g6w85-f359-n6 underdet 0
+g6w85-f360-n6 CONDS [('ang', 'DAF', 'BDC'), ('ang2', 'CDF', 'ABF'), ('area', 'DEF', 'AEF'), ('ang', 'BCF', 'DCE'), ('eq', 'EF', 'CD')] VHITS 1 AHITS 2 OHITS 5
+  VHIT g6w85-f360-n6 ('vpara', 'AD', 'EF')
+  AHIT g6w85-f360-n6 ('vang', 'ADF', 'DFE')
+  AHIT g6w85-f360-n6 ('vang', 'AEF', 'DAE')
+  OHIT g6w85-f360-n6 ('concyc', 'XAFCD,XBDEF', 'DF')
+  OHIT g6w85-f360-n6 ('linecoin', 'pBAD,pBEF')
+  OHIT g6w85-f360-n6 ('linecoin', 'pCAD,pCEF')
+  OHIT g6w85-f360-n6 ('pencil', 'pBAD,pEBF,pFBE')
+  OHIT g6w85-f360-n6 ('pencil', 'pCAD,pECF,pFCE')
+g6w85-f361-n6 CONDS [('ang', 'DAF', 'BEF'), ('eq', 'BE', 'BF'), ('sum', 'AE', 'CD', 'BC', 'AC'), ('para', 'BE', 'CD'), ('ang2', 'AFE', 'AFB')] VHITS 0 AHITS 3 OHITS 18
+  AHIT g6w85-f361-n6 ('vang', 'AFB', 'BEF')
+  AHIT g6w85-f361-n6 ('vang', 'AFB', 'BFE')
+  AHIT g6w85-f361-n6 ('vang', 'AFB', 'DAF')
+  OHIT g6w85-f361-n6 ('coll3', 'OABF', 'OACF', 'XADBF')
+  OHIT g6w85-f361-n6 ('coll3', 'OABF', 'OADF', 'XADBF')
+  OHIT g6w85-f361-n6 ('coll3', 'OABF', 'OAEF', 'XADBF')
+  OHIT g6w85-f361-n6 ('coll3', 'OACF', 'OADF', 'XADBF')
+  OHIT g6w85-f361-n6 ('coll3', 'OADF', 'OAEF', 'XADBF')
+  OHIT g6w85-f361-n6 ('concyc', 'XADBE,OAEF', 'AE')
+  OHIT g6w85-f361-n6 ('concyc', 'XADBF,OADF', 'DF')
+  OHIT g6w85-f361-n6 ('linecoin', 'BF,gF')
+  OHIT g6w85-f361-n6 ('linecoin', 'pABE,pACD')
+  OHIT g6w85-f361-n6 ('linecoin', 'pFBE,pFCD')
+g6w85-f362-n6 underdet 0
+g6w85-f363-n6 underdet 0
+g6w85-f364-n6 underdet 0
+g6w85-f365-n6 barren
+g6w85-f366-n6 underdet 0
+g6w85-f367-n6 CONDS [('sum', 'BF', 'CD', 'AD', 'AB'), ('ang', 'ECF', 'ADE'), ('area', 'ABD', 'BCD'), ('eq', 'CD', 'BC'), ('ang2', 'BAD', 'BFC')] VHITS 0 AHITS 0 OHITS 13
+  OHIT g6w85-f367-n6 ('coll3', 'OABC', 'OACD', 'XACBD')
+  OHIT g6w85-f367-n6 ('coll3', 'OABC', 'OACE', 'XACBD')
+  OHIT g6w85-f367-n6 ('coll3', 'OABC', 'OACF', 'XACBD')
+  OHIT g6w85-f367-n6 ('coll3', 'OACD', 'OACE', 'XACBD')
+  OHIT g6w85-f367-n6 ('coll3', 'OACD', 'OACF', 'XACBD')
+  OHIT g6w85-f367-n6 ('coll3', 'OACE', 'OACF', 'XACBD')
+  OHIT g6w85-f367-n6 ('concyc', 'OABD,OBCF', 'BC')
+  OHIT g6w85-f367-n6 ('mid', 'XACBD', 'AC')
+  OHIT g6w85-f367-n6 ('para', 'XABCD,XADBC', 'AC')
+  OHIT g6w85-f367-n6 ('perp', 'XACBD,OABC', 'AC')
+g6w85-f368-n6 CONDS [('prod', 'AE', 'BF', 'BD', 'CD'), ('sum', 'AE', 'AC', 'AF', 'CE'), ('area', 'BEF', 'BCF'), ('ang', 'CBF', 'DAF'), ('ang2', 'CAF', 'ECF')] VHITS 1 AHITS 2 OHITS 4
+  VHIT g6w85-f368-n6 ('vpara', 'BF', 'CE')
+  AHIT g6w85-f368-n6 ('vang', 'BEC', 'EBF')
+  AHIT g6w85-f368-n6 ('vang', 'BFC', 'ECF')
+  OHIT g6w85-f368-n6 ('linecoin', 'pABF,pACE')
+  OHIT g6w85-f368-n6 ('linecoin', 'pDBF,pDCE')
+  OHIT g6w85-f368-n6 ('pencil', 'pABF,pCAE,pEAC')
+  OHIT g6w85-f368-n6 ('pencil', 'pCDE,pDBF,pECD')
+g6w85-f369-n6 CONDS [('para', 'AF', 'BD'), ('ang', 'ACF', 'ADC'), ('prod', 'EF', 'BD', 'BC', 'CD'), ('sum', 'CE', 'AC', 'BF', 'EF'), ('perp', 'CD', 'EF')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w85-f369-n6 ('linecoin', 'pCAF,pCBD')
+  OHIT g6w85-f369-n6 ('linecoin', 'pEAF,pEBD')
+  OHIT g6w85-f369-n6 ('pencil', 'pBCD,pCAF,pDBC')
+  OHIT g6w85-f369-n6 ('pencil', 'pBDE,pDBE,pEAF')
+g6w85-f370-n6 CONDS [('area', 'ABC', 'CEF'), ('sum', 'BC', 'AC', 'AD', 'CF'), ('ang2', 'BCE', 'CFD'), ('ang2', 'ACD', 'ACE'), ('perp', 'EF', 'BC')] VHITS 0 AHITS 1 OHITS 0
+  AHIT g6w85-f370-n6 ('vang', 'ACE', 'DCE')
+g6w85-f371-n6 underdet 0
+g6w85-f372-n6 underdet 0
+g6w85-f373-n6 CONDS [('ang', 'CDE', 'AEC'), ('area', 'BCE', 'BEF'), ('ang2', 'DBF', 'ABF'), ('eq', 'BF', 'BD'), ('area', 'CDE', 'ABC')] VHITS 0 AHITS 0 OHITS 5
+  OHIT g6w85-f373-n6 ('coll3', 'OACF', 'OBCF', 'XBECF')
+  OHIT g6w85-f373-n6 ('mid', 'XBECF', 'CF')
+  OHIT g6w85-f373-n6 ('para', 'XBCEF,XBFCE', 'CF')
+  OHIT g6w85-f373-n6 ('perp', 'XBECF,OACF', 'CF')
+  OHIT g6w85-f373-n6 ('perp', 'XBECF,OBCF', 'CF')
+g6w85-f374-n6 underdet 0
+g6w85-f375-n6 underdet 0
+g6w85-f376-n6 underdet 0
+g6w85-f377-n6 underdet 0
+g6w85-f378-n6 underdet 0
+g6w85-f379-n6 barren
+g6w85-f380-n6 CONDS [('area', 'BDE', 'ABF'), ('area', 'ACF', 'ADE'), ('area', 'CDE', 'ACD'), ('sum', 'BC', 'BD', 'AC', 'DE'), ('ang2', 'ABF', 'CAF')] VHITS 2 AHITS 4 OHITS 12
+  VHIT g6w85-f380-n6 ('vpara', 'AC', 'EF')
+  VHIT g6w85-f380-n6 ('vpara', 'AE', 'CD')
+  AHIT g6w85-f380-n6 ('vang', 'ACF', 'CFE')
+  AHIT g6w85-f380-n6 ('vang', 'ADC', 'DAE')
+  AHIT g6w85-f380-n6 ('vang', 'AEC', 'DCE')
+  AHIT g6w85-f380-n6 ('vang', 'AEF', 'CAE')
+  OHIT g6w85-f380-n6 ('coll3', 'XABCF', 'XADEF', 'XAEBD')
+  OHIT g6w85-f380-n6 ('linecoin', 'pBAC,pBEF')
+  OHIT g6w85-f380-n6 ('linecoin', 'pBAE,pBCD')
+  OHIT g6w85-f380-n6 ('linecoin', 'pDAC,pDEF')
+  OHIT g6w85-f380-n6 ('linecoin', 'pFAE,pFCD')
+  OHIT g6w85-f380-n6 ('para', 'XABDE,XAFBC', 'AC')
+  OHIT g6w85-f380-n6 ('para', 'XABDE,XAFBC', 'EF')
+  OHIT g6w85-f380-n6 ('para', 'XACDE,XAECF', 'DF')
+  OHIT g6w85-f380-n6 ('pencil', 'pBAC,pEBF,pFBE')
+  OHIT g6w85-f380-n6 ('pencil', 'pBAE,pCBD,pDBC')
+g6w85-f381-n6 CONDS [('sum', 'DE', 'AC', 'AD', 'BE'), ('eq', 'AD', 'BD'), ('ang', 'CBF', 'DEF'), ('para', 'DE', 'AC'), ('area', 'AEF', 'BCE')] VHITS 0 AHITS 0 OHITS 5
+  OHIT g6w85-f381-n6 ('linecoin', 'pBAC,pBDE')
+  OHIT g6w85-f381-n6 ('linecoin', 'pFAC,pFDE')
+  OHIT g6w85-f381-n6 ('para', 'XAEDF,XBDCE', 'BF')
+  OHIT g6w85-f381-n6 ('pencil', 'pBAC,pDBE,pEBD')
+  OHIT g6w85-f381-n6 ('pencil', 'pDEF,pEDF,pFAC')
+g6w85-f382-n6 underdet 0
+g6w85-f383-n6 underdet 0
+g6w85-f384-n6 CONDS [('ang', 'EDF', 'ACB'), ('ang2', 'BAE', 'ACD'), ('ang', 'ADE', 'BEF'), ('eq', 'AF', 'DE'), ('prod', 'AD', 'AF', 'AB', 'BE')] VHITS 0 AHITS 0 OHITS 1
+  OHIT g6w85-f384-n6 ('concyc', 'XACDE,XBCDF', 'CD')
+g6w85-f385-n6 CONDS [('sum', 'EF', 'BE', 'AE', 'AD'), ('area', 'ACD', 'ABF'), ('ang', 'ADC', 'ADE'), ('ang2', 'CDE', 'BCF'), ('prod', 'EF', 'AB', 'BD', 'AE')] VHITS 0 AHITS 2 OHITS 1
+  AHIT g6w85-f385-n6 ('vang', 'ADC', 'BCF')
+  AHIT g6w85-f385-n6 ('vang', 'ADE', 'BCF')
+  OHIT g6w85-f385-n6 ('concyc', 'XADBC,XCFDE', 'CD')
+g6w85-f386-n6 barren
+g6w85-f387-n6 barren
+g6w85-f388-n6 underdet 0
+g6w85-f389-n6 CONDS [('ang', 'CED', 'CAF'), ('ang', 'CEF', 'ABE'), ('para', 'AE', 'BC'), ('prod', 'EF', 'AD', 'CE', 'CD'), ('ang', 'BCE', 'ACD')] VHITS 0 AHITS 0 OHITS 4
+  OHIT g6w85-f389-n6 ('linecoin', 'pDAE,pDBC')
+  OHIT g6w85-f389-n6 ('linecoin', 'pFAE,pFBC')
+  OHIT g6w85-f389-n6 ('pencil', 'pBCD,pCBD,pDAE')
+  OHIT g6w85-f389-n6 ('pencil', 'pBCF,pCBF,pFAE')
+g6w85-f390-n6 underdet 0
+g6w85-f391-n6 CONDS [('sum', 'BE', 'AB', 'BC', 'AD'), ('area', 'BDE', 'ACF'), ('ang', 'DCF', 'AED'), ('area', 'ABF', 'ABC'), ('ang', 'BCD', 'ABE')] VHITS 1 AHITS 2 OHITS 5
+  VHIT g6w85-f391-n6 ('vpara', 'AB', 'CF')
+  AHIT g6w85-f391-n6 ('vang', 'ABF', 'BFC')
+  AHIT g6w85-f391-n6 ('vang', 'ACF', 'BAC')
+  OHIT g6w85-f391-n6 ('concyc', 'XAECD,XCFDE', 'CE')
+  OHIT g6w85-f391-n6 ('linecoin', 'pDAB,pDCF')
+  OHIT g6w85-f391-n6 ('linecoin', 'pEAB,pECF')
+  OHIT g6w85-f391-n6 ('pencil', 'pCDF,pDAB,pFCD')
+  OHIT g6w85-f391-n6 ('pencil', 'pCEF,pEAB,pFCE')
