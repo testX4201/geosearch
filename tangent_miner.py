@@ -131,6 +131,61 @@ def refine_tangent(z0,conds,n):
     return None
 
 
+def scan_tangent_incenter(P,n):
+    """Scan relations involving the tangential polygon's incenter I (the unit-circle center).
+    This is a genuine geometric object of the tangential configuration, not a coordinate artifact."""
+    from miner3 import buildX,coll3,circle3
+    V=VALL[:n]
+    Xs,_=buildX(P,n)
+    I=np.zeros(2)
+    objs=list(Xs.items())
+    out=set()
+    segs=[''.join(V[i] for i in x) for x in combinations(range(n),2)]
+    def pt(ch):return P[V.index(ch)]
+    # I on diagonals/connector lines (sides are impossible for a nondegenerate incircle, but harmless)
+    for sg in segs:
+        a,b=pt(sg[0]),pt(sg[1])
+        if np.linalg.norm(b-a)>0.05 and abs(coll3(a,b,I))<1e-9:
+            out.add(('on','I',sg))
+    # I paired with constructed objects: perpendicular/parallel connectors and concyclicity
+    for nm,x in objs:
+        if np.linalg.norm(x-I)<0.03:continue
+        u=x-I
+        for sg in segs:
+            w=pt(sg[1])-pt(sg[0])
+            if np.linalg.norm(w)<0.05:continue
+            if abs(np.cross(u,w))<1e-9:out.add(('para','I,'+nm,sg))
+            elif abs(u@w)<1e-9:out.add(('perp','I,'+nm,sg))
+        for i,j in combinations(range(n),2):
+            if min(np.linalg.norm(I-P[i]),np.linalg.norm(I-P[j]),np.linalg.norm(x-P[i]),np.linalg.norm(x-P[j]))<0.03:continue
+            cc,r=circle3(P[i],P[j],I)
+            if cc is None or r<0.03 or r>200:continue
+            if abs(np.linalg.norm(x-cc)-r)<1e-9*max(1.0,r):
+                out.add(('concyc','I,'+nm,V[i]+V[j]))
+    # collinearities of I with pairs of constructed centers/intersections
+    for (n1,x1),(n2,x2) in combinations(objs,2):
+        if min(np.linalg.norm(x1-I),np.linalg.norm(x2-I),np.linalg.norm(x1-x2))<0.025:continue
+        if abs(coll3(I,x1,x2))<1e-9:
+            out.add(('coll3','I',n1,n2))
+    return out
+
+
+def random_tangential_universal_i(n,seed=447,count=5):
+    """Hits involving I that already hold on unconstrained random tangential polygons are
+    classical/universal tangential-structure theorems, not conditional candidates."""
+    rng=np.random.RandomState(seed+n*31)
+    worlds=[]
+    tries=0
+    while len(worlds)<count and tries<100:
+        tries+=1
+        z=rng.normal(0,0.65,n-1)
+        P=tpoints_np(z,n)
+        if P is not None and convex_hull_order(P,n) and not degenerate(P,n):
+            worlds.append(scan_tangent_incenter(P,n))
+    if len(worlds)<count:return set()
+    return set.intersection(*worlds)
+
+
 def brianchon_angle_transfer(hit,inputanglekeys,n):
     """Tangential-hexagon Brianchon tautology: main diagonal intersections are one point.
     Concyclicity then often restates an input angle equality after replacing X by the third diagonal."""
@@ -191,7 +246,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         conds=gpu_miner.rand_gpu_conds(rng,n,k)
         if conds is None:continue
         # tangential polygons are already metrically constrained; pure parallel conditions overcollapse
-        if sum(c[0]=='para' for c in conds)>1:continue
+        if any(c[0]=='para' for c in conds):continue
         if adjacent_side_eq(conds,n):continue
         if any(c[0]=='areasum' and gpu_miner.universal_area_relation([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)],n) for c in conds):continue
         tag='tgw%d-f%d-n%d'%(wid,f,n)
@@ -235,6 +290,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         if axes:print(tag,'forced-reflection-axis',axes,flush=True);continue
         eqtris=gpu_miner.forced_equilateral_triangles(augconds,n)
         if eqtris:print(tag,'forced-equilateral',eqtris,flush=True);continue
+        if gpu_miner.equal_side_chain_trivial(augconds,n):print(tag,'equal-side-chain-collapse',flush=True);continue
         if gpu_miner.equichain_product_trivial(augconds,n):print(tag,'equichain-product-collapse',flush=True);continue
         scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(augconds,n)
         if scantrivialquads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads),flush=True);continue
@@ -248,7 +304,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         inputareasumkeys={gpu_miner.canon_areasum_key((c[1],c[2]),(c[3],c[4])) for c in conds if c[0]=='areasum'}
         aworlds=[vertex_angle_concyc(P,n,scaninputanglekeys,scantrivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|gpu_miner.vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|gpu_miner.vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|gpu_miner.vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys)|gpu_miner.vertex_areasum_relations(P,n,inputareasumkeys) for P in inst]
         acommon=set.intersection(*aworlds)
-        oworlds=[scan3_fast(P,n) for P in inst];ocommon=set.intersection(*oworlds)
+        oworlds=[scan3_fast(P,n)|scan_tangent_incenter(P,n) for P in inst];ocommon=set.intersection(*oworlds)
         xmap=isosceles_x_map(scaninputanglekeys)
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
         ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
@@ -261,6 +317,8 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,augconds)}
         ocommon={h for h in ocommon if not (h[0]=='pencil' and all(x.startswith('g') for x in h[1].split(',')))}
         ocommon={h for h in ocommon if not gpu_miner.linecoin_bisector_input(h,conds) and not gpu_miner.circumcenter_pencil_trivial(augconds,h,n)}
+        univI=random_tangential_universal_i(n)
+        ocommon={h for h in ocommon if not ('I' in str(h) and h in univI)}
         if len(ocommon)>100:print(tag,'object-explosion',len(ocommon),flush=True);continue
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)

@@ -25,6 +25,11 @@ def line_named(P,nm):
         v=nm[1];ss=nm[2:];q=pt(P,v);d=pt(P,ss[1])-pt(P,ss[0]);pd=np.array([-d[1],d[0]])
         return line_coeffs(q,q+pd)
     return line_coeffs(pt(P,nm[0]),pt(P,nm[1]))
+def scan_objects(P):
+    objs=buildX(P,len(P))[0].copy()
+    objs['I']=np.zeros(2)  # tangential-lane incenter; unused by generic hits
+    return objs
+
 def target_res(P,h):
     typ=h[0]
     if typ=='vpara':return abs(np.cross(vv(P,h[1]),vv(P,h[2])))
@@ -82,31 +87,31 @@ def target_res(P,h):
                 out=max(out,min(np.abs(ls[i]-ls[j]).max(),np.abs(ls[i]+ls[j]).max()))
         return out
     if typ in ('perp','para') and ',' in h[1]:
-        objs=buildX(P,len(P))[0]
+        objs=scan_objects(P)
         try:x1=objs[h[1].split(',')[0]];x2=objs[h[1].split(',')[1]]
         except Exception:return 999.0
         u=x2-x1;w=vv(P,h[2])
         return abs(np.cross(u,w)) if typ=='para' else abs(u@w)
     if typ=='mid':
-        objs=buildX(P,len(P))[0]
+        objs=scan_objects(P)
         try:x=objs[h[1]]
         except Exception:return 999.0
         return np.linalg.norm(x-(pt(P,h[2][0])+pt(P,h[2][1]))/2)
     if typ=='on':
-        objs=buildX(P,len(P))[0]
+        objs=scan_objects(P)
         try:x=objs[h[1]]
         except Exception:return 999.0
         a=pt(P,h[2][0]);b=pt(P,h[2][1])
         return abs(coll3(a,b,x))
     if typ=='concyc':
-        objs=buildX(P,len(P))[0]
+        objs=scan_objects(P)
         try:x1=objs[h[1].split(',')[0]];x2=objs[h[1].split(',')[1]]
         except Exception:return 999.0
         cc,r=circle3(pt(P,h[2][0]),pt(P,h[2][1]),x1)
         if cc is None:return 999.0
         return abs(np.linalg.norm(x2-cc)-r)
     if typ=='coll3':
-        objs=buildX(P,len(P))[0]
+        objs=scan_objects(P)
         try:xx=[objs[x] for x in h[1:]]
         except Exception:return 999.0
         return abs(coll3(xx[0],xx[1],xx[2]))

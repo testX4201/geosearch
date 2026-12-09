@@ -889,6 +889,22 @@ def _eqparent(conds,n):
         if c[0]=='eq' and c[1] in parent and c[2] in parent:union(canonical_seg(*c[1]),canonical_seg(*c[2]))
     return parent,find
 
+def equal_side_chain_trivial(conds,n):
+    """Three consecutive polygon sides forced into one metric equality class. Such chains put
+    vertices on perpendicular bisectors of adjacent diagonals and turn most circumcenter,
+    product, and single-angle conclusions into two-line symmetry artifacts."""
+    try:
+        _,aug=implied_equalities_metric(conds,n)
+    except Exception:
+        aug=conds
+    parent,find=_eqparent(aug,n)
+    V=VALL[:n];sides=[canonical_seg(V[i],V[(i+1)%n]) for i in range(n)]
+    for i in range(n):
+        cls={find(sides[(i+q)%n]) for q in range(3)}
+        if len(cls)==1:return True
+    return False
+
+
 def equichain_product_trivial(conds,n):
     """Pentagonal four-link equilateral chain plus the matching endgap=product-of-diagonals
     condition collapses by one spiral-similarity construction and reflection across the
@@ -2141,6 +2157,7 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         if axes:print(tag,'forced-reflection-axis',axes,flush=True);continue
         eqtris=forced_equilateral_triangles(augconds,n)
         if eqtris:print(tag,'forced-equilateral',eqtris,flush=True);continue
+        if equal_side_chain_trivial(augconds,n):print(tag,'equal-side-chain-collapse',flush=True);continue
         if equichain_product_trivial(augconds,n):print(tag,'equichain-product-collapse',flush=True);continue
         scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(augconds,n)
         if scantrivialquads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads),flush=True);continue

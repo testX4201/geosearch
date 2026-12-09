@@ -120,6 +120,7 @@ def inner_worker(wid,nfams,seed,batch=512):
         if axes:print(tag,'forced-reflection-axis',axes,flush=True);continue
         eqtris=gpu_miner.forced_equilateral_triangles(augconds,n)
         if eqtris:print(tag,'forced-equilateral',eqtris,flush=True);continue
+        if gpu_miner.equal_side_chain_trivial(augconds,n):print(tag,'equal-side-chain-collapse',flush=True);continue
         if gpu_miner.equichain_product_trivial(augconds,n):print(tag,'equichain-product-collapse',flush=True);continue
         scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(augconds,n,skip_centers={'F'})
         if scantrivialquads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads),flush=True);continue

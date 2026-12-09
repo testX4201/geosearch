@@ -2484,3 +2484,22 @@ Additional structural upgrades: rigorous fan-angle linear algebra (including sub
 **Filter added:** `equichain_product_trivial` detects a pentagonal four-link equilateral chain plus the matching endgap = product-of-two-diagonals condition. Generation/scan/validation now reject this artifact shape. (Hexagons are not blanket-rejected because an extra vertex can materially couple.)
 
 Mining continues in nonlinear coupled-tangency/hidden-object lanes. No clean survivor.
+
+## 2026-12-10 06:55-07:15 AEDT — equal-side-chain root cause purge
+
+**Kill: `g6w90-f188` additive cancellation tautology.** `AB=BC=CD`, `BC+CE=BD+AC`, `AB+DE=BD+AC` subtract to `CE=DE` after `AB=BC`; the target `AB·CE=CD·DE` then cancels `AB=CD` to the same equality. This was an old-generation row already covered by the newer additive linear-span/multiplicative filters.
+
+**Kill: `g6w90-f3` angle-bisector pencils — short sine-rule rigidification.** In `AB=BC=CD`, `BE+BC=AE+BD`, `∠CBD=∠AEB`, let `x=∠CBD=∠AEB`. Since `BC=CD`, triangle `BCD` is isosceles and the sine rule gives `BD=2cos x·BC`. In triangle `ABE`, writing `y=∠ABE`, the sine rule plus the length sum simplifies exactly to `cos(y+x/2)=cos(3x/2)`. On the strict convex branch this forces `y=x`, hence `AE=AB` and `BE=BD`. The configuration is a rigid hidden-isosceles artifact; the angle-bisector pencil hits are not deep.
+
+**Batch kill: five small circumcenter kernels.** All were 2–3 line consequences of the same root structure:
+- `AB=BC=CD` puts `B` and `C` on perpendicular bisectors of adjacent diagonals (`AC`, `BD`).
+- Extended sine rule often equalizes circumradii immediately; equal radii plus equal chords give congruent center triangles or isosceles trapezoids.
+- Central angles in isosceles triangles are bisected by these perpendicular-bisector vertices, so single input angle equalities transfer directly into circumcenter concyclicities.
+- Products such as `AC·CD=BD·AB` cancel to `AC=BD`, forcing isosceles-trapezoid symmetry independently of the fifth vertex.
+- In the `BE=CE` variant, subtraction of base angles immediately makes `AD∩BE` isosceles and places it on the `BD` perpendicular bisector / `C` angle bisector.
+
+**Root-cause action:** the dedicated equal-chain miner (`chain_mix`) has been terminated. Added `equal_side_chain_trivial`, rejecting any input closure forcing three consecutive polygon sides into one metric equality class. This is broader than the exact `AB=BC=CD` seed and also catches product/sum-cancellation camouflage. Hexagons are not exempted here because the artifact is local symmetry, not merely pentagonal dimension count.
+
+**Tangential scanning upgrade/bugfix:** tangential lanes now scan the true incenter object `I` for collinearity, concyclicity, perpendicularity, and diagonal incidences, with random-tangential universal controls. A recursion bug introduced in `poly_triager.scan_objects` briefly broke object validation/universal controls; fixed and affected validation rows were purged. Random-control checks confirm direct Brianchon incidences and several opposite-intersection collinearities/parallelisms are universal in tangential hexagons and therefore noise, not candidates.
+
+Fleet relaunched without chain workers: generic nonlinear pentagons/hexagons, four tangential lanes (pentagon/hexagon × 3/4-condition variants), and three anchored hidden-object interior lanes. Validation is sharded three-way; greedy decoy minimization continues. No clean survivor.

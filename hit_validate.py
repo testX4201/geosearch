@@ -9,6 +9,7 @@ from poly_triager import target_res
 PRIO={'vconcyc4':0,'vcoll':1,'concyc':2,'linecoin':3,'pencil':4,'mid':5,'vmid':6,'vareasum':7,'vptol':8,'vprod3':9,'vprod':10,'vsum':11,'varea':12,'veq':13,'vperp':14,'on':15,'perp':16,'para':17,'coll3':18,'vang':1,'vpara':2}
 DONE=set()
 OUT='validation_results.jsonl'
+SHARD=int(os.environ.get('HV_SHARD','0'));NSHARDS=int(os.environ.get('HV_NS','1'))
 if os.path.exists(OUT):
     for line in open(OUT):
         try:
@@ -25,6 +26,7 @@ def prescreen_trivial(conds,n,h,lane):
         if gpu_miner.area_angle_product_trivial(aug,h,n):return 'sine-area-product'
         if gpu_miner.hidden_parallel_scan_trivial(aug,h,n):return 'hidden-parallel'
         if gpu_miner.side_angle_collinearity_trivial(aug,h,n):return 'side-angle-coll'
+        if gpu_miner.equal_side_chain_trivial(aug,n):return 'equal-side-chain'
         if gpu_miner.equichain_product_trivial(aug,n):return 'equichain-product'
     except Exception:
         return None
@@ -83,13 +85,13 @@ def main():
     seenfam=set()
     while True:
         rows=[]
-        for path in glob.glob('cmT*.log')+glob.glob('g52*.log')+glob.glob('tgD*.log')+glob.glob('ifC*.log')+glob.glob('inT*.log')+glob.glob('cmU*.log')+glob.glob('g53*.log')+glob.glob('tgE*.log')+glob.glob('ifD*.log')+glob.glob('inU*.log')+glob.glob('cmV*.log')+glob.glob('g54*.log')+glob.glob('tgF*.log')+glob.glob('ifE*.log')+glob.glob('inV*.log'):
+        for path in glob.glob('cmT*.log')+glob.glob('g52*.log')+glob.glob('tgD*.log')+glob.glob('ifC*.log')+glob.glob('inT*.log')+glob.glob('cmU*.log')+glob.glob('g53*.log')+glob.glob('tgE*.log')+glob.glob('ifD*.log')+glob.glob('inU*.log')+glob.glob('cmV*.log')+glob.glob('g54*.log')+glob.glob('tgF*.log')+glob.glob('ifE*.log')+glob.glob('inV*.log')+glob.glob('cmW*.log')+glob.glob('g55*.log')+glob.glob('tgG*.log')+glob.glob('ifF*.log')+glob.glob('inX*.log')+glob.glob('g56*.log')+glob.glob('tgH*.log')+glob.glob('ifG*.log')+glob.glob('inY*.log'):
             rows += parse_file(path)
         new=[]
         for lane,tag,conds,hits in rows:
             for h in hits:
                 key=lane+'|'+tag+'|'+repr(conds)+'|'+repr(h)
-                if key not in DONE:new.append((key,lane,tag,conds,h))
+                if key not in DONE and int(hashlib.md5(key.encode()).hexdigest()[:4],16)%NSHARDS==SHARD:new.append((key,lane,tag,conds,h))
         if new:
             print('queue',len(new),flush=True)
         for key,lane,tag,conds,h in new:
