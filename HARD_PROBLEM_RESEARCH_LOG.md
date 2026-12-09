@@ -2596,3 +2596,13 @@ Two numerically robust free-polygon families were genuinely resistant to the exi
 Meta-lesson: decoy conditions can make a true reduced theorem look input-trivial and cause overfiltering. Validation/minimization must be considered before discarding families, not only after. A one-step Ptolemy product-subtraction linear-algebra filter was also added (`CD·AB+BD·AE=BE·AD` minus cyclic Ptolemy gives `CD=DE` immediately).
 
 No clean survivor.
+
+### 11:10-11:35 AEDT — tangent/Reim and multiplicative-substitution artifacts purged
+
+- **Tangential pentagon `ABCE` cyclic + `∠CBD=∠BAC` → tangent complete-quadrilateral cyclicity.** The input is exactly tangent-chord characterization, so `BD` is tangent at `B` to `(ABCE)`. For `X=AC∩BD`, `Y=CE∩BD`, cyclicity of `X,Y,A,E` follows in two directed-angle lines from tangent-chord plus opposite angles of cyclic `ABCE`. Ptolemy input was a decoy. Killed.
+- **Free pentagon `ABCE` cyclic + `∠BCE=∠DBE`.** Again `BD` is tangent at `B` to `(ABCE)`. For `X=AE∩BD`, `Y=CE∩BD`, directed angles give `∠AXY=∠AEB+∠BCE=∠ACB+∠BCE=∠ACY`, so `X,Y,A,C` are cyclic. Sum/product inputs were decoys. Killed. Recorded a required prefilter: angle equalities that make a polygon diagonal tangent to an input circumcircle, especially complete-quadrilateral intersections on that tangent.
+- **Free pentagon `ABDE` cyclic + `BD` bisects `∠ABC`.** The intersection cyclicity for `X=AE∩BD`, `Y=BC∩DE` reduces by power of `D` to `DB·DX=DE·DY`; directed cyclic/bisector angle chasing gives the corresponding spiral similarity of triangles `DEX` and `DYB`. This is a short complete-quadrilateral/spiral artifact, not benchmark difficulty. Metric inputs were decoys. Killed.
+- **Tangential pentagon `ABDE` cyclic, `AB=BD`, `CE·BD=BC·AB`.** Cancelling `AB=BD` gives `CE=BC`; equal chords make `BE` bisect `∠AED`, and tangential incenter transfer makes it bisect at `B` too. Then isosceles `BCE` gives `AB∥CE`; all area/center/perpendicular consequences collapse. Killed. Added sound inference of adjacent equal-chord angle bisectors viewed from the fourth cyclic vertex.
+- **Tangential pentagon product chain:** `AD·CE=BC·BE` and `AD·CE·CD=DE·BE·AB` imply `BC·CD=DE·AB` after cancellation; substituting in the target Ptolemy sum turns it exactly into cyclic Ptolemy for `ABDE`. Killed. Added exact log-linear algebra for pure product conditions and injection of inferred degree-two product equalities into the scan closure.
+
+No clean survivor.

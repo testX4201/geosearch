@@ -2331,6 +2331,39 @@ def connector_direction_input_trivial(hit,conds,n,brianchon=False):
     return False
 
 
+def pure_multiplicative_log_equalities(scanconds,n):
+    """Exact log-linear algebra for pure product conditions. Returns degree-two product
+    equalities lying in the rational row span of input prod/prod3 equations."""
+    import sympy as sp
+    V=VALL[:n];segs=[''.join(V[i] for i in x) for x in combinations(range(n),2)]
+    ix={s:i for i,s in enumerate(segs)};rows=[]
+    def addterm(row,sgn,s):row[ix[canonical_seg(*s)]]+=sgn
+    for c in scanconds:
+        if c[0]=='prod':
+            row=[0]*len(segs);addterm(row,1,c[1]);addterm(row,1,c[2]);addterm(row,-1,c[3]);addterm(row,-1,c[4]);rows.append(row)
+        elif c[0]=='prod3':
+            row=[0]*len(segs);addterm(row,1,c[1]);addterm(row,1,c[2]);addterm(row,1,c[3]);addterm(row,-1,c[4]);addterm(row,-1,c[5]);addterm(row,-1,c[6]);rows.append(row)
+    if not rows:return set()
+    M=sp.Matrix(rows);ns=M.nullspace()
+    if not ns:return set()
+    # scale every rational null vector to integers exactly
+    nsi=[]
+    for nv in ns:
+        den=1
+        for x in nv:den=sp.lcm(den,sp.denom(x))
+        nsi.append(np.array([int(x*den) for x in nv],dtype=np.int64))
+    mons=[]
+    for a,b in combinations(segs,2):mons.append((a,b))
+    for a in segs:mons.append((a,a))
+    E=np.zeros((len(mons),len(segs)),dtype=np.int64)
+    for k,mon in enumerate(mons):E[k,ix[mon[0]]]+=1;E[k,ix[mon[1]]]+=1
+    out=set()
+    for i,j in combinations(range(len(mons)),2):
+        v=E[i]-E[j]
+        if all(int(v@nv)==0 for nv in nsi):out.add(tuple(sorted([mons[i],mons[j]])))
+    return out
+
+
 def multiplicative_linear_eq_trivial(scanconds,hit,n):
     """Linear algebra over product monomials: if ZX-ZY is in the span of input/Ptolemy
     product equations, cancelling nonzero Z proves X=Y. Detects one-step Ptolemy subtraction."""
@@ -2364,6 +2397,25 @@ def multiplicative_linear_eq_trivial(scanconds,hit,n):
         if len(vec)!=M.cols:continue
         if M.vstack(M,sp.Matrix([vec])).rank()==base:return True
     return False
+
+
+def cyclic_equal_chord_anglekeys(cycquads,inputkeys,n):
+    """Equal chords in an explicit cyclic quadruple imply equal adjacent inscribed angles
+    when both are viewed from the fourth point of the quadruple. In convex position those
+    angles are adjacent parts of one angle, so the supplementary alternative is impossible."""
+    out=set()
+    for q in cycquads:
+        qs=list(q)
+        for v in qs:
+            rem=[x for x in qs if x!=v]
+            for (a,b),(c,d) in [((rem[0],rem[1]),(rem[1],rem[2]))]:
+                s1=canonical_seg(a,b);s2=canonical_seg(c,d)
+                if canonical_seg(*s1)==canonical_seg(*s2):continue
+                key=tuple(sorted([s1,s2]))
+                if key in inputkeys:
+                    a1=canonical_angle(a+v+b);a2=canonical_angle(c+v+d)
+                    if a1!=a2:out.add(tuple(sorted([a1,a2])))
+    return out
 
 
 def cyclic_inscribed_chord_equalities(cycquads,inputanglekeys,n):
@@ -2479,10 +2531,16 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         if chordseqs:
             for ep in sorted(chordseqs):scanconds.append(('eq',ep[0],ep[1]))
             scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(scanconds,n)
+        chordangkeys=cyclic_equal_chord_anglekeys(basequads,scaninputkeys,n)
+        if chordangkeys:
+            for ak in sorted(chordangkeys):scanconds.append(('ang',ak[0],ak[1]))
+            scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(scanconds,n)
+        for m1,m2 in sorted(pure_multiplicative_log_equalities(scanconds,n)):
+            scanconds.append(('prod',m1[0],m1[1],m2[0],m2[1]))
         if scantrivialquads-basequads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads-basequads),flush=True);continue
         vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst]
         vcommon=set.intersection(*vworlds)
-        inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},scaninputkeys)
+        inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in scanconds if c[0]=='prod'},scaninputkeys)
         inputsumkeys={canon_sum_key((tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))),scaninputkeys) for c in conds if c[0]=='sum'}
         inputsumkeys={tuple(sorted(x)) for x in inputsumkeys}
         inputareakeys={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='area'}

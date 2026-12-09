@@ -741,10 +741,17 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
             for ep in sorted(chordseqs):scanconds.append(('eq',ep[0],ep[1]))
             scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(scanconds,n)
             scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=augment_cyc_filters(augconds,scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads)
+        chordangkeys=gpu_miner.cyclic_equal_chord_anglekeys(basequads,scaninputkeys,n)
+        if chordangkeys:
+            for ak in sorted(chordangkeys):scanconds.append(('ang',ak[0],ak[1]))
+            scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(scanconds,n)
+            scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=augment_cyc_filters(augconds,scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads)
+        for m1,m2 in sorted(gpu_miner.pure_multiplicative_log_equalities(scanconds,n)):
+            scanconds.append(('prod',m1[0],m1[1],m2[0],m2[1]))
         if scantrivialquads-basequads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads-basequads),flush=True);continue
         if trivialquads-basequads:print(tag,'cyclic-input-trivial',sorted(trivialquads-basequads),flush=True);continue
         vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst];vcommon=set.intersection(*vworlds)
-        inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},scaninputkeys)
+        inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in scanconds if c[0]=='prod'},scaninputkeys)
         inputsumkeys={tuple(sorted(gpu_miner.canon_sum_key((tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))),scaninputkeys))) for c in conds if c[0]=='sum'}
         inputareakeys={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='area'}
         inputprod3keys={gpu_miner.canon_prod3_key((c[1],c[2],c[3]),(c[4],c[5],c[6]),scaninputkeys) for c in conds if c[0]=='prod3'}
