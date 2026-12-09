@@ -2562,3 +2562,14 @@ These were significant structural artifacts: in tangential lanes, angle-bisector
 
 - **Kill pattern: equal inscribed angles imply equal chords.** `g6w73-f14`: in cyclic `ABCD`, input `∠ABD=∠CAD` immediately gives chords `AD=CD`; then `BD` bisects `∠ABC` in two lines. `g6w73-f17`: in cyclic `BCDE`, `∠BEC=∠BDE` gives `BC=BE`, so `BD` bisects `∠CDE`. Both dead. Added closure inferring segment equalities from equal inscribed angles in explicit cyclic quadruples.
 - **Scanner upgrade:** constructed line intersections are now tested for lying on circumcircles of vertex triples (`xoncirc`). This turns hidden-cyclicity structure into a first-class scan target rather than allowing it to masquerade as radius perpendicularity. Validation support and priority were added. These hits will still require the usual input-triviality and short-angle-chase kills.
+
+### 09:45-10:05 AEDT — soundness correction: cyclic diagonal angles are supplementary
+
+While implementing the supervisor's hidden-cyclicity prefilter, a serious scanner bug surfaced: the cyclic same-chord closure had been expanded to all six chords, but for diagonal chords of a convex cyclic quadruple the two inscribed angles are **supplementary**, not equal. Treating them as equal was unsound and could falsely discard genuine hits. The equality closure is now restricted to side chords whose opposite vertices really do lie on the same arc. A separate supplementary-angle closure was introduced for diagonal chords.
+
+New machinery:
+- cyclic diagonal supplementary pairs (`cyc_quad_suppkeys_gpu`);
+- transitive equality/supplementarity closure;
+- static reduction of `X=(ab)∩(cd)` lying on circle `UVW` to an equality/supplementarity angle chase whenever the triangle contains one endpoint from each parent line. Such `xoncirc` hits are rejected as disguised input cyclicity.
+
+This correction invalidates some earlier overaggressive “barren” classifications. Those lanes are being rescanning with sound closure. No clean survivor.

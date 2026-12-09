@@ -494,8 +494,11 @@ def vprod_similarity_trivial(hit,simaps):
     return False
 
 def cyc_quad_anglekeys_gpu(quad):
+    """Unoriented same-chord angle equalities in a cyclically ordered quadruple.
+    Only side chords force equality; diagonal-chord angles are supplementary in convex position."""
     q=list(quad);out=set()
-    for a,b in combinations(q,2):
+    for i in range(4):
+        a,b=q[i],q[(i+1)%4]
         oth=[x for x in q if x not in (a,b)]
         aa=canonical_angle(a+oth[0]+b);bb=canonical_angle(a+oth[1]+b)
         if aa!=bb:out.add(tuple(sorted([aa,bb])))
@@ -2173,6 +2176,72 @@ def cyclic_center_trivial(hit,basequads,conds,n):
     return False
 
 
+def cyc_quad_suppkeys_gpu(quad):
+    """Unoriented supplementary same-chord angle pairs for diagonal chords of a cyclically ordered quadruple."""
+    q=list(quad);out=set()
+    for i,j in [(0,2),(1,3)]:
+        a,b=q[i],q[j]
+        oth=[x for x in q if x not in (a,b)]
+        aa=canonical_angle(a+oth[0]+b);bb=canonical_angle(a+oth[1]+b)
+        if aa!=bb:out.add(tuple(sorted([aa,bb])))
+    return out
+
+def angle_eq_supp_closure(eqkeys,suppseeds):
+    """Small transitive equality/supplementarity closure for unoriented angles."""
+    angles=set()
+    for a,b in list(eqkeys)+list(suppseeds):angles.add(a);angles.add(b)
+    parent={x:x for x in angles}
+    def find(x):
+        parent.setdefault(x,x)
+        while parent[x]!=x:parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb:parent[rb]=ra
+    for a,b in eqkeys:union(a,b)
+    changed=True
+    while changed:
+        changed=False
+        sp=set()
+        for a,b in suppseeds:
+            ra,rb=find(a),find(b)
+            if ra!=rb:sp.add(tuple(sorted([ra,rb])))
+        by={}
+        for a,b in sp:
+            by.setdefault(a,set()).add(b);by.setdefault(b,set()).add(a)
+        for x,ys in list(by.items()):
+            for y,z in combinations(sorted(ys),2):
+                if find(y)!=find(z):union(y,z);changed=True
+        suppseeds=sp
+    supp=set()
+    for a,b in suppseeds:
+        ra,rb=find(a),find(b)
+        if ra!=rb:supp.add(tuple(sorted([ra,rb])))
+    return find,supp
+
+def xoncirc_angle_chase_trivial(hit,anglefind,suppkeys):
+    """X=(ab)∩(cd) lying on circle UVW often restates supplementarity/equality of the two
+    polygon angles obtained by replacing X with the other endpoint of each parent line."""
+    if hit[0]!='xoncirc':return False
+    pr=parse_xobject(hit[1])
+    if not pr:return False
+    l1,l2=pr;T=hit[2]
+    for la,lb in [(l1,l2),(l2,l1)]:
+        ua=[x for x in T if x in la];vb=[x for x in T if x in lb]
+        if len(ua)!=1 or len(vb)!=1:continue
+        u,v=ua[0],vb[0]
+        rem=[x for x in T if x not in (u,v)]
+        if len(rem)!=1:continue
+        w=rem[0]
+        ou=la[0] if la[1]==u else la[1]
+        ov=lb[0] if lb[1]==v else lb[1]
+        av=canonical_angle(ov+v+w)   # angle XVW with X replaced along line lb
+        au=canonical_angle(w+u+ou)   # angle WUX with X replaced along line la
+        if anglefind(av)==anglefind(au):return True
+        if tuple(sorted([anglefind(av),anglefind(au)])) in suppkeys:return True
+    return False
+
+
 def cyclic_inscribed_chord_equalities(cycquads,inputanglekeys,n):
     """Equal Euclidean inscribed angles in one cyclic quadruple subtend equal chords.
     This is rigorous even across supplementary arcs because chord length is 2R sin(angle)."""
@@ -2307,7 +2376,11 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         xmap=isosceles_x_map(scaninputanglekeys)
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
         xoncirc=persistent_x_on_vertex_circles(inst,n)
-        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not radius_after_hidden_cyclicity_trivial(h,xoncirc)}
+        suppseeds=set()
+        for c0 in conds:
+            if c0[0]=='cyc4':suppseeds |= cyc_quad_suppkeys_gpu(c0[1])
+        anglefind,angsuppkeys=angle_eq_supp_closure(scaninputanglekeys,suppseeds)
+        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not radius_after_hidden_cyclicity_trivial(h,xoncirc) and not xoncirc_angle_chase_trivial(h,anglefind,angsuppkeys)}
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue

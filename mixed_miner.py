@@ -269,9 +269,11 @@ def cyclic_opposite_res(P,quad):
     return 0.0
 
 def cyc_quad_anglekeys(quad):
-    """Input-trivial same-chord angle equalities in a cyclically ordered quadruple."""
+    """Unoriented same-chord angle equalities in a cyclically ordered quadruple.
+    Only side chords force equality; diagonal-chord angles are supplementary in convex position."""
     q=list(quad);out=set()
-    for a,b in combinations(q,2):
+    for i in range(4):
+        a,b=q[i],q[(i+1)%4]
         oth=[x for x in q if x not in (a,b)]
         aa=canonical_angle(a+oth[0]+b);bb=canonical_angle(a+oth[1]+b)
         if aa!=bb:out.add(tuple(sorted([aa,bb])))
@@ -624,7 +626,11 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         xmap=isosceles_x_map(scaninputanglekeys)
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
         xoncirc=gpu_miner.persistent_x_on_vertex_circles(inst,n)
-        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not incenter_bisector_input_trivial(h,scaninputanglekeys,n,scanconds) and not gpu_miner.radius_after_hidden_cyclicity_trivial(h,xoncirc)}
+        suppseeds=set()
+        for c0 in conds:
+            if c0[0]=='cyc4':suppseeds |= gpu_miner.cyc_quad_suppkeys_gpu(c0[1])
+        anglefind,angsuppkeys=gpu_miner.angle_eq_supp_closure(scaninputanglekeys,suppseeds)
+        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap) and not incenter_bisector_input_trivial(h,scaninputanglekeys,n,scanconds) and not gpu_miner.radius_after_hidden_cyclicity_trivial(h,xoncirc) and not gpu_miner.xoncirc_angle_chase_trivial(h,anglefind,angsuppkeys)}
         ocommon={h for h in ocommon if not tangential_universal(h,n)[0] and not brianchon_angle_transfer(h,scaninputanglekeys,n)}
         vcommon={h for h in vcommon if not gpu_miner.side_angle_collinearity_trivial(scanconds,h,n) and not gpu_miner.supplementary_chord_concyc_trivial(scanconds,h,n) and not gpu_miner.hidden_parallel_scan_trivial(scanconds,h,n) and not veq_sum_trivial(h,scanconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not tangential_additive_trivial(scanconds,h,n) and not gpu_miner.additive_area_trivial(scanconds,h,n)}
         if sum_difference_collapse(scanconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
