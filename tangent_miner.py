@@ -316,7 +316,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and (gpu_miner.input_implies_angle_equality(conds,h[1],h[2]) or gpu_miner.fan_angle_linear_trivial(conds,h[1],h[2],n))) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not gpu_miner.area_angle_product_trivial(augconds,h,n) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not tangential_side_angle_trivial(conds,h,n) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_product_trivial(augconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(augconds,h,scaninputkeys) and not gpu_miner.additive_area_trivial(augconds,h,n)}
         ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,augconds)}
         ocommon={h for h in ocommon if not (h[0]=='pencil' and all(x.startswith('g') for x in h[1].split(',')))}
-        ocommon={h for h in ocommon if not gpu_miner.linecoin_bisector_input(h,conds) and not gpu_miner.circumcenter_pencil_trivial(augconds,h,n)}
+        ocommon={h for h in ocommon if not gpu_miner.linecoin_bisector_input(h,conds) and not gpu_miner.circumcenter_pencil_trivial(augconds,h,n) and not gpu_miner.circumcenter_chord_collinearity_trivial(h)}
         univI=random_tangential_universal_i(n)
         ocommon={h for h in ocommon if not ('I' in str(h) and h in univI)}
         if len(ocommon)>100:print(tag,'object-explosion',len(ocommon),flush=True);continue

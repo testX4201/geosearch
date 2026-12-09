@@ -1,0 +1,480 @@
+"""GPU miner for mixed tangential/cyclic pentagons and hexagons.
+
+The polygon is tangential to a unit incircle and one selected vertex quadruple is cyclic.
+This creates genuinely coupled incircle/circumcircle algebra rather than a bicentric polygon."""
+
+import sys,time
+import numpy as np
+import torch
+from itertools import combinations
+from scipy.optimize import least_squares
+from miner3 import convex_hull_order,degenerate,symmetry_axis,scan3_fast,vertex_relations
+import gpu_miner
+from gpu_miner import (VALL,canonical_angle,canonical_seg,greedy_diverse,input_keys_and_filters,
+                       canon_products,prodkey4,vertex_angle_concyc,vertex_product_relations,
+                       isosceles_x_map,object_hit_input_trivial,line_hit_input_trivial,
+                       veq_sum_trivial,circumcenter_vertex_coincidences,hit_uses_center_coincidence,sum_difference_collapse,aa_similarity_maps,vprod_similarity_trivial)
+from universal_controls import tangential_universal
+
+def tpoints_torch(z,n):
+    zero=z.sum()*0.0;one=zero+1.0
+    logits=torch.cat([z.new_zeros(1),z])
+    weights=torch.softmax(logits,dim=0)
+    gaps=weights*(2*np.pi)
+    cum=torch.cumsum(gaps,dim=0)
+    th=torch.cat([z.new_zeros(1),cum[:-1]])
+    pts=[]
+    for i in range(n):
+        t1=th[(i-1)%n];t2=th[i]
+        n1=torch.stack([torch.cos(t1),torch.sin(t1)])
+        n2=torch.stack([torch.cos(t2),torch.sin(t2)])
+        det=torch.sin(t2-t1).clamp(min=1e-8)
+        x=(torch.sin(t2)-torch.sin(t1))/det
+        y=(torch.cos(t1)-torch.cos(t2))/det
+        pts.append(torch.stack([x,y]))
+    return torch.stack(pts)
+
+def make_tresid_torch(conds,n):
+    def resid(z):
+        P=tpoints_torch(z,n)
+        V=VALL[:n]
+        def sv(s):return P[V.index(s[0])]-P[V.index(s[1])]
+        def acosang(t):
+            b=V.index(t[1]);v1=P[V.index(t[0])]-P[b];v2=P[V.index(t[2])]-P[b]
+            return (v1@v2)/torch.sqrt((v1@v1)*(v2@v2)+1e-30)
+        rs=[]
+        for c in conds:
+            if c[0]=='eq':
+                v1=sv(c[1]);v2=sv(c[2]);rs.append((v1*v1).sum()-(v2*v2).sum())
+            elif c[0]=='para':
+                v1=sv(c[1]);v2=sv(c[2]);rs.append(v1[0]*v2[1]-v1[1]*v2[0])
+            elif c[0]=='perp':
+                rs.append((sv(c[1])*sv(c[2])).sum())
+            elif c[0]=='area':
+                def ar(t):
+                    a=P[V.index(t[0])];b=P[V.index(t[1])];d=P[V.index(t[2])]
+                    return ((b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]))/2
+                rs.append(ar(c[1])**2-ar(c[2])**2)
+            elif c[0]=='areasum':
+                def ar(t):
+                    a=P[V.index(t[0])];b=P[V.index(t[1])];d=P[V.index(t[2])]
+                    return ((b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]))/2
+                rs.append(ar(c[1])+ar(c[2])-ar(c[3])-ar(c[4]))
+            elif c[0]=='ang':
+                rs.append(acosang(c[1])-acosang(c[2]))
+            elif c[0]=='ang2':
+                rs.append(torch.sqrt((1+acosang(c[1]))/2+1e-30)-acosang(c[2]))
+            elif c[0]=='prod':
+                def ln(s):
+                    v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
+                rs.append(ln(c[1])*ln(c[2])-ln(c[3])*ln(c[4]))
+            elif c[0]=='prod3':
+                def ln(s):
+                    v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
+                rs.append(ln(c[1])*ln(c[2])*ln(c[3])-ln(c[4])*ln(c[5])*ln(c[6]))
+            elif c[0]=='ptol':
+                def ln(s):
+                    v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
+                rs.append(ln(c[1])*ln(c[2])+ln(c[3])*ln(c[4])-ln(c[5])*ln(c[6]))
+            elif c[0]=='sum':
+                def ln(s):
+                    v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
+                rs.append(ln(c[1])+ln(c[2])-ln(c[3])-ln(c[4]))
+        return torch.stack(rs)
+    return resid
+
+def lm_tsolve(conds,n,z0,iters=24):
+    batch,nvar=z0.shape
+    fres=make_tresid_torch(conds,n)
+    z=z0.detach().clone();lam=torch.full((batch,),3e-2,dtype=z.dtype,device=z.device)
+    eye=torch.eye(nvar,dtype=z.dtype,device=z.device)[None]
+    jacsingle=torch.func.jacrev(fres)
+    for _ in range(iters):
+        R=torch.vmap(fres)(z);loss=(R*R).sum(1)
+        J=torch.vmap(jacsingle)(z)
+        JTJ=torch.einsum('bki,bkj->bij',J,J)+lam[:,None,None]*eye
+        rhs=torch.einsum('bki,bk->bi',J,R)
+        try:delta=torch.linalg.solve(JTJ,rhs)
+        except Exception:delta=torch.linalg.lstsq(JTJ,rhs[:,:,None]).solution[:,:,0]
+        zn=z-delta;Rn=torch.vmap(fres)(zn);ln=(Rn*Rn).sum(1)
+        acc=(ln<loss)&torch.isfinite(ln)
+        z=torch.where(acc[:,None],zn,z);lam=torch.where(acc,lam*0.35,lam*12).clamp(1e-11,1e8)
+    R=torch.vmap(fres)(z)
+    return z,torch.abs(R).max(1).values
+
+def seeds_tangent(batch,n,rng,device):
+    out=[]
+    for _ in range(batch):
+        out.append(rng.normal(0,0.45,n-1))
+    return torch.tensor(np.array(out),dtype=torch.float64,device=device)
+
+def tpoints_np(z,n):
+    logits=np.r_[0.0,z]
+    weights=np.exp(logits-logits.max());weights=weights/weights.sum()
+    gaps=weights*(2*np.pi)
+    th=np.r_[0.0,np.cumsum(gaps)[:-1]]
+    pts=[]
+    for i in range(n):
+        n1=np.array([np.cos(th[(i-1)%n]),np.sin(th[(i-1)%n])])
+        n2=np.array([np.cos(th[i]),np.sin(th[i])])
+        try:pts.append(np.linalg.solve(np.array([n1,n2]),np.ones(2)))
+        except Exception:return None
+    return np.array(pts)
+
+def cpu_tresid_z(z,conds,n):
+    P=tpoints_np(z,n)
+    if P is None:return np.ones(len(conds))*100
+    return gpu_miner.cpu_resid(P,conds)
+
+def refine_tangent(z0,conds,n):
+    try:
+        sol=least_squares(lambda z:cpu_tresid_z(z,conds,n),z0,method='trf',max_nfev=400,xtol=1e-13,ftol=1e-13,gtol=1e-13)
+        P=tpoints_np(sol.x,n)
+        if P is not None and np.abs(cpu_tresid_z(sol.x,conds,n)).max()<1e-10:return P
+    except Exception:pass
+    return None
+
+
+def scan_tangent_incenter(P,n,extraobjs=None):
+    """Scan relations involving the tangential polygon's incenter I (the unit-circle center).
+    This is a genuine geometric object of the tangential configuration, not a coordinate artifact."""
+    from miner3 import buildX,coll3,circle3
+    V=VALL[:n]
+    Xs,_=buildX(P,n)
+    I=np.zeros(2)
+    objs=list(Xs.items())+list((extraobjs or {}).items())
+    out=set()
+    segs=[''.join(V[i] for i in x) for x in combinations(range(n),2)]
+    def pt(ch):return P[V.index(ch)]
+    # I on diagonals/connector lines (sides are impossible for a nondegenerate incircle, but harmless)
+    for sg in segs:
+        a,b=pt(sg[0]),pt(sg[1])
+        if np.linalg.norm(b-a)>0.05 and abs(coll3(a,b,I))<1e-9:
+            out.add(('on','I',sg))
+    # I paired with constructed objects: perpendicular/parallel connectors and concyclicity
+    for nm,x in objs:
+        if np.linalg.norm(x-I)<0.03:continue
+        u=x-I
+        for sg in segs:
+            w=pt(sg[1])-pt(sg[0])
+            if np.linalg.norm(w)<0.05:continue
+            if abs(np.cross(u,w))<1e-9:out.add(('para','I,'+nm,sg))
+            elif abs(u@w)<1e-9:out.add(('perp','I,'+nm,sg))
+        for i,j in combinations(range(n),2):
+            if min(np.linalg.norm(I-P[i]),np.linalg.norm(I-P[j]),np.linalg.norm(x-P[i]),np.linalg.norm(x-P[j]))<0.03:continue
+            cc,r=circle3(P[i],P[j],I)
+            if cc is None or r<0.03 or r>200:continue
+            if abs(np.linalg.norm(x-cc)-r)<1e-9*max(1.0,r):
+                out.add(('concyc','I,'+nm,V[i]+V[j]))
+    # collinearities of I with pairs of constructed centers/intersections
+    for (n1,x1),(n2,x2) in combinations(objs,2):
+        if min(np.linalg.norm(x1-I),np.linalg.norm(x2-I),np.linalg.norm(x1-x2))<0.025:continue
+        if abs(coll3(I,x1,x2))<1e-9:
+            out.add(('coll3','I',n1,n2))
+    return out
+
+
+def mixed_center_trivial(hit,basequads,n):
+    """Trivialities caused by circumcenter perpendicular bisectors. Triangle centers inside
+    the input cyclic quadruple coincide with its center; centers whose effective equidistant
+    vertex sets share a chord lie on that chord's perpendicular bisector."""
+    if not basequads:return False
+    def eff(nm):
+        if not nm.startswith('O') or len(nm)<4:return None
+        vs=set(nm[1:])
+        for q in basequads:
+            qs=set(q)
+            if len(vs)==3 and vs<qs:return qs
+        return vs
+    fields=[]
+    if len(hit)>1:fields += str(hit[1]).split(',')
+    if hit[0]=='coll3':fields += list(hit[1:])
+    effs={x:eff(x) for x in fields if eff(x) is not None}
+    vals=list(effs.values())
+    for a,b in combinations(range(len(vals)),2):
+        if vals[a]==vals[b]:return True
+    if hit[0]=='coll3':
+        es=[eff(x) for x in hit[1:] if eff(x) is not None]
+        if len(es)==3:
+            common=es[0]&es[1]&es[2]
+            if len(common)>=2:return True
+    if hit[0] in ('perp','para') and len(hit)>2 and ',' in str(hit[1]):
+        n1,n2=str(hit[1]).split(',')[:2]
+        e1,e2=eff(n1),eff(n2)
+        if e1 is not None and e2 is not None:
+            common=e1&e2
+            if len(common)>=2 and set(hit[2])<=common:return True
+    return False
+
+def scan_mixed_incenter(P,n,conds):
+    from miner3 import circle3
+    extra={}
+    for c in conds:
+        if c[0]!='cyc4':continue
+        q=c[1];V=VALL[:n]
+        try:
+            cc,r=circle3(P[V.index(q[0])],P[V.index(q[1])],P[V.index(q[2])])
+            if cc is not None and np.isfinite(cc).all():extra['O'+q]=cc
+        except Exception:pass
+    return scan_tangent_incenter(P,n,extra)
+
+
+def random_tangential_universal_i(n,seed=447,count=5):
+    """Hits involving I that already hold on unconstrained random tangential polygons are
+    classical/universal tangential-structure theorems, not conditional candidates."""
+    rng=np.random.RandomState(seed+n*31)
+    worlds=[]
+    tries=0
+    while len(worlds)<count and tries<100:
+        tries+=1
+        z=rng.normal(0,0.65,n-1)
+        P=tpoints_np(z,n)
+        if P is not None and convex_hull_order(P,n) and not degenerate(P,n):
+            worlds.append(scan_tangent_incenter(P,n))
+    if len(worlds)<count:return set()
+    return set.intersection(*worlds)
+
+
+def cyclic_opposite_res(P,quad):
+    V=VALL[:n] if False else None
+    # helper unused; torch/numpy implementations below inline vertex lookup
+    return 0.0
+
+def cyc_quad_anglekeys(quad):
+    """Input-trivial same-side chord angle equalities in a cyclically ordered quadruple."""
+    q=list(quad);out=set()
+    for i in range(4):
+        a,b=q[i],q[(i+1)%4]
+        oth=[x for x in q if x not in (a,b)]
+        if len(oth)==2:
+            aa=canonical_angle(a+oth[0]+b);bb=canonical_angle(a+oth[1]+b)
+            if aa!=bb:out.add(tuple(sorted([aa,bb])))
+    return out
+
+def augment_cyc_filters(conds,inputkeys,inputanglekeys,eqclasses,trivialquads):
+    inputkeys=set(inputkeys);inputanglekeys=set(inputanglekeys);trivialquads=set(trivialquads)
+    for c in conds:
+        if c[0]=='cyc4':
+            qname=''.join(sorted(c[1]));trivialquads.add(qname)
+            inputanglekeys |= cyc_quad_anglekeys(c[1])
+    return inputkeys,inputanglekeys,eqclasses,trivialquads
+
+def brianchon_opposite_quad(quad,n):
+    """Endpoint set of two main diagonals of a tangential hexagon. If cyclic, Brianchon
+    gives an immediate equal-power/radical-axis collapse."""
+    if n!=6:return False
+    return ''.join(sorted(quad)) in {'ABDE','ACDF','BCEF'}
+
+
+def rand_mixed_conds(rng,n,k):
+    if k<1 or (k==2):return None
+    V=VALL[:n]
+    for _ in range(250):
+        ids=sorted(rng.choice(len(V),size=4,replace=False).tolist())
+        quad=''.join(V[int(i)] for i in ids)
+        if brianchon_opposite_quad(quad,n):continue
+        if k==1:return [('cyc4',quad)]
+        extra=gpu_miner.rand_gpu_conds(rng,n,k-1)
+        if extra is None:continue
+        if any(c[0]=='para' for c in extra):continue
+        # mixed circle coupling is already strong; avoid multiple rigid length equalities
+        if sum(c[0]=='eq' for c in extra)>1:continue
+        conds=[('cyc4',quad)]+list(extra)
+        usedv=set(quad)
+        for c in extra:
+            for x in c[1:]:
+                if isinstance(x,str):usedv.update(x)
+        if len(usedv)<n:continue
+        if gpu_miner.angle_fan_decoys(conds,n):continue
+        return conds
+    return None
+
+# Override the tangent residual builders used by lm_tsolve/refine_tangent in this module.
+_orig_make_tresid_torch=make_tresid_torch
+
+def make_tresid_torch(conds,n):
+    base=[c for c in conds if c[0]!='cyc4']
+    basef=_orig_make_tresid_torch(base,n) if base else None
+    def resid(z):
+        P=tpoints_torch(z,n);V=VALL[:n]
+        def acosang(t):
+            b=V.index(t[1]);v1=P[V.index(t[0])]-P[b];v2=P[V.index(t[2])]-P[b]
+            return (v1@v2)/torch.sqrt((v1@v1)*(v2@v2)+1e-30)
+        rs=[]
+        if basef is not None:rs.append(basef(z))
+        for c in conds:
+            if c[0]=='cyc4':
+                q=c[1]
+                # opposite angles supplementary in hull-order cyclic quadruple q0,q1,q2,q3
+                rs.append((acosang(q[0]+q[1]+q[2])+acosang(q[2]+q[3]+q[0])).reshape(1))
+        return torch.cat(rs) if rs else torch.zeros(0,dtype=z.dtype,device=z.device)
+    return resid
+
+_orig_cpu_tresid_z=cpu_tresid_z
+
+def cpu_tresid_z(z,conds,n):
+    P=tpoints_np(z,n)
+    if P is None:return np.ones(len(conds))*100
+    base=[c for c in conds if c[0]!='cyc4']
+    rr=list(gpu_miner.cpu_resid(P,base)) if base else []
+    V=VALL[:n]
+    def acosang(t):
+        b=V.index(t[1]);v1=P[V.index(t[0])]-P[b];v2=P[V.index(t[2])]-P[b]
+        return (v1@v2)/np.sqrt((v1@v1)*(v2@v2))
+    for c in conds:
+        if c[0]=='cyc4':
+            q=c[1];rr.append(acosang(q[0]+q[1]+q[2])+acosang(q[2]+q[3]+q[0]))
+    return np.array(rr)
+
+
+def brianchon_angle_transfer(hit,inputanglekeys,n):
+    """Tangential-hexagon Brianchon tautology: main diagonal intersections are one point.
+    Concyclicity then often restates an input angle equality after replacing X by the third diagonal."""
+    if n!=6 or hit[0]!='concyc' or not inputanglekeys:return False
+    objs=hit[1].split(',')
+    if len(objs)!=2:return False
+    bnames={'XADBE','XADCF','XBECF'}
+    x1,x2=objs;l1=gpu_miner.parse_xobject(x1);l2=gpu_miner.parse_xobject(x2)
+    if l1 is None or l2 is None:return False
+    if x1 in bnames:l1=list(l1)+['AD','BE','CF']
+    if x2 in bnames:l2=list(l2)+['AD','BE','CF']
+    if x1 not in bnames and x2 not in bnames:return False
+    seg=hit[2]
+    if len(seg)!=2:return False
+    u,v=seg[0],seg[1]
+    for uu,vv in [(u,v),(v,u)]:
+        for i in range(len(l1)):
+            for j in range(len(l2)):
+                if uu not in l1[i] or uu not in l2[j]:continue
+                # choose a possibly different line through the other chord endpoint in each object
+                for ii in range(len(l1)):
+                    for jj in range(len(l2)):
+                        if vv not in l1[ii] or vv not in l2[jj]:continue
+                        def other(line,p):return line[0] if line[1]==p else line[1]
+                        a1=gpu_miner.canonical_angle(other(l1[i],uu)+uu+other(l2[j],uu))
+                        a2=gpu_miner.canonical_angle(other(l1[ii],vv)+vv+other(l2[jj],vv))
+                        if tuple(sorted([a1,a2])) in inputanglekeys:return True
+    return False
+
+def adjacent_side_eq(conds,n):
+    V='ABCDEF'[:n];sides={tuple(sorted((V[i],V[(i+1)%n]))) for i in range(n)}
+    for c in conds:
+        if c[0]=='eq' and tuple(sorted(c[1])) in sides and tuple(sorted(c[2])) in sides and set(c[1])&set(c[2]):return True
+    return False
+
+
+def tangential_side_angle_trivial(conds,hit,n):
+    """In a tangential polygon, equality of two adjacent sides sharing X cancels the X tangent
+    length and forces the interior angles at the other endpoints to be equal."""
+    if hit[0]!='vang':return False
+    centers={hit[1][1],hit[2][1]}
+    V='ABCDEF'[:n]
+    sides={canonical_seg(V[i],V[(i+1)%n]) for i in range(n)}
+    for c in conds:
+        if c[0]!='eq':continue
+        s1,s2=canonical_seg(*c[1]),canonical_seg(*c[2])
+        if s1 not in sides or s2 not in sides:continue
+        common=set(s1)&set(s2)
+        if len(common)!=1:continue
+        ends=(set(s1)|set(s2))-common
+        if len(ends)==2 and set(ends)==centers:return True
+    return False
+
+
+def tangential_worker(wid,n,nfams,k,seed,batch=512):
+    rng=np.random.RandomState(seed+wid*9173);device='cuda' if torch.cuda.is_available() else 'cpu'
+    for f in range(nfams):
+        conds=rand_mixed_conds(rng,n,k)
+        if conds is None:continue
+        # tangential polygons are already metrically constrained; pure parallel conditions overcollapse
+        if any(c[0]=='para' for c in conds):continue
+        if adjacent_side_eq(conds,n):continue
+        if any(c[0]=='areasum' and gpu_miner.universal_area_relation([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)],n) for c in conds):continue
+        tag='mxw%d-f%d-n%d'%(wid,f,n)
+        if any(gpu_miner.hidden_parallel_areasum(c,n) is not None for c in conds):print(tag,'hidden-parallel-areasum',flush=True);continue
+        if any(gpu_miner.affine_rank2_areasum(c,n) for c in conds):print(tag,'affine-rank2-areasum',flush=True);continue
+        try:
+            z0=seeds_tangent(batch,n,rng,device)
+            z,mx=lm_tsolve(conds,n,z0)
+            good=(mx<2e-7).detach().cpu().numpy();zz=z.detach().cpu().numpy();raw=[]
+            for q in np.where(good)[0]:
+                P0=tpoints_np(zz[q],n)
+                if P0 is None or not np.isfinite(P0).all():continue
+                # normalize affine position only for scan readability (rotation/translation invariant)
+                if not convex_hull_order(P0,n) or degenerate(P0,n):continue
+                if min(np.linalg.norm(P0[i]-P0[j]) for i in range(n) for j in range(i+1,n))<0.08:continue
+                if np.linalg.norm(P0).max()>80:continue
+                raw.append(P0)
+                if len(raw)>=60:break
+            cands=[]
+            for P0 in greedy_diverse(raw,12):
+                # nearest angular seed is not recovered from P; use original z row
+                pass
+            # refine using z rows matched to accepted raw order
+            cands=[]
+            for q in np.where(good)[0]:
+                P0=tpoints_np(zz[q],n)
+                if P0 is None or not any(np.linalg.norm(P0.flatten()-R.flatten())<1e-9 for R in raw):continue
+                P=refine_tangent(zz[q],conds,n)
+                if P is not None and convex_hull_order(P,n) and not degenerate(P,n):cands.append(P)
+                if len(greedy_diverse(cands,8))>=8 and len(cands)>12:break
+            inst=greedy_diverse(cands,8)
+        except Exception as ex:
+            print(tag,'gpu-error',repr(ex),flush=True);continue
+        if len(inst)<8:
+            print(tag,'underdet',len(inst),flush=True);continue
+        symct=sum(1 for P in inst if symmetry_axis(P,n))
+        if symct>=len(inst)-1:print(tag,'symmetric-degenerate',flush=True);continue
+        inputkeys,inputanglekeys,eqclasses,trivialquads=input_keys_and_filters(conds,n)
+        inputkeys,inputanglekeys,eqclasses,trivialquads=augment_cyc_filters(conds,inputkeys,inputanglekeys,eqclasses,trivialquads)
+        basequads={"".join(sorted(c[1])) for c in conds if c[0]=="cyc4"}
+        impeq,augconds=gpu_miner.implied_equalities_metric(conds,n)
+        scanconds=list(augconds)
+        for c0 in conds:
+            if c0[0]=='cyc4':
+                for ak in sorted(cyc_quad_anglekeys(c0[1])):scanconds.append(('ang',ak[0],ak[1]))
+        axes=gpu_miner.forced_reflection_axes(augconds,n)
+        if axes:print(tag,'forced-reflection-axis',axes,flush=True);continue
+        eqtris=gpu_miner.forced_equilateral_triangles(augconds,n)
+        if eqtris:print(tag,'forced-equilateral',eqtris,flush=True);continue
+        if gpu_miner.equal_side_chain_trivial(augconds,n):print(tag,'equal-side-chain-collapse',flush=True);continue
+        if gpu_miner.equichain_product_trivial(augconds,n):print(tag,'equichain-product-collapse',flush=True);continue
+        scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(scanconds,n)
+        scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=augment_cyc_filters(augconds,scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads)
+        if scantrivialquads-basequads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads-basequads),flush=True);continue
+        if trivialquads-basequads:print(tag,'cyclic-input-trivial',sorted(trivialquads-basequads),flush=True);continue
+        vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst];vcommon=set.intersection(*vworlds)
+        inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},scaninputkeys)
+        inputsumkeys={tuple(sorted(gpu_miner.canon_sum_key((tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))),scaninputkeys))) for c in conds if c[0]=='sum'}
+        inputareakeys={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='area'}
+        inputprod3keys={gpu_miner.canon_prod3_key((c[1],c[2],c[3]),(c[4],c[5],c[6]),scaninputkeys) for c in conds if c[0]=='prod3'}
+        inputptolkeys={gpu_miner.canon_ptol_key((c[1],c[2]),(c[3],c[4]),(c[5],c[6]),scaninputkeys) for c in conds if c[0]=='ptol'}
+        inputareasumkeys={gpu_miner.canon_areasum_key((c[1],c[2]),(c[3],c[4])) for c in conds if c[0]=='areasum'}
+        aworlds=[vertex_angle_concyc(P,n,scaninputanglekeys,scantrivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|gpu_miner.vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|gpu_miner.vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|gpu_miner.vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys)|gpu_miner.vertex_areasum_relations(P,n,inputareasumkeys) for P in inst]
+        acommon=set.intersection(*aworlds)
+        oworlds=[scan3_fast(P,n)|scan_mixed_incenter(P,n,conds) for P in inst];ocommon=set.intersection(*oworlds)
+        xmap=isosceles_x_map(scaninputanglekeys)
+        cmap=circumcenter_vertex_coincidences(eqclasses,n)
+        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
+        ocommon={h for h in ocommon if not tangential_universal(h,n)[0] and not brianchon_angle_transfer(h,scaninputanglekeys,n)}
+        vcommon={h for h in vcommon if not gpu_miner.side_angle_collinearity_trivial(scanconds,h,n) and not gpu_miner.supplementary_chord_concyc_trivial(scanconds,h,n) and not gpu_miner.hidden_parallel_scan_trivial(scanconds,h,n) and not veq_sum_trivial(h,scanconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_area_trivial(scanconds,h,n)}
+        if sum_difference_collapse(scanconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
+        if gpu_miner.structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
+        if gpu_miner.angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
+        simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and (gpu_miner.input_implies_angle_equality(scanconds,h[1],h[2]) or gpu_miner.fan_angle_linear_trivial(scanconds,h[1],h[2],n))) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not gpu_miner.area_angle_product_trivial(scanconds,h,n) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not tangential_side_angle_trivial(conds,h,n) and not gpu_miner.multiplicative_trivial(scanconds,h,n) and not gpu_miner.additive_product_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(scanconds,h,scaninputkeys) and not gpu_miner.additive_area_trivial(scanconds,h,n)}
+        ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,scanconds)}
+        ocommon={h for h in ocommon if not (h[0]=='pencil' and all(x.startswith('g') for x in h[1].split(',')))}
+        ocommon={h for h in ocommon if not gpu_miner.linecoin_bisector_input(h,conds) and not gpu_miner.circumcenter_pencil_trivial(scanconds,h,n) and not gpu_miner.circumcenter_chord_collinearity_trivial(h)}
+        ocommon={h for h in ocommon if not mixed_center_trivial(h,basequads,n)}
+        univI=random_tangential_universal_i(n)
+        ocommon={h for h in ocommon if not ('I' in str(h) and h in univI)}
+        if len(ocommon)>100:print(tag,'object-explosion',len(ocommon),flush=True);continue
+        if vcommon or acommon or ocommon:
+            print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)
+            for c in sorted(vcommon)[:10]:print('  VHIT',tag,c,flush=True)
+            for c in sorted(acommon)[:10]:print('  AHIT',tag,c,flush=True)
+            for c in sorted(ocommon)[:10]:print('  OHIT',tag,c,flush=True)
+        else:print(tag,'barren',flush=True)
+
+if __name__=='__main__':
+    tangential_worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]),int(sys.argv[6]) if len(sys.argv)>6 else 768)

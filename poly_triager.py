@@ -3,6 +3,7 @@ import sys,ast,re,warnings
 warnings.filterwarnings('ignore')
 sys.path.insert(0,'/home/ubuntu/repos/geosearch')
 import numpy as np
+from itertools import combinations
 from gpuvalidate import solve_family
 from miner3 import line_coeffs,buildX,circle3,coll3
 VALL='ABCDEF'
@@ -28,6 +29,15 @@ def line_named(P,nm):
 def scan_objects(P):
     objs=buildX(P,len(P))[0].copy()
     objs['I']=np.zeros(2)  # tangential-lane incenter; unused by generic hits
+    V=VALL[:len(P)]
+    # mixed-lane cyclic-quadruple circumcenters OABCD etc (center through first three,
+    # which equals the fourth's circumcenter when the input cyc4 condition holds)
+    for ids in combinations(range(len(P)),4):
+        nm='O'+''.join(V[i] for i in ids)
+        try:
+            cc,r=circle3(P[ids[0]],P[ids[1]],P[ids[2]])
+            if cc is not None:objs[nm]=cc
+        except Exception:pass
     return objs
 
 def target_res(P,h):

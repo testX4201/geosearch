@@ -948,6 +948,16 @@ def equichain_product_trivial(conds,n):
     return False
 
 
+def circumcenter_chord_collinearity_trivial(hit):
+    """Circumcenters of triangles sharing a common chord all lie on its perpendicular bisector."""
+    if hit[0]!='coll3' or len(hit)!=4:return False
+    sets=[]
+    for nm in hit[1:]:
+        if not (isinstance(nm,str) and nm.startswith('O')):return False
+        sets.append(set(nm[1:]))
+    return len(sets[0]&sets[1]&sets[2])>=2
+
+
 def circumcenter_pencil_trivial(conds,hit,n):
     """Concurrence of the perpendicular bisectors of the three sides of one triangle is its
     circumcenter. Detect this when input equalities make perpendicular-through-point lines
@@ -2185,7 +2195,7 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and (input_implies_angle_equality(conds,h[1],h[2]) or fan_angle_linear_trivial(conds,h[1],h[2],n))) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not area_angle_product_trivial(augconds,h,n) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(augconds,h,n) and not supplementary_chord_concyc_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
         vcommon={h for h in vcommon if not side_angle_collinearity_trivial(augconds,h,n) and not multiplicative_trivial(augconds,h,n) and not supplementary_chord_concyc_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
         ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,augconds)}
-        ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds) and not circumcenter_pencil_trivial(augconds,h,n)}
+        ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds) and not circumcenter_pencil_trivial(augconds,h,n) and not circumcenter_chord_collinearity_trivial(h)}
         if len(ocommon)>100:print(tag,'object-explosion',len(ocommon),flush=True);continue
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)

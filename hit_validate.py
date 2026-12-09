@@ -20,6 +20,12 @@ def prescreen_trivial(conds,n,h,lane):
     try:
         skip={'F'} if lane=='in' else frozenset()
         im,aug=gpu_miner.implied_equalities_metric(conds,n)
+        if any(c[0]=='cyc4' for c in conds):
+            import mixed_miner
+            aug=list(aug)
+            for c0 in conds:
+                if c0[0]=='cyc4':
+                    for ak in sorted(mixed_miner.cyc_quad_anglekeys(c0[1])):aug.append(('ang',ak[0],ak[1]))
         if h[0]=='vang' and (gpu_miner.input_implies_angle_equality(aug,h[1],h[2]) or gpu_miner.fan_angle_linear_trivial(aug,h[1],h[2],n,skip_centers=skip)):return 'angle-closure'
         if gpu_miner.circumcenter_pencil_trivial(aug,h,n):return 'circumcenter-pencil'
         if gpu_miner.supplementary_chord_concyc_trivial(aug,h,n):return 'supplementary-chord'
@@ -37,7 +43,7 @@ def parse_file(path):
     try:lines=open(path).read().splitlines()
     except:return rows
     base=os.path.basename(path)
-    lane='tg' if base.startswith('tg') else ('in' if base.startswith(('if','in')) else 'g')
+    lane='tg' if base.startswith('tg') else ('mx' if base.startswith('mx') else ('in' if base.startswith(('if','in')) else 'g'))
     i=0
     while i<len(lines):
         l=lines[i]
@@ -85,7 +91,7 @@ def main():
     seenfam=set()
     while True:
         rows=[]
-        for path in glob.glob('cmT*.log')+glob.glob('g52*.log')+glob.glob('tgD*.log')+glob.glob('ifC*.log')+glob.glob('inT*.log')+glob.glob('cmU*.log')+glob.glob('g53*.log')+glob.glob('tgE*.log')+glob.glob('ifD*.log')+glob.glob('inU*.log')+glob.glob('cmV*.log')+glob.glob('g54*.log')+glob.glob('tgF*.log')+glob.glob('ifE*.log')+glob.glob('inV*.log')+glob.glob('cmW*.log')+glob.glob('g55*.log')+glob.glob('tgG*.log')+glob.glob('ifF*.log')+glob.glob('inX*.log')+glob.glob('g56*.log')+glob.glob('tgH*.log')+glob.glob('ifG*.log')+glob.glob('inY*.log'):
+        for path in glob.glob('cmT*.log')+glob.glob('g52*.log')+glob.glob('tgD*.log')+glob.glob('ifC*.log')+glob.glob('inT*.log')+glob.glob('cmU*.log')+glob.glob('g53*.log')+glob.glob('tgE*.log')+glob.glob('ifD*.log')+glob.glob('inU*.log')+glob.glob('cmV*.log')+glob.glob('g54*.log')+glob.glob('tgF*.log')+glob.glob('ifE*.log')+glob.glob('inV*.log')+glob.glob('cmW*.log')+glob.glob('g55*.log')+glob.glob('tgG*.log')+glob.glob('ifF*.log')+glob.glob('inX*.log')+glob.glob('g56*.log')+glob.glob('tgH*.log')+glob.glob('ifG*.log')+glob.glob('inY*.log')+glob.glob('mxH*.log'):
             rows += parse_file(path)
         new=[]
         for lane,tag,conds,hits in rows:

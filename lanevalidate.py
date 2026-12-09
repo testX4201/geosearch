@@ -51,8 +51,22 @@ def solve_inner(conds,seed=0,batch=640,need=5):
         if P is not None and convex_hull_order(P[:5],5) and not degenerate(P[:5],5) and inside_convex(P[:5],P[5]):out.append(P)
     return greedy_diverse(out,need)
 
+def solve_mixed(conds,n,seed=0,batch=640,need=5):
+    from mixed_miner import seeds_tangent,lm_tsolve,tpoints_np,refine_tangent
+    rng=np.random.RandomState(seed)
+    z0=seeds_tangent(batch,n,rng,'cuda' if torch.cuda.is_available() else 'cpu')
+    z,mx=lm_tsolve(conds,n,z0)
+    zz=z.detach().cpu().numpy();good=np.where((mx<2e-7).detach().cpu().numpy())[0]
+    out=[]
+    for q in good:
+        P=refine_tangent(zz[q],conds,n)
+        if P is not None and convex_hull_order(P,n) and not degenerate(P,n):out.append(P)
+        if len(out)>=need:break
+    return out
+
 def solver_for(lane):
     if lane=='tg':return solve_tangent
+    if lane=='mx':return solve_mixed
     if lane=='in':return solve_inner
     return solve_generic
 

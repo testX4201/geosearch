@@ -2503,3 +2503,15 @@ Mining continues in nonlinear coupled-tangency/hidden-object lanes. No clean sur
 **Tangential scanning upgrade/bugfix:** tangential lanes now scan the true incenter object `I` for collinearity, concyclicity, perpendicularity, and diagonal incidences, with random-tangential universal controls. A recursion bug introduced in `poly_triager.scan_objects` briefly broke object validation/universal controls; fixed and affected validation rows were purged. Random-control checks confirm direct Brianchon incidences and several opposite-intersection collinearities/parallelisms are universal in tangential hexagons and therefore noise, not candidates.
 
 Fleet relaunched without chain workers: generic nonlinear pentagons/hexagons, four tangential lanes (pentagon/hexagon × 3/4-condition variants), and three anchored hidden-object interior lanes. Validation is sharded three-way; greedy decoy minimization continues. No clean survivor.
+
+## 2026-12-10 07:15-07:35 AEDT — mixed incircle/circumcircle lane opens, first survivor killed
+
+**New lane:** `mixed_miner.py` parametrizes tangential pentagons/hexagons by unit-incircle tangent angles and adds one explicit cyclic vertex quadruple (`cyc4`) through normalized opposite-angle residuals. This creates genuinely mixed incircle/circumcircle algebra without making the whole polygon bicentric. The lane scans ordinary vertex/object relations plus the true incenter `I` and the cyclic quadruple's circumcenter. Validation (`lane='mx'`) supports exactness/relaxation. Cyclic-input angle consequences are injected into scan closure, preventing trivial same-chord/half-angle chases.
+
+**Artifact purge: circumcenter perpendicular-bisector collinearities.** Many apparent mixed hits were just the fact that circumcenters of triangles sharing a chord lie on that chord's perpendicular bisector. Input cyclic quadruples amplify this because every subtriangle of the cyclic quadruple has the same circumcenter. Added generic `circumcenter_chord_collinearity_trivial` plus mixed cyclic-center alias/effective-vertex filtering.
+
+**Kill: base mixed-hexagon circumcenter perpendicularity — instant Brianchon/radical-axis collapse.** Family: tangential hexagon `ABCDEF` with `A,C,D,F` cyclic; hit `O(ABD)O(BCF)⊥BE` (and the symmetric `O(ADE)O(CEF)⊥BE`). Brianchon makes `AD,BE,CF` concurrent at `P`; cyclicity of `A,C,D,F` gives `PA·PD=PC·PF`, so `P` has equal power with respect to every circle through `A,D` and every circle through `C,F`. Since both example circles also share `B`, line `BP=BE` is their radical axis and the center connector is perpendicular to it. Two lines. Dead.
+
+**Filter added:** in tangential hexagons reject input cyclic quadruples that are endpoint-unions of two Brianchon main diagonals: `ABDE`, `ACDF`, `BCEF`. Equal-power hits between circles through endpoint pairs of those diagonals are structurally suspect even when disguised.
+
+Mixed lanes relaunched over non-opposite cyclic quadruples, including base-only scans (`cyc4` alone) and 1D continuous mixed families. No clean survivor.
