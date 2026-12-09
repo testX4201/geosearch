@@ -114,6 +114,8 @@ for step in range(100000):
   scanconds.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
   for ak in sorted(gpu_miner.cyc_quad_anglekeys_gpu(q)):scanconds.append(('ang',ak[0],ak[1]))
  scanconds += [c for c in base if c[0]!='pperp']
+ _iso=gpu_miner.triangle_isosceles_side_equalities({tuple(sorted([c[1],c[2]])) for c in scanconds if c[0]=='ang'})
+ for _ep in sorted(_iso):scanconds.append(('eq',_ep[0],_ep[1]))
  suppseeds=set()
  for q in sorted(allquads):suppseeds |= gpu_miner.cyc_quad_suppkeys_gpu(q)
  anglefind,angsuppkeys=gpu_miner.angle_eq_supp_closure({tuple(sorted([c[1],c[2]])) for c in scanconds if c[0]=='ang'},suppseeds)
@@ -128,6 +130,7 @@ for step in range(100000):
   ci=as_input(h)
   if ci is None:continue
   if gpu_miner.cyclic_ptol_repackaging(ci,allquads,6):continue
+  if ci[0]=='ang':continue
   used=set()
   for c in pat:
    used.update(c[1]);used.update(c[2])
@@ -137,9 +140,15 @@ for step in range(100000):
  if not goods:
   print('bwcp',wid,step,len(pat),t,'solutions',len(inst),'barren',flush=True);continue
  print('bwcp',wid,step,len(pat),t,'solutions',len(inst),'rawhits',len(goods),flush=True)
+ if len(goods)>80:
+  from collections import Counter
+  cc=Counter(g[0] for g in goods)
+  print('  explosion',cc,'examples',goods[:8],flush=True)
+  continue
  tried=set()
  def validate_forward(fwd,desc):
   th=as_hit(t)
+  if gpu_miner.cyclic_ptol_repackaging(t,allquads,6):return False
   if gpu_miner.reflection_symmetry_dimension_trap([c for c in fwd if c[0]!='pperp'],th,6):return False
   fscan=[]
   for q in sorted(allquads):

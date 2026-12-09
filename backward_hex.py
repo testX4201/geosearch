@@ -187,6 +187,8 @@ for step in range(100000):
  if _ce:
   _ik,_ia,_ie,_it=gpu_miner.input_keys_and_filters(scanconds,6)
   for _ak in sorted(gpu_miner.cyclic_equal_chord_anglekeys(basequads,_ik,6)):scanconds.append(('ang',_ak[0],_ak[1]))
+ _iso=gpu_miner.triangle_isosceles_side_equalities({tuple(sorted([c[1],c[2]])) for c in scanconds if c[0]=='ang'})
+ for _ep in sorted(_iso):scanconds.append(('eq',_ep[0],_ep[1]))
  suppseeds=set()
  for q in sorted(basequads):suppseeds |= gpu_miner.cyc_quad_suppkeys_gpu(q)
  anglefind,angsuppkeys=gpu_miner.angle_eq_supp_closure({tuple(sorted([c[1],c[2]])) for c in scanconds if c[0]=='ang'},suppseeds)
@@ -204,7 +206,8 @@ for step in range(100000):
   if gpu_miner.reflection_symmetry_dimension_trap(base,h,6):continue
   if gpu_miner.directed_angle_chase_trivial(base,basequads,h,6):continue
   ci=as_input(h)
-  if ci is None:continue
+  if ci is None or ci[0]=='para':continue
+  if gpu_miner.cyclic_ptol_repackaging(ci,basequads,6):continue
   # every vertex materially participates across the three proposed hypotheses
   used=set(q1+q2)
   for x in ci[1:]:used.update(x)
@@ -216,6 +219,7 @@ for step in range(100000):
  tried=set()
  def validate_forward(fwd,desc):
   th=as_hit(t)
+  if gpu_miner.cyclic_ptol_repackaging(t,basequads,6):return False
   if gpu_miner.reflection_symmetry_dimension_trap(fwd,th,6):return False
   _aug=list(fwd)
   for _ak in sorted(zigzag_inferences(fwd,basequads,6)):_aug.append(('ang',_ak[0],_ak[1]))

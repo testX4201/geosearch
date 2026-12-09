@@ -2868,3 +2868,19 @@ The new cyclic-hexagon/auxiliary-point lane produced two mp70-verified candidate
 Important structural facts on any five-perpendicularity branch: the sixth neighboring perpendicularity also holds, alternating arcs sum to \(180^\circ\), alternating triangle areas are equal, the main diagonals \(AD,BE,CF\) concur, and the cubic products `AB·CD·EF=BC·DE·FA` and `AC·CE·EA=BD·DF·FB` hold. Consequently all two-term product implications whose quotient is one of those cubics are one-line substitution artifacts. Several 3-term Ptolemy variants were also discarded because ordinary Ptolemy in the fully cyclic hexagon repackages them as two-term product inputs.
 
 Per supervisor instruction, this entire five-perpendicularity cyclic-hexagon lane is now closed to avoid mining repackagings of Problem 59. Compute is being shifted to genuinely fresh polygon mechanisms.
+
+## Cyclic-Ptolemy subtraction artifacts in pentagon backward lane; spiral lane purified (11:58 AEDT)
+
+The first `backward_pent1.py` survivors were all shallow cyclic-Ptolemy subtraction artifacts, not real candidates:
+
+- In cyclic `ABCD`, the backward target `CD·BE + BC·AD = BD·AC` subtracts canonical Ptolemy `AC·BD = AB·CD + BC·AD` to leave `CD·BE = AB·CD`, hence `BE=AB`. Thus the input `AB=BE` was literally the target in disguise, and the input `∠AEB=∠BAE` was the same chord equality through the isosceles triangle `ABE`.
+- In cyclic `ABCE`, the input `AB·CE + AE·CD = AC·BE` subtracts canonical Ptolemy `AC·BE = AB·CE + AE·BC` to leave `AE·CD=AE·BC`, hence `CD=BC`. In a tangential pentagon this adjacent equal-side condition directly forces `∠ABC=∠CDE` by the incenter perpendicular-bisector argument; cyclicity was unnecessary.
+
+New filters now active across backward scanners:
+
+1. reject any input or target `ptol` relation differing from canonical cyclic Ptolemy on an explicit cyclic quadruple by only one monomial (`cyclic_ptol_repackaging`);
+2. infer opposite-side equalities from equal angles in the same triangle before the adjacent-side tangential collapse closure;
+3. in fully cyclic backward spiral/perpendicularity lanes, reject pure angle inputs outright: they are overwhelmingly chord/subtended-angle repackagings or angle-cluster artifacts;
+4. cap >80 raw backward hits as symmetry/angle-cluster explosions rather than spending GPU time validating hundreds of mutually redundant equalities.
+
+This purification restarted the fleet. The paired spiral-similarity lane is now restricted to genuinely metric/product/Ptolemy-style nonlinear inputs.

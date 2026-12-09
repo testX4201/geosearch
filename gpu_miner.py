@@ -1552,6 +1552,19 @@ def remap_hit_for_symmetry(h,mp):
 
 
 
+def triangle_isosceles_side_equalities(anglekeys):
+    """Infer equal opposite sides when two angles of the same triangle are equal."""
+    out=set()
+    for pair in anglekeys:
+        if len(pair)!=2:continue
+        a,b=pair;verts=set(a+b)
+        if len(verts)!=3:continue
+        va,vb=a[1],b[1]
+        if va==vb:continue
+        def opp(z):return ''.join(sorted(verts-{z}))
+        out.add(tuple(sorted([opp(va),opp(vb)])))
+    return out
+
 def tangential_equal_adjacent_side_vertex_angles(conds,n):
     """In a tangential polygon, equal adjacent side lengths meeting at V force equal
     whole interior angles at the two opposite endpoints: the center is equidistant
