@@ -1,0 +1,44 @@
+/home/ubuntu/repos/geosearch/miner3.py:26: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  if c[0]=='para': r.append(np.cross(v1,v2))
+/home/ubuntu/repos/geosearch/miner3.py:35: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  signs.append(np.cross(b-a,c-b))
+v3w40-f0-n5 barren
+v3w40-f1-n5 CONDS [('para', 'AD', 'BC'), ('perp', 'AE', 'CD'), ('para', 'BD', 'CE')] VHITS 0 OHITS 2
+  OHIT v3w40-f1-n5 ('para', 'XACBD,XBCDE', 'AE')
+  OHIT v3w40-f1-n5 ('perp', 'XACBD,XBCDE', 'CD')
+v3w40-f2-n5 barren
+v3w40-f3-n5 underdet 0
+v3w40-f4-n5 underdet 0
+v3w40-f5-n5 underdet 0
+v3w40-f6-n5 underdet 0
+v3w40-f7-n5 barren
+v3w40-f8-n5 barren
+v3w40-f9-n5 underdet 0
+v3w40-f10-n5 underdet 0
+v3w40-f11-n5 underdet 0
+v3w40-f12-n5 underdet 0
+v3w40-f13-n5 underdet 0
+v3w40-f14-n5 underdet 0
+v3w40-f15-n5 underdet 4
+v3w40-f16-n5 CONDS [('eq', 'AE', 'BE'), ('eq', 'CD', 'DE'), ('eq', 'AE', 'DE')] VHITS 0 OHITS 9
+  OHIT v3w40-f16-n5 ('para', 'XABCE,OABD', 'CE')
+  OHIT v3w40-f16-n5 ('para', 'XABDE,OABD', 'DE')
+  OHIT v3w40-f16-n5 ('para', 'XACBE,OABD', 'BE')
+  OHIT v3w40-f16-n5 ('para', 'XACDE,OABD', 'DE')
+  OHIT v3w40-f16-n5 ('para', 'XAEBC,OABD', 'AE')
+  OHIT v3w40-f16-n5 ('para', 'XAEBD,OABD', 'AE')
+  OHIT v3w40-f16-n5 ('para', 'XAECD,OABD', 'AE')
+  OHIT v3w40-f16-n5 ('para', 'XBDCE,OABD', 'CE')
+v3w40-f17-n5 underdet 0
+v3w40-f18-n5 underdet 0
+v3w40-f19-n5 CONDS [('eq', 'AC', 'BD'), ('eq', 'AD', 'CD'), ('eq', 'CD', 'DE')] VHITS 0 OHITS 12
+  OHIT v3w40-f19-n5 ('para', 'XABCD,OACE', 'CD')
+  OHIT v3w40-f19-n5 ('para', 'XABDE,OACE', 'DE')
+  OHIT v3w40-f19-n5 ('para', 'XACBD,OACE', 'BD')
+  OHIT v3w40-f19-n5 ('para', 'XACDE,OACE', 'DE')
+  OHIT v3w40-f19-n5 ('para', 'XADBC,OACE', 'AD')
+  OHIT v3w40-f19-n5 ('para', 'XADBE,OACE', 'AD')
+  OHIT v3w40-f19-n5 ('para', 'XADCE,OACE', 'AD')
+  OHIT v3w40-f19-n5 ('para', 'XAEBD,OACE', 'BD')
+v3w40-f20-n5 underdet 0
+v3w40-f21-n5 underdet 0

@@ -9,3 +9,22 @@ fw35-f1-n6 CONDS [('para', 'BF', 'CE'), ('para', 'BD', 'EF'), ('perp', 'AC', 'DE
 fw35-f2-n6 barren
 fw35-f3-n6 barren
 fw35-f4-n6 barren
+fw35-f5-n6 barren
+fw35-f6-n6 underdet 0
+fw35-f7-n6 barren
+fw35-f8-n6 barren
+fw35-f9-n6 CONDS [('perp', 'BC', 'EF'), ('para', 'AE', 'BD'), ('para', 'AD', 'BF')] VHITS 0 OHITS 9
+  OHIT fw35-f9-n6 ('para', 'OABC,OBCD', 'EF')
+  OHIT fw35-f9-n6 ('para', 'OABC,OBCF', 'EF')
+  OHIT fw35-f9-n6 ('para', 'OAEF,OBEF', 'BC')
+  OHIT fw35-f9-n6 ('para', 'OAEF,OCEF', 'BC')
+  OHIT fw35-f9-n6 ('para', 'OAEF,ODEF', 'BC')
+  OHIT fw35-f9-n6 ('para', 'OBCD,OBCF', 'EF')
+fw35-f10-n6 CONDS [('para', 'AF', 'BE'), ('perp', 'AF', 'BC'), ('eq', 'CF', 'DE')] VHITS 0 OHITS 11
+  OHIT fw35-f10-n6 ('perp', 'OABE,OBCE', 'AF')
+  OHIT fw35-f10-n6 ('perp', 'OABE,OBDE', 'AF')
+  OHIT fw35-f10-n6 ('perp', 'OABE,OBEF', 'AF')
+  OHIT fw35-f10-n6 ('perp', 'OABF,OADF', 'BE')
+  OHIT fw35-f10-n6 ('perp', 'OABF,OAEF', 'BE')
+  OHIT fw35-f10-n6 ('perp', 'OACF,OADF', 'BE')
+fw35-f11-n6 barren

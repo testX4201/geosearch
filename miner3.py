@@ -1,0 +1,262 @@
+"""Miner v3: convexity-enforced, anti-symmetry, dimension-checked conditional polygon mining."""
+import sys, numpy as np
+from itertools import combinations
+from scipy.optimize import least_squares
+from nc_hex import lineX, coll3, circle3, oncir, perp, para
+
+# ---------- solving ----------
+def unpack(z,n):
+    P=np.zeros((n,2))
+    P[0]=[0,0];P[1]=[1,0]
+    idx=0
+    for i in range(2,n):
+        P[i]=z[idx:idx+2];idx+=2
+    return P
+
+def resid(P,conds):
+    V='ABCDEF'
+    r=[]
+    for c in conds:
+        if c[0]=='eq':
+            a,b,c1,d=V.index(c[1][0]),V.index(c[1][1]),V.index(c[2][0]),V.index(c[2][1])
+            r.append(((P[a]-P[b])@(P[a]-P[b])-(P[c1]-P[d])@(P[c1]-P[d]))/1.0)
+        else:
+            v1=P[V.index(c[1][0])]-P[V.index(c[1][1])]
+            v2=P[V.index(c[2][0])]-P[V.index(c[2][1])]
+            if c[0]=='para': r.append(np.cross(v1,v2))
+            else: r.append(v1@v2)
+    return np.array(r)
+
+def convex_hull_order(P,n):
+    """strict convexity with vertices in hull order (consistent orientation)."""
+    signs=[]
+    for i in range(n):
+        a=P[i];b=P[(i+1)%n];c=P[(i+2)%n]
+        signs.append(np.cross(b-a,c-b))
+    signs=np.array(signs)
+    if np.all(signs>1e-9) or np.all(signs<-1e-9):
+        return True
+    return False
+
+def solve_convex(n,conds,rng,tries=6):
+    for t in range(tries):
+        # seed near-convex: vertices near a circle jittered
+        base=np.linspace(0,2*np.pi,n,endpoint=False)+rng.rand()*0.5
+        rr=0.7+rng.rand(n)*0.5
+        pts=np.stack([rr*np.cos(base),rr*np.sin(base)],axis=1)
+        # normalize AB hmm — just use free parametrization: pin A,B then perturb
+        z0=[]
+        scale=np.linalg.norm(pts[1]-pts[0])
+        pts=(pts-pts[0])/scale
+        # rotate so B on x-axis
+        v=pts[1]-pts[0];ang=np.arctan2(v[1],v[0])
+        R=np.array([[np.cos(-ang),-np.sin(-ang)],[np.sin(-ang),np.cos(-ang)]])
+        pts=pts@R.T
+        for i in range(2,n): z0.extend(pts[i])
+        z0=np.array(z0)
+        sol=least_squares(lambda z: resid(unpack(z,n),conds),z0,method="trf",max_nfev=600,xtol=1e-13,ftol=1e-13,gtol=1e-13)
+        P=unpack(sol.x,n)
+        if np.abs(resid(P,conds)).max()<1e-12:
+            if not convex_hull_order(P,n): continue
+            if min(np.linalg.norm(P[i]-P[j]) for i in range(n) for j in range(i+1,n))<0.08: continue
+            if np.linalg.norm(P).max()>60: continue
+            if degenerate(P,n): continue
+            return P
+    return None
+
+def degenerate(P,n):
+    for i,j,k in combinations(range(n),3):
+        if coll3(P[i],P[j],P[k])<1e-7: return True
+    return False
+
+def symmetry_axis(P,n):
+    """detect exact reflection symmetry: any vertex-pair perpendicular bisector mapping polygon to itself."""
+    best=False
+    for i in range(n):
+        for j in range(i,n):
+            if i==j:
+                # axis through vertex i: test reflection of others across line through Pi hmm — need direction; skip vertex-only axes
+                continue
+            mid=(P[i]+P[j])/2;d=P[j]-P[i]
+            # axis = line through mid perpendicular d hmm — actually test axis = perp bisector of PiPj
+            nrm=np.array([-d[1],d[0]])
+            def refl(x):
+                return x-2*((x-mid)@nrm)/(nrm@nrm)*nrm
+            imgs=np.array([refl(P[k]) for k in range(n)])
+            # check imgs is a permutation of P
+            used=set()
+            ok=True
+            for k in range(n):
+                found=False
+                for m in range(n):
+                    if m in used: continue
+                    if np.linalg.norm(imgs[k]-P[m])<1e-7:
+                        used.add(m);found=True;break
+                if not found: ok=False;break
+            if ok: return True
+    return False
+
+# ---------- scanning ----------
+def buildX(P,n):
+    V='ABCDEF'[:n]
+    lines={}
+    for i,j in combinations(range(n),2):
+        lines[(i,j)]=(P[i],P[j])
+    Xs={};lk={}
+    ks=list(lines)
+    for a in range(len(ks)):
+        for b in range(a+1,len(ks)):
+            k1,k2=ks[a],ks[b]
+            if set(k1)&set(k2): continue
+            X=lineX(*lines[k1],*lines[k2])
+            if X is not None and np.linalg.norm(X)<80:
+                nm='X'+''.join(V[q] for q in k1+k2)
+                Xs[nm]=X;lk[nm]=(k1,k2)
+    for tri in combinations(range(n),3):
+        nm='O'+''.join(V[q] for q in tri)
+        cc,r=circle3(P[tri[0]],P[tri[1]],P[tri[2]])
+        if cc is not None and np.linalg.norm(cc)<80 and 0.03<r<200:
+            Xs[nm]=cc;lk[nm]=()
+    return Xs,lk
+
+def scan3(P,n):
+    Xs,lk=buildX(P,n)
+    V='ABCDEF'[:n]
+    out=set()
+    objs=list(Xs.items())
+    from collections import Counter
+    for i1,i2,i3 in combinations(range(len(objs)),3):
+        n1,n2,n3=objs[i1][0],objs[i2][0],objs[i3][0]
+        lset=[lk.get(x,()) for x in (n1,n2,n3)]
+        flat=[l for pr in lset for l in pr]
+        if flat:
+            cnt=Counter(flat)
+            if max(cnt.values())>=2: continue
+        if n1.startswith('O') and n2.startswith('O') and n3.startswith('O'):
+            vs1,vs2,vs3=set(n1[1:]),set(n2[1:]),set(n3[1:])
+            pairshare=False
+            for ch1,ch2 in combinations('ABCDEF',2):
+                if all(ch1 in vs and ch2 in vs for vs in (vs1,vs2,vs3)): pairshare=True
+            if pairshare: continue
+        if coll3(objs[i1][1],objs[i2][1],objs[i3][1])<1e-9:
+            out.add(('coll3',)+tuple(sorted([n1,n2,n3])))
+    for i1,i2 in combinations(range(len(objs)),2):
+        nm1,nm2=objs[i1][0],objs[i2][0]
+        l1,l2=lk.get(nm1,()),lk.get(nm2,())
+        if l1 and l2 and set(l1)&set(l2): continue
+        # circumcenter-pair triviality: both O sharing pair with tested segment — skip if segment endpoints in common pair
+        if nm1.startswith('O') and nm2.startswith('O'):
+            common=set(nm1[1:])&set(nm2[1:])
+            if len(common)>=2: continue  # their join is a perpendicular bisector — trivial perp/para hits
+        v=objs[i2][1]-objs[i1][1]
+        if np.linalg.norm(v)<0.02: continue
+        for i,j in combinations(range(n),2):
+            w=P[j]-P[i]
+            if np.linalg.norm(w)<0.05: continue
+            if perp(v,w)<1e-9:
+                out.add(('perp',nm1+','+nm2,V[i]+V[j]))
+            elif para(v,w)<1e-9:
+                out.add(('para',nm1+','+nm2,V[i]+V[j]))
+    for i1,i2 in combinations(range(len(objs)),2):
+        x1,x2=objs[i1][1],objs[i2][1]
+        if np.linalg.norm(x1-x2)<0.03: continue
+        for i,j in combinations(range(n),2):
+            cc,r=circle3(P[i],P[j],x1)
+            if cc is None or r<0.03 or r>200: continue
+            if min(np.linalg.norm(x1-P[i]),np.linalg.norm(x1-P[j]),np.linalg.norm(x2-P[i]),np.linalg.norm(x2-P[j]))<0.03: continue
+            if oncir(x2,cc,r)<1e-9:
+                out.add(('concyc',objs[i1][0]+','+objs[i2][0],V[i]+V[j]))
+    return out
+
+def vertex_relations(P,n,inputkeys,eqclasses):
+    V='ABCDEF'[:n]
+    segs=[''.join(s) for s in combinations(V,2)]
+    out=set()
+    def seg(s): return P[V.index(s[0])]-P[V.index(s[1])]
+    def eqrep(s):
+        for cls in eqclasses:
+            if s in cls: return frozenset(cls)
+        return frozenset([s])
+    for s1,s2 in combinations(segs,2):
+        key=tuple(sorted([s1,s2]))
+        v1,v2=seg(s1),seg(s2)
+        if np.linalg.norm(v1)<0.05 or np.linalg.norm(v2)<0.05: continue
+        shared=bool(set(s1)&set(s2))
+        if not shared:
+            if para(v1,v2)<1e-9 and ('para',)+key not in inputkeys:
+                out.add(('vpara',)+key)
+            if perp(v1,v2)<1e-9 and ('perp',)+key not in inputkeys:
+                out.add(('vperp',)+key)
+        r=np.linalg.norm(v1)/np.linalg.norm(v2)
+        if abs(r-1)<1e-9 and ('eq',)+key not in inputkeys and eqrep(s1)!=eqrep(s2):
+            out.add(('veq',)+key)
+    return out
+
+def rand_conds(rng,n,k):
+    V='ABCDEF'[:n]
+    segs=[''.join(s) for s in combinations(V,2)]
+    conds=[];used=set()
+    types=['eq','para','perp']
+    tries=0
+    # bias: at most one eq hmm — actually mix: require at least one para or perp hmm — just random
+    while len(conds)<k and tries<150:
+        tries+=1
+        t=types[rng.randint(3)]
+        s1=segs[rng.randint(len(segs))];s2=segs[rng.randint(len(segs))]
+        if t=='eq':
+            if s1==s2: continue
+        else:
+            if s1==s2 or set(s1)&set(s2): continue
+        key=(t,)+tuple(sorted([s1,s2]))
+        if key in used: continue
+        used.add(key);conds.append((key[0],key[1],key[2]))
+    return conds if len(conds)==k else None
+
+def worker(wid,n,nfams,k,seed):
+    rng=np.random.RandomState(seed+wid*1051)
+    for f in range(nfams):
+        conds=rand_conds(rng,n,k)
+        if conds is None: continue
+        inputkeys=set((c[0],)+tuple(sorted([c[1],c[2]])) for c in conds)
+        tag='v3w%d-f%d-n%d'%(wid,f,n)
+        inst=[]
+        for t in range(70):
+            P=solve_convex(n,conds,rng,tries=5)
+            if P is not None: inst.append(P)
+            if len(inst)>=8: break
+        if len(inst)<8:
+            print(tag,'underdet',len(inst),flush=True);continue
+        # anti-symmetry: reject family if ALL instances share reflection symmetry
+        symct=sum(1 for P in inst if symmetry_axis(P,n))
+        if symct>=len(inst)-1:
+            print(tag,'symmetric-degenerate',flush=True);continue
+        # dimension check: instances must vary (continuous family)
+        flat=np.array([P.flatten() for P in inst])
+        # normalize hmm — quick variance check
+        if flat.std(axis=0).mean()<0.02:
+            print(tag,'discrete-lowdim',flush=True);continue
+        eqclasses=[]
+        for c in conds:
+            if c[0]=='eq':
+                s1,s2=c[1],c[2]
+                merged=[]
+                for cls in eqclasses:
+                    if s1 in cls or s2 in cls: merged.append(cls)
+                if not merged: eqclasses.append({s1,s2})
+                else:
+                    merged[0].add(s1);merged[0].add(s2)
+                    for extra in merged[1:]:
+                        merged[0]|=extra;eqclasses.remove(extra)
+        vworlds=[vertex_relations(P,n,inputkeys,eqclasses) for P in inst]
+        vcommon=set.intersection(*vworlds)
+        oworlds=[scan3(P,n) for P in inst]
+        ocommon=set.intersection(*oworlds)
+        if vcommon or ocommon:
+            print(tag,'CONDS',conds,'VHITS',len(vcommon),'OHITS',len(ocommon),flush=True)
+            for c in sorted(vcommon)[:8]: print('  VHIT',tag,c,flush=True)
+            for c in sorted(ocommon)[:8]: print('  OHIT',tag,c,flush=True)
+        else:
+            print(tag,'barren',flush=True)
+
+if __name__=='__main__':
+    worker(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]))

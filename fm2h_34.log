@@ -2,3 +2,12 @@ fw34-f0-n6 barren
 fw34-f1-n6 barren
 fw34-f2-n6 barren
 fw34-f3-n6 barren
+fw34-f4-n6 barren
+fw34-f5-n6 barren
+fw34-f6-n6 barren
+fw34-f7-n6 barren
+fw34-f8-n6 barren
+fw34-f9-n6 CONDS [('eq', 'AF', 'CE'), ('para', 'AB', 'CD'), ('para', 'AC', 'BF')] VHITS 0 OHITS 1
+  OHIT fw34-f9-n6 ('para', 'XABCF,XACBD', 'DF')
+fw34-f10-n6 barren
+fw34-f11-n6 underdet 2

@@ -1,0 +1,42 @@
+/home/ubuntu/repos/geosearch/miner3.py:35: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  signs.append(np.cross(b-a,c-b))
+v3w43-f0-n5 underdet 0
+v3w43-f1-n5 barren
+/home/ubuntu/repos/geosearch/miner3.py:26: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  if c[0]=='para': r.append(np.cross(v1,v2))
+v3w43-f2-n5 barren
+v3w43-f3-n5 underdet 0
+v3w43-f4-n5 CONDS [('eq', 'AE', 'BD'), ('eq', 'AC', 'AD'), ('para', 'AE', 'BC')] VHITS 0 OHITS 1
+  OHIT v3w43-f4-n5 ('concyc', 'XAEBD,OBCD', 'AD')
+v3w43-f5-n5 CONDS [('eq', 'AC', 'CD'), ('para', 'AE', 'CD'), ('perp', 'BC', 'DE')] VHITS 0 OHITS 1
+  OHIT v3w43-f5-n5 ('concyc', 'XACDE,OADE', 'CE')
+v3w43-f6-n5 underdet 0
+v3w43-f7-n5 underdet 0
+v3w43-f8-n5 underdet 0
+v3w43-f9-n5 barren
+v3w43-f10-n5 barren
+v3w43-f11-n5 underdet 0
+v3w43-f12-n5 barren
+v3w43-f13-n5 underdet 0
+v3w43-f14-n5 CONDS [('eq', 'BC', 'BE'), ('eq', 'CD', 'DE'), ('eq', 'BE', 'CD')] VHITS 3 OHITS 37
+  VHIT v3w43-f14-n5 ('vpara', 'BC', 'DE')
+  VHIT v3w43-f14-n5 ('vpara', 'BE', 'CD')
+  VHIT v3w43-f14-n5 ('vperp', 'BD', 'CE')
+  OHIT v3w43-f14-n5 ('coll3', 'OABD', 'OBCD', 'XADCE')
+  OHIT v3w43-f14-n5 ('coll3', 'OABD', 'OBCD', 'XBDCE')
+  OHIT v3w43-f14-n5 ('coll3', 'OABD', 'OBDE', 'XADCE')
+  OHIT v3w43-f14-n5 ('coll3', 'OABD', 'OBDE', 'XBDCE')
+  OHIT v3w43-f14-n5 ('coll3', 'OACE', 'OBCE', 'XACBD')
+  OHIT v3w43-f14-n5 ('coll3', 'OACE', 'OBCE', 'XAEBD')
+  OHIT v3w43-f14-n5 ('coll3', 'OACE', 'OBCE', 'XBDCE')
+  OHIT v3w43-f14-n5 ('coll3', 'OACE', 'OCDE', 'XACBD')
+v3w43-f15-n5 underdet 0
+v3w43-f16-n5 barren
+v3w43-f17-n5 underdet 0
+v3w43-f18-n5 underdet 0
+v3w43-f19-n5 underdet 0
+v3w43-f20-n5 underdet 5
+v3w43-f21-n5 barren
+v3w43-f22-n5 underdet 2
+v3w43-f23-n5 underdet 0
+v3w43-f24-n5 barren
