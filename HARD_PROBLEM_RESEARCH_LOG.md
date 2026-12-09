@@ -2676,3 +2676,39 @@ Encoded `orthology_product_rotation_trivial` in `gpu_miner.py`, including both s
 - The exact reduced-family query bug was only a Python hashing issue (`tuple(r['hit'])` on nested lists), not a validation failure.
 
 Problem 57 remains the only clean promoted survivor. Its proof is still open; no <=5-line kill found.
+
+## 2025-12-10 07:50-08:05 AEDT — reduced-core kills: angle-bisector kite and disguised external bisector
+
+### Killed: `mxw95-f37` / `mxw95-f39` tangential diagonal-bisector kite artifacts
+`mxw95-f37` reduced to:
+```
+tangential ABCDE
+angle ABC = 2 angle CBD   (so BD bisects angle ABC)
+area ABC = area ADE
+```
+Both perpendicular pencils were numerically exact even after dropping the area condition, exposing the area as a decoy. The remaining one-condition theorem is trivial after completing the tangential quadrilateral:
+1. Let `X=AB∩DE`. Since `BD` bisects angle `ABC` and the incenter `I` of a tangential polygon lies on every vertex-angle bisector, `B,I,D` are collinear. Hence in tangential quadrilateral `XBCD`, `BD` is simultaneously the internal bisector at `B` and at `D`.
+2. Therefore `angle XBD=angle DBC` and `angle CDB=angle BDX`; triangles `XBD` and `CBD` share `BD` and are congruent.
+3. Thus `B,D` are both equidistant from `X,C`, so `BD` is the perpendicular bisector of `XC`. The line through `C` perpendicular to `BD` is just `XC`; its concurrence with `AB,DE` at `X` is tautological, and the other pencil is the three altitudes of triangle `XBD`.
+
+`mxw95-f39` is the same mechanism after cyclic relabeling (`AC` bisects `BAE`). Encoded `tangential_kite_bisector_pencil_trivial` in `mixed_miner.py`; it detects both the direct extension-concurrency pencil and the orthocenter pencil.
+
+### Killed: `g6w71-f74` disguised external-angle-bisector cyclicity
+Original hexagon family:
+```
+ABCF cyclic, ACDE cyclic, angle CDE = 2 angle EAF, DF·AB=BC·DE
+=> X=AE∩BF and Y=AF∩BC give A,B,X,Y concyclic
+```
+Validation showed the product condition was a complete decoy: the hit remained exact to machine precision on every relaxed instance after dropping it. Moreover `D` is eliminable: in cyclic `ACDE`, `angle CDE` is supplementary to `angle CAE`, so the half-angle condition is just
+```
+angle CAE + 2 angle EAF = 180°,
+```
+i.e. `AF` is the external angle bisector of lines `AC,AE`. Then the conclusion is a short angle chase:
+1. External bisecting gives `angle FAC = 180° - angle EAF`.
+2. In cyclic `ABCF`, angles `FAC` and `FBC` are supplementary (convex configuration), so `angle EAF=angle FBC`.
+3. Since `X` lies on `AE,BF` and `Y` lies on `AF,BC`, this is exactly `angle XAY=angle XBY`, hence `A,B,X,Y` are concyclic.
+
+Thus the family is a disguised-cyclicity/external-bisector artifact and also fails material participation of `D`. No second clean survivor.
+
+### Current survivor status
+Problem 57 remains the sole promoted survivor. No <=5-line kill has been found. The most promising proof transformation currently under study is inversion in the incircle: the pentagon vertices become midpoints of the sides of the cyclic contact pentagon, converting the theorem into a difficult midpoint-pentagon tangency problem.
