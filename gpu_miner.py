@@ -1439,6 +1439,27 @@ def additive_product_linear_trivial(scanconds,hit,n):
     return M.rank()==M.vstack(M,sp.Matrix([vec])).rank()
 
 
+
+def cyclic_halfangle_forced_equalities(conds,n):
+    """If a cyclic diagonal chord makes angle upv supplementary to uqv, and an input says
+    angle(upv)=2*angle(uqv-side endpoint), then the triangle uqv is forced isosceles."""
+    out=set()
+    for cyc in [c for c in conds if c[0]=='cyc4']:
+        supps=cyc_quad_suppkeys_gpu(cyc[1])
+        for c in conds:
+            if c[0]!='ang2':continue
+            whole,half=c[1],c[2]
+            for pr in supps:
+                if whole not in pr:continue
+                other=pr[0] if pr[1]==whole else pr[1]
+                u,v,q=other[0],other[2],other[1]
+                # half must be one of the two base angles at a chord endpoint in triangle uqv
+                if half[1]==u and ''.join(sorted(half[0]+half[2]))==''.join(sorted(v+q)):
+                    out.add(tuple(sorted([''.join(sorted(q+u)),''.join(sorted(q+v))])))
+                elif half[1]==v and ''.join(sorted(half[0]+half[2]))==''.join(sorted(u+q)):
+                    out.add(tuple(sorted([''.join(sorted(q+u)),''.join(sorted(q+v))])))
+    return out
+
 def linear_product_forced_length_equalities(conds,n):
     """Exact linear algebra on additive product equations (prod/ptol). If a difference
     Z·X-Z·Y lies in their rational span, nonzero Z cancels and X=Y."""
@@ -1472,7 +1493,7 @@ def implied_equalities_metric(conds,n):
     """Closure of segment equalities forced by monomial exponent arithmetic and cancellation in sum inputs."""
     V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)];ix={s:i for i,s in enumerate(segs)}
     base=list(conds);inferred=set()
-    for x,y in sorted(linear_product_forced_length_equalities(conds,n)):
+    for x,y in sorted(linear_product_forced_length_equalities(conds,n)|cyclic_halfangle_forced_equalities(conds,n)):
         if not any(c[0]=='eq' and tuple(sorted([c[1],c[2]]))==(x,y) for c in base):
             base.append(('eq',x,y));inferred.add((x,y))
     def cls_key(extra):
@@ -1831,6 +1852,75 @@ def areasum_pair_coeffs(tris,n):
         for a,b in [(ids[0],ids[1]),(ids[1],ids[2]),(ids[2],ids[0])]:
             _oriented_pair_add(d,a,b,0.5*sgn)
     return {k:v for k,v in d.items() if abs(v)>1e-12}
+
+
+def linear_area_forced_equalities(conds,n):
+    """Exact linear algebra on oriented triangle areas, including the universal two-way
+    triangulation identity of every convex quadruple. Returns forced triangle-area equalities."""
+    import sympy as sp
+    V=VALL[:n];tris=[''.join(x) for x in combinations(V,3)];ix={t:i for i,t in enumerate(tris)}
+    rows=[]
+    def addcomb(parts):
+        row=[0]*len(tris)
+        for t,sg in parts:
+            tt=''.join(sorted(t))
+            # sorted triples are positively oriented in hull-order convex position
+            row[ix[tt]]+=sg
+        rows.append(row)
+    for q in combinations(V,4):
+        q=list(q)
+        addcomb([(q[0]+q[1]+q[2],1),(q[0]+q[2]+q[3],1),(q[0]+q[1]+q[3],-1),(q[1]+q[2]+q[3],-1)])
+    for c in conds:
+        if c[0]=='area':addcomb([(c[1],1),(c[2],-1)])
+        elif c[0]=='areasum':addcomb([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)])
+    if len(rows)<=len(list(combinations(V,4))):return set()
+    M=sp.Matrix(rows);base=M.rank();out=set()
+    for a,b in combinations(tris,2):
+        vec=[0]*len(tris);vec[ix[a]]=1;vec[ix[b]]=-1
+        if M.vstack(M,sp.Matrix([vec])).rank()==base:out.add((a,b))
+    return out
+
+def same_side_of_line(u,v,w,n):
+    """Whether v,w lie in the same boundary chain of convex polygon split by line u."""
+    V=VALL[:n]
+    a,b=u
+    if a not in V or b not in V or v not in V or w not in V:return False
+    ia,ib=V.index(a),V.index(b)
+    # boundary vertices strictly on each chain between endpoints
+    cur=(ia+1)%n;chain1=[]
+    while cur!=ib:chain1.append(V[cur]);cur=(cur+1)%n
+    chain2=[x for x in V if x not in chain1 and x not in (a,b)]
+    return (v in chain1 and w in chain1) or (v in chain2 and w in chain2)
+
+def linear_area_hidden_parallel_equalities(conds,n):
+    """Infer forced parallel vertex lines from forced equal areas sharing a base."""
+    out=set()
+    for x,y in linear_area_forced_equalities(conds,n):
+        sx,sy=set(x),set(y)
+        sh=list(sx&sy)
+        if len(sh)!=2:continue
+        base=''.join(sorted(sh))
+        ox=list(sx-sy);oy=list(sy-sx)
+        if len(ox)==len(oy)==1 and same_side_of_line(base,ox[0],oy[0],n):
+            z=''.join(sorted(ox[0]+oy[0]))
+            out.add(tuple(sorted([base,z])))
+    return out
+
+
+def linear_area_hidden_midpoint_equalities(conds,n):
+    """Infer forced median/midpoint intersections from forced equal areas sharing a base.
+    If C,E are on opposite boundary chains of line AD and [ACD]=[ADE], then AD bisects CE."""
+    out=set()
+    for x,y in linear_area_forced_equalities(conds,n):
+        sx,sy=set(x),set(y)
+        sh=list(sx&sy)
+        if len(sh)!=2:continue
+        base=''.join(sorted(sh))
+        ox=list(sx-sy);oy=list(sy-sx)
+        if len(ox)==len(oy)==1 and not same_side_of_line(base,ox[0],oy[0],n):
+            z=''.join(sorted(ox[0]+oy[0]))
+            if z!=base:out.add((base,z))
+    return out
 
 def hidden_parallel_areasum(cond,n):
     """Detect whether a 4-term areasum condition is algebraically just cross(u,v)=0
@@ -2685,6 +2775,10 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
             print('g6w%d-f%d-n%d'%(wid,f,n),'hidden-parallel-areasum',flush=True);continue
         if any(affine_rank2_areasum(c,n) for c in conds):
             print('g6w%d-f%d-n%d'%(wid,f,n),'affine-rank2-areasum',flush=True);continue
+        if linear_area_hidden_parallel_equalities(conds,n):
+            print('g6w%d-f%d-n%d'%(wid,f,n),'linear-area-hidden-parallel',sorted(linear_area_hidden_parallel_equalities(conds,n)),flush=True);continue
+        if linear_area_hidden_midpoint_equalities(conds,n):
+            print('g6w%d-f%d-n%d'%(wid,f,n),'linear-area-hidden-midpoint',sorted(linear_area_hidden_midpoint_equalities(conds,n)),flush=True);continue
         tag='g6w%d-f%d-n%d'%(wid,f,n)
         try:
             z0=seeds_torch(batch,n,rng,device)

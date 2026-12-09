@@ -2712,3 +2712,57 @@ Thus the family is a disguised-cyclicity/external-bisector artifact and also fai
 
 ### Current survivor status
 Problem 57 remains the sole promoted survivor. No <=5-line kill has been found. The most promising proof transformation currently under study is inversion in the incircle: the pentagon vertices become midpoints of the sides of the cyclic contact pentagon, converting the theorem into a difficult midpoint-pentagon tangency problem.
+
+## 2025-12-10 08:05-08:25 AEDT — area-linearization root filter; three more robust candidates killed
+
+### Killed: `g6w73-f184` cyclic half-angle forced-isosceles artifact
+Family:
+```
+ABCE cyclic
+CE+BD = CD+BC
+AB·BD = CE·BE
+angle BAE = 2 angle CBE
+=> AB·CD = BC·BE
+```
+Kill:
+1. In cyclic `ABCE`, angles `BAE` and `BCE` are supplementary (diagonal chord `BE`).
+2. In triangle `BCE`, if `x=angle CBE`, then `180°-angle BCE=2x`, hence `angle BEC=x=angle CBE`, so `BC=CE`.
+3. The sum condition then gives `BD=CD`. Thus the target `AB·CD=BC·BE` is literally the input product `AB·BD=CE·BE` after the two forced substitutions. Dead.
+
+Encoded `cyclic_halfangle_forced_equalities` in `gpu_miner.py`, so this is now caught before scanning.
+
+### Killed: `mxw90-f74` linear-area hidden parallel artifact
+Family:
+```
+tangential ABCDE, ABCD cyclic
+[ABC]+[BDE]=[ADE]+[BCE]
+[BDE]=[ACE]
+=> angle ACB = angle DAE
+```
+Kill:
+1. In convex quadrilateral `ABCE`, oriented areas satisfy `[ABC]+[ACE]=[ABE]+[BCE]`.
+2. Subtracting the two input area equations gives `[ABE]=[ADE]`; since `B,D` are on the same side of side `AE`, this forces `BD ∥ AE`.
+3. Hence `angle ADB=angle DAE` as alternate interior angles, and in cyclic `ABCD`, `angle ADB=angle ACB`. Two-line angle chase after a purely linear area substitution. Tangentiality is irrelevant. Dead.
+
+### Killed: `mxw90-f347` linear-area forced-median / angle-bisector-theorem artifact
+Family:
+```
+tangential ABCDE, ACDE cyclic
+[ADE]+[BCE]=[ACD]+[ABD]
+[BCE]=[ABD]
+=> AC·CD = AE·DE
+```
+Kill:
+1. Direct linear subtraction of the area hypotheses gives `[ACD]=[ADE]`. Since `C,E` lie on opposite sides of diagonal `AD`, diagonal `AD` bisects `CE`; write `X=AD∩CE`, so `CX=XE`.
+2. In triangle `ACE`, the area form of the angle-bisector/generalized-bisector theorem gives
+   `CX/XE = (AC/AE)·sin(angle CAD)/sin(angle DAE)`.
+3. On circumcircle `ACDE`, `CD/DE=sin(angle CAD)/sin(angle DAE)`. Therefore `CX=XE` is exactly equivalent to `CD/DE=AE/AC`, i.e. `AC·CD=AE·DE`. Dead; the other area equality is just packaging needed to hide the linear subtraction.
+
+### New exact area-linear algebra filters
+Implemented in `gpu_miner.py`:
+- `linear_area_forced_equalities`: rank reasoning over oriented triangle areas plus every universal quadrilateral triangulation identity.
+- `linear_area_hidden_parallel_equalities`: forced equal areas sharing a base with the other vertices on the same side imply a hidden parallel.
+- `linear_area_hidden_midpoint_equalities`: forced equal areas sharing a base with the other vertices on opposite sides imply a hidden median/midpoint intersection.
+Both hidden-parallel and hidden-midpoint families are now rejected before scanning in the free and mixed miners.
+
+These kills explain most recent “ndecoy=0” area survivors. Problem 57 remains sole clean survivor.

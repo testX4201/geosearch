@@ -867,6 +867,8 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         if any(c[0]=='areasum' and gpu_miner.universal_area_relation([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)],n) for c in conds):continue
         tag='mxw%d-f%d-n%d'%(wid,f,n)
         if any(gpu_miner.hidden_parallel_areasum(c,n) is not None for c in conds):print(tag,'hidden-parallel-areasum',flush=True);continue
+        if gpu_miner.linear_area_hidden_parallel_equalities(conds,n):print(tag,'linear-area-hidden-parallel',sorted(gpu_miner.linear_area_hidden_parallel_equalities(conds,n)),flush=True);continue
+        if gpu_miner.linear_area_hidden_midpoint_equalities(conds,n):print(tag,'linear-area-hidden-midpoint',sorted(gpu_miner.linear_area_hidden_midpoint_equalities(conds,n)),flush=True);continue
         if any(gpu_miner.affine_rank2_areasum(c,n) for c in conds):print(tag,'affine-rank2-areasum',flush=True);continue
         try:
             z0=seeds_tangent(batch,n,rng,device)
