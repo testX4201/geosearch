@@ -449,6 +449,10 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         inputareakeys={tuple(sorted([c[1],c[2]])) for c in conds if c[0]=='area'}
         inputprod3keys={gpu_miner.canon_prod3_key((c[1],c[2],c[3]),(c[4],c[5],c[6]),scaninputkeys) for c in conds if c[0]=='prod3'}
         inputptolkeys={gpu_miner.canon_ptol_key((c[1],c[2]),(c[3],c[4]),(c[5],c[6]),scaninputkeys) for c in conds if c[0]=='ptol'}
+        for c in conds:
+            if c[0]=='cyc4':
+                q=c[1]
+                inputptolkeys.add(gpu_miner.canon_ptol_key((q[0]+q[1],q[2]+q[3]),(q[1]+q[2],q[0]+q[3]),(q[0]+q[2],q[1]+q[3]),scaninputkeys))
         inputareasumkeys={gpu_miner.canon_areasum_key((c[1],c[2]),(c[3],c[4])) for c in conds if c[0]=='areasum'}
         aworlds=[vertex_angle_concyc(P,n,scaninputanglekeys,scantrivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|gpu_miner.vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|gpu_miner.vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|gpu_miner.vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys)|gpu_miner.vertex_areasum_relations(P,n,inputareasumkeys) for P in inst]
         acommon=set.intersection(*aworlds)

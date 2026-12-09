@@ -2515,3 +2515,9 @@ Fleet relaunched without chain workers: generic nonlinear pentagons/hexagons, fo
 **Filter added:** in tangential hexagons reject input cyclic quadruples that are endpoint-unions of two Brianchon main diagonals: `ABDE`, `ACDF`, `BCEF`. Equal-power hits between circles through endpoint pairs of those diagonals are structurally suspect even when disguised.
 
 Mixed lanes relaunched over non-opposite cyclic quadruples, including base-only scans (`cyc4` alone) and 1D continuous mixed families. No clean survivor.
+
+### 07:35-07:55 AEDT — cyclic-Ptolemy substitution purge
+
+- **Negative structural result:** exhaustive base scan of every non-Brianchon cyclic vertex quadruple in tangential pentagons (5/5) and nearly all tangential hexagons found no persistent nonlinear scan hit. Thus “incircle + one cyclic quadruple” alone is barren in the current elementary grammar once opposite-diagonal Brianchon cases are removed. This is useful negative evidence: additional genuinely coupled metric/angular constraints are required.
+- **Kill pattern: cyclic-Ptolemy substitution.** Example `mxw91-f17`: with cyclic ordered `ACDE`, Ptolemy already gives `AC·DE + AE·CD = AD·CE`; since input `CE=AB`, the target `AC·DE+AE·CD=AB·AD` is immediate substitution. Example `mxw92-f8`: cyclic `ABCE` gives `AB·CE+AE·BC=AC·BE`; target RHS `BD·BE` merely substitutes input `AC=BD`. Both dead in one line. Added cyclic-quadruple Ptolemy consequences to scan input closure.
+- Resource purge: stopped generic free-polygon, pure tangential, and old minimizer lanes; compute is now concentrated on mixed tangential+cyclic continuous families plus validators. This is a strategic narrowing, not evidence that the older lanes are impossible.
