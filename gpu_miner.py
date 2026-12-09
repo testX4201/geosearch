@@ -353,14 +353,14 @@ def rand_gpu_conds(rng,n,k):
             if key in usedkeys: continue
             usedkeys.add(key);conds.append((t,t1,t2))
         elif t=='ptol':
-            ss=rng.choice(len(segs),size=6,replace=False)
+            ss=[str(segs[int(x)]) for x in rng.choice(len(segs),size=6,replace=False)]
             ss=[segs[int(x)] for x in ss]
             if classical_ptolemy_pattern(ss,n):continue
             key=(t,)+tuple(ss)
             if key in usedkeys:continue
             usedkeys.add(key);conds.append(key)
         elif t=='prod3':
-            ss=rng.choice(len(segs),size=6,replace=False)
+            ss=[str(segs[int(x)]) for x in rng.choice(len(segs),size=6,replace=False)]
             ss=[segs[int(x)] for x in ss]
             # exact alternating cyclic-hexagon Ceva pattern is a known one-step theorem; reject it
             if n==6 and tuple(ss) in [('AB','CD','EF','BC','DE','FA'),('BC','DE','FA','AB','CD','EF')]:continue
@@ -368,7 +368,7 @@ def rand_gpu_conds(rng,n,k):
             if key in usedkeys:continue
             usedkeys.add(key);conds.append(key)
         else:
-            ss=rng.choice(len(segs),size=4,replace=False)
+            ss=[str(segs[int(x)]) for x in rng.choice(len(segs),size=4,replace=False)]
             s1,s2,s3,s4=[segs[int(x)] for x in ss]
             key=(t,s1,s2,s3,s4)
             conds.append(key)
@@ -1179,6 +1179,28 @@ def implied_equalities_metric(conds,n):
     changed=True
     while changed:
         changed=False
+        # perpendicular-bisector propagation: if XA=XB and line XY is perpendicular to AB,
+        # then Y also lies on the perpendicular bisector, so YA=YB.
+        for ce in list(base):
+            if ce[0]!='eq':continue
+            s1,s2=canonical_seg(*ce[1]),canonical_seg(*ce[2])
+            common=set(s1)&set(s2)
+            if len(common)!=1:continue
+            x=list(common)[0]
+            a=(set(s1)-{x}).pop();b=(set(s2)-{x}).pop()
+            ends={a,b}
+            for cp in list(base):
+                if cp[0]!='perp':continue
+                for line,baseg in [(canonical_seg(*cp[1]),canonical_seg(*cp[2])),(canonical_seg(*cp[2]),canonical_seg(*cp[1]))]:
+                    if set(baseg)!=ends or x not in line:continue
+                    y=line[0] if line[1]==x else line[1]
+                    key=tuple(sorted([canonical_seg(y,a),canonical_seg(y,b)]))
+                    if key[0]!=key[1] and not any(c2[0]=='eq' and tuple(sorted([c2[1],c2[2]]))==key for c2 in base):
+                        base.append(('eq',key[0],key[1]));inferred.add(key);changed=True
+                        break
+                if changed:break
+            if changed:break
+        if changed:continue
         # monomial exponent consequences
         for a,b in combinations(segs,2):
             key=tuple(sorted([a,b]))
@@ -1557,16 +1579,76 @@ def areasum_hidden_parallel_trivial(conds,hit,n):
     return True
 
 
+def areasum_coeff_matrix(tris,n):
+    d=areasum_pair_coeffs(tris,n);M=np.zeros((n,n))
+    for (i,j),v in d.items():M[i,j]=v;M[j,i]=-v
+    return M
+
+def affine_rank2_areasum_terms(tris,n):
+    """Nonzero rank-2 oriented-area combinations are a single cross product of affine
+    direction combinations, hence pure affine parallelism in disguise (rank 0 is universal)."""
+    M=areasum_coeff_matrix(tris,n)
+    r=np.linalg.matrix_rank(M,tol=1e-10)
+    return r==2
+
+def affine_rank2_areasum(cond,n):
+    if cond[0]!='areasum':return False
+    return affine_rank2_areasum_terms([(cond[1],1),(cond[2],1),(cond[3],-1),(cond[4],-1)],n)
+
+
+def side_angle_collinearity_trivial(conds,hit,n):
+    """If input angles force ∠UVR=∠WVR where VR is a polygon side, then in a convex
+    configuration U,W lie in the same half-plane and the rays VU,VW coincide: U,V,W collinear.
+    This is a two-line convexity angle chase, not a deep incidence."""
+    if hit[0]!='vcoll' or len(hit[1])!=3:return False
+    V=VALL[:n];pts=hit[1]
+    sides={canonical_seg(V[i],V[(i+1)%n]) for i in range(n)}
+    for v in pts:
+        others=[x for x in pts if x!=v]
+        if len(others)!=2:continue
+        u,w=others
+        for r in V:
+            if r in pts or r==v:continue
+            if canonical_seg(v,r) not in sides:continue
+            a1=canonical_angle(u+v+r);a2=canonical_angle(w+v+r)
+            if input_implies_angle_equality(conds,a1,a2):return True
+    return False
+
+
 def hidden_parallel_scan_trivial(conds,hit,n):
     if hit[0]=='vareasum':
         hc=('areasum',''.join(hit[1][0]),''.join(hit[1][1]),''.join(hit[2][0]),''.join(hit[2][1]))
-        return hidden_parallel_areasum(hc,n) is not None
+        return hidden_parallel_areasum(hc,n) is not None or affine_rank2_areasum(hc,n)
     if hit[0]=='vpara':
         hp={tuple(sorted(hit[1])),tuple(sorted(hit[2]))}
         for c in conds:
             q=hidden_parallel_areasum(c,n)
             if q is not None and {tuple(sorted(q[0])),tuple(sorted(q[1]))}==hp:return True
     return False
+
+
+def forced_reflection_axes(conds,n):
+    """Pairs B,E both equidistant from A,C force BE to be the perpendicular-bisector
+    reflection axis swapping A,C. Such inputs are partial-symmetry artifacts."""
+    V=VALL[:n];segs=[''.join(x) for x in combinations(V,2)]
+    parent={s:s for s in segs}
+    def find(x):
+        while parent[x]!=x:parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    def union(a,b):
+        ra,rb=find(a),find(b)
+        if ra!=rb:parent[rb]=ra
+    for c in conds:
+        if c[0]=='eq' and c[1] in parent and c[2] in parent:union(c[1],c[2])
+    axes=[]
+    for a,c in combinations(V,2):
+        equ=[]
+        for b in V:
+            if b in (a,c):continue
+            if find(canonical_seg(b,a))==find(canonical_seg(b,c)):equ.append(b)
+        for x,y in combinations(equ,2):
+            axes.append((a+c,x+y))
+    return axes
 
 
 def angle_cluster_collapse(acommon):
@@ -1737,6 +1819,8 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         if any(c[0]=='areasum' and universal_area_relation([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)],n) for c in conds):continue
         if any(hidden_parallel_areasum(c,n) is not None for c in conds):
             print('g6w%d-f%d-n%d'%(wid,f,n),'hidden-parallel-areasum',flush=True);continue
+        if any(affine_rank2_areasum(c,n) for c in conds):
+            print('g6w%d-f%d-n%d'%(wid,f,n),'affine-rank2-areasum',flush=True);continue
         tag='g6w%d-f%d-n%d'%(wid,f,n)
         try:
             z0=seeds_torch(batch,n,rng,device)
@@ -1770,10 +1854,15 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         inputkeys,inputanglekeys,eqclasses,trivialquads=input_keys_and_filters(conds,n)
         if trivialquads:
             print(tag,'cyclic-input-trivial',sorted(trivialquads),flush=True);continue
+        axes0=forced_reflection_axes(conds,n)
+        if axes0:print(tag,'forced-reflection-axis',axes0,flush=True);continue
         if forced_isosceles_trapezoids(conds,n):
             print(tag,'forced-isosceles-trapezoid',forced_isosceles_trapezoids(conds,n),flush=True);continue
         impeq,augconds=implied_equalities_metric(conds,n)
-        scaninputkeys,_,scaneqclasses,_=input_keys_and_filters(augconds,n)
+        axes=forced_reflection_axes(augconds,n)
+        if axes:print(tag,'forced-reflection-axis',axes,flush=True);continue
+        scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(augconds,n)
+        if scantrivialquads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads),flush=True);continue
         vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst]
         vcommon=set.intersection(*vworlds)
         inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},scaninputkeys)
@@ -1783,21 +1872,21 @@ def gpu_worker(wid,n,nfams,k,seed,batch=768):
         inputprod3keys={canon_prod3_key((c[1],c[2],c[3]),(c[4],c[5],c[6]),scaninputkeys) for c in conds if c[0]=='prod3'}
         inputareasumkeys={canon_areasum_key((c[1],c[2]),(c[3],c[4])) for c in conds if c[0]=='areasum'}
         inputptolkeys={canon_ptol_key((c[1],c[2]),(c[3],c[4]),(c[5],c[6]),scaninputkeys) for c in conds if c[0]=='ptol'}
-        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys)|vertex_areasum_relations(P,n,inputareasumkeys) for P in inst]
+        aworlds=[vertex_angle_concyc(P,n,scaninputanglekeys,scantrivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys)|vertex_areasum_relations(P,n,inputareasumkeys) for P in inst]
         acommon=set.intersection(*aworlds)
         oworlds=[scan3_fast(P,n) for P in inst]
         ocommon=set.intersection(*oworlds)
-        xmap=isosceles_x_map(inputanglekeys)
+        xmap=isosceles_x_map(scaninputanglekeys)
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
-        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,inputanglekeys) and not line_hit_input_trivial(h,inputkeys,inputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
+        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
         vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
         if angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n)
         acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and input_implies_angle_equality(conds,h[1],h[2])) and not ang2_bisector_trivial(conds,h) and not area_product_angle_trivial(conds,h) and not (h[0]=='varea' and input_implies_area_equality(conds,h[1],h[2])) and not multiplicative_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
-        vcommon={h for h in vcommon if not multiplicative_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
-        ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,inputanglekeys,conds)}
+        vcommon={h for h in vcommon if not side_angle_collinearity_trivial(augconds,h,n) and not multiplicative_trivial(augconds,h,n) and not hidden_parallel_scan_trivial(augconds,h,n) and not additive_product_trivial(augconds,h,scaninputkeys) and not additive_sum_trivial(augconds,h,scaninputkeys) and not additive_area_trivial(augconds,h,n)}
+        ocommon={h for h in ocommon if not concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,augconds)}
         ocommon={h for h in ocommon if not linecoin_bisector_input(h,conds)}
         if vcommon or acommon or ocommon:
             print(tag,'CONDS',conds,'VHITS',len(vcommon),'AHITS',len(acommon),'OHITS',len(ocommon),flush=True)

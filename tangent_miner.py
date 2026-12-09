@@ -196,6 +196,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         if any(c[0]=='areasum' and gpu_miner.universal_area_relation([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)],n) for c in conds):continue
         tag='tgw%d-f%d-n%d'%(wid,f,n)
         if any(gpu_miner.hidden_parallel_areasum(c,n) is not None for c in conds):print(tag,'hidden-parallel-areasum',flush=True);continue
+        if any(gpu_miner.affine_rank2_areasum(c,n) for c in conds):print(tag,'affine-rank2-areasum',flush=True);continue
         try:
             z0=seeds_tangent(batch,n,rng,device)
             z,mx=lm_tsolve(conds,n,z0)
@@ -230,7 +231,10 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         if symct>=len(inst)-1:print(tag,'symmetric-degenerate',flush=True);continue
         inputkeys,inputanglekeys,eqclasses,trivialquads=input_keys_and_filters(conds,n)
         impeq,augconds=gpu_miner.implied_equalities_metric(conds,n)
-        scaninputkeys,_,scaneqclasses,_=input_keys_and_filters(augconds,n)
+        axes=gpu_miner.forced_reflection_axes(augconds,n)
+        if axes:print(tag,'forced-reflection-axis',axes,flush=True);continue
+        scaninputkeys,scaninputanglekeys,scaneqclasses,scantrivialquads=input_keys_and_filters(augconds,n)
+        if scantrivialquads:print(tag,'cyclic-input-trivial',sorted(scantrivialquads),flush=True);continue
         if trivialquads:print(tag,'cyclic-input-trivial',sorted(trivialquads),flush=True);continue
         vworlds=[vertex_relations(P,n,scaninputkeys,scaneqclasses) for P in inst];vcommon=set.intersection(*vworlds)
         inputprodkeys=canon_products({prodkey4(c[1],c[2],c[3],c[4]) for c in conds if c[0]=='prod'},scaninputkeys)
@@ -239,19 +243,19 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
         inputprod3keys={gpu_miner.canon_prod3_key((c[1],c[2],c[3]),(c[4],c[5],c[6]),scaninputkeys) for c in conds if c[0]=='prod3'}
         inputptolkeys={gpu_miner.canon_ptol_key((c[1],c[2]),(c[3],c[4]),(c[5],c[6]),scaninputkeys) for c in conds if c[0]=='ptol'}
         inputareasumkeys={gpu_miner.canon_areasum_key((c[1],c[2]),(c[3],c[4])) for c in conds if c[0]=='areasum'}
-        aworlds=[vertex_angle_concyc(P,n,inputanglekeys,trivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|gpu_miner.vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|gpu_miner.vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|gpu_miner.vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys)|gpu_miner.vertex_areasum_relations(P,n,inputareasumkeys) for P in inst]
+        aworlds=[vertex_angle_concyc(P,n,scaninputanglekeys,scantrivialquads)|vertex_product_relations(P,n,inputprodkeys,scaninputkeys)|gpu_miner.vertex_area_sum_relations(P,n,inputsumkeys,inputareakeys,scaninputkeys)|gpu_miner.vertex_prod3_relations(P,n,inputprod3keys,scaninputkeys)|gpu_miner.vertex_ptol_relations(P,n,inputptolkeys,scaninputkeys)|gpu_miner.vertex_areasum_relations(P,n,inputareasumkeys) for P in inst]
         acommon=set.intersection(*aworlds)
         oworlds=[scan3_fast(P,n) for P in inst];ocommon=set.intersection(*oworlds)
-        xmap=isosceles_x_map(inputanglekeys)
+        xmap=isosceles_x_map(scaninputanglekeys)
         cmap=circumcenter_vertex_coincidences(eqclasses,n)
-        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,inputanglekeys) and not line_hit_input_trivial(h,inputkeys,inputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
-        ocommon={h for h in ocommon if not tangential_universal(h,n)[0] and not brianchon_angle_transfer(h,inputanglekeys,n)}
-        vcommon={h for h in vcommon if not veq_sum_trivial(h,augconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_product_trivial(augconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(augconds,h,scaninputkeys) and not gpu_miner.additive_area_trivial(augconds,h,n)}
+        ocommon={h for h in ocommon if not object_hit_input_trivial(h,xmap,scaninputanglekeys) and not line_hit_input_trivial(h,scaninputkeys,scaninputanglekeys,n) and not hit_uses_center_coincidence(h,cmap)}
+        ocommon={h for h in ocommon if not tangential_universal(h,n)[0] and not brianchon_angle_transfer(h,scaninputanglekeys,n)}
+        vcommon={h for h in vcommon if not gpu_miner.side_angle_collinearity_trivial(augconds,h,n) and not gpu_miner.hidden_parallel_scan_trivial(augconds,h,n) and not veq_sum_trivial(h,augconds,scaneqclasses) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_product_trivial(augconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(augconds,h,scaninputkeys) and not gpu_miner.additive_area_trivial(augconds,h,n)}
         if sum_difference_collapse(augconds,vcommon,scaneqclasses):print(tag,'sum-difference-collapse',flush=True);continue
         if gpu_miner.structural_simple_collapse(vcommon):print(tag,'structural-simple-collapse',flush=True);continue
         if gpu_miner.angle_cluster_collapse(acommon):print(tag,'angle-cluster-collapse',flush=True);continue
         simaps=aa_similarity_maps(conds,n);acommon={h for h in acommon if not vprod_similarity_trivial(h,simaps) and not gpu_miner.angle_subtraction_trivial(conds,h) and not (h[0]=='vang' and gpu_miner.input_implies_angle_equality(conds,h[1],h[2])) and not gpu_miner.ang2_bisector_trivial(conds,h) and not gpu_miner.area_product_angle_trivial(conds,h) and not (h[0]=='varea' and gpu_miner.input_implies_area_equality(conds,h[1],h[2])) and not tangential_side_angle_trivial(conds,h,n) and not gpu_miner.multiplicative_trivial(augconds,h,n) and not gpu_miner.additive_product_trivial(augconds,h,scaninputkeys) and not gpu_miner.additive_sum_trivial(augconds,h,scaninputkeys) and not gpu_miner.additive_area_trivial(augconds,h,n)}
-        ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,inputanglekeys,conds)}
+        ocommon={h for h in ocommon if not gpu_miner.concyc_trivial_by_angle_closure(h,acommon,scaninputanglekeys,augconds)}
         ocommon={h for h in ocommon if not (h[0]=='pencil' and all(x.startswith('g') for x in h[1].split(',')))}
         ocommon={h for h in ocommon if not gpu_miner.linecoin_bisector_input(h,conds)}
         if vcommon or acommon or ocommon:

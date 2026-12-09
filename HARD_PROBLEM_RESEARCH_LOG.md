@@ -2444,3 +2444,13 @@ Same artifact in `g44w80-f7`: all six scanned `vareasum` hits algebraically redu
 **Additional screen:** `angle_cluster_collapse` rejects scan families where three or more distinct angles fall into one transitive scan-equality cluster. The first exact validation row (`g6w90-f3`, pencil of bisectors) exhibited such a cluster (`∠ABE=∠AEB=∠CBD=...`), indicating a rigid isosceles/equilateral/parallel artifact rather than a deep theorem.
 
 Fleet restarted as generation M (`cmM`, `g45`, `tgW`, `ifV`, `inW`) with these screens. Validator repointed accordingly. Still no clean survivor.
+
+## 2026-12-10 05:05-05:35 AEDT — forced reflection and half-angle collinearity kills
+
+**Kill pattern: perpendicular-bisector reflection symmetry.** Generation-P families such as `inw97-f43` looked superficially promising (`∠CDF=∠CEF`, many circle/intersection consequences), but `∠CDE=∠CED` forces `CD=CE`; with `CF⊥DE`, line `CF` is the perpendicular bisector/symmetry axis of isosceles triangle `CDE`, so `FD=FE` and the target angle equality is a two-line reflection consequence. The perpendicular-bisector inference originally missed the orientation where the first perpendicular segment is the base; fixed. Families with two distinct points equidistant from the same pair now are rejected as `forced-reflection-axis`.
+
+**Kill: `inw97-f25` interior-point collinearity.** Conditions included both `∠CED = ½∠DCE` and `∠DEF = ½∠DCE`, hence immediately `∠CED=∠DEF`. Since `DE` is a side of the convex pentagon and interior point `F` lies in the same half-plane of `DE` as `C`, rays `EC` and `EF` coincide; therefore `C,E,F` are collinear. This is a two-line convexity argument and makes the two length anchors and the remaining half-angle condition decoys. Added `side_angle_collinearity_trivial` for this shared-ray/same-side-of-side collinearity pattern.
+
+**Closure bug fixed:** scan-time angle/circle filtering previously used only the original input angle-equality keys, not those induced by metrically inferred equalities (e.g. base angles of an isosceles triangle forced by product cancellation). All lanes now use augmented scan keys. This eliminates large classes of object-hit explosions caused by hidden kite symmetry.
+
+Fleet restarted as generation Q (`cmQ`, `g49`, `tgA`, `ifZ`, `inQ`); focused anchored-interior lanes now rejection-sample for an outer `C/D/E` hinge coupling plus a nonlinear extra materially involving `F`. Still no clean survivor.

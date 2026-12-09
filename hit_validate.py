@@ -65,7 +65,7 @@ def main():
     seenfam=set()
     while True:
         rows=[]
-        for path in glob.glob('cmM*.log')+glob.glob('g45*.log')+glob.glob('tgW*.log')+glob.glob('ifV*.log')+glob.glob('inW*.log'):
+        for path in glob.glob('cmQ*.log')+glob.glob('g49*.log')+glob.glob('tgA*.log')+glob.glob('ifZ*.log')+glob.glob('inQ*.log'):
             rows += parse_file(path)
         new=[]
         for lane,tag,conds,hits in rows:
