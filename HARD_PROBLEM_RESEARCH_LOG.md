@@ -3226,3 +3226,23 @@ Mining: the two inversion-prone tricircle workers were closed. A fresh `backward
 - **Problem 57 contact-arc compression.** For contact gaps `g0..g4` around the incircle (side order `AB,BC,CD,DE,EA`), convexity gives half-angles `y=π/2-g0/2`, `z=π/2-g1/2`, `u=π/2-g2/2`, `x=π/2-g4/2`, `v=π/2-g3/2`. The target `y+u=π/2` is exactly `g0+g2=π`. The competing sine branch `z=x+v` is exactly `2g1+g0+g2=π`; it meets the target only in the degenerate limit `g1=0`. Thus branch exclusion may reduce to a convex ordering inequality. Valid convex samples satisfy `g0+g2=π` to solver precision.
 - **Problem 57 inversion formulation.** Invert at `A` with radius equal to the tangent length from `A` to the incircle. The incircle is invariant; `C',D',E'` are collinear; the metric input becomes `AB'·AD'=AC'·D'E'`; the target becomes `B'C'∥AE`. This remains the most promising short proof route.
 - **Mining/filtering.** The newest `bwmtp0 step2002` raw hit was self-killed: base `EF·XF=AD·CD` and target `XF·EF=CD·AB` reduce to hidden `AD=AB`, verified at 1e-15 on four re-solved configurations. A shared-three-factor xproduct rejection filter was added to the backward connector miners and the workers were restarted. Mining remains otherwise barren; no new candidate was promoted.
+
+## Cross-ratio and inversion proof skeletons for Problems 55–57 (10 Dec, 20:04 AEDT)
+
+- **Mining-fleet repair.** The last launcher had a shell-precedence bug: only the first backward worker inherited `cd ~/repos/geosearch`; the others were writing “file not found” logs in `$HOME`. All 13 backward tangential/free/pentagon connector workers are now genuinely running. The two mixed miners had remained alive. No new survivor has appeared since the restart.
+- **Problem 55 complex cross-ratio compression.** Put the original circumcircle at the unit circle and invert the pentagram vertices in it. If `X1=AC∩BD`, then in complex coordinates with `|a|=...=|e|=1`,
+  `X1'=(ac-bd)/(a-b+c-d)`, cyclically.
+  Adjacent inverse-point differences factor strikingly, for example
+  `X1'-X2'=(a-e)(b-c)(c-d)/((a-b+c-d)(b-c+d-e))`.
+  Writing `M1=(a+b)/2,...,M5=(e+a)/2`, a cyclic-shift cross-ratio identity was obtained:
+  `CR(X1',X2',X3',X4')-CR(M2,M3,M4,M5)` equals a nonzero denominator times `F·G`, where
+  `F=ac(a-c)+ad(d-a)+bd(b-d)+be(e-b)+ce(c-e)`.
+  This is the signed sum of `pq(p-q)` over the oriented pentagram cycle `A-C-E-B-D-A`. On every numerical Problem 55 solution `F=0` to solver precision, and then corresponding `X`/midpoint cross ratios agree after a one-step cyclic shift to ~1e-9. `F=0` alone has extraneous complex/nonconvex branches, consistent with the earlier reducibility result, so the missing synthetic content is precisely why the real convex `X`-cyclicity branch selects `F=0`.
+- **Problem 57 resultant branch decomposition.** Eliminating `e` between the tangent-length cyclicity polynomial and the metric numerator produced a small factorized resultant. After removing positive/no-zero factors, the possible branches are `(abc-a-b-c)`, a simple quintic
+  `K=a^3b+a^2+ab^2c+ab+ac-b^2`,
+  and one degree-six factor `H`. All 21 convex numerical branches lie on `K=0` (residual ~1e-10), while the known nonconvex gap-outlier lies on `H` and has a negative tangent length. In half-angle variables `a=cot x,b=cot y,c=cot z`, the correct branch `K=0` simplifies dramatically to
+  `cos y cos(x-y+z)=cos(2x-y) cos(x+y+z)`,
+  equivalently `sin x sin(2x+z)=sin z sin(x-2y)`.
+  This is sharp enough to guide a synthetic/trig reverse-engineering, but elimination itself is not acceptable as the final proof.
+- **Problem 56 inversion compression.** Let `Y=AE∩BC`, `X=AC∩BE`, and let τ be inversion centered `Y` of power `YA·YB` followed by reflection in the bisector of `∠AYB`, so τ swaps `A` and `B`. A simple length-ratio argument gives the universal lemma: if `C∈YB` and `C'=τ(C)`, then `BC'∥AC`; similarly for `E∈YA`. Numerically exact universal consequences include `Y,X,D'` collinear, `Y,D,X'` collinear, `A,B,X,D'` concyclic and `A,B,D,X'` concyclic, where primed points are τ-images. The third isogonal condition transforms to the simple perpendicularity `AD'⊥AC` (equivalently `BD'⊥BE`). Since `D'∈XY`, triangle `AD'X` is right at `A` and its hypotenuse lies on `XY`. Under τ the perpendicular lines `AX,AD'` become orthogonal circles `(Y,B,X')` and `(Y,B,D)` with `Y,D,X'` collinear. Thus Problem 56 is compressed to an elementary orthogonal-circles-on-a-common-ray fact; this is currently the most promising route to a genuinely synthetic proof.
+- No survivor was discarded this hour. Proof priority remains 56 using the τ-inversion skeleton, then 57 using the branch/trig compression, while the cross-ratio factorization gives a concrete algebraic target for 55.
