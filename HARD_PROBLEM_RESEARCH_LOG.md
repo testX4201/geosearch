@@ -3174,3 +3174,15 @@ New kills and filter upgrades:
 5. **Free-pentagon startup bug repaired.** Its Ptolemy/prod3 target generator still required six distinct vertices in a pentagon, so target generation never completed. Relaxed to five; the lane is now genuinely scanning rather than silently stuck.
 
 No new survivor has been promoted. Active priority remains reverse-engineering a synthetic proof of Problem 58 while the purified higher-degree-of-freedom lanes continue.
+
+## Pascal compression lead for Problem 58 and recurring Pitot artifact (10 Dec, 17:00 AEDT)
+
+Problem 58 proof search has a promising new compression, not yet a proof:
+
+1. Let `K` be the second intersection of `AF` with `(ABCDE)`. The input again gives `KE∥CD`.
+2. Pascal in cyclic hexagon `A-C-D-B-E-K` gives `XY∥CD` for `X=AC∩BE` and `Y=DB∩KA`.
+3. Pascal in cyclic hexagon `A-D-C-B-E-K` gives `WZ∥CD` for `W=AD∩BE` and `Z=CB∩KA`. Here `W` is the Brianchon point (`AD∩BE∩CF`) and `Z=CB∩AF`, so this formulation uses only the original hexagon after Brianchon.
+4. A direct angle chase proves `△ACZ∼△AEW`: `∠CAZ=∠EAW` follows from `KE∥CD` plus cyclic angles, and `∠ACZ=∠AEW` follows from cyclicity of `ABCE`. Hence `AC/AE=AZ/AW=CZ/EW`.
+5. Since the target is exactly `AC/AE=CD/BE`, the metric problem is reduced to proving a Brianchon/tangent segment relation such as `CZ/EW=CD/BE` or `AZ/AW=CD/BE`. This is the first reduction that cleanly separates the cyclic/Pascal part from the tangential part. No proof of the remaining segment relation has been found yet.
+
+Additional kill/filter: the recurring `bwtpent step119` connector candidate was recognized as the same Pitot-plus-isosceles collapse previously killed. A numerical product-cancellation-isosceles detector was added to the tangential-pentagon validator; workers were restarted. No new survivor.
