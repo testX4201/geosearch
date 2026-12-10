@@ -122,6 +122,39 @@ def eval_target(P,t,M=None):
 def canon_seg(s):
     if 'X' in s:return 'X'+''.join(sorted(s.replace('X','')))
     return ''.join(sorted(s))
+def _cycquad(c):
+    if c[0]=='cyc4':return set(c[1])
+    if c[0]=='vconcyc4':return set(c[1])
+    return None
+
+def endpoints_cyclic(conds,l1,l2):
+    ep=set(l1+l2)
+    return any((q:=_cycquad(c)) is not None and q==ep for c in conds)
+
+def circle_overlap_trivial(conds,target):
+    """Union-find cyclic quadruples sharing three vertices: such quads are the same circle.
+    Reject a cyclicity target lying inside one resulting concyclic component."""
+    tq=_cycquad(target)
+    if tq is None:return False
+    quads=[]
+    for c in conds:
+        q=_cycquad(c)
+        if q is not None:quads.append(q)
+    parent=list(range(len(quads)))
+    def find(x):
+        while parent[x]!=x:
+            parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    def union(a,b):
+        a,b=find(a),find(b)
+        if a!=b:parent[b]=a
+    for i in range(len(quads)):
+        for j in range(i+1,len(quads)):
+            if len(quads[i]&quads[j])>=3:union(i,j)
+    comps={}
+    for i,q in enumerate(quads):comps.setdefault(find(i),set()).update(q)
+    return any(tq<=u for u in comps.values())
+
 def spiral_trivial_xrelation(pat,ci):
     if ci[0] not in ('xprod','xeq'):return False
     def key4(a,b,c,d):
@@ -165,7 +198,8 @@ def x_multiplicative_trivial(conds,hit,pat):
     if len(lines)==2:
         l1,l2=lines
         # all universal cyclic-intersection similarity/power products, not just power
-        for key in UNIVX.get((l1,l2),set()):
+        if endpoints_cyclic(conds,l1,l2):
+         for key in UNIVX.get((l1,l2),set()):
             (a,b),(c,d)=key;addprod(a,b,c,d)
     if hit[0] in ('xeq','veq'):tv=vec([(hit[1],1),(hit[2],-1)])
     elif hit[0]=='xprod':tv=vec([(hit[1],1),(hit[2],1),(hit[3],-1),(hit[4],-1)])
@@ -269,10 +303,11 @@ def metric_support(c):
     out=set()
     for x in c[1:]:out.update(str(x).replace('X',''))
     return out
-def intersecting_chords_trivial(pat,ci):
+def intersecting_chords_trivial(pat,ci,conds=None):
     if ci[0]!='xprod':return False
     lines=[c[1] for c in pat if c[0]=='pcon']
     if len(lines)!=2:return False
+    if conds is not None and not endpoints_cyclic(conds,lines[0],lines[1]):return False
     expected=[]
     for l1,l2 in [lines]:
         pass
@@ -315,7 +350,7 @@ def universal_xproducts_for_lines(l1,l2):
     return out
 UNIVX={}
 
-def xproduct_one_factor_substitution(pat,ci):
+def xproduct_one_factor_substitution(pat,ci,conds=None):
     """If an xprod differs from a universal intersection similarity/power identity
     in only one of its four length factors, cancellation reduces it immediately to
     an equality of the two differing lengths."""
@@ -354,12 +389,28 @@ def xline_overlap_condition(pat,ci):
         if uv in used and (canon_seg('X'+uv[0]) in used or canon_seg('X'+uv[1]) in used):return True
     return False
 
-def universal_intersection_xproduct(pat,ci):
+def universal_intersection_xproduct(pat,ci,conds=None):
     if ci[0]!='xprod':return False
     lines=tuple(c[1] for c in pat if c[0]=='pcon')
     if len(lines)!=2:return False
+    if conds is not None and not endpoints_cyclic(conds,lines[0],lines[1]):return False
     ck=canon_eq_input(ci)[1]
     return ck in UNIVX.get(lines,set())
+
+def analytic_univx(l1,l2):
+    a,b=l1;c,d=l2
+    def key4(p,q,r,s):
+        x=tuple(sorted([canon_seg(p),canon_seg(q)]));y=tuple(sorted([canon_seg(r),canon_seg(s)]))
+        return tuple(sorted([x,y]))
+    return {
+        key4('X'+a,'X'+b,'X'+c,'X'+d),
+        key4('X'+a,b+d,'X'+d,a+c),
+        key4('X'+c,b+d,'X'+b,a+c),
+        key4('X'+a,b+c,'X'+c,a+d),
+        key4('X'+d,b+c,'X'+b,a+d),
+    }
+for _l1,_l2 in linepairs:
+    UNIVX[((_l1,_l2))]=analytic_univx(_l1,_l2)
 
 print('bwtp start',wid,'patterns',len(patterns),'targets',len(targets),flush=True)
 allquads=set()
@@ -411,9 +462,9 @@ for step in range(100000):
   if gpu_miner.cyclic_ptol_repackaging(ci,allquads,6):continue
   if not ci[0].startswith('x') and gpu_miner.sas_product_in_cyclic_quads(ci,allquads,6):continue
   if spiral_trivial_xrelation(pat,ci):continue
-  if intersecting_chords_trivial(pat,ci):continue
-  if universal_intersection_xproduct(pat,ci):continue
-  if xproduct_one_factor_substitution(pat,ci):continue
+  if intersecting_chords_trivial(pat,ci,scanconds):continue
+  if universal_intersection_xproduct(pat,ci,scanconds):continue
+  if xproduct_one_factor_substitution(pat,ci,scanconds):continue
   if xline_overlap_condition(pat,ci):continue
   if x_multiplicative_trivial(scanconds,h,pat) or x_lengthsum_trivial(scanconds,h):continue
   if ci[0]=='ang':continue
@@ -448,6 +499,7 @@ for step in range(100000):
   if (gpu_miner.multiplicative_trivial(fscan,th,6) or gpu_miner.additive_product_trivial(fscan,th,set())
    or gpu_miner.additive_sum_trivial(fscan,th,set()) or gpu_miner.additive_area_trivial(fscan,th,6)):return False
   if x_multiplicative_trivial(fscan,th,pat) or x_lengthsum_trivial(fscan,th):return False
+  if circle_overlap_trivial(fscan,th):return False
   key=tuple(map(str,fwd))
   if key in tried:return False
   tried.add(key)

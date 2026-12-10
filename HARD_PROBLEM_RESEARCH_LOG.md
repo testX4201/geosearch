@@ -3046,3 +3046,23 @@ Substantial proof-progress was made on **Problem 57**, though no complete synthe
 
 An experimental tangential-octagon two-disjoint-circle lane was attempted to avoid inversion-at-shared-vertex collapse entirely. It was terminated as an infrastructure failure: the first solve consumed over 8 GB RAM and produced no iteration. This was not a geometric result. Compute was reassigned to a second pure tangential connector-intersection worker.
 
+
+## Shared-three-circle false positives and universal-intersection filter repair (10 Dec, 13:58 AEDT)
+
+The first pure/mixed connector-intersection cyclicity hits were manually killed before escalation. Examples with `X=AE∩BD`: hypotheses `XBCF` cyclic plus `XABC` cyclic target `XACF` are trivial because the two input circles share three points `X,B,C`; likewise `XABF`/`XBCF` and `ABCF`/`XBCF` variants. The `X=AB∩EF` batch is the same shared-three-point collapse. A union-find overlap filter now merges cyclic quadruples sharing at least three vertices and rejects any target cyclicity contained in such a component.
+
+A second infrastructure bug was found: the universal cyclic-intersection product table `UNIVX` had never been populated, so the intended five-product similarity/power filter was inactive. It is now generated analytically. For `X=AB?` more generally `X=l_1∩l_2` with endpoints `a,b` on one line and `c,d` on the other, when the four endpoints are concyclic the filtered identities are `XA·XB=XC·XD`, `XA·BD=XD·AC`, `XC·BD=XB·AC`, `XA·BC=XC·AD`, and `XD·BC=XB·AD`. These identities are now applied only when the endpoint cyclic quadruple is actually among the hypotheses; applying them unconditionally would be logically invalid. The mixed metric hit `bwmtp1 step206` is then a short substitution: dividing its target by its input reduces to `AD·XB=XA·BE`, i.e. `XA/XB=AD/BE`, one of those universal similarity relations. All four connector-intersection workers were restarted with these repairs.
+
+### Problem 57 trigonometric breakthrough (incomplete proof)
+
+The Laurent elimination of the trigonometric system factors exactly as
+`-X^2(U-1)(U+1)(Y^2+1)(UX-1)(UX+1)(U^2X-1)(U^2X+1)(U^2X^2+1)(U^2Y^2+1)(XY-1)^2(XY+1)^2`.
+For genuine nondegenerate configurations the factors with `-1` correspond to zero angles or full turns and are impossible. Thus only four cosine-type branches survive:
+`y=π/4`, `x+2u=π`, `x+u=π/2`, and the desired `y+u=π/2` (`U²Y²+1=0`). Numerically every true solution lies on the desired branch.
+
+Branch analysis so far:
+- `x+2u=π` is exactly the degenerate boundary where `∠CAI=0`; valid cyclic configurations sampled numerically satisfy strict `π/2<x+2u<π` and `π/2<z+2v<π`.
+- `x+u=π/2` is impossible directly: then `sin(x+2u)=sin x`, the cyclic equation gives `cos(π/2+y-v)=cos(π/2+y+v)`, hence `2 sin v cos y=0`, contradicting positive angles.
+- On the `y=π/4` branch, random numerical solving of both trigonometric equations produced either the desired `u=π/4` (hence `y+u=π/2`) or non-target solutions with **both** `x+2u=π` and `z+2v=π` exactly (tested sample: zero valid-orientation non-target solutions among 25). This strongly suggests the branch collapses to either the target or diagonal/incenter degeneracy, but a rigorous algebraic proof is still missing.
+
+The remaining blocker is therefore not the elimination algebra but a rigorous orientation lemma: in the convex cyclic configuration, prove the correct strict ordering of diagonal `AC` relative to the incenter bisectors (equivalently `π/2<x+2u<π` and `π/2<z+2v<π`), or else analyze all sign branches. Cyclic-only samples all satisfy these inequalities, but random unconstrained tangential pentagons do not, so cyclicity is apparently essential. No complete proof is claimed yet.
