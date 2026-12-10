@@ -140,6 +140,11 @@ def canon_eq_input(c):
     if c[0]=='prod3':return ('prod3',tuple(sorted([tuple(sorted(c[1:4])),tuple(sorted(c[4:7]))])))
     if c[0]=='ptol':return ('ptol',tuple(sorted([tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))])),tuple(sorted([c[5],c[6]])))
     return tuple(map(str,c))
+def degenerate_metric_shape(c):
+    if c[0] in ('ptol','prod3') and len(set(c[1:]))<len(c[1:]):return True
+    if c[0] in ('prod','sum') and len(set(c[1:]))<4:return True
+    return False
+
 def trivially_cancellable_target(t):
     if t[0]=='sum':
         return bool({t[1],t[2]}&{t[3],t[4]})

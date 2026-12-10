@@ -2996,3 +2996,18 @@ Random constructive experiments with three pairwise intersecting circles indicat
 where \((ij)\) means the two vertices in positions \(i,j\) are one pairwise circle-intersection pair. These are the fully crossing matching and one three-element rotation orbit. The other eleven matchings sampled no noncyclic convex realizations; solving their circle constraints numerically collapsed to fully cyclic hexagons. The three-circle lane is therefore restricted to the four realizable matchings, with an additional hidden-cyclicity skip and repeated-segment metric-shape rejection. This is a structural negative result for the impossible matchings, not a candidate.
 
 No new clean survivor has emerged since Problem 60.
+
+### Universal lattice cubic identities and first metric-lattice kill (12:55 AEDT)
+
+Forward scans of genuinely noncyclic convex three-circle lattice realizations found four universal cubic length-product identities for each realizable complementary-pair matching. In the fully crossing matching `(AD)(BE)(CF)` (circles `ABDE`, `ACDF`, `BCEF`) one is the alternating-side identity
+\[
+AB\cdot CD\cdot EF=AF\cdot BC\cdot DE,
+\]
+accompanied by three further cubic identities. These identities are lattice tautologies, not valid hypotheses/targets without further justification; they are now hard-coded into the lane and added to the exponent-span triviality filter.
+
+The first apparent metric-lattice survivor was killed immediately:
+inputs `AE·DE=BF·EF` and `BC·EF=BD·DE` target `AC·EF=BF·DF` in the fully crossing lattice. The universal identity `AC·BD·EF=AE·BC·DF` gives, after substituting `BD=BC·EF/DE` and cancelling `BC`, the relation `AC·EF=AE·DE·DF/EF`; the first input then rewrites this as the target. Two-line universal-product substitution, dead.
+
+A separate strong cyclicity-converse candidate emerged from the lattice audit:
+> Let \(ABCDEF\) be a convex hexagon with \(A,B,D,E\) concyclic, \(A,C,D,F\) concyclic, and \(AB\cdot CD\cdot EF=BC\cdot DE\cdot FA\). Prove that \(B,C,E,F\) are concyclic.
+It passed 2706/2706 strict-convex forward validations with zero bad instances and strict drop-one necessity. It is under supervisor kill triage, not promoted: inversion at \(A\) radius \(AD\) turns the two circles into lines and factors the metric condition into the desired power equality times an extraneous quadratic factor that appears to be excluded only by convexity.

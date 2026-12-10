@@ -3,7 +3,7 @@ The three circles arise from a partition of the six vertices into opposite omitt
 so no two share three vertices and all six vertices participate in a non-bicentric circle lattice."""
 import sys,time,pickle,os
 sys.path.insert(0,'/home/ubuntu/repos/geosearch')
-import numpy as np
+import numpy as np,itertools
 import lanevalidate,gpu_miner
 from gpu_miner import VALL
 from poly_triager import target_res
@@ -149,12 +149,98 @@ def forced_extra_cyclic_quads(inst,basequads,n=6):
     return out
 
 
+
+# Constructive seeds for noncyclic three-circle lattice configurations.
+# Generic least-squares seeds are overwhelmingly attracted to the fully cyclic
+# sublattice; seeds built directly from three pairwise intersecting circles
+# sample the genuine noncyclic convex branches.
+_LATTICE_POOLS={}
+def _circle_intersections(c0,r0,c1,r1):
+    d=np.linalg.norm(c1-c0)
+    if d<1e-9 or d>r0+r1 or d<abs(r0-r1):return None
+    a=(r0*r0-r1*r1+d*d)/(2*d);h2=r0*r0-a*a
+    if h2<-1e-8:return None
+    h=np.sqrt(max(0,h2));p=c0+a*(c1-c0)/d
+    perp=np.array([-(c1-c0)[1],(c1-c0)[0]])/d
+    return [p+h*perp,p-h*perp]
+
+def mm_from_conds(conds):
+    qs=[]
+    for c in conds[:3]:
+        if c[0]!='cyc4':return None
+        omitted=sorted(set(range(6))-set(V.index(ch) for ch in c[1]))
+        qs.append(tuple(omitted))
+    return tuple(sorted(qs))
+
+def _normalize_hex(P):
+    P=np.array(P,float)
+    v=P[1]-P[0];sc=np.linalg.norm(v)
+    if sc<0.08:return None
+    ca=v[0]/sc;sa=v[1]/sc
+    R=np.array([[ca,sa],[-sa,ca]])
+    Q=(P-P[0])@R.T/sc
+    if abs(Q[1,1])>1e-7:return None
+    z=[]
+    for i in range(2,6):z.extend(Q[i])
+    return np.array(z,float)
+
+def _build_lattice_pool(mm,count=96):
+    from scipy.spatial import ConvexHull
+    rng=np.random.RandomState(9173+sum((a+1)*17+(b+1)*31 for a,b in mm))
+    out=[];tries=0
+    while len(out)<count and tries<120000:
+        tries+=1
+        cs=rng.randn(3,2)*0.8;rs=rng.uniform(1.0,2.0,3)
+        ints=[];ok=True
+        for i,j in itertools.combinations(range(3),2):
+            ii=_circle_intersections(cs[i],rs[i],cs[j],rs[j])
+            if ii is None:ok=False;break
+            ints.append(ii)
+        if not ok:continue
+        arr=[];typ=[]
+        for k in range(3):
+            for b in range(2):arr.append(ints[k][b]);typ.append(k)
+        arr=np.array(arr)
+        try:h=list(ConvexHull(arr).vertices)
+        except Exception:continue
+        if len(h)!=6:continue
+        for orient in (h,list(reversed(h))):
+            for sh in range(6):
+                hh=orient[sh:]+orient[:sh]
+                pos={}
+                for hp,idx in enumerate(hh):pos.setdefault(typ[idx],[]).append(hp)
+                if any(len(pos.get(k,[]))!=2 for k in range(3)):continue
+                cur=tuple(sorted(tuple(sorted(pos[k])) for k in range(3)))
+                if cur!=mm:continue
+                z=_normalize_hex(arr[hh])
+                if z is not None:
+                    out.append(z);break
+            if len(out)>=count:break
+    return out
+
+def lattice_seeds_torch(batch,mm,rng):
+    import torch
+    key=tuple(mm)
+    if key not in _LATTICE_POOLS:
+        _LATTICE_POOLS[key]=_build_lattice_pool(key)
+    pool=_LATTICE_POOLS[key]
+    if not pool:return None
+    zs=[]
+    for _ in range(batch):
+        z=np.array(pool[rng.randint(len(pool))],float)
+        z=z+rng.normal(scale=0.025,size=z.shape)
+        zs.append(z)
+    dev='cuda' if torch.cuda.is_available() else 'cpu'
+    return torch.tensor(np.array(zs),dtype=torch.float32,device=dev)
+
 def solve_free_diverse(conds,n,seed=0,batch=640,need=5):
     """Generic free-polygon solver with connector-length and geometric diversity,
     reducing the least-squares attractor toward highly symmetric cyclic configurations."""
     import torch
     rng=np.random.RandomState(seed)
-    z0=gpu_miner.seeds_torch(batch,n,rng,'cuda' if torch.cuda.is_available() else 'cpu')
+    mm=mm_from_conds(conds)
+    z0=lattice_seeds_torch(batch,mm,rng) if mm is not None else None
+    if z0 is None:z0=gpu_miner.seeds_torch(batch,n,rng,'cuda' if torch.cuda.is_available() else 'cpu')
     z,mx=gpu_miner.lm_solve(conds,n,z0)
     zz=z.detach().cpu().numpy();good=np.where((mx<2e-7).detach().cpu().numpy())[0]
     zcand=gpu_miner.greedy_diverse([zz[q] for q in good],min(len(good),need*5))
@@ -176,6 +262,48 @@ def solve_free_diverse(conds,n,seed=0,batch=640,need=5):
         if not out or min(np.linalg.norm(P.flatten()-Q.flatten()) for Q in out)>0.08:out.append(P)
         if len(out)>=need:break
     return out
+
+
+def canon_prod3_relation(c):
+    if c[0] in ('prod3','vprod3'):
+        if c[0]=='prod3':aa=tuple(c[1:4]);bb=tuple(c[4:7])
+        else:aa=tuple(c[1]);bb=tuple(c[2])
+        aa=tuple(sorted(aa));bb=tuple(sorted(bb))
+        return ('prod3',)+tuple(sorted([aa,bb]))
+    return None
+
+LATTICE_UNIVERSAL_PROD3={
+ ((0,3),(1,4),(2,5)):[
+  (('AB','CD','EF'),('AF','BC','DE')),
+  (('AB','CE','DF'),('AC','BF','DE')),
+  (('AC','BD','EF'),('AE','BC','DF')),
+  (('AE','BF','CD'),('AF','BD','CE'))],
+ ((0,1),(2,5),(3,4)):[
+  (('AC','BD','EF'),('AE','BF','CD')),
+  (('AC','BE','DF'),('AD','BF','CE')),
+  (('AD','BC','EF'),('AF','BE','CD')),
+  (('AE','BC','DF'),('AF','BD','CE'))],
+ ((0,3),(1,2),(4,5)):[
+  (('AB','CE','DF'),('AE','BF','CD')),
+  (('AB','CF','DE'),('AF','BE','CD')),
+  (('AC','BE','DF'),('AE','BD','CF')),
+  (('AC','BF','DE'),('AF','BD','CE'))],
+ ((0,5),(1,4),(2,3)):[
+  (('AB','CE','DF'),('AC','BD','EF')),
+  (('AB','CF','DE'),('AD','BC','EF')),
+  (('AC','BF','DE'),('AE','BC','DF')),
+  (('AD','BF','CE'),('AE','BD','CF'))],
+}
+def lattice_mm_for_qs(q1,q2,q3):
+    pairs=[]
+    for q in (q1,q2,q3):
+        pairs.append(tuple(sorted(set(range(6))-set(V.index(ch) for ch in q))))
+    return tuple(sorted(pairs))
+def lattice_universal_relation(c,mm):
+    cc=canon_prod3_relation(c)
+    if cc is None:return False
+    uni={canon_prod3_relation(('vprod3',a,b)) for a,b in LATTICE_UNIVERSAL_PROD3.get(mm,[])}
+    return cc in uni
 
 def scan_world(inst,n):
  vv=[gpu_miner.vertex_angle_concyc(P,n,set(),set())|gpu_miner.vertex_relations(P,n,set(),set())|gpu_miner.vertex_product_relations(P,n,set(),set())|gpu_miner.vertex_prod3_relations(P,n,set(),set())|gpu_miner.vertex_ptol_relations(P,n,set(),set())|gpu_miner.vertex_area_sum_relations(P,n,set(),set(),set()) for P in inst]
@@ -249,6 +377,8 @@ for step in range(100000):
  t=targets[rng.randint(len(targets))]
  if trivially_cancellable_target(mbase) or trivially_cancellable_target(t):continue
  if degenerate_metric_shape(mbase) or degenerate_metric_shape(t):continue
+ mmcur=lattice_mm_for_qs(q1,q2,q3)
+ if lattice_universal_relation(mbase,mmcur) or lattice_universal_relation(t,mmcur):continue
  # angle/perpendicular targets have repeatedly collapsed to short cyclic chases; prioritize metric couplings
  if mbase[0] in ('ang','perp','area') or t[0] in ('ang','perp','area'):continue
  if canon_eq_input(mbase)==canon_eq_input(t):continue
@@ -307,6 +437,7 @@ for step in range(100000):
   if gpu_miner.directed_angle_chase_trivial(base,basequads,h,6):continue
   ci=as_input(h)
   if ci is None or ci[0]=='para':continue
+  if lattice_universal_relation(h,mmcur) or lattice_universal_relation(ci,mmcur):continue
   if gpu_miner.cyclic_ptol_repackaging(ci,basequads,6):continue
   if gpu_miner.sas_product_in_cyclic_quads(ci,basequads,6):continue
   # every vertex materially participates across the three proposed hypotheses
@@ -324,6 +455,7 @@ for step in range(100000):
  tried=set()
  def validate_forward(fwd,desc):
   th=as_hit(t)
+  if lattice_universal_relation(t,mmcur):return False
   if gpu_miner.cyclic_ptol_repackaging(t,basequads,6):return False
   if gpu_miner.sas_product_in_cyclic_quads(t,basequads,6):return False
   if gpu_miner.reflection_symmetry_dimension_trap(fwd,th,6):return False
@@ -331,6 +463,8 @@ for step in range(100000):
   _alg=list(fwd)
   for _q in sorted(basequads):
    _alg.append(('ptol',_q[0]+_q[1],_q[2]+_q[3],_q[1]+_q[2],_q[0]+_q[3],_q[0]+_q[2],_q[1]+_q[3]))
+  for _a,_b in LATTICE_UNIVERSAL_PROD3.get(mmcur,[]):
+   _alg.append(('prod3',)+tuple(_a)+tuple(_b))
   if (gpu_miner.multiplicative_trivial(_alg,th,6) or gpu_miner.additive_product_trivial(_alg,th,set())
    or gpu_miner.additive_sum_trivial(_alg,th,set()) or gpu_miner.additive_area_trivial(_alg,th,6)):return False
   _aug=list(fwd)
