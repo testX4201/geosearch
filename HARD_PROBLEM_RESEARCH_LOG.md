@@ -3066,3 +3066,20 @@ Branch analysis so far:
 - On the `y=π/4` branch, random numerical solving of both trigonometric equations produced either the desired `u=π/4` (hence `y+u=π/2`) or non-target solutions with **both** `x+2u=π` and `z+2v=π` exactly (tested sample: zero valid-orientation non-target solutions among 25). This strongly suggests the branch collapses to either the target or diagonal/incenter degeneracy, but a rigorous algebraic proof is still missing.
 
 The remaining blocker is therefore not the elimination algebra but a rigorous orientation lemma: in the convex cyclic configuration, prove the correct strict ordering of diagonal `AC` relative to the incenter bisectors (equivalently `π/2<x+2u<π` and `π/2<z+2v<π`), or else analyze all sign branches. Cyclic-only samples all satisfy these inequalities, but random unconstrained tangential pentagons do not, so cyclicity is apparently essential. No complete proof is claimed yet.
+
+### Connector-Pitot kill and Problem 57 synthetic compression (14:35 AEDT)
+
+`BWTP xsum` (`X=AB∩DE`, input `BF+CD=DF+XD`, target `DF+XB=BC+BF`) is dead as a pure construction-line Pitot artifact. Subtracting the input makes the target equivalent to `XB+CD=BC+XD`. But `XBCD` is already a tangential quadrilateral: its sides lie on the original tangent lines `AB,BC,CD,DE`. Hence Pitot gives `XB+CD=BC+XD` unconditionally; the elaborate `BC·AC=XF·XA` and input sum are decoys/cancellation packaging. Opposite side lines of a tangential hexagon actually create two universal tangential quadrilaterals (`XBCD` and `XEFA` for `X=AB∩DE`). Their Pitot relations are now seeded into the additive linear-span filter, and workers were restarted.
+
+Problem 57 proof reverse-engineering made substantial progress, though no complete synthetic proof is claimed:
+
+1. The target is equivalent to `X,B,C,D` concyclic for `X=AB∩DE`, or to `∠ABC+∠CDE=180°`.
+2. Let `L=AD∩CE`. The metric hypothesis has a clean synthetic equivalent
+   `AB/CD=AL/LD`.
+   Proof: in cyclic `ACDE`, triangles `LAC~LED` and `LAE~LCD`, hence `AC/DE=LC/LD` and `AE/CD=LE/LD`; multiplying and using intersecting chords `LC·LE=LA·LD` turns `AB·DE=AC·AE` into `AB/CD=AL/LD`. This is verified numerically to machine precision.
+3. Invert in the incircle. Let contact points on `AB,BC,CD,DE,EA` be `P1,...,P5`, and let lowercase `a,b,c,d,e` be the inverse images of `A,...,E`; they are the midpoints of `P5P1,P1P2,P2P3,P3P4,P4P5`. Numerically the hypotheses force the simple hidden equality `ae=Ic` across all tested solutions; it does not hold for cyclic-only or metric-only relaxations.
+4. In interior half-angle notation this equality is exactly `sin z=sin(x+v)`, equivalently the striking metric relation `AE·CI=AI·EI` (unit inradius; verified to machine precision). It is also equivalent to the chord relation `P1P4^2+P2P3^2=4R^2` on the contact circle.
+5. The sine branch `z+x+v=π` is exactly the desired conclusion (`y+u=π/2`, i.e. `∠B+∠D=180°`). The competing branch is `z=x+v`. Across 20 independent cyclic-only examples and all full solutions, `z<x+v` strictly (indeed `x+v>90°`), suggesting a short configuration inequality would eliminate the competing branch, but this inequality is not yet proved.
+6. In the contact-midpoint picture the desired conclusion is equally simple: `bc⊥cd`, equivalently chords `P1P3⊥P2P4`, because `bc∥P1P3` and `cd∥P2P4`.
+
+This is now a much more promising synthetic route than the Laurent elimination: prove the inverted hidden equality/branch lemma geometrically, then finish by a midpoint/chord angle chase. It remains incomplete and must not be oversold.

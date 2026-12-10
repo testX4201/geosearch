@@ -211,7 +211,30 @@ def x_multiplicative_trivial(conds,hit,pat):
         return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(aug,tol=1e-9)
     except Exception:return False
 
-def x_lengthsum_trivial(conds,hit):
+def construction_pitot_sums(pat):
+    """Opposite side lines of a tangential hexagon make two tangential quadrilaterals.
+    Their Pitot equalities are universal construction-line consequences."""
+    lines=[c[1] for c in pat if c[0]=='pcon']
+    if len(lines)!=2:return []
+    idx={v:i for i,v in enumerate(V)}
+    try:
+        q=[]
+        for L in lines:q.append((idx[L[0]],idx[L[1]]))
+    except Exception:return []
+    out=[]
+    for (i,j),(k,l) in [tuple(q)]:
+        if not (j==(i+1)%6 and l==(k+1)%6 and k==(i+3)%6):
+            # try the opposite orientation/order as well
+            if not (j==(i+1)%6 and l==(k+1)%6 and i==(k+3)%6):return []
+        # first chain X,V(i+1),V(i+2),V(i+3)
+        a,b,c,d=(i+1)%6,(i+2)%6,(i+3)%6,(i+4)%6
+        out.append(('X'+V[a],V[b]+V[c],V[a]+V[b],'X'+V[c]))
+        # other chain X,V(i+4),V(i+5),V(i)
+        e,f=(i+5)%6,i
+        out.append(('X'+V[d],V[e]+V[f],V[d]+V[e],'X'+V[f]))
+    return out
+
+def x_lengthsum_trivial(conds,hit,pat=None):
     if hit[0] not in ('xsum','vsum'):return False
     xs=segs+['X'+v for v in V];ix={s:i for i,s in enumerate(xs)}
     def vec(terms):
@@ -224,6 +247,8 @@ def x_lengthsum_trivial(conds,hit):
     for c in conds:
         if c[0] in ('sum','xsum'):rows.append(vec([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)]))
         elif c[0] in ('eq','xeq'):rows.append(vec([(c[1],1),(c[2],-1)]))
+    for c in construction_pitot_sums(locals().get('pat',())):
+        rows.append(vec([(c[0],1),(c[1],1),(c[2],-1),(c[3],-1)]))
     if hit[0]=='xsum':tv=vec([(hit[1],1),(hit[2],1),(hit[3],-1),(hit[4],-1)])
     else:tv=vec([(hit[1][0],1),(hit[1][1],1),(hit[2][0],-1),(hit[2][1],-1)])
     if not rows or not any(tv):return False
@@ -469,7 +494,7 @@ for step in range(100000):
   if universal_intersection_xproduct(pat,ci,scanconds):continue
   if xproduct_one_factor_substitution(pat,ci,scanconds):continue
   if xline_overlap_condition(pat,ci):continue
-  if x_multiplicative_trivial(scanconds,h,pat) or x_lengthsum_trivial(scanconds,h):continue
+  if x_multiplicative_trivial(scanconds,h,pat) or x_lengthsum_trivial(scanconds,h,pat):continue
   if ci[0]=='ang':continue
   used=set()
   for c in pat:
@@ -502,7 +527,7 @@ for step in range(100000):
   if gpu_miner.lengthsum_linear_trivial(list(fscan),th):return False
   if (gpu_miner.multiplicative_trivial(fscan,th,6) or gpu_miner.additive_product_trivial(fscan,th,set())
    or gpu_miner.additive_sum_trivial(fscan,th,set()) or gpu_miner.additive_area_trivial(fscan,th,6)):return False
-  if x_multiplicative_trivial(fscan,th,pat) or x_lengthsum_trivial(fscan,th):return False
+  if x_multiplicative_trivial(fscan,th,pat) or x_lengthsum_trivial(fscan,th,pat):return False
   if circle_overlap_trivial(fscan,th):return False
   key=tuple(map(str,fwd))
   if key in tried:return False
