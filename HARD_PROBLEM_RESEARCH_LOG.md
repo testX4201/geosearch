@@ -3186,3 +3186,24 @@ Problem 58 proof search has a promising new compression, not yet a proof:
 5. Since the target is exactly `AC/AE=CD/BE`, the metric problem is reduced to proving a Brianchon/tangent segment relation such as `CZ/EW=CD/BE` or `AZ/AW=CD/BE`. This is the first reduction that cleanly separates the cyclic/Pascal part from the tangential part. No proof of the remaining segment relation has been found yet.
 
 Additional kill/filter: the recurring `bwtpent step119` connector candidate was recognized as the same Pitot-plus-isosceles collapse previously killed. A numerical product-cancellation-isosceles detector was added to the tangential-pentagon validator; workers were restarted. No new survivor.
+
+## Spiral compression of Problem 58 and tangent-diagonal lane (10 Dec, 17:05 AEDT)
+
+Problem 58 remains the sole survivor. The remaining metric fact was compressed further. In cyclic quadrilateral \(ABDE\), the standard intersection ratio gives
+\[
+BW/WE=AB\cdot BD/(AE\cdot DE).
+\]
+Therefore the residual identity \(AE\cdot DE(CD-CZ)=AB\cdot BD\cdot CZ\) is exactly
+\[
+BW/WE=(CD-CZ)/CZ.
+\]
+If \(T\) is the reflection of \(Z\) in \(CI\), then \(T\in CD\), \(CT=CZ\), and the missing fact is simply
+\[
+BW/WE=DT/CT.
+\]
+Let \(S=BC\cap DE\). Since \(B,C,D,E\) are concyclic, \(\triangle SBE\sim\triangle SDC\). Numerically the exact configuration also satisfies
+\(\triangle SWB\sim\triangle STD\) and \(\triangle SWE\sim\triangle STC\). Thus the missing fact is precisely that the spiral similarity centered at \(S\) sending \(BE\) to \(DC\) sends the Brianchon point \(W\) to the reflected tangent-intersection point \(T\). This is geometrically meaningful but still unproven; defining \(T\) through that spiral similarity makes \(CT=CZ\) equivalent to the original target, so the compression is tight rather than circular proof.
+
+In tangent half-angle variables \(u_V=\arctan x_V=90^\circ-\angle V/2\), the truncated triangle \(ZAB\) universally has tangent length \(z=\tan(u_A+u_B)\). On the Problem 58 locus \(u_D=u_A+u_C\), but this is only the direct cyclic/input angle chase \(\angle DAB+\angle BCD=180^\circ\). No simpler sine/tangent ratio form for the residual was found by a small lattice scan, and no direct incenter or reflected-point triangle similarity shortcut was found.
+
+Mining: the two inversion-prone tricircle workers were closed. A fresh `backward_deeppoint` lane was opened: full tangential hexagons with one diagonal tangent to the incircle plus connector/X metric structure. Solver support for `tdiag` was added and committed; two workers are running. Other active lanes remain tangential-pentagon connectors, mixed tangential connectors, free connectors, and pure tangential connectors. No new clean survivor since the last triage.
