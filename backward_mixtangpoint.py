@@ -239,6 +239,35 @@ def construction_pitot_sums(pat):
         out.append(('X'+V[d],V[e]+V[f],V[d]+V[e],'X'+V[f]))
     return out
 
+def construction_pitot_sidechains(pat):
+    """Ordered side chains of the two quadrilaterals cut out by opposite side lines.
+    Each result is (s1,s2,s3,s4) in boundary order. Depending on whether the incircle
+    is internally or externally tangent in that region, any one of the three pairings
+    can be the correct signed Pitot/ex-Pitot relation."""
+    lines=[c[1] for c in pat if c[0]=='pcon']
+    if len(lines)!=2:return []
+    idx={v:i for i,v in enumerate(V)}
+    try:
+        q=[]
+        for L in lines:
+            a,b=idx[L[0]],idx[L[1]]
+            if b==(a+1)%6:q.append((a,b))
+            elif a==(b+1)%6:q.append((b,a))
+            else:return []
+    except Exception:return []
+    if (q[1][0]-q[0][0])%6==3:q=[q[0],q[1]]
+    elif (q[0][0]-q[1][0])%6==3:q=[q[1],q[0]]
+    else:return []
+    (i,j),(k,l)=q
+    if not (j==(i+1)%6 and l==(k+1)%6 and k==(i+3)%6):return []
+    def side(x,y):return ''.join(sorted(x+y))
+    a,b,c,d=(i+1)%6,(i+2)%6,(i+3)%6,(i+4)%6
+    e,f=(i+5)%6,i
+    return [
+        ('X'+V[a],side(V[a],V[b]),side(V[b],V[c]),'X'+V[c]),
+        ('X'+V[d],side(V[d],V[e]),side(V[e],V[f]),'X'+V[f]),
+    ]
+
 def x_lengthsum_trivial(conds,hit,pat=None):
     if hit[0] not in ('xsum','vsum'):return False
     xs=segs+['X'+v for v in V];ix={s:i for i,s in enumerate(xs)}
