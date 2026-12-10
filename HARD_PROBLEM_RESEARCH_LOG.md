@@ -3358,3 +3358,11 @@ Mining: the two inversion-prone tricircle workers were closed. A fresh `backward
 - New exact numerical structure on all 57 independent P55 solutions: if `O_b` is the outer circumcenter, `O_m` the Miquel-circle center, and `O_a` the inner-pentagram circumcenter, then `O_b,O_m,O_a` are collinear and `O_m` is the midpoint of `O_bO_a` (solver-precision residuals). The two inversion centers `H,Q` lie on the same line.
 - Inversion-centered inversion of `K_i` lands exactly on the inner circumcircle (but not at a named `A_i`). Thus `K_i` lying on the Miquel circle is equivalently a concrete inverse-image incidence on the inner circle. No simple collinearity of these inverse images with existing vertices was found.
 - In units along this line with `O_b=0` and `O_m=1`, the sample has `O_a=2`, `H=λ`, `Q=λ/(λ-1)` for the homothety parameter `λ≈1.64858`, together with the empirical radius relation `r_a λ=(2-λ)/(λ-1)` when the outer radius is normalized to 1. This may be a compact algebraic encoding of the double-cyclic branch, but no synthetic interpretation yet.
+
+### User pause and renumbering checkpoint (11 Dec, 01:10 AEDT)
+
+- The pentagram midpoint problem formerly numbered P55 was discarded by user decision as too close to USA TST 2020/6; no further proof work is allowed on it or on converses/special cases of that problem.
+- The collection is now Problems 1–55. The sole live problem is the tangential pentagon: convex `ABCDE` with `A,C,D,E` concyclic and `AB·DE=AC·AE`; prove `∠ABC=∠CAE`, equivalently `AE` tangent at `A` to `(ABC)`.
+- Best active compressions for the live problem remain: inversion at `A` gives collinear `c,d,e`, metric `Ac·de=Ab·ad`, target `bc∥Ae`, with tangentiality encoded by an inverse incircle tangent to lines `AB,AE` and circles `(Abc),(Acd),(Ade)`; in tangent lengths the target branch is `ac+ae+ce=1`, equivalently `A+C+E=360°` or `B+D=180°`; the competing sine branch is `∠C=∠A+∠E`.
+- Late P55-only observation, kept only as a postmortem: the universal tangent-conic structure appears to be exactly Kasner's pentagon theorem (`I(D(Q))=D(I(Q))`), which further supports the discard decision.
+- Per user instruction all running computations/miners were stopped, including the diagnostic `/tmp/p55_ideal_squared.py` process and four stale Python worker processes. No new jobs are active.
