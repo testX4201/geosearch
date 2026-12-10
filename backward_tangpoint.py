@@ -281,15 +281,22 @@ def x_lengthsum_trivial(conds,hit,pat=None):
     for c in conds:
         if c[0] in ('sum','xsum'):rows.append(vec([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)]))
         elif c[0] in ('eq','xeq'):rows.append(vec([(c[1],1),(c[2],-1)]))
-    for c in construction_pitot_sums(locals().get('pat',())):
-        rows.append(vec([(c[0],1),(c[1],1),(c[2],-1),(c[3],-1)]))
     if hit[0]=='xsum':tv=vec([(hit[1],1),(hit[2],1),(hit[3],-1),(hit[4],-1)])
     else:tv=vec([(hit[1][0],1),(hit[1][1],1),(hit[2][0],-1),(hit[2][1],-1)])
-    if not rows or not any(tv):return False
-    try:
-        R=np.array(rows,dtype=float).T;aug=np.column_stack([R,np.array(tv,dtype=float)])
-        return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(aug,tol=1e-9)
-    except Exception:return False
+    if not any(tv):return False
+    def spans(rr):
+        if not rr:return False
+        try:
+            R=np.array(rr,dtype=float).T;aug=np.column_stack([R,np.array(tv,dtype=float)])
+            return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(aug,tol=1e-9)
+        except Exception:return False
+    if spans(rows):return True
+    for sides in construction_pitot_sidechains(pat):
+        s1,s2,s3,s4=sides
+        for (u1,u2),(v1,v2) in [((s1,s3),(s2,s4)),((s1,s2),(s3,s4)),((s1,s4),(s2,s3))]:
+            row=vec([(u1,1),(u2,1),(v1,-1),(v2,-1)])
+            if spans(rows+[row]):return True
+    return False
 
 def canon_eq_input(c):
     if c[0]=='xeq':return ('xeq',tuple(sorted([canon_seg(c[1]),canon_seg(c[2])])))

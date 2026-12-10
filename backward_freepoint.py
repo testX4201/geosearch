@@ -15,9 +15,19 @@ V=VALL[:6];n=6
 def solve_tp(conds,n,seed=0,batch=640,need=5):
     Ps=solve_freepoint(conds,n,seed=seed,batch=batch,need=need)
     out=[]
+    lines=[c[1] for c in conds if c[0]=='pcon']
     for P in Ps:
         M=xpoint_np(P,conds,n)
-        if M is not None:out.append((P,M))
+        if M is None or not np.isfinite(M).all():continue
+        if len(lines)==2:
+            idx={v:i for i,v in enumerate(VALL[:n])}
+            a,b,c,d=[P[idx[ch]] for ch in (lines[0][0],lines[0][1],lines[1][0],lines[1][1])]
+            u=b-a;v=d-c
+            if abs(np.cross(u,v))/(np.linalg.norm(u)*np.linalg.norm(v)+1e-30)<0.04:continue
+            diam=max(np.linalg.norm(P[i]-P[j]) for i in range(n) for j in range(i+1,n))
+            cen=P.mean(axis=0)
+            if np.linalg.norm(M-cen)>30*diam:continue
+        out.append((P,M))
     return out
 
 def scan_world(inst,n):
