@@ -68,6 +68,28 @@ def scan_world(inst,n):
    sc=max(sc,max(np.linalg.norm(pts[i]-pts[j]) for i in range(4) for j in range(i+1,4))**4)
   if max(abs(x) for x in vals)/sc<2e-7:xrels.add(('cyc4',q))
  return base|xrels
+def product_cancellation_isosceles(fs,baseprod,target):
+    """Reject a target differing from another product hypothesis by one factor
+    when the differing factors are forced equal on every forward solution."""
+    if not (isinstance(baseprod,tuple) and isinstance(target,tuple) and baseprod[0]=='prod' and target[0]=='prod'):return False
+    def mons(c):return [frozenset([canon_seg(c[1]),canon_seg(c[2])]),frozenset([canon_seg(c[3]),canon_seg(c[4])])]
+    mb=mons(baseprod);tt=mons(target)
+    for aa,bb in [(tt,mb),(mb,tt)]:
+        for i in range(2):
+            for j in range(2):
+                if aa[i]!=bb[j]:continue
+                ra=aa[1-i];rb=bb[1-j]
+                if len(ra&rb)!=1:continue
+                da=list(ra-rb);db=list(rb-ra)
+                if len(da)!=1 or len(db)!=1:continue
+                s1,s2=da[0],db[0];vals=[]
+                for P,M in fs:
+                    def lp(ch):return M if ch=='X' else P[V.index(ch)]
+                    def ln(ss):return float(np.linalg.norm(lp(ss[0])-lp(ss[1])))
+                    vals.append(abs(ln(s1)-ln(s2))/max(1e-9,ln(s1),ln(s2)))
+                if vals and max(vals)<1e-8:return (s1,s2)
+    return False
+
 def numerical_symmetry_branch(fs,n):
  if len(fs)<2:return False
  segs=[x for x in __import__('itertools').combinations(VALL[:n],2)];idx={v:i for i,v in enumerate(VALL[:n])}
@@ -716,6 +738,9 @@ for step in range(100000):
    print('  bwtpentreject',desc,'res',round(max(map(abs,res)),4),flush=True);return False
   if numerical_symmetry_branch(fs,5):
    print('  bwtpentsymbranch',desc,'target',t,flush=True);return False
+  _pc=product_cancellation_isosceles(fs,mbase,t)
+  if _pc:
+   print('  product-cancellation-isosceles',desc,'target',t,'eq',_pc,flush=True);return False
   if not (isinstance(desc,tuple) and desc and desc[0]=='pair'):
    try:
     amb=solve_tp(fwd[:-1],5,seed=9800+step,batch=640,need=5)
