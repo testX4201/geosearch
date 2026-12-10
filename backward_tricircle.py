@@ -305,6 +305,73 @@ def lattice_universal_relation(c,mm):
     uni={canon_prod3_relation(('vprod3',a,b)) for a,b in LATTICE_UNIVERSAL_PROD3.get(mm,[])}
     return cc in uni
 
+
+def lattice_radical_center_trivial(inputconds,th,qs,n=6):
+    """Algebraic radical-center filter for three-circle lattices.
+
+    The pairwise common chords of the three circles concur at the radical centre P.
+    Add symbolic log-length variables PV, the power row and the four standard
+    intersecting-secant similarity rows for each circle, then test whether the
+    proposed target lies in the rational span of those universal rows plus the
+    proposed metric input(s). This subsumes cruder prod3-only lattice filters.
+    """
+    if th[0] not in ('veq','vprod','vprod3'):return False
+    if len(qs)!=3:return False
+    VV=VALL[:n]
+    segs=[''.join(x) for x in itertools.combinations(VV,2)]
+    pvars=['P'+v for v in VV]
+    ix={s:i for i,s in enumerate(segs+pvars)}
+    def cs(a,b):return ''.join(sorted(a+b))
+    def vec(terms):
+        v=np.zeros(len(ix))
+        for s,e in terms:
+            if s in ix:v[ix[s]]+=e
+        return v
+    def metric_vec(c):
+        if c[0]=='eq':return vec([(cs(*c[1]),1),(cs(*c[2]),-1)])
+        if c[0]=='prod':return vec([(cs(*c[1]),1),(cs(*c[2]),1),(cs(*c[3]),-1),(cs(*c[4]),-1)])
+        if c[0]=='prod3':return vec([(cs(*c[1]),1),(cs(*c[2]),1),(cs(*c[3]),1),(cs(*c[4]),-1),(cs(*c[5]),-1),(cs(*c[6]),-1)])
+        return None
+    def hit_vec(c):
+        if c[0]=='veq':return vec([(cs(*c[1]),1),(cs(*c[2]),-1)])
+        if c[0]=='vprod':return vec([(cs(*c[1][0]),1),(cs(*c[1][1]),1),(cs(*c[2][0]),-1),(cs(*c[2][1]),-1)])
+        if c[0]=='vprod3':return vec([(cs(*c[1][0]),1),(cs(*c[1][1]),1),(cs(*c[1][2]),1),(cs(*c[2][0]),-1),(cs(*c[2][1]),-1),(cs(*c[2][2]),-1)])
+        return None
+    common=[]
+    for i,j in itertools.combinations(range(3),2):
+        z=sorted(set(qs[i])&set(qs[j]))
+        if len(z)!=2:return False
+        common.append((i,j,z))
+    rows=[]
+    for i in range(3):
+        pairs=[]
+        for a,b,z in common:
+            if a==i:pairs.append(z)
+            elif b==i:pairs.append(z)
+        if len(pairs)!=2:return False
+        u,v=pairs[0];x,y=pairs[1]
+        def pv(ch):return 'P'+ch
+        # equal power on the two secants uv and xy
+        rows.append(vec([(pv(u),1),(pv(v),1),(pv(x),-1),(pv(y),-1)]))
+        # triangles Pux and Pyv are similar: Pu/Py = Px/Pv = ux/yv
+        ux,xyv=cs(u,x),cs(y,v)
+        rows.append(vec([(pv(u),1),(pv(y),-1),(ux,-1),(xyv,1)]))
+        rows.append(vec([(pv(x),1),(pv(v),-1),(ux,-1),(xyv,1)]))
+        # triangles Puy and Pxv are similar: Pu/Px = Py/Pv = uy/xv
+        uy,xv=cs(u,y),cs(x,v)
+        rows.append(vec([(pv(u),1),(pv(x),-1),(uy,-1),(xv,1)]))
+        rows.append(vec([(pv(y),1),(pv(v),-1),(uy,-1),(xv,1)]))
+    tv=hit_vec(th)
+    if tv is None or not np.any(tv):return False
+    for c in inputconds:
+        mv=metric_vec(c)
+        if mv is not None:rows.append(mv)
+    if not rows:return False
+    try:
+        R=np.array(rows,dtype=float).T
+        return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(np.column_stack([R,tv]),tol=1e-9)
+    except Exception:return False
+
 def scan_world(inst,n):
  vv=[gpu_miner.vertex_angle_concyc(P,n,set(),set())|gpu_miner.vertex_relations(P,n,set(),set())|gpu_miner.vertex_product_relations(P,n,set(),set())|gpu_miner.vertex_prod3_relations(P,n,set(),set())|gpu_miner.vertex_ptol_relations(P,n,set(),set())|gpu_miner.vertex_area_sum_relations(P,n,set(),set(),set()) for P in inst]
  return set.intersection(*vv)
@@ -460,6 +527,11 @@ for step in range(100000):
   if gpu_miner.sas_product_in_cyclic_quads(t,basequads,6):return False
   if gpu_miner.reflection_symmetry_dimension_trap(fwd,th,6):return False
   if gpu_miner.lengthsum_linear_trivial(list(fwd),th):return False
+  _input_metrics=[]
+  for _c in fwd:
+   if _c[0] in ('eq','prod','prod3') and _c!=mbase:_input_metrics.append(_c)
+  if lattice_radical_center_trivial(_input_metrics,th,(q1,q2,q3),6):
+   print('  radical-center-trivial',desc,'target',t,flush=True);return False
   _alg=list(fwd)
   for _q in sorted(basequads):
    _alg.append(('ptol',_q[0]+_q[1],_q[2]+_q[3],_q[1]+_q[2],_q[0]+_q[3],_q[0]+_q[2],_q[1]+_q[3]))
