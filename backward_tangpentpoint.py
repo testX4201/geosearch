@@ -620,6 +620,13 @@ def universal_intersection_xproduct(pat,ci,conds=None):
     ck=canon_eq_input(ci)[1]
     return ck in UNIVX.get(lines,set())
 
+def shared_three_factor_xproduct(a,b):
+    if a[0]!='xprod' or b[0]!='xprod':return False
+    inter=0;bb=list(b[1:])
+    for x in a[1:]:
+        if x in bb:bb.remove(x);inter+=1
+    return inter==3
+
 def analytic_univx(l1,l2):
     a,b=l1;c,d=l2
     def key4(p,q,r,s):
@@ -645,6 +652,7 @@ for step in range(100000):
  if trivially_cancellable_target(mbase) or trivially_cancellable_target(t):continue
  if degenerate_metric_shape(mbase) or degenerate_metric_shape(t):continue
  if canon_eq_input(mbase)==canon_eq_input(t):continue
+ if shared_three_factor_xproduct(mbase,t):continue
  if universal_intersection_xproduct(pat,mbase) or universal_intersection_xproduct(pat,t):continue
  if xproduct_one_factor_substitution(pat,mbase) or xproduct_one_factor_substitution(pat,t):continue
  if xline_overlap_condition(pat,mbase) or xline_overlap_condition(pat,t):continue
