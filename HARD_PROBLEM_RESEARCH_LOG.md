@@ -3152,3 +3152,11 @@ A second useful algebraic fact is that the perpendicularities are equivalent to 
 Independent triage confirmed the orthologic-triangle reverse-engineering chain. After the common-orthology-center theorem forces `AD,BE,CF` concurrent, the remaining metric proof is a standard six-line cyclic diagonal-ratio chase. Therefore the five-perpendicularity cyclic hexagon is a known-result reduction and is discarded under the benchmark-difficulty rule. The entire five-perpendicularity cyclic-hexagon manifold is closed: every metric statement on it rides the forced `AD,BE,CF` concurrency and the alternating-side product.
 
 RENUMBERING: only one current survivor remains. The former Problem 60 is now **Problem 58**: convex tangential hexagon `ABCDEF` with `A,B,C,D,E` concyclic and `∠CDE=∠DAF`, prove `AC·BE=AE·CD`. Use this numbering from here onward.
+
+## Stale one-circle tangential-pentagon hits killed; compute reallocated (10 Dec, 16:45 AEDT)
+
+Three old `backward_pent1` hits were found untriaged and killed before escalation. In cyclic `ACDE`, the two angle inputs `∠ACB=∠ACD` and `∠BAC=∠CAE` are sine-rule-equivalent branches of the target `AB·CE=AD·BC`: `AB/BC=sin∠ACB/sin∠BAC` and `AD/CE=sin∠ACD/sin∠CAE`, so both are shallow cyclic sine-rule packaging and tangentiality is unused.
+
+The Ptolemy-input hit is worse: in cyclic `ABCE`, ordinary Ptolemy is `AB·CE+AE·BC=AC·BE`; comparing it with the input `AB·CE+AE·CD=AC·BE` forces `BC=CD` by subtraction. In a tangential pentagon equal adjacent-side lengths give equal tangent lengths `x_B=x_D`, hence `cot(∠B/2)=cot(∠D/2)` and the target `∠ABC=∠CDE` follows immediately.
+
+The two long-running one-circle tangential-pentagon workers were closed as saturated and reallocated to the fresh free-pentagon connector-intersection lane.
