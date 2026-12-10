@@ -3105,3 +3105,17 @@ Problem 58 proof reverse-engineering also remains incomplete. The supervisor's r
 - `bwmtp1 step428` killed. With `X=AF∩CD`, the hypotheses included `BD+XA=XC+XD` and target `XD+AB=BD+BC`. Numerically the exact ex-Pitot relation in the tangent-line quadrilateral `XABC` was `XA+AB=BC+XC` (residual below `8e-16` on three independent solutions). Subtracting this relation from the input gives the target in one line. The cyclic condition `ABEF` and product `AF·BD=BC·CE` are decoys. This confirms the supervisor's kill.
 - Filter improvement now encoded in both connector miners: for each quadrilateral cut out by opposite side/connector lines, test all three possible Pitot/ex-Pitot pairings independently rather than only the standard opposite-side pairing. A target is rejected if the input metric rows plus any one such pairing linearly span it. Simultaneously imposing all pairings would overreject, since the correct pairing depends on the external-tangency branch.
 - A genuinely free connector-intersection lane (`backward_freepoint.py`, solver `freepoint_miner.py`) is now active. It required a guard against nearly parallel connector lines: without it, X-at-infinity numerical degeneracy made every `X`-plus-three-vertices determinant look cyclic.
+
+## Complete synthetic proof of Problem 58 (10 Dec, 15:55 AEDT)
+
+A complete synthetic proof of Problem 58 was found and sent for independent judgment:
+
+1. Brianchon gives `P=AD∩BE∩CF`. Power in `(ACDF)` and `(BCEF)` gives `PA·PD=PC·PF=PB·PE`, hence `A,B,D,E` cyclic.
+2. In `(ABDE)`, `∠ABE=∠ADE`; with the input `∠ABE=∠DAF`, this gives `∠DAF=∠ADE`.
+3. Let `Q=AF∩DE`. Triangle `AQD` is isosceles, `QA=QD`. Since `QF` and `QE` are tangents to the incircle, the incenter lies on the angle bisector of `∠AQD`, which is also the perpendicular bisector of `AD`.
+4. Reflect in this bisector. It swaps `A,D`, tangent lines `AF,DE`, and therefore the other tangents `AB,CD`; hence interior angles `∠FAB` and `∠CDE` are equal.
+5. Splitting those equal angles along `AD` and cancelling `∠FAD=∠ADE` gives `∠BAD=∠CDA`.
+6. In `(ACDF)`, `∠AFC=∠ADC`; because `P` lies on `AD` and `CF`, this is `∠AFP=∠BAP`. Together with the input `∠PAF=∠PBA`, triangles `PAF` and `PBA` are similar, so `AF/BA=PA/PB`.
+7. In `(ABDE)`, intersecting-chords similarity gives `△PAE∼△PBD`, so `AE/BD=PA/PB`. Hence `AE/BD=AF/AB`, exactly the target `AB·AE=AF·BD`.
+
+The delicate geometric facts (`QA=QD` and the incenter lying on the angle bisector) were numerically verified on independent solutions. This proof is short once found, so Problem 58 may be below ultimate benchmark difficulty, but it is currently the first promoted survivor with a complete synthetic solution.
