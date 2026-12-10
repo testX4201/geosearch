@@ -364,6 +364,75 @@ def connector_triangle_similarity_trivial(pat,inputcond,target,conds):
                 if rv==iv or {x:-e for x,e in rv.items()}==iv:return True
     return False
 
+
+def tangent_length_linear_trivial(pat,inputcond,target,conds,n=5):
+    """Linear length-span test after translating sides and connector pieces into
+    tangent-length coordinates. Applies when X is the intersection of two polygon
+    side lines separated by exactly one side; diagonals remain independent symbols."""
+    def islin(c):return c[0] in ('sum','xsum','eq','xeq')
+    if not islin(target):return False
+    lines=[c[1] for c in pat if c[0]=='pcon']
+    if len(lines)!=2:return False
+    verts=list(VALL[:n])
+    def side_index(line):
+        for i in range(n):
+            if set(line)=={verts[i],verts[(i+1)%n]}:return i
+        return None
+    ii=side_index(lines[0]);jj=side_index(lines[1])
+    if ii is None or jj is None:return False
+    # Orient so jj=ii+2 modulo n: the middle side joins the inner endpoints.
+    if (jj-ii)%n==2:
+        i,j=ii,jj;l1,l2=lines[0],lines[1]
+    elif (ii-jj)%n==2:
+        i,j=jj,ii;l1,l2=lines[1],lines[0]
+    else:return False
+    # side i: outer--inner, middle side inner1--inner2, side j: inner--outer
+    inner1=verts[(i+1)%n];outer1=verts[i]
+    inner2=verts[j%n];outer2=verts[(j+1)%n]
+    xmap={}
+    for v in verts:xmap[v]='x'+v
+    def exprseg(sg):
+        sg=canon_seg(sg)
+        a,b=sg
+        if a=='X' or b=='X':
+            v=b if a=='X' else a
+            if v==outer1:return {'t':1,xmap[v]:1}
+            if v==inner1:return {'t':1,xmap[v]:-1}
+            if v==inner2:return {'t':1,xmap[v]:-1}
+            if v==outer2:return {'t':1,xmap[v]:1}
+            return {'L'+sg:1}
+        # Polygon sides are sums of adjacent tangent lengths.
+        for k in range(n):
+            if {a,b}=={verts[k],verts[(k+1)%n]}:
+                return {xmap[a]:1,xmap[b]:1}
+        return {'L'+sg:1}
+    def vec(c):
+        terms=[]
+        if c[0] in ('sum','xsum'):
+            terms=[(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)]
+        elif c[0] in ('eq','xeq'):
+            terms=[(c[1],1),(c[2],-1)]
+        else:return None
+        out={}
+        for sg,cf in terms:
+            for k,v in exprseg(sg).items():out[k]=out.get(k,0)+cf*v
+        return {k:v for k,v in out.items() if v}
+    rows=[]
+    extra=[inputcond]
+    if isinstance(inputcond,tuple) and inputcond and inputcond[0]=='pair':extra=[inputcond[1],inputcond[2]]
+    for c in list(conds)+extra:
+        if islin(c):
+            v=vec(c)
+            if v is not None:rows.append(v)
+    tv=vec(target)
+    if tv is None or not rows:return False
+    keys=sorted(set().union(*(set(r) for r in rows),set(tv)))
+    import numpy as _np
+    M=_np.array([[r.get(k,0.0) for k in keys] for r in rows],float)
+    if len(M)==0 or _np.linalg.matrix_rank(M,1e-10)==0:return False
+    q=_np.array([tv.get(k,0.0) for k in keys],float)
+    return _np.linalg.matrix_rank(M,1e-10)>=_np.linalg.matrix_rank(_np.vstack([M,q]),1e-10)
+
 def canon_eq_input(c):
     if c[0]=='xeq':return ('xeq',tuple(sorted([canon_seg(c[1]),canon_seg(c[2])])))
     if c[0] in ('xprod','xsum'):
@@ -599,6 +668,7 @@ for step in range(100000):
   if xproduct_one_factor_substitution(pat,ci,scanconds):continue
   if xline_overlap_condition(pat,ci):continue
   if connector_triangle_similarity_trivial(pat,ci,t,scanconds):continue
+  if tangent_length_linear_trivial(pat,ci,t,scanconds,5):continue
   if x_multiplicative_trivial(scanconds,h,pat) or x_lengthsum_trivial(scanconds,h,pat):continue
   if ci[0]=='ang':continue
   used=set()
@@ -634,6 +704,7 @@ for step in range(100000):
   if x_multiplicative_trivial(fscan,th,pat) or x_lengthsum_trivial(fscan,th,pat):return False
   if circle_overlap_trivial(fscan,th):return False
   if not (isinstance(desc,tuple) and desc and desc[0]=='pair') and connector_triangle_similarity_trivial(pat,desc,t,fscan):return False
+  if tangent_length_linear_trivial(pat,desc,t,fscan,5):return False
   key=tuple(map(str,fwd))
   if key in tried:return False
   tried.add(key)
