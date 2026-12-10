@@ -928,7 +928,7 @@ def tangential_worker(wid,n,nfams,k,seed,batch=512):
             inst=greedy_diverse(cands,8)
         except Exception as ex:
             print(tag,'gpu-error',repr(ex),flush=True);continue
-        if len(inst)<8:
+        if len(inst)<6:
             print(tag,'underdet',len(inst),flush=True);continue
         symct=sum(1 for P in inst if symmetry_axis(P,n))
         if symct>=len(inst)-1:print(tag,'symmetric-degenerate',flush=True);continue
