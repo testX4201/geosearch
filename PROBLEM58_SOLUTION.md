@@ -55,7 +55,6 @@ respectively. Thus the inverses of \(A,B,C,D,E\) are \(M_1,M_2,M_3,M_4,M_5\). Si
 \[
 M_1,M_2,M_3,M_4,M_5\ \text{are concyclic}. \tag{2}
 \]
-(Here and below \(M4\) is a typo-free rendering of \(M_4\) in the final version.)
 
 Let \(S=BC\cap DE\), and let \(N\) be the midpoint of \(T_2T_4\). Since \(S\) is the intersection of the tangents at \(T_2\) and \(T_4\), its inverse is \(N\).
 
