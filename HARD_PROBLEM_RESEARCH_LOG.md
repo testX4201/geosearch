@@ -2976,3 +2976,23 @@ Local evidence before escalation: mp70 refinement on four independent asymmetric
 Two xfree candidates were killed before escalation. For `X=AE∩DF`, `AD·XE=XD·XF` is a one-factor substitution of intersecting-chords power and forces `AD=XA`. For `X=AB∩DF`, `XF·CF=EF·XA` combines with universal similarity `AD·XF=BF·XA` to yield the pure chord relation `BF·CF=AD·EF`; the auxiliary point is only packaging. A general exponent-elimination filter now rejects X-products reducing modulo the five universal cyclic-intersection rows to purely vertex-chord multiplicative relations.
 
 A genuinely fresh tangential connector-intersection lane (`backward_tangpoint.py`) is active. Here `X` is an intersection of connector lines in a tangential hexagon, with no cyclic-intersection similarity lattice; main-diagonal Brianchon pairs are excluded.
+
+## Problem 60 promotion, connector-intersection lanes, and three-circle lattice audit (10 Dec, 12:35 AEDT)
+
+**Problem 60 promoted by the supervisor.** `bwt5-280` is now:
+
+> Let \(ABCDEF\) be a convex tangential hexagon such that \(A,B,C,D,E\) are concyclic and \(\angle CDE=\angle DAF\). Prove that \(AC\cdot BE=AE\cdot CD\).
+
+Independent triage found 33/33 strict-convex adversarial solutions satisfying the conclusion, full rank 3/3 in tangential-hexagon shape space, no extraneous convex branches, genuine non-bicentricity, Brianchon-only counterexamples, and no short synthetic kill. With \(K=AF\cap(ABCDE)\), the condition is a five-segment Poncelet chain \(K-A-B-C-D-E\) with \(KE\parallel CD\). This lane, including dihedral/converse repackagings, is now closed.
+
+**New mining lanes opened.** Compute was shifted to: pure tangential connector-intersection points \(X\) (excluding Brianchon main-diagonal pairs), mixed tangential connector-intersection configurations with one additional cyclic quadruple, ordinary two-circle tangential hexagons, one-circle nonlinear metric tangential hexagons, and a free-hexagon three-circle lattice lane.
+
+**Three-circle lattice audit.** The lattice consists of three circles whose pairwise intersections are complementary vertex pairs of a convex hexagon, e.g. circles through \(ABCD\), \(ADEF\), and \(BCEF\). It has a universal radical-center concurrency of the three connectors joining the pairwise intersection pairs. Early backward runs produced explosions of 48–50 inscribed-angle equalities. Instrumentation showed these were not genuine candidates: for many complementary-pair matchings every returned convex solution was fully concyclic, so the scan merely rediscovered cyclic-polygon angle equalities.
+
+Random constructive experiments with three pairwise intersecting circles indicate a sharp convex-ordering obstruction: only four of the fifteen complementary-pair matchings appear to admit noncyclic convex configurations:
+\[
+(03)(14)(25),\quad (01)(25)(34),\quad (03)(12)(45),\quad (05)(14)(23),
+\]
+where \((ij)\) means the two vertices in positions \(i,j\) are one pairwise circle-intersection pair. These are the fully crossing matching and one three-element rotation orbit. The other eleven matchings sampled no noncyclic convex realizations; solving their circle constraints numerically collapsed to fully cyclic hexagons. The three-circle lane is therefore restricted to the four realizable matchings, with an additional hidden-cyclicity skip and repeated-segment metric-shape rejection. This is a structural negative result for the impossible matchings, not a candidate.
+
+No new clean survivor has emerged since Problem 60.

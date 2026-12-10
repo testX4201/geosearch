@@ -53,6 +53,11 @@ def make_tpresid_torch(conds,n):
                 rs.append(ln(c[1])*ln(c[2])*ln(c[3])-ln(c[4])*ln(c[5])*ln(c[6]))
             elif c[0] in ('ptol','xptol'):
                 rs.append(ln(c[1])*ln(c[2])+ln(c[3])*ln(c[4])-ln(c[5])*ln(c[6]))
+            elif c[0]=='cyc4':
+                rows=[]
+                for ch in c[1]:
+                    xx,yy=pt(ch);rows.append(torch.stack([xx,yy,xx*xx+yy*yy,xx*0+1]))
+                rs.append(torch.linalg.det(torch.stack(rows)))
             elif c[0]=='area':
                 def ar(t):
                     aa,bb,dd=pt(t[0]),pt(t[1]),pt(t[2])
@@ -113,6 +118,11 @@ def tpresid_z(z,conds,n):
         elif c[0] in ('sum','xsum'):rs.append(ln(c[1])+ln(c[2])-ln(c[3])-ln(c[4]))
         elif c[0] in ('prod3','xprod3'):rs.append(ln(c[1])*ln(c[2])*ln(c[3])-ln(c[4])*ln(c[5])*ln(c[6]))
         elif c[0] in ('ptol','xptol'):rs.append(ln(c[1])*ln(c[2])+ln(c[3])*ln(c[4])-ln(c[5])*ln(c[6]))
+        elif c[0]=='cyc4':
+            rows=[]
+            for ch in c[1]:
+                xx,yy=pt(ch);rows.append([xx,yy,xx*xx+yy*yy,1.0])
+            rs.append(float(np.linalg.det(np.array(rows))))
         elif c[0]=='area':
             def ar(t):
                 aa,bb,dd=pt(t[0]),pt(t[1]),pt(t[2])
