@@ -1,0 +1,408 @@
+"""Backward invention in cyclic hexagons carrying an auxiliary point P defined by
+an intersection-defined auxiliary point and one spiral-similarity coupling."""
+import sys,pickle
+sys.path.insert(0,'/home/ubuntu/repos/geosearch')
+import numpy as np
+import gpu_miner
+from gpu_miner import VALL
+from cycpoint_miner import solve_cycpoint
+from poly_triager import target_res
+
+wid=int(sys.argv[1]) if len(sys.argv)>1 else 0
+rng=np.random.RandomState(551+wid)
+V=VALL[:6];n=6
+
+def scan_world(inst,n):
+ vv=[gpu_miner.vertex_angle_concyc(P,n,set(),set())|gpu_miner.vertex_relations(P,n,set(),set())|gpu_miner.vertex_product_relations(P,n,set(),set())|gpu_miner.vertex_prod3_relations(P,n,set(),set())|gpu_miner.vertex_ptol_relations(P,n,set(),set())|gpu_miner.vertex_area_sum_relations(P,n,set(),set(),set()) for P,M in inst]
+ base=set.intersection(*vv)
+ # auxiliary-point metric scan: exact length/product/sum relations involving X.
+ import itertools
+ segs=[''.join(x) for x in itertools.combinations(VALL[:n],2)]+['X'+v for v in VALL[:n]]
+ tables=[]
+ for P,M in inst:
+  def lp(ch):return M if ch=='X' else P[VALL[:n].index(ch)]
+  def ln(ss):return float(np.linalg.norm(lp(ss[0])-lp(ss[1])))
+  tables.append({s:ln(s) for s in segs})
+ xrels=set();tol=2e-6
+ for a,b in itertools.combinations(segs,2):
+  if 'X' not in a+b:continue
+  if max(abs(tb[a]-tb[b]) for tb in tables)<tol:xrels.add(('xeq',a,b))
+ mono=[]
+ for a,b in itertools.combinations_with_replacement(segs,2):mono.append((a,b))
+ for i,(a,b) in enumerate(mono):
+  for c,d in mono[i+1:]:
+   if len({a,b,c,d})<4:continue
+   if 'X' not in a+b+c+d:continue
+   if max(abs(tb[a]*tb[b]-tb[c]*tb[d]) for tb in tables)<tol:
+    p=tuple(sorted([a,b]));q=tuple(sorted([c,d]))
+    if p>q:p,q=q,p
+    xrels.add(('xprod',p[0],p[1],q[0],q[1]))
+ pairs=list(itertools.combinations(segs,2))
+ for i,(a,b) in enumerate(pairs):
+  for c,d in pairs[i+1:]:
+   if len({a,b,c,d})<4:continue
+   if 'X' not in a+b+c+d:continue
+   if max(abs(tb[a]+tb[b]-tb[c]-tb[d]) for tb in tables)<tol:
+    p=tuple(sorted([a,b]));q=tuple(sorted([c,d]))
+    if p>q:p,q=q,p
+    xrels.add(('xsum',p[0],p[1],q[0],q[1]))
+ return base|xrels
+def numerical_symmetry_branch(fs,n):
+ if len(fs)<2:return False
+ segs=[x for x in __import__('itertools').combinations(VALL[:n],2)];idx={v:i for i,v in enumerate(VALL[:n])}
+ for mp in gpu_miner.dihedral_permutations(n):
+  if all(mp[v]==v for v in mp):continue
+  worst=0.0
+  for P,M in fs:
+   for a,b in segs:
+    aa=mp[a];bb=mp[b];x=np.linalg.norm(P[idx[a]]-P[idx[b]]);y=np.linalg.norm(P[idx[aa]]-P[idx[bb]])
+    worst=max(worst,abs(x-y)/max(1e-9,x,y))
+  if worst<1e-7:return True
+ return False
+def as_hit(t):
+ if t[0]=='ang':return ('vang',t[1],t[2])
+ if t[0]=='prod':return ('vprod',(t[1],t[2]),(t[3],t[4]))
+ if t[0]=='sum':return ('vsum',(t[1],t[2]),(t[3],t[4]))
+ if t[0]=='perp':return ('vperp',t[1],t[2])
+ if t[0]=='eq':return ('veq',t[1],t[2])
+ if t[0]=='ptol':return ('vptol',(t[1],t[2]),(t[3],t[4]),(t[5],t[6]))
+ if t[0]=='prod3':return ('vprod3',(t[1],t[2],t[3]),(t[4],t[5],t[6]))
+ if t[0]=='area':return ('varea',t[1],t[2])
+ return (t[0],)+tuple(t[1:])
+def as_input(h):
+ if h[0]=='vang':return ('ang',h[1],h[2])
+ if h[0]=='vprod':return ('prod',h[1][0],h[1][1],h[2][0],h[2][1])
+ if h[0]=='vptol':return ('ptol',h[1][0],h[1][1],h[2][0],h[2][1],h[3][0],h[3][1])
+ if h[0]=='vsum':return ('sum',h[1][0],h[1][1],h[2][0],h[2][1])
+ if h[0]=='veq':return ('eq',h[1],h[2])
+ if h[0]=='vperp':return ('perp',h[1],h[2])
+ if h[0]=='varea':return ('area',h[1],h[2])
+ if h[0]=='vareasum':return ('areasum',h[1][0],h[1][1],h[2][0],h[2][1])
+ if h[0] in ('xeq','xprod','xsum','xptol'):return h
+ return None
+def eval_target(P,t,M=None):
+    if t[0].startswith('x') and M is not None:
+        def lp(ch):return M if ch=='X' else P[VALL[:6].index(ch)]
+        def ln(ss):return float(np.linalg.norm(lp(ss[0])-lp(ss[1])))
+        if t[0]=='xeq':return ln(t[1])-ln(t[2])
+        if t[0]=='xprod':return ln(t[1])*ln(t[2])-ln(t[3])*ln(t[4])
+        if t[0]=='xsum':return ln(t[1])+ln(t[2])-ln(t[3])-ln(t[4])
+        if t[0]=='xptol':return ln(t[1])*ln(t[2])+ln(t[3])*ln(t[4])-ln(t[5])*ln(t[6])
+    return float(target_res(P,as_hit(t)))
+
+def canon_seg(s):
+    if 'X' in s:return 'X'+''.join(sorted(s.replace('X','')))
+    return ''.join(sorted(s))
+def spiral_trivial_xrelation(pat,ci):
+    if ci[0] not in ('xprod','xeq'):return False
+    def key4(a,b,c,d):
+        p=tuple(sorted([canon_seg(a),canon_seg(b)]));q=tuple(sorted([canon_seg(c),canon_seg(d)]))
+        return tuple(sorted([p,q]))
+    if ci[0]=='xprod':ck=key4(ci[1],ci[2],ci[3],ci[4])
+    else:ck=None
+    for c in pat:
+        if c[0]!='spir':continue
+        a,b=c[1][0],c[1][1];d,e=c[2][0],c[2][1]
+        source=canon_seg(a+b);target=canon_seg(d+e)
+        trivial=[]
+        # target/source similarity ratio equals XD/XA and XE/XB
+        for x,y in [(d,a),(e,b)]:
+            trivial.append(key4('X'+x,source,'X'+y,target))
+        # equality of the two endpoint ratios
+        trivial.append(key4('X'+d,'X'+b,'X'+e,'X'+a))
+        if ck in trivial:return True
+    return False
+
+
+def xseg(s):return canon_seg(s)
+def x_multiplicative_trivial(conds,hit,pat):
+    """Rational exponent-span algebra for vertex/X length equalities and products,
+    including the universal intersecting-chords relation of the construction."""
+    if hit[0] not in ('xeq','xprod','veq','vprod'):return False
+    xs=segs+['X'+v for v in V];ix={s:i for i,s in enumerate(xs)}
+    def vec(terms):
+        v=[0]*len(xs)
+        for s,e in terms:
+            ss=xseg(s)
+            if ss in ix:v[ix[ss]]+=e
+        return v
+    rels=[]
+    def addprod(a,b,c,d):rels.append(vec([(a,1),(b,1),(c,-1),(d,-1)]))
+    for c in conds:
+        if c[0] in ('eq','xeq'):rels.append(vec([(c[1],1),(c[2],-1)]))
+        elif c[0] in ('prod','xprod'):addprod(c[1],c[2],c[3],c[4])
+        elif c[0]=='prod3':rels.append(vec([(c[1],1),(c[2],1),(c[3],1),(c[4],-1),(c[5],-1),(c[6],-1)]))
+    lines=[c[1] for c in pat if c[0]=='pcon']
+    if len(lines)==2:
+        l1,l2=lines
+        # all universal cyclic-intersection similarity/power products, not just power
+        for key in UNIVX.get((l1,l2),set()):
+            (a,b),(c,d)=key;addprod(a,b,c,d)
+    if hit[0] in ('xeq','veq'):tv=vec([(hit[1],1),(hit[2],-1)])
+    elif hit[0]=='xprod':tv=vec([(hit[1],1),(hit[2],1),(hit[3],-1),(hit[4],-1)])
+    else:tv=vec([(hit[1][0],1),(hit[1][1],1),(hit[2][0],-1),(hit[2][1],-1)])
+    if not any(tv):return True
+    try:
+        R=np.array(rels,dtype=float).T
+        aug=np.column_stack([R,np.array(tv,dtype=float)])
+        return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(aug,tol=1e-9)
+    except Exception:return False
+
+def x_lengthsum_trivial(conds,hit):
+    if hit[0] not in ('xsum','vsum'):return False
+    xs=segs+['X'+v for v in V];ix={s:i for i,s in enumerate(xs)}
+    def vec(terms):
+        v=[0]*len(xs)
+        for s,e in terms:
+            ss=xseg(s)
+            if ss in ix:v[ix[ss]]+=e
+        return v
+    rows=[]
+    for c in conds:
+        if c[0] in ('sum','xsum'):rows.append(vec([(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)]))
+        elif c[0] in ('eq','xeq'):rows.append(vec([(c[1],1),(c[2],-1)]))
+    if hit[0]=='xsum':tv=vec([(hit[1],1),(hit[2],1),(hit[3],-1),(hit[4],-1)])
+    else:tv=vec([(hit[1][0],1),(hit[1][1],1),(hit[2][0],-1),(hit[2][1],-1)])
+    if not rows or not any(tv):return False
+    try:
+        R=np.array(rows,dtype=float).T;aug=np.column_stack([R,np.array(tv,dtype=float)])
+        return np.linalg.matrix_rank(R,tol=1e-9)==np.linalg.matrix_rank(aug,tol=1e-9)
+    except Exception:return False
+
+def canon_eq_input(c):
+    if c[0]=='xeq':return ('xeq',tuple(sorted([canon_seg(c[1]),canon_seg(c[2])])))
+    if c[0] in ('xprod','xsum'):
+        a=tuple(sorted([canon_seg(c[1]),canon_seg(c[2])]));b=tuple(sorted([canon_seg(c[3]),canon_seg(c[4])]))
+        return (c[0],tuple(sorted([a,b])))
+    if c[0] in ('ang','eq','perp','para','area'):return (c[0],)+tuple(sorted([str(x) for x in c[1:]]))
+    if c[0]=='sum':return ('sum',tuple(sorted([tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))])))
+    if c[0]=='prod':return ('prod',tuple(sorted([tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))])))
+    if c[0]=='prod3':return ('prod3',tuple(sorted([tuple(sorted(c[1:4])),tuple(sorted(c[4:7]))])))
+    if c[0]=='ptol':return ('ptol',tuple(sorted([tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))])),tuple(sorted([c[5],c[6]])))
+    return tuple(map(str,c))
+def same_target(h,t):
+ ci=as_input(h)
+ return ci is not None and canon_eq_input(ci)==canon_eq_input(t)
+def trivially_cancellable_target(t):
+ if t[0] in ('sum','prod','xsum','xprod'):return bool({t[1],t[2]}&{t[3],t[4]})
+ if t[0]=='prod3':return bool(set(t[1:4])&set(t[4:7]))
+ return False
+
+# plain intersection construction: X is the intersection of two vertex connector lines.
+# No spiral/perpendicularity coupling is imposed; random nonlinear X-metrics supply the structure.
+connectors=[''.join(x) for x in __import__('itertools').combinations(V,2)]
+linepairs=[]
+for l1,l2 in __import__('itertools').combinations(connectors,2):
+    if len(set(l1+l2))==4:linepairs.append((l1,l2))
+patterns=[(('pcon',l1),('pcon',l2)) for l1,l2 in linepairs]
+# metric/nonlinear vertex target catalog
+segs=[''.join(x) for x in __import__('itertools').combinations(V,2)]
+pairkeys=[tuple(sorted(x)) for x in __import__('itertools').combinations(segs,2)]
+targets=[]
+for p1,p2 in __import__('itertools').combinations(pairkeys,2):
+ if len(set(''.join(p1+p2)))>=5 and not set(p1)&set(p2):targets.append(('prod',p1[0],p1[1],p2[0],p2[1]))
+while len([x for x in targets if x[0]=='sum'])<500:
+ a,b,c,d=[segs[int(i)] for i in rng.randint(0,len(segs),4)]
+ if len(set(a+b+c+d))>=5:targets.append(('sum',a,b,c,d))
+while len([x for x in targets if x[0]=='ptol'])<650:
+ ss=[segs[int(i)] for i in rng.randint(0,len(segs),6)]
+ if len(set(''.join(ss)))==6:targets.append(('ptol',)+tuple(ss))
+while len([x for x in targets if x[0]=='prod3'])<450:
+ ss=[segs[int(i)] for i in rng.randint(0,len(segs),6)]
+ if len(set(''.join(ss)))==6:targets.append(('prod3',)+tuple(ss))
+xsegs=segs+['X'+v for v in V]
+def rand_xmetric(rng):
+    for _ in range(200):
+        ss=list(map(str,rng.permutation(xsegs)[:4]))
+        if 'X' not in ''.join(ss):continue
+        if len(set(ss))<4:continue
+        if set(ss[:2])&set(ss[2:]):continue
+        if rng.rand()<0.62:return ('xprod',ss[0],ss[1],ss[2],ss[3])
+        return ('xsum',ss[0],ss[1],ss[2],ss[3])
+    return None
+def rand_condition(rng):
+    if rng.rand()<0.58:
+        z=rand_xmetric(rng)
+        if z is not None:return z
+    return targets[rng.randint(len(targets))]
+def metric_support(c):
+    out=set()
+    for x in c[1:]:out.update(str(x).replace('X',''))
+    return out
+def intersecting_chords_trivial(pat,ci):
+    if ci[0]!='xprod':return False
+    lines=[c[1] for c in pat if c[0]=='pcon']
+    if len(lines)!=2:return False
+    expected=[]
+    for l1,l2 in [lines]:
+        pass
+    l1,l2=lines
+    # intersecting-chords theorem: product of the two X-distances on one line equals
+    # the corresponding product on the other line, in either monomial order.
+    a=tuple(sorted([canon_seg('X'+l1[0]),canon_seg('X'+l1[1])]))
+    b=tuple(sorted([canon_seg('X'+l2[0]),canon_seg('X'+l2[1])]))
+    key=tuple(sorted([a,b]))
+    ck=canon_eq_input(ci)[1]
+    return ck==key
+
+def universal_xproducts_for_lines(l1,l2):
+    """Numerically determined universal cyclic-intersection similarity/power products.
+    For four concyclic endpoints there are five: intersecting-chords power plus the
+    four ratio consequences of the two endpoint-pair triangle similarities."""
+    endpoints=sorted(set(l1+l2))
+    ss=['X'+v for v in endpoints]+[''.join(x) for x in __import__('itertools').combinations(endpoints,2)]
+    mono=[tuple(sorted(x)) for x in __import__('itertools').combinations_with_replacement(ss,2)]
+    vals=[]
+    rr=np.random.RandomState(4242)
+    for z in range(5):
+        gaps=rr.dirichlet(np.ones(6))*2*np.pi;th=np.r_[0,np.cumsum(gaps)[:-1]];P=np.c_[np.cos(th),np.sin(th)]
+        ii={v:i for i,v in enumerate(V)}
+        def pt(ch):return P[ii[ch]]
+        a,b=pt(l1[0]),pt(l1[1]);c,d=pt(l2[0]),pt(l2[1])
+        M=np.column_stack([b-a,d-c]);tt=np.linalg.solve(M,c-a)[0];X=a+tt*(b-a)
+        def lp(ch):return X if ch=='X' else pt(ch)
+        def ln(sg):return float(np.linalg.norm(lp(sg[0])-lp(sg[1])))
+        vals.append({sg:ln(sg) for sg in ss})
+    out=set()
+    def key4(a,b,c,d):
+        p=tuple(sorted([canon_seg(a),canon_seg(b)]));q=tuple(sorted([canon_seg(c),canon_seg(d)]))
+        return tuple(sorted([p,q]))
+    for i,(a,b) in enumerate(mono):
+        for c,d in mono[i+1:]:
+            if len({a,b,c,d})<4 or 'X' not in a+b+c+d:continue
+            rratio=[tb[a]*tb[b]/max(1e-9,tb[c]*tb[d]) for tb in vals]
+            if max(abs(x-1) for x in rratio)<1e-8:out.add(key4(a,b,c,d))
+    return out
+UNIVX={}
+for l1,l2 in linepairs:
+    UNIVX[(l1,l2)]=universal_xproducts_for_lines(l1,l2)
+def universal_intersection_xproduct(pat,ci):
+    if ci[0]!='xprod':return False
+    lines=tuple(c[1] for c in pat if c[0]=='pcon')
+    if len(lines)!=2:return False
+    ck=canon_eq_input(ci)[1]
+    return ck in UNIVX.get(lines,set())
+
+print('bxf start',wid,'patterns',len(patterns),'targets',len(targets),flush=True)
+allquads={''.join(q) for q in __import__('itertools').combinations(V,4)}
+out=[];seen=set()
+for step in range(100000):
+ pat=patterns[rng.randint(len(patterns))]
+ mbase=rand_condition(rng);t=rand_condition(rng)
+ if mbase is None or t is None:continue
+ if trivially_cancellable_target(mbase) or trivially_cancellable_target(t):continue
+ if canon_eq_input(mbase)==canon_eq_input(t):continue
+ if universal_intersection_xproduct(pat,mbase) or universal_intersection_xproduct(pat,t):continue
+ key=(pat,canon_eq_input(mbase),canon_eq_input(t))
+ if key in seen:continue
+ seen.add(key)
+ base=list(pat)+[mbase,t]
+ try:inst=solve_cycpoint(base,6,seed=3000+17*step+wid,batch=640,need=6)
+ except Exception:continue
+ if len(inst)<6:continue
+ if numerical_symmetry_branch(inst,6):
+  print('bxf',wid,step,len(pat),t,'solutions',len(inst),'symbase',flush=True);continue
+ try:common=scan_world(inst[:6],6)
+ except Exception:continue
+ scanconds=[]
+ for q in sorted(allquads):
+  scanconds.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
+  for ak in sorted(gpu_miner.cyc_quad_anglekeys_gpu(q)):scanconds.append(('ang',ak[0],ak[1]))
+ scanconds += [c for c in base if c[0]!='spir']
+ _iso=gpu_miner.triangle_isosceles_side_equalities({tuple(sorted([c[1],c[2]])) for c in scanconds if c[0]=='ang'})
+ for _ep in sorted(_iso):scanconds.append(('eq',_ep[0],_ep[1]))
+ suppseeds=set()
+ for q in sorted(allquads):suppseeds |= gpu_miner.cyc_quad_suppkeys_gpu(q)
+ anglefind,angsuppkeys=gpu_miner.angle_eq_supp_closure({tuple(sorted([c[1],c[2]])) for c in scanconds if c[0]=='ang'},suppseeds)
+ goods=[]
+ for h in sorted(common,key=repr):
+  if same_target(h,t):continue
+  if h[0]=='vang' and (gpu_miner.input_implies_angle_equality(scanconds,h[1],h[2]) or anglefind(gpu_miner.canonical_angle(h[1]))==anglefind(gpu_miner.canonical_angle(h[2])) or tuple(sorted([gpu_miner.canonical_angle(h[1]),gpu_miner.canonical_angle(h[2])])) in angsuppkeys or gpu_miner.fan_angle_linear_trivial(scanconds,h[1],h[2],6)):continue
+  if not h[0].startswith('x') and (gpu_miner.additive_product_linear_trivial(scanconds,h,6) or gpu_miner.scaled_ptol_multiplicative_trivial(scanconds,h,6)
+   or gpu_miner.lengthsum_linear_trivial(scanconds,h) or gpu_miner.multiplicative_trivial(scanconds,h,6)
+   or gpu_miner.additive_product_trivial(scanconds,h,set()) or gpu_miner.additive_sum_trivial(scanconds,h,set())
+   or gpu_miner.additive_area_trivial(scanconds,h,6) or gpu_miner.multiplicative_linear_eq_trivial(scanconds,h,6)):continue
+  if gpu_miner.angle_subtraction_trivial(scanconds,h):continue
+  if gpu_miner.reflection_symmetry_dimension_trap(scanconds,h,6):continue
+  if gpu_miner.directed_angle_chase_trivial(scanconds,allquads,h,6):continue
+  ci=as_input(h)
+  if ci is None:continue
+  if gpu_miner.cyclic_ptol_repackaging(ci,allquads,6):continue
+  if not ci[0].startswith('x') and gpu_miner.sas_product_in_cyclic_quads(ci,allquads,6):continue
+  if spiral_trivial_xrelation(pat,ci):continue
+  if intersecting_chords_trivial(pat,ci):continue
+  if universal_intersection_xproduct(pat,ci):continue
+  if x_multiplicative_trivial(scanconds,h,pat) or x_lengthsum_trivial(scanconds,h):continue
+  if ci[0]=='ang':continue
+  used=set()
+  for c in pat:
+   used.update(c[1])
+   if len(c)>2:used.update(c[2])
+  for cc in [mbase,ci]:used |= metric_support(cc)
+  if len(used)<6:continue
+  goods.append((h,ci))
+ if not goods:
+  print('bxf',wid,step,len(pat),t,'solutions',len(inst),'barren',flush=True);continue
+ print('bxf',wid,step,len(pat),t,'solutions',len(inst),'rawhits',len(goods),flush=True)
+ if len(goods)>12:
+  from collections import Counter
+  cc=Counter(g[0] for g in goods)
+  print('  explosion',cc,'examples',goods[:8],flush=True)
+  continue
+ tried=set()
+ def validate_forward(fwd,desc):
+  th=as_hit(t)
+  if gpu_miner.cyclic_ptol_repackaging(t,allquads,6):return False
+  if not t[0].startswith('x') and gpu_miner.sas_product_in_cyclic_quads(t,allquads,6):return False
+  if gpu_miner.reflection_symmetry_dimension_trap([c for c in fwd if c[0]!='spir'],th,6):return False
+  fscan=[]
+  for q in sorted(allquads):
+   fscan.append(('ptol',q[0]+q[1],q[2]+q[3],q[1]+q[2],q[0]+q[3],q[0]+q[2],q[1]+q[3]))
+   for ak in sorted(gpu_miner.cyc_quad_anglekeys_gpu(q)):fscan.append(('ang',ak[0],ak[1]))
+  fscan += [c for c in fwd if c[0]!='spir']
+  if gpu_miner.directed_angle_chase_trivial(fscan,allquads,th,6):return False
+  if gpu_miner.lengthsum_linear_trivial(list(fscan),th):return False
+  if (gpu_miner.multiplicative_trivial(fscan,th,6) or gpu_miner.additive_product_trivial(fscan,th,set())
+   or gpu_miner.additive_sum_trivial(fscan,th,set()) or gpu_miner.additive_area_trivial(fscan,th,6)):return False
+  if x_multiplicative_trivial(fscan,th,pat) or x_lengthsum_trivial(fscan,th):return False
+  key=tuple(map(str,fwd))
+  if key in tried:return False
+  tried.add(key)
+  try:fs=solve_cycpoint(fwd,6,seed=7000+step,batch=640,need=4)
+  except Exception:return False
+  if len(fs)<4:return False
+  res=[eval_target(P,t,M) for P,M in fs]
+  if max(map(abs,res))>=2e-7:
+   print('  bxmreject',desc,'res',round(max(map(abs,res)),4),flush=True);return False
+  if numerical_symmetry_branch(fs,6):
+   print('  bxmsymbranch',desc,'target',t,flush=True);return False
+  if not (isinstance(desc,tuple) and desc and desc[0]=='pair'):
+   try:
+    amb=solve_cycpoint(fwd[:-1],6,seed=9800+step,batch=640,need=5)
+    if len(amb)>=4 and gpu_miner.ambient_ratio_repackaging([P for P,M in amb],fwd[-1],th):
+     print('  bxmambientrepackage',desc,'target',t,flush=True);return False
+   except Exception:pass
+  decoy=False;relaxinfo=[]
+  for kk in range(len(fwd)):
+   if fwd[kk][0]=='pcon':continue
+   sub=[x for jj,x in enumerate(fwd) if jj!=kk];vals=[]
+   for sd in range(2):
+    try:zz=solve_cycpoint(sub,6,seed=9100+37*sd+step,batch=448,need=2)
+    except Exception:continue
+    vals += [eval_target(P,t,M) for P,M in zz]
+   relaxinfo.append((kk,vals))
+   if vals and max(map(abs,vals))<2e-7:decoy=True;break
+  if decoy:
+   print('  bxmdecoy',desc,'target',t,'hyp',kk,flush=True);return False
+  rec={'base':base,'input':desc,'target':t,'res':res,'relax':relaxinfo,'step':step,'fwd':fwd,'pattern':pat}
+  out.append(rec);pickle.dump(out,open('bxf%d_hits.pkl'%wid,'wb'))
+  print('  BWCP-CAND',desc,'target',t,'res',max(map(abs,res)),'n',len(fs),'pattern',pat,flush=True)
+  return True
+ singlesuccess=set()
+ for h,ci in goods[:4]:
+  if validate_forward(list(pat)+[mbase,ci],ci):singlesuccess.add(canon_eq_input(ci))
+ from itertools import combinations
+ for (h1,c1),(h2,c2) in combinations(goods[:5],2):
+  if canon_eq_input(c1) in singlesuccess or canon_eq_input(c2) in singlesuccess:continue
+  if canon_eq_input(c1)==canon_eq_input(c2):continue
+  validate_forward(list(pat)+[mbase,c1,c2],('pair',c1,c2))

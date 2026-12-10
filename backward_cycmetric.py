@@ -166,6 +166,7 @@ for step in range(100000):
     if eqsig(t) in {eqsig(x) for x in base}:continue
     # skip targets that are immediate one-monomial rearrangements of universal cyclic Ptolemy
     if gpu_miner.cyclic_ptol_repackaging(t,allquads,6):continue
+    if gpu_miner.sas_product_in_cyclic_quads(t,allquads,6):continue
     key=(tuple(map(str,base)),tuple(map(str,t)))
     if key in seen:continue
     seen.add(key)
@@ -184,6 +185,7 @@ for step in range(100000):
         if ci is None or ci[0]=='para':continue
         if eqsig(ci) in {eqsig(x) for x in base} or eqsig(ci)==eqsig(t):continue
         if gpu_miner.cyclic_ptol_repackaging(ci,allquads,6):continue
+        if gpu_miner.sas_product_in_cyclic_quads(ci,allquads,6):continue
         if (gpu_miner.additive_product_linear_trivial(scanconds,h,6) or gpu_miner.scaled_ptol_multiplicative_trivial(scanconds,h,6) or gpu_miner.lengthsum_linear_trivial(scanconds,h)
          or gpu_miner.multiplicative_trivial(scanconds,h,6) or gpu_miner.additive_product_trivial(scanconds,h,set())
          or gpu_miner.additive_sum_trivial(scanconds,h,set()) or gpu_miner.additive_area_trivial(scanconds,h,6)
@@ -199,6 +201,7 @@ for step in range(100000):
     tried=set();singlesuccess=set()
     def validate(fwd,desc):
         th=as_hit(t)
+        if gpu_miner.sas_product_in_cyclic_quads(t,allquads,6):return False
         if gpu_miner.reflection_symmetry_dimension_trap(fwd,th,6):return False
         if gpu_miner.lengthsum_linear_trivial(list(fwd),th):return False
         _alg=cyclic_scan_conditions(fwd)
@@ -211,8 +214,8 @@ for step in range(100000):
         except Exception:return False
         if len(fs)<5:return False
         res=[eval_target(P,t) for P in fs]
-        if max(res)>=2e-7:
-            print('  cmreject',desc,'res',round(max(res),4),flush=True);return False
+        if max(map(abs,res))>=2e-7:
+            print('  cmreject',desc,'res',round(max(map(abs,res)),4),flush=True);return False
         if numerical_symmetry_branch(fs,6):
             print('  cmsymbranch',desc,'target',t,flush=True);return False
         # input should not merely be proportional to target on the base manifold
@@ -229,12 +232,12 @@ for step in range(100000):
                 except Exception:continue
                 vals += [eval_target(P,t) for P in zz]
             relaxinfo.append((kk,vals))
-            if vals and max(vals)<2e-7:decoy=True;break
+            if vals and max(map(abs,vals))<2e-7:decoy=True;break
         if decoy:
             print('  cmdecoy',desc,'target',t,'hyp',kk,flush=True);return False
         rec={'base':base,'input':desc,'target':t,'res':res,'relax':relaxinfo,'step':step,'fwd':fwd}
         out.append(rec);pickle.dump(out,open('bwcm%d_hits.pkl'%wid,'wb'))
-        print('  BWCM-CAND',desc,'target',t,'res',max(res),'n',len(fs),flush=True)
+        print('  BWCM-CAND',desc,'target',t,'res',max(map(abs,res)),'n',len(fs),flush=True)
         return True
     for h,ci in goods[:4]:
         if validate(base+[ci],ci):singlesuccess.add(eqsig(ci))

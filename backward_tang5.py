@@ -208,6 +208,7 @@ for step in range(100000):
   ci=as_input(h)
   if ci is None or ci[0]=='para':continue
   if gpu_miner.cyclic_ptol_repackaging(ci,basequads,6):continue
+  if gpu_miner.sas_product_in_cyclic_quads(ci,basequads,6):continue
   if ci[0]=='sum' and gpu_miner.tangential_even_edge_equalities([ci],6):continue
   # every vertex materially participates across the three proposed hypotheses
   used=set(q1+q2)
@@ -222,6 +223,7 @@ for step in range(100000):
  def validate_forward(fwd,desc):
   th=as_hit(t)
   if gpu_miner.cyclic_ptol_repackaging(t,basequads,6):return False
+  if gpu_miner.sas_product_in_cyclic_quads(t,basequads,6):return False
   if gpu_miner.reflection_symmetry_dimension_trap(fwd,th,6):return False
   if gpu_miner.lengthsum_linear_trivial(list(fwd),th):return False
   _alg=list(fwd)
@@ -240,8 +242,8 @@ for step in range(100000):
   except Exception:return False
   if len(fs)<4:return False
   res=[eval_target(P,t) for P in fs]
-  if max(res)>=2e-7:
-   print('  bwt5reject',desc,'res',round(max(res),4),flush=True);return False
+  if max(map(abs,res))>=2e-7:
+   print('  bwt5reject',desc,'res',round(max(map(abs,res)),4),flush=True);return False
   if numerical_symmetry_branch(fs,6):
    print('  bwt5symbranch',desc,'target',t,flush=True);return False
   # Brianchon-only necessity screen: replace the metric incircle by bare concurrence
@@ -261,7 +263,7 @@ for step in range(100000):
     try:zz=lanevalidate.solve_generic(bc,6,seed=9600+41*sd+step,batch=512,need=2)
     except Exception:continue
     bvals += [eval_target(P,t) for P in zz]
-   if len(bvals)>=3 and max(bvals)<2e-7:
+   if len(bvals)>=3 and max(map(abs,bvals))<2e-7:
     print('  bwt5brianchononly',desc,'target',t,flush=True);return False
   except Exception:pass
   decoy=False;relaxinfo=[]
@@ -272,12 +274,12 @@ for step in range(100000):
     except Exception:continue
     vals += [eval_target(P,t) for P in zz]
    relaxinfo.append((kk,vals))
-   if vals and max(vals)<2e-7:decoy=True;break
+   if vals and max(map(abs,vals))<2e-7:decoy=True;break
   if decoy:
    print('  bwt5decoy',desc,'target',t,'hyp',kk,flush=True);return False
   rec={'base':base,'input':desc,'hit':desc,'target':t,'res':res,'relax':relaxinfo,'step':step,'fwd':fwd}
   out.append(rec);pickle.dump(out,open('bwt5%d_hits.pkl'%wid,'wb'))
-  print('  BWT5-CAND',desc,'target',t,'res',max(res),'n',len(fs),flush=True)
+  print('  BWT5-CAND',desc,'target',t,'res',max(map(abs,res)),'n',len(fs),flush=True)
   return True
  # first try single backward relations; pairs involving an already sufficient single are redundant
  singlesuccess=set()

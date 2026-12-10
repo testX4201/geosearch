@@ -3454,3 +3454,34 @@ def lengthsum_linear_trivial(scanconds,hit):
     M=sp.Matrix([[r.get(m,0) for m in mons] for r in rows])
     vec=[trow.get(m,0) for m in mons]
     return M.rank()==M.vstack(M,sp.Matrix([vec])).rank()
+
+def shared_base_sas_product_trivial(c,n):
+    """Detect the two-line SAS similarity repackaging in two triangles sharing a base.
+    If apexes P,Q are on the same side/arc of base UV and a product equality uses the
+    four lateral sides PU,PV,QU,QV with one side from each triangle in every monomial,
+    then the shared base forces similarity scale one. In a cyclic quadruple the relevant
+    angles at P,Q are equal. Requires the four vertices to be known concyclic."""
+    if c[0]!='prod':return False
+    ss=[''.join(sorted(x)) for x in c[1:5]]
+    if len(set(ss))<4:return False
+    verts=sorted(set(''.join(ss)))
+    if len(verts)!=4:return False
+    V=VALL[:n]
+    for u,v in combinations(verts,2):
+        rem=[x for x in verts if x not in (u,v)]
+        if len(rem)!=2:continue
+        p,q=rem
+        if not same_side_of_line(u+v,p,q,n):continue
+        need={''.join(sorted(x)) for x in [p+u,p+v,q+u,q+v]}
+        if set(ss)!=need:continue
+        def inc(s,z):return z in s
+        ok=True
+        for mono in [set(ss[:2]),set(ss[2:])]:
+            if sum(inc(s,p) for s in mono)!=1 or sum(inc(s,q) for s in mono)!=1:ok=False
+        if ok:return True
+    return False
+
+def sas_product_in_cyclic_quads(c,basequads,n):
+    if not shared_base_sas_product_trivial(c,n):return False
+    verts=set(''.join(c[1:5]))
+    return any(verts<=set(q) for q in basequads)

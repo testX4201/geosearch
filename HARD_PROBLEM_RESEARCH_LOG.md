@@ -2954,3 +2954,13 @@ Two fresh lanes were opened:
 - `backward_mixhex1.py`: tangential hexagons with one explicit four-point circle, one random nonlinear metric base coupling, and one nonlinear metric target. This retains incircle/tangent-length structure but has more shape freedom than the two-circle family and is genuinely disjoint from Problem 58.
 
 Compute is now split evenly across four lanes: ordinary two-circle tangential hexagons, five-concyclic tangential hexagons, one-circle-plus-metric tangential hexagons, and fully cyclic metric hexagons.
+
+## Cyclic-SAS repackagings, intersection-similarity tautologies, and residual-sign bug (12:55 AEDT)
+
+Three further soundness/triviality lessons were added:
+
+1. **Shared-base cyclic SAS products.** In a cyclic quadruple, if two triangles share base `UV` and their apexes `P,Q` are on the same arc, then a lateral-side product equality such as `PU·QU = PV·QV` is a two-line SAS similarity repackaging. The shared base forces similarity scale one, hence `PU=QV` and `PV=QU`. Example: in cyclic `CDEF`, `CD·CE = DF·EF` alone forces `CD=EF` and `CE=DF`. This explained several fully cyclic backward clusters and is now filtered for inputs and targets whenever the relevant quadruple is known cyclic.
+2. **Universal intersection similarity products.** If `X` is the intersection of two connector lines among four concyclic endpoints, there are five universal exact X/vertex product relations: intersecting-chords power plus four ratio consequences of the two endpoint-pair triangle similarities. For example, for `X=BE∩CD` these include `XB·XE=XC·XD`, `BC·XD=DE·XB`, `BC·XE=DE·XC`, `BD·XC=CE·XB`, and `BD·XE=CE·XD`. The first xfree backward raw hits were exactly these tautologies. The scanner now numerically precomputes this five-relation universal family for each connector-line pair, excludes it from inputs/targets, and includes all five rows in X-aware multiplicative-span algebra.
+3. **Signed-residual validation bug.** Backward validation previously tested `max(res)<tol` instead of `max(abs(res))<tol`. One xfree pair with residual `-0.1016` was therefore momentarily printed as a candidate. It was invalidated, all hit caches for that lane were discarded, and every backward scanner's validation and necessity/decoy tests were patched to use absolute residuals. Problems 57–59 were independently mp70-verified and are unaffected.
+
+A genuinely new lane, `backward_xfree.py`, is now active: cyclic hexagons with an auxiliary point `X` defined only as the intersection of two connector lines, plus coupled nonlinear vertex/X metric hypotheses and targets. It excludes spiral, perpendicularity, intersecting-chords, and universal similarity repackagings.

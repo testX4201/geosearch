@@ -211,6 +211,7 @@ for step in range(100000):
   ci=as_input(h)
   if ci is None or ci[0]=='para':continue
   if gpu_miner.cyclic_ptol_repackaging(ci,basequads,5):continue
+  if gpu_miner.sas_product_in_cyclic_quads(ci,basequads,5):continue
   if ci[0]=='sum' and gpu_miner.tangential_even_edge_equalities([ci],5):continue
   # every vertex materially participates across the three proposed hypotheses
   used=set(q1)
@@ -224,6 +225,7 @@ for step in range(100000):
  def validate_forward(fwd,desc):
   th=as_hit(t)
   if gpu_miner.cyclic_ptol_repackaging(t,basequads,5):return False
+  if gpu_miner.sas_product_in_cyclic_quads(t,basequads,5):return False
   if gpu_miner.reflection_symmetry_dimension_trap(fwd,th,5):return False
   if gpu_miner.lengthsum_linear_trivial(list(fwd),th):return False
   if gpu_miner.dihedral_problem57_duplicate(fwd,th,5):return False
@@ -243,8 +245,8 @@ for step in range(100000):
   except Exception:return False
   if len(fs)<4:return False
   res=[eval_target(P,t) for P in fs]
-  if max(res)>=2e-7:
-   print('  bwreject',desc,'res',round(max(res),4),flush=True);return False
+  if max(map(abs,res))>=2e-7:
+   print('  bwreject',desc,'res',round(max(map(abs,res)),4),flush=True);return False
   if numerical_symmetry_branch(fs,5):
    print('  bwsymbranch',desc,'target',t,flush=True);return False
   decoy=False;relaxinfo=[]
@@ -262,12 +264,12 @@ for step in range(100000):
     except Exception:continue
     vals += [eval_target(P,t) for P in zz]
    relaxinfo.append((kk,vals))
-   if vals and max(vals)<2e-7:decoy=True;break
+   if vals and max(map(abs,vals))<2e-7:decoy=True;break
   if decoy:
    print('  bwdecoy',desc,'target',t,'hyp',kk,flush=True);return False
   rec={'base':base,'input':desc,'hit':desc,'target':t,'res':res,'relax':relaxinfo,'step':step,'fwd':fwd}
   out.append(rec);pickle.dump(out,open('bwp1%d_hits.pkl'%wid,'wb'))
-  print('  BW-CAND',desc,'target',t,'res',max(res),'n',len(fs),flush=True)
+  print('  BW-CAND',desc,'target',t,'res',max(map(abs,res)),'n',len(fs),flush=True)
   return True
  # first try single backward relations; pairs involving an already sufficient single are redundant
  singlesuccess=set()
