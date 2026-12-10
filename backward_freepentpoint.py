@@ -380,10 +380,10 @@ while len([x for x in targets if x[0]=='sum'])<500:
  if len(set(a+b+c+d))>=5:targets.append(('sum',a,b,c,d))
 while len([x for x in targets if x[0]=='ptol'])<650:
  ss=[segs[int(i)] for i in rng.randint(0,len(segs),6)]
- if len(set(''.join(ss)))==6:targets.append(('ptol',)+tuple(ss))
+ if len(set(''.join(ss)))==5:targets.append(('ptol',)+tuple(ss))
 while len([x for x in targets if x[0]=='prod3'])<450:
  ss=[segs[int(i)] for i in rng.randint(0,len(segs),6)]
- if len(set(''.join(ss)))==6:targets.append(('prod3',)+tuple(ss))
+ if len(set(''.join(ss)))==5:targets.append(('prod3',)+tuple(ss))
 xsegs=segs+['X'+v for v in V]
 def rand_xmetric(rng):
     for _ in range(200):
