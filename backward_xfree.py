@@ -276,6 +276,81 @@ def universal_xproducts_for_lines(l1,l2):
 UNIVX={}
 for l1,l2 in linepairs:
     UNIVX[(l1,l2)]=universal_xproducts_for_lines(l1,l2)
+
+def xproduct_one_factor_substitution(pat,ci):
+    """If an xprod differs from a universal intersection similarity/power identity
+    in only one of its four length factors, cancellation reduces it immediately to
+    an equality of the two differing lengths."""
+    if ci[0]!='xprod':return False
+    lines=tuple(c[1] for c in pat if c[0]=='pcon')
+    if len(lines)!=2:return False
+    ck=canon_eq_input(ci)[1]
+    def factors(key):
+        out=[]
+        for mono in key:out += list(mono)
+        return sorted(out)
+    cf=factors(ck)
+    for uk in UNIVX.get(lines,set()):
+        uf=factors(uk)
+        rem=[]
+        for x in cf:
+            if x in rem:rem.remove(x)
+        # direct multiset intersection size
+        inter=0;uu=uf[:]
+        for x in cf:
+            if x in uu:uu.remove(x);inter+=1
+        if inter==3:return True
+    return False
+
+
+
+def xprod_decoy_vertex_product(pat,ci):
+    """Detect X-products that are merely vertex-product hypotheses in disguise.
+    Eliminate all X-length exponents using the universal cyclic-intersection
+    similarity/power rows. If the residue is a purely vertex-chord multiplicative
+    relation, X is only presentational packaging."""
+    if ci[0]!='xprod':return False
+    import sympy as sp
+    lines=tuple(c[1] for c in pat if c[0]=='pcon')
+    if len(lines)!=2:return False
+    xs=segs+['X'+v for v in V];ix={s:i for i,s in enumerate(xs)}
+    def vec(terms):
+        vv=[0]*len(xs)
+        for sg,e in terms:
+            ss=canon_seg(sg)
+            if ss in ix:vv[ix[ss]]+=e
+        return vv
+    def uvec(key):
+        (a,b),(c,d)=key;return vec([(a,1),(b,1),(c,-1),(d,-1)])
+    U=[uvec(k) for k in UNIVX.get(lines,set())]
+    if not U:return False
+    v=vec([(ci[1],1),(ci[2],1),(ci[3],-1),(ci[4],-1)])
+    M=sp.Matrix.hstack(*[sp.Matrix(x) for x in U])
+    xidx=[ix['X'+vv] for vv in V]
+    A=M[xidx,:];b=sp.Matrix([v[i] for i in xidx])
+    sol=sp.linsolve((A,b))
+    if not sol:return False
+    alpha=list(sol)[0]
+    w=sp.Matrix(v)-M*sp.Matrix(alpha)
+    if any(sp.simplify(w[i])!=0 for i in xidx):return False
+    free=list(M.free_symbols|set().union(*[a.free_symbols for a in alpha])) if alpha else []
+    subs={q:0 for q in free}
+    w0=[sp.simplify(x.subs(subs)) for x in w]
+    return any(x!=0 for x in w0)
+
+def xline_overlap_condition(pat,ci):
+    """Reject metric conditions mixing a construction chord UV with its own XU/XV pieces.
+    Since U,X,V are collinear by construction, such mixtures usually encode only a
+    trivial incidence substitution rather than a genuinely coupled polygon constraint."""
+    lines=tuple(c[1] for c in pat if c[0]=='pcon')
+    used=set()
+    for x in ci[1:]:
+        if isinstance(x,str) and len(x)==2:used.add(canon_seg(x))
+    for uv in lines:
+        uv=canon_seg(uv)
+        if uv in used and (canon_seg('X'+uv[0]) in used or canon_seg('X'+uv[1]) in used):return True
+    return False
+
 def universal_intersection_xproduct(pat,ci):
     if ci[0]!='xprod':return False
     lines=tuple(c[1] for c in pat if c[0]=='pcon')
@@ -293,6 +368,9 @@ for step in range(100000):
  if trivially_cancellable_target(mbase) or trivially_cancellable_target(t):continue
  if canon_eq_input(mbase)==canon_eq_input(t):continue
  if universal_intersection_xproduct(pat,mbase) or universal_intersection_xproduct(pat,t):continue
+ if xproduct_one_factor_substitution(pat,mbase) or xproduct_one_factor_substitution(pat,t):continue
+ if xprod_decoy_vertex_product(pat,mbase) or xprod_decoy_vertex_product(pat,t):continue
+ if xline_overlap_condition(pat,mbase) or xline_overlap_condition(pat,t):continue
  key=(pat,canon_eq_input(mbase),canon_eq_input(t))
  if key in seen:continue
  seen.add(key)
@@ -332,6 +410,9 @@ for step in range(100000):
   if spiral_trivial_xrelation(pat,ci):continue
   if intersecting_chords_trivial(pat,ci):continue
   if universal_intersection_xproduct(pat,ci):continue
+  if xproduct_one_factor_substitution(pat,ci):continue
+  if xprod_decoy_vertex_product(pat,ci):continue
+  if xline_overlap_condition(pat,ci):continue
   if x_multiplicative_trivial(scanconds,h,pat) or x_lengthsum_trivial(scanconds,h):continue
   if ci[0]=='ang':continue
   used=set()

@@ -2964,3 +2964,15 @@ Three further soundness/triviality lessons were added:
 3. **Signed-residual validation bug.** Backward validation previously tested `max(res)<tol` instead of `max(abs(res))<tol`. One xfree pair with residual `-0.1016` was therefore momentarily printed as a candidate. It was invalidated, all hit caches for that lane were discarded, and every backward scanner's validation and necessity/decoy tests were patched to use absolute residuals. Problems 57–59 were independently mp70-verified and are unaffected.
 
 A genuinely new lane, `backward_xfree.py`, is now active: cyclic hexagons with an auxiliary point `X` defined only as the intersection of two connector lines, plus coupled nonlinear vertex/X metric hypotheses and targets. It excludes spiral, perpendicularity, intersecting-chords, and universal similarity repackagings.
+
+## Tangential-five-circle candidate under triage and X-decoy kills (13:15 AEDT)
+
+A new candidate was escalated only for kill triage, not promoted:
+
+> Let `ABCDEF` be a convex tangential hexagon such that `A,B,C,D,E` are concyclic and `∠CDE = ∠DAF`. Prove that `AC·BE = AE·CD`.
+
+Local evidence before escalation: mp70 refinement on four independent asymmetric convex instances (hypothesis residuals <= `1.6e-58`, target <= `7.0e-59`); input Jacobian rank 3/3 in 5D tangent-gap space with target adding no rank; 3558/3558 convergent convex random-start solutions satisfying the target; strict numerical necessity for both circle hypotheses and the angle; no exact vertex+incenter triangle similarities, no incenter concyclicity, no hidden symmetry, and no published match found. Useful partial reductions: `AF` is the external isogonal direction of `AC` in angle `DAE`; the target rewrites through Ptolemy and tangent lengths as `(a+b)CE=(d-b)AE`; in cyclic arc half-angles it is `sin(x+y)sin(x+u)=sin u sin z`. No short proof found locally.
+
+Two xfree candidates were killed before escalation. For `X=AE∩DF`, `AD·XE=XD·XF` is a one-factor substitution of intersecting-chords power and forces `AD=XA`. For `X=AB∩DF`, `XF·CF=EF·XA` combines with universal similarity `AD·XF=BF·XA` to yield the pure chord relation `BF·CF=AD·EF`; the auxiliary point is only packaging. A general exponent-elimination filter now rejects X-products reducing modulo the five universal cyclic-intersection rows to purely vertex-chord multiplicative relations.
+
+A genuinely fresh tangential connector-intersection lane (`backward_tangpoint.py`) is active. Here `X` is an intersection of connector lines in a tangential hexagon, with no cyclic-intersection similarity lattice; main-diagonal Brianchon pairs are excluded.
