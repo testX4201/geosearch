@@ -54,6 +54,19 @@ def scan_world(inst,n):
     p=tuple(sorted([a,b]));q=tuple(sorted([c,d]))
     if p>q:p,q=q,p
     xrels.add(('xsum',p[0],p[1],q[0],q[1]))
+ # auxiliary-point cyclicity scan: X with any three polygon vertices.
+ import itertools as _it
+ for tri in _it.combinations(VALL[:n],3):
+  q='X'+''.join(tri)
+  vals=[];sc=1e-30
+  for P,M in inst:
+   def lp(ch):return M if ch=='X' else P[VALL[:n].index(ch)]
+   pts=[lp(ch) for ch in q]
+   rows=[]
+   for xx,yy in pts:rows.append([xx,yy,xx*xx+yy*yy,1.0])
+   vals.append(float(np.linalg.det(np.array(rows))))
+   sc=max(sc,max(np.linalg.norm(pts[i]-pts[j]) for i in range(4) for j in range(i+1,4))**4)
+  if max(abs(x) for x in vals)/sc<2e-7:xrels.add(('cyc4',q))
  return base|xrels
 def numerical_symmetry_branch(fs,n):
  if len(fs)<2:return False
@@ -87,6 +100,8 @@ def as_input(h):
  if h[0]=='varea':return ('area',h[1],h[2])
  if h[0]=='vareasum':return ('areasum',h[1][0],h[1][1],h[2][0],h[2][1])
  if h[0] in ('xeq','xprod','xsum','xptol'):return h
+ if h[0]=='cyc4' and 'X' in h[1]:return h
+ if h[0]=='vconcyc4':return ('cyc4',h[1])
  return None
 def eval_target(P,t,M=None):
     if t[0].startswith('x') and M is not None:
@@ -96,6 +111,12 @@ def eval_target(P,t,M=None):
         if t[0]=='xprod':return ln(t[1])*ln(t[2])-ln(t[3])*ln(t[4])
         if t[0]=='xsum':return ln(t[1])+ln(t[2])-ln(t[3])-ln(t[4])
         if t[0]=='xptol':return ln(t[1])*ln(t[2])+ln(t[3])*ln(t[4])-ln(t[5])*ln(t[6])
+    if t[0]=='cyc4' and 'X' in t[1] and M is not None:
+        def lp(ch):return M if ch=='X' else P[VALL[:6].index(ch)]
+        rows=[]
+        for ch in t[1]:
+            xx,yy=lp(ch);rows.append([xx,yy,xx*xx+yy*yy,1.0])
+        return float(np.linalg.det(np.array(rows)))
     return float(target_res(P,as_hit(t)))
 
 def canon_seg(s):
@@ -187,10 +208,16 @@ def canon_eq_input(c):
     if c[0]=='prod':return ('prod',tuple(sorted([tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))])))
     if c[0]=='prod3':return ('prod3',tuple(sorted([tuple(sorted(c[1:4])),tuple(sorted(c[4:7]))])))
     if c[0]=='ptol':return ('ptol',tuple(sorted([tuple(sorted([c[1],c[2]])),tuple(sorted([c[3],c[4]]))])),tuple(sorted([c[5],c[6]])))
+    if c[0]=='cyc4' and 'X' in c[1]:return ('cyc4','X'+''.join(sorted(c[1].replace('X',''))))
     return tuple(map(str,c))
 def same_target(h,t):
  ci=as_input(h)
  return ci is not None and canon_eq_input(ci)==canon_eq_input(t)
+def degenerate_metric_shape(c):
+    if c[0] in ('ptol','prod3','xptol','xprod3') and len(set(c[1:]))<len(c[1:]):return True
+    if c[0] in ('prod','sum','xprod','xsum') and len(set(c[1:]))<4:return True
+    return False
+
 def trivially_cancellable_target(t):
  if t[0] in ('sum','prod','xsum','xprod'):return bool({t[1],t[2]}&{t[3],t[4]})
  if t[0]=='prod3':return bool(set(t[1:4])&set(t[4:7]))
@@ -228,8 +255,13 @@ def rand_xmetric(rng):
         if rng.rand()<0.62:return ('xprod',ss[0],ss[1],ss[2],ss[3])
         return ('xsum',ss[0],ss[1],ss[2],ss[3])
     return None
+def rand_xcircle(rng):
+    import itertools
+    tri=list(itertools.combinations(V,3))[rng.randint(20)]
+    return ('cyc4','X'+''.join(tri))
 def rand_condition(rng):
-    if rng.rand()<0.58:
+    if rng.rand()<0.20:return rand_xcircle(rng)
+    if rng.rand()<0.48:
         z=rand_xmetric(rng)
         if z is not None:return z
     return targets[rng.randint(len(targets))]
@@ -337,6 +369,7 @@ for step in range(100000):
  mbase=rand_condition(rng);t=rand_condition(rng)
  if mbase is None or t is None:continue
  if trivially_cancellable_target(mbase) or trivially_cancellable_target(t):continue
+ if degenerate_metric_shape(mbase) or degenerate_metric_shape(t):continue
  if canon_eq_input(mbase)==canon_eq_input(t):continue
  if universal_intersection_xproduct(pat,mbase) or universal_intersection_xproduct(pat,t):continue
  if xproduct_one_factor_substitution(pat,mbase) or xproduct_one_factor_substitution(pat,t):continue

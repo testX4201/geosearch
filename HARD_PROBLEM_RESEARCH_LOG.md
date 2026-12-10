@@ -3019,3 +3019,30 @@ The cyclicity-converse candidate
 was rejected after supervisor triage despite passing 2706/2706 forward validations. Inversion at \(A\) fixing \(D\) sends the two given circles to lines \(B'DE'\) and \(C'DF'\). All \(A\)-distances cancel from the cubic condition, leaving \(E'F'/DE'=B'C'/DC'\). By the Law of Sines this is immediate antiparallelism/concyclicity on the equal-angle branch, with the supplementary SSA branch excluded by convexity. Difficulty only shortlist G1/G2 after the inversion. Kill logged; not a survivor.
 
 Filter lesson: in two-circle chains whose circles already share two vertices, inversion at a shared vertex linearizes both circles. Before escalation, check whether the metric condition loses all radial factors and becomes a sine-rule/antiparallelism one-liner.
+
+## Problem 57 tangent-length algebra and inversion transformations (13:35 AEDT)
+
+No new candidate has been promoted since Problem 60. Mining continues in the pure/mixed tangential connector-intersection lanes and the purified three-circle lattice lane. Vertex-circle inputs are now allowed in the connector-intersection backward scan, so hidden cyclicity involving either four polygon vertices or \(X\) plus three vertices can be tested rather than ignored.
+
+Substantial proof-progress was made on **Problem 57**, though no complete synthetic proof is claimed:
+
+1. Inversion at \(A\) with radius equal to the tangent length from \(A\) to the incircle preserves the incircle. If primes denote inverse images, the metric input transforms exactly to
+   \[
+   AB'\cdot AD'=AC'\cdot D'E',
+   \]
+   while \(C',D',E'\) are collinear and the tangency conclusion is equivalent to \(B'C'\parallel AE\). Thus the theorem becomes a tangent-circle-chain similarity/parallelism problem.
+2. Equivalently, inversion in the incircle sends the pentagon vertices to midpoints of sides of the cyclic contact pentagon. The hypothesis that \(A,C,D,E\) are concyclic becomes concyclicity of four contact-side midpoints, and the desired tangency is
+   \[
+   \theta_B+\theta_D=\pi,
+   \]
+   where \(\theta_B,\theta_D\) are the relevant contact arcs.
+3. In positive tangent half-lengths \(a,b,c,d,e\) at \(A,B,C,D,E\), pentagon closure is the elementary-symmetric relation \(s_1-s_3+s_5=0\). Solving it for \(d\) gives the important exact simplification
+   \[
+   bd-1=0 \quad\Longleftrightarrow\quad ac+ae+ce=1,
+   \]
+   up to nonzero factors. Thus the conclusion is simply that the alternate contact half-arcs at \(A,C,E\) sum to \(\pi/2\).
+4. The cyclic determinant for \(A,C,D,E\) was rationalized exactly in tangent-line parameters. After clearing denominators and removing degenerate factors, it is a polynomial \(F(a,b,c,e)=0\) independent of \(d\) (with \(d\) then supplied by closure). Numerically it vanishes to approximately \(3\cdot10^{-8}\) on ordinary double-precision hypothesis solutions. This gives a compact algebraic formulation of the theorem: on the cyclic locus \(F=0\), the metric input must force \(ac+ae+ce=1\).
+5. Numerical evidence supports a clean factorization sign pattern: on cyclic-only random examples, the metric ratio \(R=AB\cdot DE/(AC\cdot AE)\) is \(>1\) when the alternate half-arc sum is \(<\pi/2\) and \(<1\) when it is \(>\pi/2\). Thus the squared metric equation, reduced modulo \(F=0\), is expected to contain the desired factor \(ac+ae+ce-1\) (possibly squared, because the metric equation was squared) times nonzero/extraneous factors. A computer-algebra reduction is currently running; this is not yet a proof.
+
+An experimental tangential-octagon two-disjoint-circle lane was attempted to avoid inversion-at-shared-vertex collapse entirely. It was terminated as an infrastructure failure: the first solve consumed over 8 GB RAM and produced no iteration. This was not a geometric result. Compute was reassigned to a second pure tangential connector-intersection worker.
+
