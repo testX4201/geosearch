@@ -3431,3 +3431,26 @@ def ambient_ratio_repackaging(inst,ci,th):
     if np.all(np.isfinite(rr)) and abs(np.mean(rr))>1e-9 and float(np.std(rr)/abs(np.mean(rr)))<0.025:
         return True
     return False
+
+def lengthsum_linear_trivial(scanconds,hit):
+    """Exact linear algebra in length-sum equations. If a scanned two-sum equality is a
+    rational linear combination of input sum/eq equations, it is only a substitution artifact."""
+    if hit[0]!='vsum':return False
+    import sympy as sp
+    mons=set();rows=[]
+    def addrow(parts):
+        row={}
+        for sg,s in parts:
+            ss=''.join(sorted(s));mons.add(ss);row[ss]=row.get(ss,0)+sg
+        rows.append(row)
+    for c in scanconds:
+        if c[0]=='sum':addrow([(1,c[1]),(1,c[2]),(-1,c[3]),(-1,c[4])])
+        elif c[0]=='eq':addrow([(1,c[1]),(-1,c[2])])
+    if not rows:return False
+    trow={}
+    for sg,s in [(1,hit[1][0]),(1,hit[1][1]),(-1,hit[2][0]),(-1,hit[2][1])]:
+        ss=''.join(sorted(s));mons.add(ss);trow[ss]=trow.get(ss,0)+sg
+    mons=sorted(mons)
+    M=sp.Matrix([[r.get(m,0) for m in mons] for r in rows])
+    vec=[trow.get(m,0) for m in mons]
+    return M.rank()==M.vstack(M,sp.Matrix([vec])).rank()

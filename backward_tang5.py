@@ -153,6 +153,8 @@ for step in range(100000):
  # target must involve vertices outside the shared pair in multiple roles; random catalog sample
  t=targets[rng.randint(len(targets))]
  if trivially_cancellable_target(t):continue
+ # angle/perpendicular targets have repeatedly collapsed to short cyclic/Brianchon chases; prioritize metric targets
+ if t[0] in ('ang','perp'):continue
  key=(q1,q2,t)
  if key in seen:continue
  seen.add(key)
@@ -195,7 +197,10 @@ for step in range(100000):
  for h in sorted(common,key=repr):
   if same_target(h,t):continue
   if h[0]=='vang' and (gpu_miner.input_implies_angle_equality(scanconds,h[1],h[2]) or anglefind(gpu_miner.canonical_angle(h[1]))==anglefind(gpu_miner.canonical_angle(h[2])) or tuple(sorted([gpu_miner.canonical_angle(h[1]),gpu_miner.canonical_angle(h[2])])) in angsuppkeys or gpu_miner.fan_angle_linear_trivial(scanconds,h[1],h[2],6)):continue
-  if gpu_miner.additive_product_linear_trivial(scanconds,h,6) or gpu_miner.scaled_ptol_multiplicative_trivial(scanconds,h,6):continue
+  if (gpu_miner.additive_product_linear_trivial(scanconds,h,6) or gpu_miner.scaled_ptol_multiplicative_trivial(scanconds,h,6) or gpu_miner.lengthsum_linear_trivial(scanconds,h)
+   or gpu_miner.multiplicative_trivial(scanconds,h,6) or gpu_miner.additive_product_trivial(scanconds,h,set())
+   or gpu_miner.additive_sum_trivial(scanconds,h,set()) or gpu_miner.additive_area_trivial(scanconds,h,6)
+   or gpu_miner.multiplicative_linear_eq_trivial(scanconds,h,6)):continue
   if two_center_fan_trivial(scanconds,h):continue
   if gpu_miner.angle_subtraction_trivial(scanconds,h):continue
   if gpu_miner.reflection_symmetry_dimension_trap(base,h,6):continue
@@ -218,6 +223,12 @@ for step in range(100000):
   th=as_hit(t)
   if gpu_miner.cyclic_ptol_repackaging(t,basequads,6):return False
   if gpu_miner.reflection_symmetry_dimension_trap(fwd,th,6):return False
+  if gpu_miner.lengthsum_linear_trivial(list(fwd),th):return False
+  _alg=list(fwd)
+  for _q in sorted(basequads):
+   _alg.append(('ptol',_q[0]+_q[1],_q[2]+_q[3],_q[1]+_q[2],_q[0]+_q[3],_q[0]+_q[2],_q[1]+_q[3]))
+  if (gpu_miner.multiplicative_trivial(_alg,th,6) or gpu_miner.additive_product_trivial(_alg,th,set())
+   or gpu_miner.additive_sum_trivial(_alg,th,set()) or gpu_miner.additive_area_trivial(_alg,th,6)):return False
   _aug=list(fwd)
   for _ak in sorted(zigzag_inferences(fwd,basequads,6)):_aug.append(('ang',_ak[0],_ak[1]))
   if gpu_miner.directed_angle_chase_trivial(_aug,basequads,th,6):return False

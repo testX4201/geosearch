@@ -46,11 +46,13 @@ def make_cresid_torch(conds,n):
                 rs.append(ar(c[1])**2-ar(c[2])**2)
             elif c[0]=='ang':rs.append(acosang(c[1])-acosang(c[2]))
             elif c[0]=='ang2':rs.append(torch.sqrt((1+acosang(c[1]))/2+1e-30)-acosang(c[2]))
-            elif c[0] in ('prod','sum'):
+            elif c[0] in ('prod','sum','prod3','ptol'):
                 def ln(s):
                     v=sv(s);return torch.sqrt((v*v).sum()+1e-30)
                 if c[0]=='prod':rs.append(ln(c[1])*ln(c[2])-ln(c[3])*ln(c[4]))
-                else:rs.append(ln(c[1])+ln(c[2])-ln(c[3])-ln(c[4]))
+                elif c[0]=='sum':rs.append(ln(c[1])+ln(c[2])-ln(c[3])-ln(c[4]))
+                elif c[0]=='prod3':rs.append(ln(c[1])*ln(c[2])*ln(c[3])-ln(c[4])*ln(c[5])*ln(c[6]))
+                else:rs.append(ln(c[1])*ln(c[2])+ln(c[3])*ln(c[4])-ln(c[5])*ln(c[6]))
         return torch.stack(rs)
     return resid
 

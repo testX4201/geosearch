@@ -2940,3 +2940,17 @@ Thus the direct-spiral intersection lane is not merely noisy: when solvable, it 
 ### Fleet reallocation
 
 The three xmetric/xspiral workers were terminated. Compute is now concentrated on the still-open higher-degree-of-freedom lanes: ordinary non-endpoint two-circle tangential hexagons, tangential hexagons with exactly five concyclic vertices, and one-explicit-circle tangential pentagons.
+
+## Fresh higher-DOF lanes and algebraic anti-repackaging audit (11:52 AEDT)
+
+Two methodological gaps were found while auditing the backward miners:
+
+1. Several apparent cyclic-metric backward hits were exact rearrangements or rational linear combinations of the imposed base/target sum equations. They were guaranteed on the backward locus but did not imply the target forward, wasting validation time. A dedicated length-sum linear-span filter was added.
+2. More importantly, the backward scanners were not using the full algebraic-artifact battery already present in the forward miner. They now reject hits/targets lying in the rational multiplicative span of input length products, the additive span of input Ptolemy/product equations, the linear span of input length-sum equations, or the universal linear area nullspace. Forward validation additionally rejects any target directly forced by such algebra from the proposed hypotheses plus explicit cyclic-Ptolemy identities. This is essential because otherwise backward invention predominantly rediscovers substitution-equivalent repackagings.
+
+Two fresh lanes were opened:
+
+- `backward_cycmetric.py`: fully cyclic hexagons with two random coupled nonlinear metric base conditions and a nonlinear metric target. Angle/chord-perpendicular inputs are deprioritized because on a fixed circumcircle they are linear arc encodings. The solver uses the same anti-attractor connector-diversity selection.
+- `backward_mixhex1.py`: tangential hexagons with one explicit four-point circle, one random nonlinear metric base coupling, and one nonlinear metric target. This retains incircle/tangent-length structure but has more shape freedom than the two-circle family and is genuinely disjoint from Problem 58.
+
+Compute is now split evenly across four lanes: ordinary two-circle tangential hexagons, five-concyclic tangential hexagons, one-circle-plus-metric tangential hexagons, and fully cyclic metric hexagons.
