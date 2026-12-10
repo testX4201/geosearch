@@ -3128,3 +3128,9 @@ Independent review confirmed the synthetic proof of old Problem 58. Because the 
 - **new Problem 59** = old Problem 60, the tangential hexagon with `A,B,C,D,E` concyclic and `∠CDE=∠DAF`, target `AC·BE=AE·CD`.
 
 The proof itself remains useful as a difficulty calibration: Brianchon + power gives `(ABDE)` in one step; the input creates an isosceles triangle at `Q=AF∩DE`; reflection in the incenter angle-bisector swaps tangent pairs and gives opposite-angle equality; then two similarities finish. Future candidates with a similar reflection/similarity chain should be filtered or deprioritized.
+
+## Tangential-pentagon connector similarity kills and filter (10 Dec, 16:00 AEDT)
+
+All four `bwtpent1` connector candidates were killed under independent triage. For `X=AB∩DE`, `X,B,C,E` cyclic is exactly the vertex-angle equality `∠ABC=∠CED`, while target `X,A,C,D` cyclic is exactly `∠BAC=∠CDE`; the system is triangle-similarity packaging in `△ABC`/`△DEC`. The three metrics were respectively SAS, SSA/convex-branch sine-rule, and spiral-similarity partner ratios. Tangentiality was never used. The fourth candidate was Pitot plus an isosceles collapse: `XA+BC=AB+XC`, the input gives `AC=AB`, and the base product yields the target by one-factor cancellation.
+
+`backward_tangpentpoint.py` now includes a connector-cyclicity triangle-similarity filter covering direct SAS/SSA corresponding-side ratios and spiral-partner ratios. This is an important general artifact class: a cyclicity through a connector intersection often merely rewrites a vertex-angle equality, not a genuinely polygonal circular mechanism.
