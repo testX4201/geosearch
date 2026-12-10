@@ -396,7 +396,7 @@ def rand_xmetric(rng):
     return None
 def rand_xcircle(rng):
     import itertools
-    tri=list(itertools.combinations(V,3))[rng.randint(20)]
+    tris=list(itertools.combinations(V,3));tri=tris[rng.randint(len(tris))]
     return ('cyc4','X'+''.join(tri))
 def rand_condition(rng):
     if rng.rand()<0.20:return rand_xcircle(rng)
