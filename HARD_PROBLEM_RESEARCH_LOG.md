@@ -3011,3 +3011,11 @@ inputs `AE·DE=BF·EF` and `BC·EF=BD·DE` target `AC·EF=BF·DF` in the fully c
 A separate strong cyclicity-converse candidate emerged from the lattice audit:
 > Let \(ABCDEF\) be a convex hexagon with \(A,B,D,E\) concyclic, \(A,C,D,F\) concyclic, and \(AB\cdot CD\cdot EF=BC\cdot DE\cdot FA\). Prove that \(B,C,E,F\) are concyclic.
 It passed 2706/2706 strict-convex forward validations with zero bad instances and strict drop-one necessity. It is under supervisor kill triage, not promoted: inversion at \(A\) radius \(AD\) turns the two circles into lines and factors the metric condition into the desired power equality times an extraneous quadratic factor that appears to be excluded only by convexity.
+
+### Cyclicity-converse inversion kill (12:56 AEDT)
+
+The cyclicity-converse candidate
+> Let \(ABCDEF\) be a convex hexagon with \(A,B,D,E\) concyclic, \(A,C,D,F\) concyclic, and \(AB\cdot CD\cdot EF=BC\cdot DE\cdot FA\). Prove that \(B,C,E,F\) are concyclic.
+was rejected after supervisor triage despite passing 2706/2706 forward validations. Inversion at \(A\) fixing \(D\) sends the two given circles to lines \(B'DE'\) and \(C'DF'\). All \(A\)-distances cancel from the cubic condition, leaving \(E'F'/DE'=B'C'/DC'\). By the Law of Sines this is immediate antiparallelism/concyclicity on the equal-angle branch, with the supplementary SSA branch excluded by convexity. Difficulty only shortlist G1/G2 after the inversion. Kill logged; not a survivor.
+
+Filter lesson: in two-circle chains whose circles already share two vertices, inversion at a shared vertex linearizes both circles. Before escalation, check whether the metric condition loses all radial factors and becomes a sine-rule/antiparallelism one-liner.
