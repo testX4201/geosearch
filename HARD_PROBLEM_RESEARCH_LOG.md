@@ -3083,3 +3083,14 @@ Problem 57 proof reverse-engineering made substantial progress, though no comple
 6. In the contact-midpoint picture the desired conclusion is equally simple: `bc⊥cd`, equivalently chords `P1P3⊥P2P4`, because `bc∥P1P3` and `cd∥P2P4`.
 
 This is now a much more promising synthetic route than the Laurent elimination: prove the inverted hidden equality/branch lemma geometrically, then finish by a midpoint/chord angle chase. It remains incomplete and must not be oversold.
+
+## Heartbeat checkpoint — inverted-midpoint branch analysis and lane reallocation (10 Dec, 15:25 AEDT)
+
+No new clean survivor this hour. Connector-intersection, mixed connector, free two-circle, three-circle-lattice, and tangential-pentagon workers remain barren or are rejecting inverse-locus artifacts under forward validation. Two slow ordinary two-circle tangential-hexagon workers were replaced by the faster single-circle tangential-pentagon lane; free-hexagon workers were also restarted.
+
+Problem 57 proof reverse-engineering progressed structurally but is still incomplete:
+- In the inverted contact-midpoint picture, Ptolemy ordering for the forced circle is `acde`: `ac·de + cd·ae = ad·ce` exactly.
+- The hidden equality `ae=Ic` is equivalent to the contact-chord square relation `P1P4^2+P2P3^2=4R^2`. This is the correct target branch only when the competing arc branch `gB+2gC+gD=π` is excluded; that branch is not ruled out by simple positivity or by the tested cyclic-only inequalities.
+- Simple angle hopes (`x+v>90°`, `z<x+v`, strict ordering of `x+2u`/`z+2v`) all have cyclic-only or even full-solution counterexamples, so they cannot be used as proof steps.
+
+Problem 58 proof reverse-engineering also remains incomplete. The supervisor's reformulation is useful: `∠FAB=∠CDE` is equivalent to equal tangent lengths at A,D, hence to the incenter lying on the perpendicular bisector/line of centers of the two AD-circles. A direct tangent-chord attempt from the input angle fails because the undirected angle equality has the wrong orientation: numerically `AF` is not tangent to `(ABP)` (power test fails). This orientation obstruction is important and must not be overlooked in a synthetic writeup.

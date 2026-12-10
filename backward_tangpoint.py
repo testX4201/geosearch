@@ -219,13 +219,18 @@ def construction_pitot_sums(pat):
     idx={v:i for i,v in enumerate(V)}
     try:
         q=[]
-        for L in lines:q.append((idx[L[0]],idx[L[1]]))
+        for L in lines:
+            a,b=idx[L[0]],idx[L[1]]
+            if b==(a+1)%6:q.append((a,b))
+            elif a==(b+1)%6:q.append((b,a))
+            else:return []
     except Exception:return []
+    if (q[1][0]-q[0][0])%6==3:q=[q[0],q[1]]
+    elif (q[0][0]-q[1][0])%6==3:q=[q[1],q[0]]
+    else:return []
     out=[]
     for (i,j),(k,l) in [tuple(q)]:
-        if not (j==(i+1)%6 and l==(k+1)%6 and k==(i+3)%6):
-            # try the opposite orientation/order as well
-            if not (j==(i+1)%6 and l==(k+1)%6 and i==(k+3)%6):return []
+        if not (j==(i+1)%6 and l==(k+1)%6 and k==(i+3)%6):return []
         # first chain X,V(i+1),V(i+2),V(i+3)
         a,b,c,d=(i+1)%6,(i+2)%6,(i+3)%6,(i+4)%6
         out.append(('X'+V[a],V[b]+V[c],V[a]+V[b],'X'+V[c]))
