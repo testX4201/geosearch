@@ -324,7 +324,7 @@ def connector_triangle_similarity_trivial(pat,inputcond,target,conds):
     def seg(a,b):return ''.join(sorted(a+b))
     def ratio_vectors(pairs):
         out=[]
-        for (u1,v1),(u2,v2) in pairs:
+        for (u1,v1),(u2,v2) in [pairs]:
             for orient in [1,-1]:
                 vec={}
                 for x,e in [(u1,1),(v1,-1),(u2,-1),(v2,1)]:
