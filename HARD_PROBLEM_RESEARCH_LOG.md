@@ -3160,3 +3160,17 @@ Three old `backward_pent1` hits were found untriaged and killed before escalatio
 The Ptolemy-input hit is worse: in cyclic `ABCE`, ordinary Ptolemy is `AB·CE+AE·BC=AC·BE`; comparing it with the input `AB·CE+AE·CD=AC·BE` forces `BC=CD` by subtraction. In a tangential pentagon equal adjacent-side lengths give equal tangent lengths `x_B=x_D`, hence `cot(∠B/2)=cot(∠D/2)` and the target `∠ABC=∠CDE` follows immediately.
 
 The two long-running one-circle tangential-pentagon workers were closed as saturated and reallocated to the fresh free-pentagon connector-intersection lane.
+
+## Radical-center lattice kill and connector-similarity filter repair (10 Dec, 16:40 AEDT)
+
+Status remains: exactly one survivor, current Problem 58 (tangential hexagon, five concyclic vertices, `\angle CDE=\angle DAF \Rightarrow AC\cdot BE=AE\cdot CD`).
+
+New kills and filter upgrades:
+
+1. **Three-circle lattice candidates killed as radical-center substitutions.** `bwtri step4751` (circles `(ABDE),(ACDF),(BCEF)`) and `bwtri step7491` (circles `(ABEF),(ACDF),(BCDE)`) were independently rejected. In each lattice the three pairwise common chords concur at the radical center. After adding symbolic log-length variables `PV`, the equal-power row, and the four intersecting-secant similarity rows for each circle, each target lay in the rational span of the universal rows plus its proposed input alone; the additional base product was irrelevant. Thus both were one-line similarity substitutions, not candidates.
+2. **General filter implemented.** `backward_tricircle.py` now performs exactly this radical-center rank test for proposed metric inputs/targets. It correctly flags both killed rows and does not flag an unrelated control product. Two lattice workers were restarted with the filter.
+3. **Connector two-circle candidates killed as triangle similarity.** For `bwtpent0 step340`, with `X=AC∩BE`, hypothesis `XBCD` cyclic and target `XADE` cyclic, each of the two single-product inputs forced exact triangle similarity on reconstructed solutions. Both `△DAE∼△DCB` and the spiral-partner `△DAC∼△DEB` held exactly. These single-input candidates are dead. A paired-input variant has mixed branches and is not being used to close the entire mechanism yet.
+4. **Connector filter bug repaired.** The existing connector-triangle helper unpacked its two ratio-pair arguments incorrectly, so it missed exactly these SAS/SSA repackagings. Fixed in the tangential-hexagon, mixed-tangential, free-hexagon, tangential-pentagon, and free-pentagon connector miners; the two dead inputs now test positive. Workers were restarted.
+5. **Free-pentagon startup bug repaired.** Its Ptolemy/prod3 target generator still required six distinct vertices in a pentagon, so target generation never completed. Relaxed to five; the lane is now genuinely scanning rather than silently stuck.
+
+No new survivor has been promoted. Active priority remains reverse-engineering a synthetic proof of Problem 58 while the purified higher-degree-of-freedom lanes continue.
