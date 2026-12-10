@@ -3146,3 +3146,9 @@ Reverse-engineering new Problem 58 found a major hidden structure. The five perp
 If `Y=AD∩BE∩CF`, a short metric chain apparently proves the target: concurrency gives the alternating-side product; combining it with the input yields `AB·CD·DF=AD·DE·FA`; standard diagonal-division ratios in cyclic quadrilaterals `ACDF` and `ABDE` then give `AY/BY=AC/AD=AE/BD`, hence the target. Key ratios were numerically machine-exact. This is under supervisor difficulty review: the metric tail is short, but the orthologic-to-homological theorem may itself be nontrivial enough to affect the difficulty calibration.
 
 A second useful algebraic fact is that the perpendicularities are equivalent to all consecutive centered dot products `(A-X)·(B-X)`, `(B-X)·(C-X)`, ..., `(F-X)·(A-X)` being equal. Equivalently, `X` has equal power with respect to all six circles having the sides of the hexagon as diameters (for positive power, a circle centered at `X` is orthogonal to all six diameter circles). This may be useful for future inversion/radical-axis analysis.
+
+## Problem 58 discarded as known orthology plus ratio chase; renumbering (10 Dec, 16:35 AEDT)
+
+Independent triage confirmed the orthologic-triangle reverse-engineering chain. After the common-orthology-center theorem forces `AD,BE,CF` concurrent, the remaining metric proof is a standard six-line cyclic diagonal-ratio chase. Therefore the five-perpendicularity cyclic hexagon is a known-result reduction and is discarded under the benchmark-difficulty rule. The entire five-perpendicularity cyclic-hexagon manifold is closed: every metric statement on it rides the forced `AD,BE,CF` concurrency and the alternating-side product.
+
+RENUMBERING: only one current survivor remains. The former Problem 60 is now **Problem 58**: convex tangential hexagon `ABCDEF` with `A,B,C,D,E` concyclic and `∠CDE=∠DAF`, prove `AC·BE=AE·CD`. Use this numbering from here onward.
