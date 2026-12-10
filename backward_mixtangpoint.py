@@ -298,6 +298,71 @@ def x_lengthsum_trivial(conds,hit,pat=None):
             if spans(rows+[row]):return True
     return False
 
+def _cycset(c):
+    if c[0]=='cyc4':return set(c[1])
+    if c[0]=='vconcyc4':return set(c[1])
+    return None
+
+def connector_triangle_similarity_trivial(pat,inputcond,target,conds):
+    """Connector cyclicity often merely completes the second angle of a triangle similarity.
+    If two connector lines are UV and WZ and cyclicity hypotheses/targets use the same
+    off-line vertex Y, test direct SAS/SSA side ratios and their spiral-partner ratios."""
+    if inputcond[0] not in ('prod','xprod') or target[0]!='cyc4':return False
+    lines=[c[1] for c in pat if c[0]=='pcon']
+    if len(lines)!=2:return False
+    l1,l2=lines
+    L1=set(l1);L2=set(l2)
+    tq=_cycset(target)
+    if tq is None or 'X' not in tq:return False
+    tv=tq-{'X'}
+    hyps=[]
+    for c in conds:
+        q=_cycset(c)
+        if q is not None and 'X' in q and q!=tq:hyps.append(q-{'X'})
+    def seg(a,b):return ''.join(sorted(a+b))
+    def ratio_vectors(pairs):
+        out=[]
+        for (u1,v1),(u2,v2) in pairs:
+            for orient in [1,-1]:
+                vec={}
+                for x,e in [(u1,1),(v1,-1),(u2,-1),(v2,1)]:
+                    vec[x]=vec.get(x,0)+orient*e
+                out.append(vec)
+        return out
+    def prodvec(c):
+        v={}
+        for x,e in [(c[1],1),(c[2],1),(c[3],-1),(c[4],-1)]:v[canon_seg(x)]=v.get(canon_seg(x),0)+e
+        return {x:e for x,e in v.items() if e}
+    iv=prodvec(inputcond)
+    for hq in hyps:
+        # Need the same single off-line vertex Y, one endpoint from each connector line
+        # in both the hypothesis and target cyclicities.
+        yset=hq&tv
+        if len(yset)!=1:continue
+        Y=next(iter(yset))
+        h1=hq&L1-{Y};h2=hq&L2-{Y};t1=tv&L1-{Y};t2=tv&L2-{Y}
+        # set difference precedence is confusing in Python; compute explicitly.
+        h1={x for x in hq if x in L1 and x!=Y};h2={x for x in hq if x in L2 and x!=Y}
+        t1={x for x in tv if x in L1 and x!=Y};t2={x for x in tv if x in L2 and x!=Y}
+        if not (len(h1)==len(h2)==len(t1)==len(t2)==1):continue
+        hb=next(iter(h1));he=next(iter(h2));ta=next(iter(t1));td=next(iter(t2))
+        # Direct triangle correspondence: connector endpoints ta<->td, hb<->he, Y<->Y.
+        pairsets=[
+            [(seg(ta,hb),seg(td,he)),(seg(ta,Y),seg(td,Y))],
+            [(seg(ta,hb),seg(td,he)),(seg(hb,Y),seg(he,Y))],
+            [(seg(ta,Y),seg(td,Y)),(seg(hb,Y),seg(he,Y))],
+            # Spiral-partner triangles Y,ta,td and Y,hb,he.
+            [(seg(Y,ta),seg(Y,hb)),(seg(Y,td),seg(Y,he))],
+            [(seg(Y,ta),seg(Y,hb)),(seg(ta,td),seg(hb,he))],
+            [(seg(Y,td),seg(Y,he)),(seg(ta,td),seg(hb,he))],
+        ]
+        for pairs in pairsets:
+            for rv in ratio_vectors(pairs):
+                rv={x:e for x,e in rv.items() if e}
+                if rv==iv or {x:-e for x,e in rv.items()}==iv:return True
+    return False
+
+
 def canon_eq_input(c):
     if c[0]=='xeq':return ('xeq',tuple(sorted([canon_seg(c[1]),canon_seg(c[2])])))
     if c[0] in ('xprod','xsum'):
@@ -535,6 +600,7 @@ for step in range(100000):
   if universal_intersection_xproduct(pat,ci,scanconds):continue
   if xproduct_one_factor_substitution(pat,ci,scanconds):continue
   if xline_overlap_condition(pat,ci):continue
+  if connector_triangle_similarity_trivial(pat,ci,t,scanconds):continue
   if x_multiplicative_trivial(scanconds,h,pat) or x_lengthsum_trivial(scanconds,h,pat):continue
   if ci[0]=='ang':continue
   used=set()
