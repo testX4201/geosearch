@@ -3119,3 +3119,12 @@ A complete synthetic proof of Problem 58 was found and sent for independent judg
 7. In `(ABDE)`, intersecting-chords similarity gives `△PAE∼△PBD`, so `AE/BD=PA/PB`. Hence `AE/BD=AF/AB`, exactly the target `AB·AE=AF·BD`.
 
 The delicate geometric facts (`QA=QD` and the incenter lying on the angle bisector) were numerically verified on independent solutions. This proof is short once found, so Problem 58 may be below ultimate benchmark difficulty, but it is currently the first promoted survivor with a complete synthetic solution.
+
+## Problem 58 valid but discarded as too short; renumbering (10 Dec, 15:59 AEDT)
+
+Independent review confirmed the synthetic proof of old Problem 58. Because the user's benchmark rule discards candidates falling to a one-page synthetic proof, old Problem 58 is removed despite being correct. Renumbering now in force:
+
+- **new Problem 58** = old Problem 59, the cyclic hexagon with five perpendicularity conditions and metric input `AD·EF=BC·DF`, target `AC·BD=AD·AE`.
+- **new Problem 59** = old Problem 60, the tangential hexagon with `A,B,C,D,E` concyclic and `∠CDE=∠DAF`, target `AC·BE=AE·CD`.
+
+The proof itself remains useful as a difficulty calibration: Brianchon + power gives `(ABDE)` in one step; the input creates an isosceles triangle at `Q=AF∩DE`; reflection in the incenter angle-bisector swaps tangent pairs and gives opposite-angle equality; then two similarities finish. Future candidates with a similar reflection/similarity chain should be filtered or deprioritized.
