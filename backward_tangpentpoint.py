@@ -767,6 +767,17 @@ for step in range(100000):
    if vals and max(map(abs,vals))<2e-7:decoy=True;break
   if decoy:
    print('  bwtpentdecoy',desc,'target',t,'hyp',kk,flush=True);return False
+  try:
+   from freepoint_miner import solve_freepoint
+   fr=[]
+   for P in solve_freepoint(fwd,5,seed=11700+step,batch=384,need=4):
+    M=xpoint_np(P,fwd,5)
+    if M is not None:fr.append((P,M))
+   if len(fr)>=3:
+    frres=[eval_target(P,t,M) for P,M in fr]
+    if max(map(abs,frres))<2e-7:
+     print('  bwtpentfreekill',desc,'target',t,'res',max(map(abs,frres)),flush=True);return False
+  except Exception:pass
   rec={'base':base,'input':desc,'target':t,'res':res,'relax':relaxinfo,'step':step,'fwd':fwd,'pattern':pat}
   out.append(rec);pickle.dump(out,open('bwtpent%d_hits.pkl'%wid,'wb'))
   print('  BWTPENT-CAND',desc,'target',t,'res',max(map(abs,res)),'n',len(fs),'pattern',pat,flush=True)
