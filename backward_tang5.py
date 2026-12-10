@@ -212,6 +212,7 @@ for step in range(100000):
  if not goods:
   print('bwt5',wid,step,q1,q2,t,'solutions',len(inst),'barren',flush=True);continue
  print('bwt5',wid,step,q1,q2,t,'solutions',len(inst),'rawhits',len(goods),flush=True)
+ if len(goods)>12:continue
  tried=set()
  def validate_forward(fwd,desc):
   th=as_hit(t)

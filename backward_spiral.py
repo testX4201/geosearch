@@ -145,7 +145,7 @@ for step in range(100000):
  if not goods:
   print('bwsp',wid,step,len(pat),t,'solutions',len(inst),'barren',flush=True);continue
  print('bwsp',wid,step,len(pat),t,'solutions',len(inst),'rawhits',len(goods),flush=True)
- if len(goods)>80:
+ if len(goods)>12:
   from collections import Counter
   cc=Counter(g[0] for g in goods)
   print('  explosion',cc,'examples',goods[:8],flush=True)

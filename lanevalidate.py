@@ -57,9 +57,11 @@ def solve_mixed(conds,n,seed=0,batch=640,need=5):
     z0=seeds_tangent(batch,n,rng,'cuda' if torch.cuda.is_available() else 'cpu')
     z,mx=lm_tsolve(conds,n,z0)
     zz=z.detach().cpu().numpy();good=np.where((mx<2e-7).detach().cpu().numpy())[0]
+    from gpu_miner import greedy_diverse
+    zcand=greedy_diverse([zz[q] for q in good],min(len(good),need*3))
     out=[]
-    for q in good:
-        P=refine_tangent(zz[q],conds,n)
+    for zq in zcand:
+        P=refine_tangent(zq,conds,n)
         if P is not None and convex_hull_order(P,n) and not degenerate(P,n):out.append(P)
         if len(out)>=need:break
     return out

@@ -130,9 +130,10 @@ def solve_cycpoint(conds,n,seed=0,batch=512,need=4):
     rng=np.random.RandomState(seed);dev='cuda' if torch.cuda.is_available() else 'cpu'
     z0=seeds_cp(batch,n,rng,dev);z,mx=lm_cpsolve(conds,n,z0)
     zz=z.detach().cpu().numpy();good=np.where((mx<2e-7).detach().cpu().numpy())[0]
+    zcand=greedy_diverse([zz[q] for q in good],min(len(good),need*3))
     out=[]
-    for q in good:
-        r=refine_cp(zz[q],conds,n)
+    for zq in zcand:
+        r=refine_cp(zq,conds,n)
         if r is None:continue
         P,M=r
         if not convex_hull_order(P,n) or degenerate(P,n):continue
