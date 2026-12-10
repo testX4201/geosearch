@@ -1614,6 +1614,13 @@ def tangential_equal_adjacent_side_vertex_angles(conds,n):
             if edge(a,v) and edge(v,b):
                 aa,bb=interior(a),interior(b)
                 if aa!=bb:out.add(tuple(sorted([aa,bb])))
+                # Triangle avb is isosceles. Subtracting its equal base angles
+                # from the equal whole endpoint angles leaves the outer diagonal angles equal.
+                ia=pos[a];ib=pos[b];iv=pos[v]
+                if (ia+1)%n==iv and (iv+1)%n==ib:
+                    prevu=V[(ia-1)%n];nextw=V[(ib+1)%n]
+                    x=canonical_angle(prevu+a+b);y=canonical_angle(a+b+nextw)
+                    if x!=y:out.add(tuple(sorted([x,y])))
     return out
 
 def zigzag_incenter_vertex_equalities(anglefind,n):

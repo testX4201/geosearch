@@ -22,6 +22,12 @@ def make_cp_resid(conds,n):
                 v=P[V.index(c[1])]
                 a=P[V.index(c[2][0])];b=P[V.index(c[2][1])]
                 rs.append(((M-v)*(b-a)).sum())
+            elif c[0]=='spir':
+                # direct spiral similarity centered at M sending c[1][0]->c[2][0], c[1][1]->c[2][1]
+                a=P[V.index(c[1][0])];b=P[V.index(c[1][1])];d=P[V.index(c[2][0])];e=P[V.index(c[2][1])]
+                u=d-M;v=b-M;w=e-M;z=a-M
+                rs.append(u[0]*v[0]-u[1]*v[1]-(w[0]*z[0]-w[1]*z[1]))
+                rs.append(u[0]*v[1]+u[1]*v[0]-(w[0]*z[1]+w[1]*z[0]))
             elif c[0]=='eq':
                 a=P[V.index(c[1][0])];b=P[V.index(c[1][1])];d=P[V.index(c[2][0])];e=P[V.index(c[2][1])]
                 rs.append(((a-b)*(a-b)).sum()-((d-e)*(d-e)).sum())
@@ -103,6 +109,11 @@ def cp_cpu_resid(z,conds,n):
         elif c[0]=='pcon':
             a=P[V.index(c[1][0])];b=P[V.index(c[1][1])]
             out.append(float((M-a)[0]*(b-a)[1]-(M-a)[1]*(b-a)[0]))
+        elif c[0]=='spir':
+            a=P[V.index(c[1][0])];b=P[V.index(c[1][1])];d=P[V.index(c[2][0])];e=P[V.index(c[2][1])]
+            u=d-M;v=b-M;w=e-M;z=a-M
+            out.append(float(u[0]*v[0]-u[1]*v[1]-(w[0]*z[0]-w[1]*z[1])))
+            out.append(float(u[0]*v[1]+u[1]*v[0]-(w[0]*z[1]+w[1]*z[0])))
         else:gen.append(c)
     if gen:out.extend(gpu_miner.cpu_resid(P,gen))
     return np.array(out)

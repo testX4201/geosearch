@@ -2897,3 +2897,16 @@ Structural lesson: bicentric hexagons have only two shape degrees of freedom (`r
 New filter implemented in `gpu_miner.ambient_ratio_repackaging`: before accepting a backward candidate, solve the ambient hypothesis manifold without the proposed input and reject when the signed/log input residual and target residual are proportional across independent ambient instances. This caught the bicentric product and Ptolemy examples exactly. The filter has been hooked into the backward tangential/pentagon validators.
 
 Compute reallocation: both degenerate paired-spiral workers were stopped (their backward loci were dominated by forced chord-equality clusters), the fully bicentric lane was reduced to one ambient-filtered worker, and two workers were assigned to a higher-degree-of-freedom lane: tangential hexagons with exactly five concyclic vertices. The ordinary two-circle tangential-hexagon and single-circle pentagon lanes were also restarted with the new filters.
+
+## Tangential alternating-sum/isosceles-subtraction kill; bicentric generation closed (12:35 AEDT)
+
+The first five-cyclic tangential-hexagon candidate, `AB+EF=AF+BC ⇒ ∠BDE=∠CEF` with `A,B,C,D,E` concyclic, is dead:
+
+1. In any tangential hexagon, `AB+CD+EF=BC+DE+AF`. Subtracting the input gives `CD=DE`.
+2. Thus triangle `CDE` is isosceles and the incircle tangent lengths at `C,E` are equal, so the whole endpoint angles satisfy `∠BCD=∠DEF`.
+3. Subtract the equal base angles `∠ECD=∠DEC` to get `∠BCE=∠CEF`.
+4. Since `B,C,D,E` are concyclic, `∠BCE=∠BDE`, giving the target.
+
+Filters added: `sum` hypotheses differing from the universal even tangential alternating-side identity by one edge equality are rejected; equal adjacent sides now infer not only the whole endpoint-angle equality but also the subtracted outer diagonal-angle equality.
+
+The fully bicentric lane was then closed entirely. Even after the ambient proportional-residual filter, it continued producing many metrically equivalent candidates because its two-dimensional Poncelet/Ptolemy moduli space is too identity-dense. Active higher-DOF lanes are now: ordinary two-circle tangential hexagons, tangential hexagons with exactly five concyclic vertices, forward mixed multi-circle hexagons, and intersection-plus-spiral-center cyclic hexagons.

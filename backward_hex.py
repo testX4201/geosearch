@@ -210,6 +210,7 @@ for step in range(100000):
   ci=as_input(h)
   if ci is None or ci[0]=='para':continue
   if gpu_miner.cyclic_ptol_repackaging(ci,basequads,6):continue
+  if ci[0]=='sum' and gpu_miner.tangential_even_edge_equalities([ci],6):continue
   # every vertex materially participates across the three proposed hypotheses
   used=set(q1+q2)
   for x in ci[1:]:used.update(x)
