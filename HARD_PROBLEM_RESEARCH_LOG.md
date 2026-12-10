@@ -2918,3 +2918,25 @@ The remaining ratio-passing bicentric candidates were also killed externally: tw
 A solver-soundness issue was then found in the mining infrastructure itself: both tangential and cyclic-point solvers returned the first few convergent Levenberg starts rather than a diverse sample. Because symmetric/partial-chord-equality branches are strong attractors, intersection-plus-spiral backward scans were seeing clusters of exact chord equalities and dozens of consequent product/Ptolemy relations that were artifacts of non-diverse solution selection rather than true common structure. `solve_mixed` and `solve_cycpoint` now apply greedy diversity in latent solution space before refinement, and raw backward-hit clusters larger than 12 are treated as symmetry explosions.
 
 The direct spiral-center constraint was also audited. It is not the automatic cyclic-quadrilateral line-intersection similarity: those classical line-intersection similarities are generally opposite/indirect, while the scanner's `spir` residual is the direct orientation-preserving complex equality. A finite-difference audit of a random intersection-plus-spiral system gave full constraint rank 4/4 in the seven-dimensional cyclic-shape-plus-point space. The lane is therefore mathematically non-vacuous, though artifact-prone.
+
+## Intersection-plus-direct-spiral lane closure and solver anti-attractor audit (11:25 AEDT)
+
+After the supervisor approved moving onto the spiral-center diagonal-intersection cyclic-hexagon lane, backward mining produced huge exact-relation explosions. A diversity/anti-attractor audit was performed before treating these as candidates.
+
+### Solver anti-attractor patch
+
+Levenberg--Marquardt refinement was observed to prefer partial chord-equality branches even when the imposed equations did not force them. Both `solve_cycpoint` and `solve_mixed` now generate `need*4` latent-diverse candidates, score them by the largest minimum separation among all connector lengths, and then select geometrically diverse solutions. A direct regression test on one spiral-intersection system changed near-coincident chord lengths to materially unequal values, confirming the patch works. This is a general backward-mining soundness lesson: exact backward inputs can otherwise be manufactured by symmetric/near-symmetric attractor branches.
+
+### Structural audit of intersection plus direct spiral
+
+After the solver patch, exact chord equalities still persisted in some spiral systems. A pattern-level audit solved 14 random intersection-plus-direct-spiral patterns **without any extra target**. Result:
+
+- 10/14 had zero convex solutions even before imposing a target;
+- every solvable pattern in the sample forced a pair of exact chord equalities on the base spiral conditions alone;
+- examples include `AE=DF` with `AF=DE`, `AC=BF` with `AF=BC`, and `CD=EF` with `CE=DF`.
+
+Thus the direct-spiral intersection lane is not merely noisy: when solvable, it largely collapses to hidden isosceles/arc-equality structure. Backward metric consequences from such systems are likely disguised chord-equality repackagings rather than genuinely coupled nonlinear geometry. This lane is closed unless a future pattern is shown to admit continuous asymmetric solutions not forcing chord equalities. Supervisor reviewed and approved this closure.
+
+### Fleet reallocation
+
+The three xmetric/xspiral workers were terminated. Compute is now concentrated on the still-open higher-degree-of-freedom lanes: ordinary non-endpoint two-circle tangential hexagons, tangential hexagons with exactly five concyclic vertices, and one-explicit-circle tangential pentagons.

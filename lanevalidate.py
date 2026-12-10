@@ -58,11 +58,19 @@ def solve_mixed(conds,n,seed=0,batch=640,need=5):
     z,mx=lm_tsolve(conds,n,z0)
     zz=z.detach().cpu().numpy();good=np.where((mx<2e-7).detach().cpu().numpy())[0]
     from gpu_miner import greedy_diverse
-    zcand=greedy_diverse([zz[q] for q in good],min(len(good),need*3))
-    out=[]
+    zcand=greedy_diverse([zz[q] for q in good],min(len(good),need*4))
+    raw=[]
     for zq in zcand:
         P=refine_tangent(zq,conds,n)
-        if P is not None and convex_hull_order(P,n) and not degenerate(P,n):out.append(P)
+        if P is not None and convex_hull_order(P,n) and not degenerate(P,n):raw.append(P)
+    import itertools
+    def collscore(P):
+        ls=[np.linalg.norm(P[i]-P[j]) for i,j in itertools.combinations(range(n),2)]
+        return min(abs(ls[i]-ls[j])/max(1e-9,ls[i],ls[j]) for i,j in itertools.combinations(range(len(ls)),2))
+    raw=sorted(raw,key=collscore,reverse=True)
+    out=[]
+    for P in raw:
+        if not out or min(np.linalg.norm(P.flatten()-Q.flatten()) for Q in out)>0.08:out.append(P)
         if len(out)>=need:break
     return out
 

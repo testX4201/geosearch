@@ -15,6 +15,10 @@ def cpoints_torch(z,n):
 def make_cp_resid(conds,n):
     def resid(z):
         P,M=cpoints_torch(z,n);V=VALL[:n]
+        def labpt(ch):
+            return M if ch=='X' else P[V.index(ch)]
+        def lablen(ss):
+            vv=labpt(ss[0])-labpt(ss[1]);return torch.sqrt((vv*vv).sum()+1e-30)
         rs=[]
         for c in conds:
             if c[0]=='pperp':
@@ -60,6 +64,14 @@ def make_cp_resid(conds,n):
                     a=P[V.index(t[0])];b=P[V.index(t[1])];d=P[V.index(t[2])]
                     return ((b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]))/2
                 rs.append(ar(c[1])**2-ar(c[2])**2)
+            elif c[0]=='xeq':
+                rs.append(lablen(c[1])-lablen(c[2]))
+            elif c[0]=='xprod':
+                rs.append(lablen(c[1])*lablen(c[2])-lablen(c[3])*lablen(c[4]))
+            elif c[0]=='xsum':
+                rs.append(lablen(c[1])+lablen(c[2])-lablen(c[3])-lablen(c[4]))
+            elif c[0]=='xptol':
+                rs.append(lablen(c[1])*lablen(c[2])+lablen(c[3])*lablen(c[4])-lablen(c[5])*lablen(c[6]))
             elif c[0]=='pcon':
                 # placeholder: auxiliary point constrained to a vertex connector line
                 a=P[V.index(c[1][0])];b=P[V.index(c[1][1])]
@@ -109,6 +121,13 @@ def cp_cpu_resid(z,conds,n):
         elif c[0]=='pcon':
             a=P[V.index(c[1][0])];b=P[V.index(c[1][1])]
             out.append(float((M-a)[0]*(b-a)[1]-(M-a)[1]*(b-a)[0]))
+        elif c[0] in ('xeq','xprod','xsum','xptol'):
+            def lp(ch):return M if ch=='X' else P[V.index(ch)]
+            def ll(ss):return float(np.linalg.norm(lp(ss[0])-lp(ss[1])))
+            if c[0]=='xeq':out.append(ll(c[1])-ll(c[2]))
+            elif c[0]=='xprod':out.append(ll(c[1])*ll(c[2])-ll(c[3])*ll(c[4]))
+            elif c[0]=='xsum':out.append(ll(c[1])+ll(c[2])-ll(c[3])-ll(c[4]))
+            else:out.append(ll(c[1])*ll(c[2])+ll(c[3])*ll(c[4])-ll(c[5])*ll(c[6]))
         elif c[0]=='spir':
             a=P[V.index(c[1][0])];b=P[V.index(c[1][1])];d=P[V.index(c[2][0])];e=P[V.index(c[2][1])]
             u=d-M;v=b-M;w=e-M;z=a-M
@@ -130,14 +149,31 @@ def solve_cycpoint(conds,n,seed=0,batch=512,need=4):
     rng=np.random.RandomState(seed);dev='cuda' if torch.cuda.is_available() else 'cpu'
     z0=seeds_cp(batch,n,rng,dev);z,mx=lm_cpsolve(conds,n,z0)
     zz=z.detach().cpu().numpy();good=np.where((mx<2e-7).detach().cpu().numpy())[0]
-    zcand=greedy_diverse([zz[q] for q in good],min(len(good),need*3))
-    out=[]
+    zcand=greedy_diverse([zz[q] for q in good],min(len(good),need*4))
+    raw=[]
     for zq in zcand:
         r=refine_cp(zq,conds,n)
         if r is None:continue
         P,M=r
         if not convex_hull_order(P,n) or degenerate(P,n):continue
         if min(np.linalg.norm(P[i]-P[j]) for i in range(n) for j in range(i+1,n))<.08:continue
-        out.append((P,M))
+        raw.append((P,M))
+    # Levenberg attracts partial chord-equality branches. Prefer diverse solutions
+    # whose connector lengths are as non-coincident as possible; otherwise backward
+    # scans mistake a symmetric attracting submanifold for a forced implication.
+    import itertools
+    def collscore(P):
+        ls=[]
+        for i,j in itertools.combinations(range(n),2):
+            x=np.linalg.norm(P[i]-P[j]);ls.append(x)
+        best=9.0
+        for i,j in itertools.combinations(range(len(ls)),2):
+            best=min(best,abs(ls[i]-ls[j])/max(1e-9,ls[i],ls[j]))
+        return best
+    raw=sorted(raw,key=lambda PM:collscore(PM[0]),reverse=True)
+    out=[]
+    for P,M in raw:
+        if not out or min(np.linalg.norm(P.flatten()-Q.flatten()) for Q,M2 in out)>0.08:
+            out.append((P,M))
         if len(out)>=need:break
     return out
