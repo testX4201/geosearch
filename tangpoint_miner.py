@@ -49,6 +49,10 @@ def make_tpresid_torch(conds,n):
                 rs.append(ln(c[1])*ln(c[2])-ln(c[3])*ln(c[4]))
             elif c[0] in ('sum','xsum'):
                 rs.append(ln(c[1])+ln(c[2])-ln(c[3])-ln(c[4]))
+            elif c[0]=='tdiag':
+                aa,bb=pt(c[1][0]),pt(c[1][1]);vv=bb-aa
+                cr=aa[0]*bb[1]-aa[1]*bb[0]
+                rs.append(torch.abs(cr)/torch.sqrt((vv*vv).sum()+1e-30)-1.0)
             elif c[0] in ('prod3','xprod3'):
                 rs.append(ln(c[1])*ln(c[2])*ln(c[3])-ln(c[4])*ln(c[5])*ln(c[6]))
             elif c[0] in ('ptol','xptol'):
@@ -116,6 +120,9 @@ def tpresid_z(z,conds,n):
         elif c[0]=='ang':rs.append(ang(c[1])-ang(c[2]))
         elif c[0] in ('prod','xprod'):rs.append(ln(c[1])*ln(c[2])-ln(c[3])*ln(c[4]))
         elif c[0] in ('sum','xsum'):rs.append(ln(c[1])+ln(c[2])-ln(c[3])-ln(c[4]))
+        elif c[0]=='tdiag':
+            aa,bb=pt(c[1][0]),pt(c[1][1]);vv=bb-aa
+            rs.append(abs(float(np.cross(aa,bb)))/max(1e-30,float(np.sqrt(vv@vv)))-1.0)
         elif c[0] in ('prod3','xprod3'):rs.append(ln(c[1])*ln(c[2])*ln(c[3])-ln(c[4])*ln(c[5])*ln(c[6]))
         elif c[0] in ('ptol','xptol'):rs.append(ln(c[1])*ln(c[2])+ln(c[3])*ln(c[4])-ln(c[5])*ln(c[6]))
         elif c[0]=='cyc4':
